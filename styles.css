@@ -146,7 +146,9 @@ a { color: var(--accent); }
   font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--page);
   border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; width: min(320px, 100%);
 }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow: auto; max-height: 70vh; }
+/* Table headers stay put while rows scroll, on every table (Anand, 30 Nov 2026) */
+.table-wrap thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--grid); }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
 th { color: var(--muted); font-weight: 500; font-size: 0.82rem; }
@@ -468,3 +470,7 @@ body.exec-mode .top-controls, body.exec-mode .tabs-row, body.exec-mode footer { 
   .seo-table .seo-path { display: none; }
   .seo-table .seo-title { display: inline; }
 }
+
+/* Content tab: month picker in Month view (30 Nov 2026) */
+.pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 12px 0; }
+.pick-row input[type="checkbox"] { accent-color: var(--accent, currentColor); }

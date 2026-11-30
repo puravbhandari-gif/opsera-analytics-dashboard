@@ -590,6 +590,10 @@ def extra_tabs():
               [[p["date"], acc[p["account"]], p["title"], p["post"], p["seen"] if p["seen"] is not None else "", p["clicks"] if p["clicks"] is not None else "", p["clicks_note"],
                 "; ".join(f"{l['page']} ({l['tag'] or 'no tag'})" for l in p["links"]) or ("no link" if p["scraped"] else "not read")] for p in lts["posts"]],
               "LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify)")
+    hubw = opt("chatgpt_hub.json").get("weeks", [])
+    if hubw:
+        write("aeo_chatgpt_hub", ["week_to", "mentions", "clicks"], [[w["week_to"], w["mentions"], w["clicks"]] for w in sorted(hubw, key=lambda w: w["week_to"])],
+              "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. Source: ChatGPT Business Hub")
     # Website visits tab panels
     ga = load("analytics.json")
     if ga.get("cta_clicks"):

@@ -1505,6 +1505,22 @@ function aivDelta(cur, avg) {
 }
 const aivWait = (text) => `<p><strong>Not enough data yet.</strong> ${text}</p>`;
 
+// ChatGPT Business Hub (added 30 Nov 2026): weekly mentions and clicks, entered by hand from the Hub. The AEO tab's weekly rule:
+// each week sits next to the average of the 4 weeks before it, and under 4 weeks of data says "Not enough data yet".
+function renderChatgptHub(h) {
+  const weeks = (h.weeks || []).slice().sort((a, b) => a.week_to.localeCompare(b.week_to));
+  if (!weeks.length) { $("hub-panel").hidden = true; return; }
+  const last = weeks[weeks.length - 1], before = weeks.slice(-5, -1);
+  const avg = (k) => (before.length >= 4 ? before.reduce((t, w) => t + w[k], 0) / before.length : null);
+  const sub = (k) => (avg(k) == null ? `Not enough data yet: ${num(weeks.length)} week${weeks.length === 1 ? "" : "s"} so far` : `4-week average before it: ${num(avg(k))}`);
+  $("hub-cards").innerHTML = card(`Mentions, week to ${dayYear(last.week_to)}`, num(last.mentions), sub("mentions")) +
+    card(`Clicks, week to ${dayYear(last.week_to)}`, num(last.clicks), sub("clicks")) +
+    card("Clicks per 100 mentions", last.mentions ? (last.clicks / last.mentions * 100).toFixed(1) : "-", "Same week");
+  $("hub-weeks").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week to</th><th class="num" scope="col">Mentions</th><th class="num" scope="col">Clicks</th></tr></thead><tbody>${
+    weeks.slice().reverse().map((w) => `<tr><td>${dayYear(w.week_to)}</td><td class="num">${num(w.mentions)}</td><td class="num">${num(w.clicks)}</td></tr>`).join("")}</tbody></table></div>`;
+  $("hub-source").textContent = `Source: ${h.source}, weeks to ${weeks.map((w) => day(w.week_to)).join(", ")}, entered by hand (latest ${dayYear(last.entered)}). Never added to Google Analytics visits.`;
+}
+
 async function renderAiVisibility(ga) {
   const ai = ga.ai, last = lastFullDayPacific(ga.end_date, ga.pulled_at);
   const lastWeek = weekEnding(last) === last ? last : addDays(weekEnding(last), -7);   // the last full week
@@ -1629,6 +1645,7 @@ async function renderAiVisibility(ga) {
 
 function renderAeo(ga, hub) {
   renderAiVisibility(ga).catch((e) => console.error("AI visibility", e));
+  load("chatgpt_hub.json").then(renderChatgptHub).catch(() => { $("hub-panel").hidden = true; });
   const ai = ga.ai;
   const start = ga.start_date, last = lastFullDayPacific(ga.end_date, ga.pulled_at);
   const src = "Source: Google Analytics, visits on opsera.ai only";
@@ -3117,12 +3134,12 @@ function openContent() {
     Promise.all([load("blog_types.json"), load("lookup.json")]).then(([bt, d]) => renderBlogTypes(pub, bt, d)).catch(() => { $("content-btype-cmp-cards").innerHTML = `<p class="muted">Blog types aren't available right now.</p>`; });
   })
     .catch(() => { $("content-published").innerHTML = `<p class="muted">The list of what we published isn't available right now.</p>`; });
-  if (!contentLoad) contentLoad = Promise.all(["lookup.json", "hubspot.json"].map(load)).then(([d, hub]) => renderContent(d, hub))
+  if (!contentLoad) contentLoad = Promise.all(["lookup.json", "hubspot.json"].map(load).concat(load("published.json").catch(() => null))).then(([d, hub, pub]) => renderContent(d, hub, pub))
     .catch((err) => { $("content-status").textContent = `Couldn't load the content numbers: ${err.message}`; });
   return contentLoad;
 }
 
-function renderContent(d, hub) {
+function renderContent(d, hub, pub) {
   const gaLast = lastFullDayPacific(d.end_date, d.pulled_at);
   const idx = (date) => Math.round((toDate(date) - toDate(d.start_date)) / 864e5);
   const typeOf = (path) => CONTENT_TYPES.find(([, , re]) => re.test(path));
@@ -3131,9 +3148,30 @@ function renderContent(d, hub) {
   const bare = (title) => (title || "").replace(/\s*[-—|]\s*Opsera\s*$/i, "").trim().toLowerCase();
   let type = CONTENT_TYPES.some(([k]) => k === view.type) ? view.type : "all";   // from the address, if it names one
 
+  // Month view: pick any month (Anand, 30 Nov 2026), and optionally show only what was published in it
+  const pubPath = (u) => { try { return new URL(u).pathname.replace(/\/$/, "").toLowerCase() || "/"; } catch (e) { return ""; } };
+  const pubDates = {};
+  ((pub && pub.items) || []).forEach((it) => { const pth = pubPath(it.link); if (pth) pubDates[pth] = it.date; });
+  const monthsList = [];
+  for (let m = monthStart(d.start_date); m <= gaLast; m = addMonths(m, 1)) monthsList.push(m);
+  let pickMonth = "", pubOnly = false;
+  const fillMonthPick = () => {
+    const show = periodMode === "month";
+    $("content-month-row").hidden = !show;
+    if (!show) return;
+    if (!pickMonth || !monthsList.includes(pickMonth)) pickMonth = "";
+    $("content-month").innerHTML = `<option value="">The period above</option>` + monthsList.slice().reverse().map((m) =>
+      `<option value="${m}"${m === pickMonth ? " selected" : ""}>${monthName(m)} ${m.slice(0, 4)}${monthEnd(m) > gaLast ? " (so far)" : ""}</option>`).join("");
+    $("content-pubonly").checked = pubOnly;
+    $("content-pubonly-note").textContent = pub ? `Publish dates from ${dayYear(pub.start_date)}, checked ${dayYear(pub.checked)}.` : "The publish list isn't available right now.";
+  };
   const draw = () => {
-    const p = periodsFor(periodMode, d.start_date, gaLast), g = periodsFor(periodMode, d.start_date, d.gsc_last_day);
+    fillMonthPick();
+    const pm = periodMode === "month" && pickMonth ? pickMonth : "";
+    const p = pm ? { cur: { start: pm, end: monthEnd(pm) > gaLast ? gaLast : monthEnd(pm) } } : periodsFor(periodMode, d.start_date, gaLast);
+    const g = pm ? { cur: { start: pm, end: monthEnd(pm) > d.gsc_last_day ? d.gsc_last_day : monthEnd(pm) } } : periodsFor(periodMode, d.start_date, d.gsc_last_day);
     const cur = p.cur || { start: d.start_date, end: gaLast }, gcur = g.cur || { start: d.start_date, end: d.gsc_last_day };
+    const publishedIn = (path) => { const dt = pubDates[path.toLowerCase()]; return dt && dt >= cur.start && dt <= cur.end; };
     const [a, b, ga, gb] = [idx(cur.start), idx(cur.end), idx(gcur.start), idx(gcur.end)];
     const stats = {};
     const row = (i) => stats[i] || (stats[i] = { visits: 0, engaged: 0, forms: 0, clicks: 0, from: {} });
@@ -3167,9 +3205,9 @@ function renderContent(d, hub) {
         dealSort: dlAll.reduce((t2, z) => t2 + z.amount, 0) * 1000 + dl.length,   // sorts by deals since 1 Apr, then this period
         dealText: `This period: ${dealWords(dl)}. Since ${day(hub.start_date)}: ${dealWords(dlAll)}` };
     });
-    const shown = rows.filter((r) => r.visits || r.forms || r.clicks || r.deals || r.dealsAll);
+    const shown = rows.filter((r) => (r.visits || r.forms || r.clicks || r.deals || r.dealsAll || (pubOnly && publishedIn(r.path))) && (!pubOnly || publishedIn(r.path)));
     const typeName = type === "all" ? "Every piece" : CONTENT_TYPES.find(([k]) => k === type)[1];
-    $("content-title").textContent = `${typeName}, ${range(cur.start, cur.end)}`;
+    $("content-title").textContent = `${typeName}${pubOnly ? " published" : ""}, ${range(cur.start, cur.end)}`;
     table($("content-table"), { rows: shown, search: "titles and addresses", sortKey: "visits", pageSize: 25, columns: [
       { key: "find", label: "Piece", search: true, fmt: (v, r) => `<a href="https://opsera.ai${encodeURI(r.path)}" target="_blank" rel="noopener">${esc(r.title)}</a><br><small class="muted">${esc(r.kind)}: ${esc(r.path)}</small>` },
       { key: "visits", label: "Visits", num: true, fmt: num },
@@ -3196,6 +3234,8 @@ function renderContent(d, hub) {
     $("content-type").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === bt));
     draw();
   });
+  $("content-month").addEventListener("change", (e) => { pickMonth = e.target.value; draw(); });
+  $("content-pubonly").addEventListener("change", (e) => { pubOnly = e.target.checked; draw(); });
   monthlyTabs.push(draw);
   draw();
 }
