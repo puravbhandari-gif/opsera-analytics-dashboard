@@ -2,11 +2,47 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-11-24",
- "youtube_pulled_at": "2026-11-24T18:26+05:30",
- "pages_checked": 81,
+ "checked": "2026-11-30",
+ "youtube_pulled_at": "2026-11-30T17:22+05:30",
+ "pages_checked": 83,
  "pages_without_date": 5,
  "items": [
+  {
+   "date": "2026-11-30",
+   "type": "Blog",
+   "title": "What It Costs to Build vs Buy a Software Factory",
+   "link": "https://opsera.ai/blog/build-vs-buy-software-factory"
+  },
+  {
+   "date": "2026-11-30",
+   "type": "Blog",
+   "title": "Mainframe Modernization With AI, From Assessment to a Migration Path",
+   "link": "https://opsera.ai/blog/mainframe-modernization-ai"
+  },
+  {
+   "date": "2026-11-26",
+   "type": "YouTube video",
+   "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
+   "link": "https://www.youtube.com/watch?v=ObbYj_NBAtk"
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Blog",
+   "title": "When the Fix Becomes the Failure?",
+   "link": "https://opsera.ai/blog/when-the-fix-becomes-the-failure"
+  },
+  {
+   "date": "2026-11-25",
+   "type": "YouTube video",
+   "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
+   "link": "https://www.youtube.com/watch?v=MHJH12_8jtQ"
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Blog",
+   "title": "Cognitive Surrender in AI Coding: An Enterprise Risk, Not a Personal Habit",
+   "link": "https://opsera.ai/blog/cognitive-surrender-in-ai-coding"
+  },
   {
    "date": "2026-11-23",
    "type": "White paper",
@@ -228,6 +264,12 @@
    "type": "Blog",
    "title": "Claude Mythos Vulnerability: How AI Finds Software Flaws",
    "link": "https://opsera.ai/blog/claude-mythos-vulnerability"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "Webinar",
+   "title": "Tokenomics: The Currency of Enterprise AI (On-Demand)",
+   "link": "https://opsera.ai/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar"
   },
   {
    "date": "2026-09-11",

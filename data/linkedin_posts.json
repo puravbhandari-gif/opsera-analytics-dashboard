@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-11-24T12:59+00:00",
+ "pulled_at": "2026-11-30T11:55+00:00",
  "posts": [
   {
    "account": "company",
@@ -252,8 +252,8 @@
     {
      "link": "https://opsera.ai/",
      "lands_on": "/",
-     "date_pacific": "2026-10-12",
-     "utm": {}
+     "utm": {},
+     "date_pacific": "2026-10-12"
     }
    ]
   },
@@ -320,8 +320,8 @@
     {
      "link": "https://opsera.ai/gartner-symposium/free-modernization",
      "lands_on": "/gartner-symposium/free-modernization",
-     "date_pacific": "2026-10-20",
-     "utm": {}
+     "utm": {},
+     "date_pacific": "2026-10-20"
     }
    ]
   },
@@ -626,6 +626,20 @@
    "post": "https://www.linkedin.com/posts/opsera_90-is-not-100-a-model-right-9-times-in-activity-7530671290790260737-Ce0G",
    "posted_utc": "2026-11-23T16:39:08.831Z",
    "date_pacific": "2026-11-23",
+   "opsera_pages": []
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_happy-thanksgiving-from-all-of-us-at-opsera-activity-7531764013014269952-I0d8",
+   "posted_utc": "2026-11-26T17:01:14.111Z",
+   "date_pacific": "2026-11-26",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_happy-thanksgiving-from-all-of-us-at-opsera-activity-7531764698380267520-27mU",
+   "posted_utc": "2026-11-26T17:03:57.515Z",
+   "date_pacific": "2026-11-26",
    "opsera_pages": []
   }
  ]

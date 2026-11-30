@@ -1,14 +1,14 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-11-23",
- "last_day_with_data": "2026-11-21",
- "pulled_at": "2026-11-24T18:26+05:30",
+ "end_date": "2026-11-29",
+ "last_day_with_data": "2026-11-27",
+ "pulled_at": "2026-11-30T17:22+05:30",
  "channel": {
-  "views": 3281,
-  "minutes": 4286,
-  "subs_gained": 39,
-  "subs_lost": 25,
+  "views": 3500,
+  "minutes": 4417,
+  "subs_gained": 40,
+  "subs_lost": 26,
   "subs_daily": [
    {
     "date": "2026-04-01",
@@ -1184,6 +1184,36 @@
     "date": "2026-11-21",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-11-22",
+    "gained": 1,
+    "lost": 1
+   },
+   {
+    "date": "2026-11-23",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-11-24",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-11-25",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-11-26",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-11-27",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1192,7 +1222,7 @@
   "search_terms": [
    {
     "term": "measurement of ai productivity",
-    "views": 29
+    "views": 34
    },
    {
     "term": "ai dlc",
@@ -1275,7 +1305,7 @@
     "views": 1
    }
   ],
-  "search_views": 1365,
+  "search_views": 1451,
   "other_sites": [
    {
     "site": "iframely.net",
@@ -1291,7 +1321,7 @@
    },
    {
     "site": "YouTube",
-    "views": 9
+    "views": 10
    },
    {
     "site": "iframe.ly",
@@ -1299,11 +1329,15 @@
    },
    {
     "site": "microsoft.com",
-    "views": 8
+    "views": 9
    },
    {
     "site": "WhatsApp",
-    "views": 7
+    "views": 8
+   },
+   {
+    "site": "com.Slack",
+    "views": 5
    },
    {
     "site": "azure.com",
@@ -1363,10 +1397,6 @@
    },
    {
     "site": "lnkd.in",
-    "views": 1
-   },
-   {
-    "site": "org.mozilla.firefox",
     "views": 1
    }
   ],
@@ -1490,14 +1520,26 @@
     "id": "oUUdobK5AkI",
     "title": "AI SDLC at Belcorp: Venkat Gopalan on the Software Factory and Forge",
     "type": "long"
+   },
+   {
+    "date": "2026-11-25",
+    "id": "MHJH12_8jtQ",
+    "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
+    "type": "long"
+   },
+   {
+    "date": "2026-11-26",
+    "id": "ObbYj_NBAtk",
+    "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
+    "type": "long"
    }
   ]
  },
  "types": {
   "long": {
-   "views": 3264,
-   "minutes": 4284,
-   "avg_seconds": 95,
+   "views": 3483,
+   "minutes": 4415,
+   "avg_seconds": 94,
    "daily": [
     {
      "date": "2026-04-01",
@@ -2908,15 +2950,51 @@
      "type": "long",
      "views": 34,
      "minutes": 97
+    },
+    {
+     "date": "2026-11-22",
+     "type": "long",
+     "views": 25,
+     "minutes": 27
+    },
+    {
+     "date": "2026-11-23",
+     "type": "long",
+     "views": 11,
+     "minutes": 4
+    },
+    {
+     "date": "2026-11-24",
+     "type": "long",
+     "views": 41,
+     "minutes": 22
+    },
+    {
+     "date": "2026-11-25",
+     "type": "long",
+     "views": 56,
+     "minutes": 26
+    },
+    {
+     "date": "2026-11-26",
+     "type": "long",
+     "views": 68,
+     "minutes": 45
+    },
+    {
+     "date": "2026-11-27",
+     "type": "long",
+     "views": 18,
+     "minutes": 3
     }
    ],
    "videos": [
     {
      "id": "niL5xFG7M7U",
      "title": "Spaghetti Code from AI: Find Architecture Drift and Hidden Dependencies with Opsera",
-     "views": 134,
-     "minutes": 226,
-     "avg_seconds": 106
+     "views": 135,
+     "minutes": 227,
+     "avg_seconds": 105
     },
     {
      "id": "7zRCLnVf53I",
@@ -2935,23 +3013,23 @@
     {
      "id": "4-YefGRDsQ0",
      "title": "No Code CI/CD for Kubernetes: Docker Build, ECR Push and Argo CD Deploy to EKS in Opsera",
-     "views": 112,
-     "minutes": 234,
-     "avg_seconds": 169
+     "views": 118,
+     "minutes": 245,
+     "avg_seconds": 170
     },
     {
      "id": "M-qSGpJnakw",
      "title": "Salesforce DevOps Landing Page Tour | Unified Hub for AI-Powered Workflow Management",
-     "views": 104,
+     "views": 105,
      "minutes": 126,
      "avg_seconds": 90
     },
     {
      "id": "vsjqE8QblCI",
      "title": "Shift-Left Security Made Simple with Wiz & Opsera | Early Risk Detection in CI/CD Pipelines",
-     "views": 92,
-     "minutes": 41,
-     "avg_seconds": 37
+     "views": 98,
+     "minutes": 43,
+     "avg_seconds": 36
     },
     {
      "id": "-_fAqWiecSY",
@@ -2963,16 +3041,30 @@
     {
      "id": "5jR33YlF_r8",
      "title": "AI Security Agents for AI Builders: Meet the Opsera AppSec Agents",
-     "views": 82,
+     "views": 84,
      "minutes": 543,
-     "avg_seconds": 417
+     "avg_seconds": 407
     },
     {
      "id": "ttX6uTEg2Oo",
      "title": "Webinar | Salesforce CI/CD: Speed Up Application Delivery with DevOps Automation | Opsera",
-     "views": 70,
+     "views": 74,
      "minutes": 274,
      "avg_seconds": 256
+    },
+    {
+     "id": "vgr4ggGmMxA",
+     "title": "Opsera Pipeline Workflow Actions: Run, Lock and Audit CI/CD Pipelines",
+     "views": 69,
+     "minutes": 84,
+     "avg_seconds": 93
+    },
+    {
+     "id": "AyzfYJfCwTY",
+     "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
+     "views": 66,
+     "minutes": 23,
+     "avg_seconds": 30
     },
     {
      "id": "MCKVWEAn_os",
@@ -2989,18 +3081,25 @@
      "avg_seconds": 227
     },
     {
-     "id": "vgr4ggGmMxA",
-     "title": "Opsera Pipeline Workflow Actions: Run, Lock and Audit CI/CD Pipelines",
-     "views": 63,
-     "minutes": 82,
-     "avg_seconds": 94
+     "id": "k1gbs62f0F0",
+     "title": "Kumar Chivukula on the AI SDLC at GitHub Universe 2026",
+     "views": 54,
+     "minutes": 27,
+     "avg_seconds": 57
     },
     {
-     "id": "AyzfYJfCwTY",
-     "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
-     "views": 63,
-     "minutes": 23,
-     "avg_seconds": 30
+     "id": "MHJH12_8jtQ",
+     "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
+     "views": 53,
+     "minutes": 17,
+     "avg_seconds": 53
+    },
+    {
+     "id": "ca4GQ7AFtjQ",
+     "title": "Salesforce DevOps 3.0 from Opsera",
+     "views": 52,
+     "minutes": 38,
+     "avg_seconds": 52
     },
     {
      "id": "KbdJckjHx9M",
@@ -3012,37 +3111,37 @@
     {
      "id": "pC9mLxz8aOs",
      "title": "DevOps Tools Integrations: Connect GitHub, Jenkins, AWS and Argo CD in the Opsera Tool Registry",
-     "views": 47,
+     "views": 49,
      "minutes": 80,
      "avg_seconds": 144
     },
     {
-     "id": "ca4GQ7AFtjQ",
-     "title": "Salesforce DevOps 3.0 from Opsera",
-     "views": 44,
-     "minutes": 31,
-     "avg_seconds": 50
-    },
-    {
      "id": "XN1BKlrM4fE",
      "title": "Measuring the Impact of AI Code Assistants on Developer Productivity",
-     "views": 42,
-     "minutes": 26,
+     "views": 46,
+     "minutes": 29,
      "avg_seconds": 43
     },
     {
      "id": "BRgdfN-CVRA",
      "title": "Cursor Dashboard | Track AI Adoption, Productivity & Code Contribution with Opsera",
-     "views": 41,
-     "minutes": 19,
+     "views": 43,
+     "minutes": 20,
      "avg_seconds": 32
     },
     {
-     "id": "k1gbs62f0F0",
-     "title": "Kumar Chivukula on the AI SDLC at GitHub Universe 2026",
+     "id": "VuIhE0jl-l8",
+     "title": "AI Tokenomics: Managing Enterprise AI Token Costs | Shaila Shankar & Kumar Chivukula",
+     "views": 42,
+     "minutes": 101,
+     "avg_seconds": 400
+    },
+    {
+     "id": "_7K0TxJZHHs",
+     "title": "Claude Code Security Audit with Markdown and HTML Reports | Opsera",
      "views": 40,
-     "minutes": 21,
-     "avg_seconds": 61
+     "minutes": 17,
+     "avg_seconds": 32
     },
     {
      "id": "iBa8cXPLJk8",
@@ -3052,11 +3151,11 @@
      "avg_seconds": 31
     },
     {
-     "id": "_7K0TxJZHHs",
-     "title": "Claude Code Security Audit with Markdown and HTML Reports | Opsera",
-     "views": 39,
-     "minutes": 17,
-     "avg_seconds": 32
+     "id": "FH280o85rHY",
+     "title": "DORA Metrics and GitHub Copilot: Measuring the Effect on Code Quality",
+     "views": 38,
+     "minutes": 20,
+     "avg_seconds": 34
     },
     {
      "id": "qLjkP1puaP4",
@@ -3066,11 +3165,18 @@
      "avg_seconds": 37
     },
     {
-     "id": "FH280o85rHY",
-     "title": "DORA Metrics and GitHub Copilot: Measuring the Effect on Code Quality",
-     "views": 38,
-     "minutes": 20,
-     "avg_seconds": 34
+     "id": "nuwn2pvC4tA",
+     "title": "Opsera Internal Developer Platform (IDP): Unified DevOps Made Easy | Beta",
+     "views": 37,
+     "minutes": 26,
+     "avg_seconds": 60
+    },
+    {
+     "id": "4bSKSpQdiIQ",
+     "title": "GitHub Advanced Security Demo: The GHAS Dashboard in Opsera",
+     "views": 35,
+     "minutes": 24,
+     "avg_seconds": 43
     },
     {
      "id": "AdtG3pDyQpE",
@@ -3080,25 +3186,11 @@
      "avg_seconds": 282
     },
     {
-     "id": "4bSKSpQdiIQ",
-     "title": "GitHub Advanced Security Demo: The GHAS Dashboard in Opsera",
+     "id": "ObbYj_NBAtk",
+     "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
      "views": 34,
-     "minutes": 20,
-     "avg_seconds": 37
-    },
-    {
-     "id": "nuwn2pvC4tA",
-     "title": "Opsera Internal Developer Platform (IDP): Unified DevOps Made Easy | Beta",
-     "views": 34,
-     "minutes": 26,
-     "avg_seconds": 60
-    },
-    {
-     "id": "VuIhE0jl-l8",
-     "title": "AI Tokenomics: Managing Enterprise AI Token Costs | Shaila Shankar & Kumar Chivukula",
-     "views": 33,
-     "minutes": 81,
-     "avg_seconds": 372
+     "minutes": 35,
+     "avg_seconds": 73
     },
     {
      "id": "C2UMhD-n9to",
@@ -3113,6 +3205,13 @@
      "views": 33,
      "minutes": 6,
      "avg_seconds": 14
+    },
+    {
+     "id": "4cSX0l4pHUM",
+     "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
+     "views": 32,
+     "minutes": 16,
+     "avg_seconds": 63
     },
     {
      "id": "dvFgH_jIHSQ",
@@ -3136,11 +3235,25 @@
      "avg_seconds": 32
     },
     {
+     "id": "fA3HAn7QqcM",
+     "title": "Connect Databricks to Git: Complete DevOps Setup Guide for Data Teams",
+     "views": 27,
+     "minutes": 5,
+     "avg_seconds": 23
+    },
+    {
      "id": "j3JMqo1vvHs",
      "title": "AI Coding Assistant Comparison Dashboard: Adoption, Cost and Productivity | Opsera",
      "views": 27,
      "minutes": 17,
      "avg_seconds": 43
+    },
+    {
+     "id": "oUUdobK5AkI",
+     "title": "AI SDLC at Belcorp: Venkat Gopalan on the Software Factory and Forge",
+     "views": 26,
+     "minutes": 6,
+     "avg_seconds": 23
     },
     {
      "id": "ujuwkQf1ibo",
@@ -3150,11 +3263,25 @@
      "avg_seconds": 42
     },
     {
+     "id": "xLlVX_WJSmA",
+     "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
+     "views": 26,
+     "minutes": 18,
+     "avg_seconds": 48
+    },
+    {
      "id": "USRtZV60n9E",
      "title": "Part 1: GitHub Actions Dashboard and Parallel Pipelines | Opsera",
      "views": 25,
      "minutes": 10,
      "avg_seconds": 30
+    },
+    {
+     "id": "iEvNFFze6fA",
+     "title": "Webhook CI/CD Pipeline in Opsera: Trigger Builds on Every Commit",
+     "views": 24,
+     "minutes": 21,
+     "avg_seconds": 75
     },
     {
      "id": "w4YUB63VXaQ",
@@ -3164,25 +3291,18 @@
      "avg_seconds": 44
     },
     {
-     "id": "fA3HAn7QqcM",
-     "title": "Connect Databricks to Git: Complete DevOps Setup Guide for Data Teams",
-     "views": 24,
-     "minutes": 4,
-     "avg_seconds": 20
-    },
-    {
-     "id": "xLlVX_WJSmA",
-     "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
-     "views": 24,
-     "minutes": 18,
-     "avg_seconds": 50
-    },
-    {
-     "id": "4cSX0l4pHUM",
-     "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
+     "id": "Ho9tMYIA7WQ",
+     "title": "GitOps with Argo CD: Automate Kubernetes Deployments in Opsera",
      "views": 23,
-     "minutes": 12,
-     "avg_seconds": 81
+     "minutes": 22,
+     "avg_seconds": 88
+    },
+    {
+     "id": "WwgAawsutYs",
+     "title": "Deployment Frequency and Lead Time: DORA Metrics Dashboard Demo in Opsera",
+     "views": 23,
+     "minutes": 22,
+     "avg_seconds": 84
     },
     {
      "id": "wY4iUwj8Osg",
@@ -3192,13 +3312,6 @@
      "avg_seconds": 27
     },
     {
-     "id": "Ho9tMYIA7WQ",
-     "title": "GitOps with Argo CD: Automate Kubernetes Deployments in Opsera",
-     "views": 23,
-     "minutes": 22,
-     "avg_seconds": 88
-    },
-    {
      "id": "5a1XoPgowys",
      "title": "Docker Container Deployment with Opsera: End-to-End CI/CD Pipeline with Security Scans",
      "views": 22,
@@ -3206,11 +3319,11 @@
      "avg_seconds": 124
     },
     {
-     "id": "WwgAawsutYs",
-     "title": "Deployment Frequency and Lead Time: DORA Metrics Dashboard Demo in Opsera",
-     "views": 21,
-     "minutes": 21,
-     "avg_seconds": 93
+     "id": "Uk42gxqR-Wk",
+     "title": "Honeywell\u2019s Software Modernization and GitHub Transformation to Enhance DevEx and Productivity",
+     "views": 22,
+     "minutes": 105,
+     "avg_seconds": 286
     },
     {
      "id": "2HiW2yE1ZpM",
@@ -3220,25 +3333,18 @@
      "avg_seconds": 18
     },
     {
-     "id": "iEvNFFze6fA",
-     "title": "Webhook CI/CD Pipeline in Opsera: Trigger Builds on Every Commit",
-     "views": 21,
-     "minutes": 21,
-     "avg_seconds": 75
-    },
-    {
      "id": "DOaW-TDDgDk",
      "title": "DevOps Huddle EP16: How to Migrate Bitbucket to GitHub: Source Code Migration | Opsera",
-     "views": 20,
+     "views": 21,
      "minutes": 9,
      "avg_seconds": 40
     },
     {
-     "id": "rBdcfhsnXUM",
-     "title": "Pipeline Failure Analysis: AI Debugging with Opsera's Redesigned Pipeline Logs",
-     "views": 20,
-     "minutes": 16,
-     "avg_seconds": 48
+     "id": "exzXdufinTY",
+     "title": "Claude Code Security Scan: Secrets, Dependencies and IaC | Opsera",
+     "views": 21,
+     "minutes": 15,
+     "avg_seconds": 43
     },
     {
      "id": "Te1z9deMAEM",
@@ -3248,11 +3354,11 @@
      "avg_seconds": 19
     },
     {
-     "id": "1TY7EJtT9pw",
-     "title": "Opsera Tool Registry: Connect, Monitor and Govern Your DevOps Tools",
-     "views": 19,
-     "minutes": 18,
-     "avg_seconds": 67
+     "id": "rBdcfhsnXUM",
+     "title": "Pipeline Failure Analysis: AI Debugging with Opsera's Redesigned Pipeline Logs",
+     "views": 20,
+     "minutes": 16,
+     "avg_seconds": 48
     },
     {
      "id": "1SyD6NV1R9M",
@@ -3262,32 +3368,32 @@
      "avg_seconds": 92
     },
     {
-     "id": "exzXdufinTY",
-     "title": "Claude Code Security Scan: Secrets, Dependencies and IaC | Opsera",
+     "id": "1TY7EJtT9pw",
+     "title": "Opsera Tool Registry: Connect, Monitor and Govern Your DevOps Tools",
      "views": 19,
-     "minutes": 14,
-     "avg_seconds": 45
-    },
-    {
-     "id": "Uk42gxqR-Wk",
-     "title": "Honeywell\u2019s Software Modernization and GitHub Transformation to Enhance DevEx and Productivity",
-     "views": 19,
-     "minutes": 104,
-     "avg_seconds": 330
+     "minutes": 18,
+     "avg_seconds": 67
     },
     {
      "id": "zcIowgLUiYE",
      "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
-     "views": 18,
-     "minutes": 4,
+     "views": 19,
+     "minutes": 5,
      "avg_seconds": 26
     },
     {
-     "id": "fgroxzfnpos",
-     "title": "Opsera Pipeline Notifications \u2014 Smart Alerts for DevOps Teams",
+     "id": "t3ttjoUDhus",
+     "title": "Snyk Vulnerability Scanner in Opsera CI/CD Pipelines: Setup and Security Gates",
+     "views": 18,
+     "minutes": 6,
+     "avg_seconds": 41
+    },
+    {
+     "id": "K547uw_gswg",
+     "title": "AI DevOps Tools: Opsera's Hummingbird AI for Pipelines and DORA Metrics",
      "views": 17,
-     "minutes": 11,
-     "avg_seconds": 40
+     "minutes": 22,
+     "avg_seconds": 88
     },
     {
      "id": "L-DEh9qx0WM",
@@ -3304,39 +3410,11 @@
      "avg_seconds": 60
     },
     {
-     "id": "K547uw_gswg",
-     "title": "AI DevOps Tools: Opsera's Hummingbird AI for Pipelines and DORA Metrics",
+     "id": "fgroxzfnpos",
+     "title": "Opsera Pipeline Notifications \u2014 Smart Alerts for DevOps Teams",
      "views": 17,
-     "minutes": 22,
-     "avg_seconds": 88
-    },
-    {
-     "id": "t3ttjoUDhus",
-     "title": "Snyk Vulnerability Scanner in Opsera CI/CD Pipelines: Setup and Security Gates",
-     "views": 16,
-     "minutes": 6,
-     "avg_seconds": 43
-    },
-    {
-     "id": "KHPIcKFUAEo",
-     "title": "Salesforce Code Review: Pull Request Validation Dashboard in Opsera",
-     "views": 16,
-     "minutes": 13,
-     "avg_seconds": 57
-    },
-    {
-     "id": "9mj_YXT2S9s",
-     "title": "Developer Productivity Metrics: Opsera's Team Comparison Dashboard",
-     "views": 16,
-     "minutes": 3,
-     "avg_seconds": 14
-    },
-    {
-     "id": "J8xmXJ8oBco",
-     "title": "How to Measure Developer Productivity: Baselines from Historical Data with Opsera",
-     "views": 16,
-     "minutes": 3,
-     "avg_seconds": 17
+     "minutes": 11,
+     "avg_seconds": 40
     },
     {
      "id": "3916-Y_Wk6c",
@@ -3353,18 +3431,32 @@
      "avg_seconds": 52
     },
     {
+     "id": "9mj_YXT2S9s",
+     "title": "Developer Productivity Metrics: Opsera's Team Comparison Dashboard",
+     "views": 16,
+     "minutes": 3,
+     "avg_seconds": 14
+    },
+    {
+     "id": "J8xmXJ8oBco",
+     "title": "How to Measure Developer Productivity: Baselines from Historical Data with Opsera",
+     "views": 16,
+     "minutes": 3,
+     "avg_seconds": 17
+    },
+    {
+     "id": "KHPIcKFUAEo",
+     "title": "Salesforce Code Review: Pull Request Validation Dashboard in Opsera",
+     "views": 16,
+     "minutes": 13,
+     "avg_seconds": 57
+    },
+    {
      "id": "S0KTo3VSwd0",
      "title": "Webinar | DORA Metrics: Improve DevOps Performance with the Four Key Metrics | Opsera",
      "views": 15,
      "minutes": 14,
      "avg_seconds": 65
-    },
-    {
-     "id": "uHqNqW42Nbc",
-     "title": "AI DevOps Insights for Engineering Leaders: Hummingbird AI in Opsera Dashboards",
-     "views": 14,
-     "minutes": 12,
-     "avg_seconds": 68
     },
     {
      "id": "PzKib1dgNoA",
@@ -3374,11 +3466,25 @@
      "avg_seconds": 24
     },
     {
-     "id": "oUUdobK5AkI",
-     "title": "AI SDLC at Belcorp: Venkat Gopalan on the Software Factory and Forge",
+     "id": "qXEfUpwFb1w",
+     "title": "Developer Experience (DevEx) Dashboard: Measure Engineering Productivity in Opsera",
      "views": 14,
-     "minutes": 5,
-     "avg_seconds": 32
+     "minutes": 27,
+     "avg_seconds": 137
+    },
+    {
+     "id": "uHqNqW42Nbc",
+     "title": "AI DevOps Insights for Engineering Leaders: Hummingbird AI in Opsera Dashboards",
+     "views": 14,
+     "minutes": 12,
+     "avg_seconds": 68
+    },
+    {
+     "id": "Ae6enb26bJk",
+     "title": "Pipeline Parameters Tutorial: Centralize CI/CD Settings and Secrets in Opsera",
+     "views": 13,
+     "minutes": 14,
+     "avg_seconds": 110
     },
     {
      "id": "IiWxdKAgFq8",
@@ -3386,13 +3492,6 @@
      "views": 13,
      "minutes": 11,
      "avg_seconds": 78
-    },
-    {
-     "id": "qXEfUpwFb1w",
-     "title": "Developer Experience (DevEx) Dashboard: Measure Engineering Productivity in Opsera",
-     "views": 13,
-     "minutes": 23,
-     "avg_seconds": 128
     },
     {
      "id": "mex5VPttcBA",
@@ -3416,18 +3515,18 @@
      "avg_seconds": 21
     },
     {
-     "id": "vR9TAKuFrlA",
-     "title": "Pipeline Editor in Opsera: Horizontal and Vertical Workflow Views",
+     "id": "-hwafWT40iw",
+     "title": "Cursor AI Usage Dashboard: Code Suggestions vs Acceptance in Opsera",
      "views": 11,
-     "minutes": 16,
-     "avg_seconds": 119
+     "minutes": 7,
+     "avg_seconds": 40
     },
     {
-     "id": "b7tgfJRCYD8",
-     "title": "Application Security Posture Dashboard: Complete Visibility into Your Vulnerability Landscape",
+     "id": "PFzOOL72T2g",
+     "title": "VS Code AI Assistant for DevOps: Opsera Walkthrough of Pipeline and Security Features",
      "views": 11,
-     "minutes": 9,
-     "avg_seconds": 90
+     "minutes": 8,
+     "avg_seconds": 50
     },
     {
      "id": "T8vRLLXC2MA",
@@ -3437,6 +3536,13 @@
      "avg_seconds": 86
     },
     {
+     "id": "b7tgfJRCYD8",
+     "title": "Application Security Posture Dashboard: Complete Visibility into Your Vulnerability Landscape",
+     "views": 11,
+     "minutes": 9,
+     "avg_seconds": 90
+    },
+    {
      "id": "edvSJhS5-E8",
      "title": "DevOps Metrics for the Inner and Outer Loop: DORA and Copilot Insights in Opsera",
      "views": 11,
@@ -3444,46 +3550,11 @@
      "avg_seconds": 92
     },
     {
-     "id": "7HAKuKhJ5e4",
-     "title": "Webinar | DevSecOps at Workday: Shift Left Security Across Hundreds of Pipelines",
-     "views": 10,
-     "minutes": 5,
-     "avg_seconds": 52
-    },
-    {
-     "id": "FNb6LtkBVes",
-     "title": "Argo CD Demo: GitOps Deployment to Multiple Kubernetes Clusters with Opsera",
-     "views": 10,
-     "minutes": 7,
-     "avg_seconds": 60
-    },
-    {
-     "id": "EKB9DfOWJnc",
-     "title": "Cohesity Transforms Salesforce DevOps with Opsera Platform",
-     "views": 10,
-     "minutes": 4,
-     "avg_seconds": 28
-    },
-    {
-     "id": "PFzOOL72T2g",
-     "title": "VS Code AI Assistant for DevOps: Opsera Walkthrough of Pipeline and Security Features",
-     "views": 10,
-     "minutes": 8,
-     "avg_seconds": 50
-    },
-    {
-     "id": "Ae6enb26bJk",
-     "title": "Pipeline Parameters Tutorial: Centralize CI/CD Settings and Secrets in Opsera",
-     "views": 10,
-     "minutes": 14,
-     "avg_seconds": 110
-    },
-    {
-     "id": "qacSDkCgs8A",
-     "title": "Leading with Data to Simplify DevOps and Elevate DevEx",
-     "views": 10,
-     "minutes": 29,
-     "avg_seconds": 197
+     "id": "vR9TAKuFrlA",
+     "title": "Pipeline Editor in Opsera: Horizontal and Vertical Workflow Views",
+     "views": 11,
+     "minutes": 16,
+     "avg_seconds": 119
     },
     {
      "id": "-Tn6K50Wh3Y",
@@ -3493,13 +3564,6 @@
      "avg_seconds": 48
     },
     {
-     "id": "-hwafWT40iw",
-     "title": "Cursor AI Usage Dashboard: Code Suggestions vs Acceptance in Opsera",
-     "views": 10,
-     "minutes": 7,
-     "avg_seconds": 42
-    },
-    {
      "id": "4_ncYIcTwsA",
      "title": "State of DevOps Reports: A Decade of DORA Measuring Software Delivery",
      "views": 10,
@@ -3507,18 +3571,39 @@
      "avg_seconds": 19
     },
     {
+     "id": "7HAKuKhJ5e4",
+     "title": "Webinar | DevSecOps at Workday: Shift Left Security Across Hundreds of Pipelines",
+     "views": 10,
+     "minutes": 5,
+     "avg_seconds": 52
+    },
+    {
+     "id": "EKB9DfOWJnc",
+     "title": "Cohesity Transforms Salesforce DevOps with Opsera Platform",
+     "views": 10,
+     "minutes": 4,
+     "avg_seconds": 28
+    },
+    {
+     "id": "FNb6LtkBVes",
+     "title": "Argo CD Demo: GitOps Deployment to Multiple Kubernetes Clusters with Opsera",
+     "views": 10,
+     "minutes": 7,
+     "avg_seconds": 60
+    },
+    {
+     "id": "qacSDkCgs8A",
+     "title": "Leading with Data to Simplify DevOps and Elevate DevEx",
+     "views": 10,
+     "minutes": 29,
+     "avg_seconds": 197
+    },
+    {
      "id": "MwYBtqrqMEc",
      "title": "SOC 2 Compliance Audit in Cursor IDE with an AI Agent | Opsera",
      "views": 9,
      "minutes": 11,
      "avg_seconds": 78
-    },
-    {
-     "id": "_eASMbspKqs",
-     "title": "Security Audit in Cursor IDE: Secrets, IaC and SQL Injection Checks | Opsera",
-     "views": 9,
-     "minutes": 8,
-     "avg_seconds": 73
     },
     {
      "id": "QnS-q2-Yh40",
@@ -3535,6 +3620,13 @@
      "avg_seconds": 67
     },
     {
+     "id": "_eASMbspKqs",
+     "title": "Security Audit in Cursor IDE: Secrets, IaC and SQL Injection Checks | Opsera",
+     "views": 9,
+     "minutes": 8,
+     "avg_seconds": 73
+    },
+    {
      "id": "hPn63stkN0w",
      "title": "From Chaos to Clarity: Proving the Value of Copilot & GHAS with Opsera",
      "views": 9,
@@ -3549,6 +3641,20 @@
      "avg_seconds": 21
     },
     {
+     "id": "5hn7Hg2krD0",
+     "title": "Data Engineering DevOps: Automation Strategies for Modern Analytics (TDWI Webinar)",
+     "views": 8,
+     "minutes": 89,
+     "avg_seconds": 764
+    },
+    {
+     "id": "CDYyFNDEy-A",
+     "title": "GitHub Copilot Dashboard: Measure Copilot Impact Across Software Delivery",
+     "views": 8,
+     "minutes": 1,
+     "avg_seconds": 15
+    },
+    {
      "id": "GDEaYbDoD7Q",
      "title": "Developer Investment Dashboard in Opsera: Cost, Utilization and Capitalization",
      "views": 8,
@@ -3556,11 +3662,25 @@
      "avg_seconds": 27
     },
     {
-     "id": "r24WTid_D5w",
-     "title": "Zero-Day Vulnerability Detection: Find Log4j Across Your Apps with AI Remediation",
+     "id": "KA7HulwRFfQ",
+     "title": "DevOps Huddle EP1: Security and Quality Gates in CI/CD Pipelines | Opsera",
      "views": 8,
-     "minutes": 5,
-     "avg_seconds": 38
+     "minutes": 31,
+     "avg_seconds": 308
+    },
+    {
+     "id": "NwkFP7iGmkI",
+     "title": "Hummingbird AI - Faster Pipeline Analysis and Remediation from Opsera",
+     "views": 8,
+     "minutes": 3,
+     "avg_seconds": 33
+    },
+    {
+     "id": "TqFgyays_Po",
+     "title": "Webinar | Salesforce DevOps 3.0: LinkedIn Live with SalesforceBen | Opsera",
+     "views": 8,
+     "minutes": 53,
+     "avg_seconds": 458
     },
     {
      "id": "UXjyzSOFqvU",
@@ -3577,32 +3697,11 @@
      "avg_seconds": 20
     },
     {
-     "id": "CDYyFNDEy-A",
-     "title": "GitHub Copilot Dashboard: Measure Copilot Impact Across Software Delivery",
+     "id": "r24WTid_D5w",
+     "title": "Zero-Day Vulnerability Detection: Find Log4j Across Your Apps with AI Remediation",
      "views": 8,
-     "minutes": 1,
-     "avg_seconds": 15
-    },
-    {
-     "id": "5hn7Hg2krD0",
-     "title": "Data Engineering DevOps: Automation Strategies for Modern Analytics (TDWI Webinar)",
-     "views": 8,
-     "minutes": 89,
-     "avg_seconds": 764
-    },
-    {
-     "id": "TqFgyays_Po",
-     "title": "Webinar | Salesforce DevOps 3.0: LinkedIn Live with SalesforceBen | Opsera",
-     "views": 8,
-     "minutes": 53,
-     "avg_seconds": 458
-    },
-    {
-     "id": "NwkFP7iGmkI",
-     "title": "Hummingbird AI - Faster Pipeline Analysis and Remediation from Opsera",
-     "views": 8,
-     "minutes": 3,
-     "avg_seconds": 33
+     "minutes": 5,
+     "avg_seconds": 38
     },
     {
      "id": "22oM_naSnEo",
@@ -3612,11 +3711,25 @@
      "avg_seconds": 48
     },
     {
-     "id": "obUHO7w_5c4",
-     "title": "Security Scan and Autofix in Your IDE: Secrets, SAST and IaC | Opsera",
+     "id": "8mSVvpHSQmE",
+     "title": "Opsera + Databricks = Better Together",
      "views": 7,
-     "minutes": 7,
-     "avg_seconds": 62
+     "minutes": 13,
+     "avg_seconds": 118
+    },
+    {
+     "id": "ALfYdH6rSzU",
+     "title": "From AI Adoption to AI-Driven Business Outcomes: What to Measure and How to Drive Success",
+     "views": 7,
+     "minutes": 0,
+     "avg_seconds": 6
+    },
+    {
+     "id": "AOOjFB6X1z4",
+     "title": "Webinar | Salesforce DevOps Automation: Keys to Productivity and Compliance | Opsera",
+     "views": 7,
+     "minutes": 1,
+     "avg_seconds": 25
     },
     {
      "id": "bUiimAvJ3s4",
@@ -3626,32 +3739,25 @@
      "avg_seconds": 60
     },
     {
-     "id": "8mSVvpHSQmE",
-     "title": "Opsera + Databricks = Better Together",
+     "id": "obUHO7w_5c4",
+     "title": "Security Scan and Autofix in Your IDE: Secrets, SAST and IaC | Opsera",
      "views": 7,
-     "minutes": 13,
-     "avg_seconds": 118
+     "minutes": 7,
+     "avg_seconds": 62
     },
     {
-     "id": "jj8wjW9yZcc",
-     "title": "Generate Architecture Diagrams from Your Codebase in Cursor IDE | Opsera",
-     "views": 6,
-     "minutes": 5,
-     "avg_seconds": 55
+     "id": "q2g9Kg0RCoc",
+     "title": "Salesforce CPQ Data Migration: Move Price Rules Between Orgs | Opsera",
+     "views": 7,
+     "minutes": 14,
+     "avg_seconds": 179
     },
     {
-     "id": "KA7HulwRFfQ",
-     "title": "DevOps Huddle EP1: Security and Quality Gates in CI/CD Pipelines | Opsera",
+     "id": "0g61Q3-Srzw",
+     "title": "Webinar | Salesforce DevOps: Integrate Existing Tools and Speed Up App Releases | Opsera",
      "views": 6,
-     "minutes": 25,
-     "avg_seconds": 300
-    },
-    {
-     "id": "_Bur1VUGoq8",
-     "title": "DORA Metrics Dashboard Tutorial: Set Up Group Mappings and Track KPIs in Opsera",
-     "views": 6,
-     "minutes": 6,
-     "avg_seconds": 133
+     "minutes": 3,
+     "avg_seconds": 50
     },
     {
      "id": "HUvPlEsy3Ao",
@@ -3661,11 +3767,11 @@
      "avg_seconds": 42
     },
     {
-     "id": "ALfYdH6rSzU",
-     "title": "From AI Adoption to AI-Driven Business Outcomes: What to Measure and How to Drive Success",
+     "id": "StLGwun_UJ8",
+     "title": "Webinar | Salesforce Release Management Automation: Live Panel with Nokia | Opsera",
      "views": 6,
-     "minutes": 0,
-     "avg_seconds": 6
+     "minutes": 7,
+     "avg_seconds": 79
     },
     {
      "id": "UPqjn0DvpOw",
@@ -3675,18 +3781,18 @@
      "avg_seconds": 93
     },
     {
-     "id": "StLGwun_UJ8",
-     "title": "Webinar | Salesforce Release Management Automation: Live Panel with Nokia | Opsera",
+     "id": "_Bur1VUGoq8",
+     "title": "DORA Metrics Dashboard Tutorial: Set Up Group Mappings and Track KPIs in Opsera",
      "views": 6,
-     "minutes": 7,
-     "avg_seconds": 79
+     "minutes": 6,
+     "avg_seconds": 133
     },
     {
-     "id": "q2g9Kg0RCoc",
-     "title": "Salesforce CPQ Data Migration: Move Price Rules Between Orgs | Opsera",
+     "id": "jj8wjW9yZcc",
+     "title": "Generate Architecture Diagrams from Your Codebase in Cursor IDE | Opsera",
      "views": 6,
-     "minutes": 14,
-     "avg_seconds": 179
+     "minutes": 5,
+     "avg_seconds": 55
     },
     {
      "id": "oq_lSBFnemk",
@@ -3696,95 +3802,11 @@
      "avg_seconds": 102
     },
     {
-     "id": "mQkzNvXGnU4",
-     "title": "DevOps AI: Connecting Inner Loop and Outer Loop Insights",
-     "views": 5,
-     "minutes": 5,
-     "avg_seconds": 60
-    },
-    {
-     "id": "LaZilgRTv-o",
-     "title": "Architecture Analysis in Your IDE: Tech Debt and a 90-Day Roadmap | Opsera",
-     "views": 5,
-     "minutes": 9,
-     "avg_seconds": 110
-    },
-    {
-     "id": "a88qc_lEU0o",
-     "title": "GitHub Copilot Insights - Powered by Hummingbird AI | Opsera",
-     "views": 5,
-     "minutes": 0,
-     "avg_seconds": 14
-    },
-    {
-     "id": "Lj7i0GkI1no",
-     "title": "Engineering Metrics Dashboards for Leaders: Copilot Impact, Velocity and Quality in Opsera",
-     "views": 5,
-     "minutes": 2,
-     "avg_seconds": 33
-    },
-    {
-     "id": "uZ_ez_03X58",
-     "title": "CI/CD Pipeline Demo: Run Independent Steps at the Same Time in Opsera",
-     "views": 5,
-     "minutes": 6,
-     "avg_seconds": 90
-    },
-    {
-     "id": "nYjyHOqyeyo",
-     "title": "Webinar | CIO Roundtable: Learnings and Trends for 2024 | Opsera",
-     "views": 5,
-     "minutes": 3,
-     "avg_seconds": 54
-    },
-    {
      "id": "-bf7qzEeRfU",
      "title": "DevOps Huddle EP17: Top 4 Salesforce DevOps Challenges (and How to Solve Them) | Opsera",
      "views": 5,
      "minutes": 6,
      "avg_seconds": 100
-    },
-    {
-     "id": "LHS7jK043ZE",
-     "title": "Inner Loop vs. Outer Loop: The 70/30 Rule for Developer Productivity",
-     "views": 5,
-     "minutes": 5,
-     "avg_seconds": 63
-    },
-    {
-     "id": "fYNJYH7NInw",
-     "title": "DevSecOps and the AWS Shared Responsibility Model",
-     "views": 5,
-     "minutes": 0,
-     "avg_seconds": 8
-    },
-    {
-     "id": "A8fw-j0lPq0",
-     "title": "Soft Gating in DevSecOps: Gradual Security Enforcement for Developers",
-     "views": 5,
-     "minutes": 1,
-     "avg_seconds": 31
-    },
-    {
-     "id": "yRa3knNww-Y",
-     "title": "Android CI/CD: Automated Build, Signing and Google Play Publishing with Opsera",
-     "views": 5,
-     "minutes": 5,
-     "avg_seconds": 107
-    },
-    {
-     "id": "cCLbQxasOg8",
-     "title": "How to Measure Software Delivery Performance, from Deployment Frequency to Rollback",
-     "views": 5,
-     "minutes": 1,
-     "avg_seconds": 33
-    },
-    {
-     "id": "9COHeEfD5Lc",
-     "title": "SQL Injection Scanner in Cursor IDE: Find and Fix SQL Risks | Opsera",
-     "views": 5,
-     "minutes": 6,
-     "avg_seconds": 102
     },
     {
      "id": "4qBm-Gl-5Fw",
@@ -3794,18 +3816,39 @@
      "avg_seconds": 47
     },
     {
-     "id": "AOOjFB6X1z4",
-     "title": "Webinar | Salesforce DevOps Automation: Keys to Productivity and Compliance | Opsera",
+     "id": "9COHeEfD5Lc",
+     "title": "SQL Injection Scanner in Cursor IDE: Find and Fix SQL Risks | Opsera",
      "views": 5,
-     "minutes": 1,
-     "avg_seconds": 25
+     "minutes": 6,
+     "avg_seconds": 102
     },
     {
-     "id": "0g61Q3-Srzw",
-     "title": "Webinar | Salesforce DevOps: Integrate Existing Tools and Speed Up App Releases | Opsera",
+     "id": "A8fw-j0lPq0",
+     "title": "Soft Gating in DevSecOps: Gradual Security Enforcement for Developers",
      "views": 5,
-     "minutes": 3,
-     "avg_seconds": 50
+     "minutes": 1,
+     "avg_seconds": 31
+    },
+    {
+     "id": "LHS7jK043ZE",
+     "title": "Inner Loop vs. Outer Loop: The 70/30 Rule for Developer Productivity",
+     "views": 5,
+     "minutes": 5,
+     "avg_seconds": 63
+    },
+    {
+     "id": "LaZilgRTv-o",
+     "title": "Architecture Analysis in Your IDE: Tech Debt and a 90-Day Roadmap | Opsera",
+     "views": 5,
+     "minutes": 9,
+     "avg_seconds": 110
+    },
+    {
+     "id": "Lj7i0GkI1no",
+     "title": "Engineering Metrics Dashboards for Leaders: Copilot Impact, Velocity and Quality in Opsera",
+     "views": 5,
+     "minutes": 2,
+     "avg_seconds": 33
     },
     {
      "id": "PSkAwgDLUt0",
@@ -3815,53 +3858,60 @@
      "avg_seconds": 97
     },
     {
-     "id": "6BqQyWlMATQ",
-     "title": "Honeywell Digital Transformation: Standardizing Software Development Across Business Units",
-     "views": 4,
-     "minutes": 3,
-     "avg_seconds": 50
-    },
-    {
-     "id": "bqvh_mG5K2o",
-     "title": "DevOps Huddle EP10: DevOps Data Across the SDLC in One Dashboard | Opsera",
-     "views": 4,
-     "minutes": 5,
-     "avg_seconds": 168
-    },
-    {
-     "id": "QhW0Hv6XyIs",
-     "title": "SnapLogic DevOps Pipeline in Opsera: Approval Gate and SonarQube Quality Gates",
-     "views": 4,
-     "minutes": 2,
-     "avg_seconds": 37
-    },
-    {
-     "id": "Hwc9ffq3-Jo",
-     "title": "AI in DevOps: Build, Customize and Fix Pipeline Workflows with Hummingbird AI",
-     "views": 4,
-     "minutes": 4,
-     "avg_seconds": 69
-    },
-    {
-     "id": "smdDnACHAiQ",
-     "title": "How Workday Approaches Enterprise Cloud Management",
-     "views": 4,
-     "minutes": 1,
-     "avg_seconds": 17
-    },
-    {
-     "id": "ul9vMHXvIRQ",
-     "title": "Windsurf AI Dashboard in Opsera: Code Acceptance Rate, Lines Accepted and Active Users",
-     "views": 4,
+     "id": "a88qc_lEU0o",
+     "title": "GitHub Copilot Insights - Powered by Hummingbird AI | Opsera",
+     "views": 5,
      "minutes": 0,
      "avg_seconds": 14
     },
     {
+     "id": "cCLbQxasOg8",
+     "title": "How to Measure Software Delivery Performance, from Deployment Frequency to Rollback",
+     "views": 5,
+     "minutes": 1,
+     "avg_seconds": 33
+    },
+    {
+     "id": "fYNJYH7NInw",
+     "title": "DevSecOps and the AWS Shared Responsibility Model",
+     "views": 5,
+     "minutes": 0,
+     "avg_seconds": 8
+    },
+    {
      "id": "hyfxLvJOWio",
      "title": "GitHub Copilot Usage Metrics: Adoption, Acceptance Rates and ROI in the Contribution Report",
-     "views": 4,
-     "minutes": 0,
-     "avg_seconds": 0
+     "views": 5,
+     "minutes": 1,
+     "avg_seconds": 93
+    },
+    {
+     "id": "mQkzNvXGnU4",
+     "title": "DevOps AI: Connecting Inner Loop and Outer Loop Insights",
+     "views": 5,
+     "minutes": 5,
+     "avg_seconds": 60
+    },
+    {
+     "id": "nYjyHOqyeyo",
+     "title": "Webinar | CIO Roundtable: Learnings and Trends for 2024 | Opsera",
+     "views": 5,
+     "minutes": 3,
+     "avg_seconds": 54
+    },
+    {
+     "id": "uZ_ez_03X58",
+     "title": "CI/CD Pipeline Demo: Run Independent Steps at the Same Time in Opsera",
+     "views": 5,
+     "minutes": 6,
+     "avg_seconds": 90
+    },
+    {
+     "id": "yRa3knNww-Y",
+     "title": "Android CI/CD: Automated Build, Signing and Google Play Publishing with Opsera",
+     "views": 5,
+     "minutes": 5,
+     "avg_seconds": 107
     },
     {
      "id": "2sZgKmNbOjY",
@@ -3871,11 +3921,11 @@
      "avg_seconds": 19
     },
     {
-     "id": "lWMmcwBSYr8",
-     "title": "The Future of Data Work: Data Engineering, Data Science and AI on Databricks",
+     "id": "6BqQyWlMATQ",
+     "title": "Honeywell Digital Transformation: Standardizing Software Development Across Business Units",
      "views": 4,
-     "minutes": 1,
-     "avg_seconds": 32
+     "minutes": 3,
+     "avg_seconds": 50
     },
     {
      "id": "7zQf9dZRvAE",
@@ -3892,11 +3942,46 @@
      "avg_seconds": 20
     },
     {
+     "id": "Hwc9ffq3-Jo",
+     "title": "AI in DevOps: Build, Customize and Fix Pipeline Workflows with Hummingbird AI",
+     "views": 4,
+     "minutes": 4,
+     "avg_seconds": 69
+    },
+    {
+     "id": "QhW0Hv6XyIs",
+     "title": "SnapLogic DevOps Pipeline in Opsera: Approval Gate and SonarQube Quality Gates",
+     "views": 4,
+     "minutes": 2,
+     "avg_seconds": 37
+    },
+    {
+     "id": "Stg2KCB6yKc",
+     "title": "DevOps Huddle EP15: Secret Scanning with GitCustodian for DevSecOps | Opsera",
+     "views": 4,
+     "minutes": 2,
+     "avg_seconds": 37
+    },
+    {
      "id": "Z7mtwiMp5KQ",
      "title": "CI/CD for Databricks: Opsera DataOps Pipelines for Data Engineering Teams",
      "views": 4,
      "minutes": 8,
      "avg_seconds": 126
+    },
+    {
+     "id": "bqvh_mG5K2o",
+     "title": "DevOps Huddle EP10: DevOps Data Across the SDLC in One Dashboard | Opsera",
+     "views": 4,
+     "minutes": 5,
+     "avg_seconds": 168
+    },
+    {
+     "id": "iqaBbpqz0wo",
+     "title": "Compliance Audit for SOC 2, HIPAA, PCI DSS and ISO 27001 in Your IDE | Opsera",
+     "views": 4,
+     "minutes": 3,
+     "avg_seconds": 58
     },
     {
      "id": "kPP8ym_krmE",
@@ -3906,74 +3991,25 @@
      "avg_seconds": 102
     },
     {
-     "id": "Gb8lp8L-RDg",
-     "title": "GitHub Copilot Fine Tuning: How a Legacy-Language Team Raised Productivity",
-     "views": 3,
+     "id": "lWMmcwBSYr8",
+     "title": "The Future of Data Work: Data Engineering, Data Science and AI on Databricks",
+     "views": 4,
      "minutes": 1,
-     "avg_seconds": 22
+     "avg_seconds": 32
     },
     {
-     "id": "Stg2KCB6yKc",
-     "title": "DevOps Huddle EP15: Secret Scanning with GitCustodian for DevSecOps | Opsera",
-     "views": 3,
-     "minutes": 2,
-     "avg_seconds": 48
-    },
-    {
-     "id": "z87UHVeMz5A",
-     "title": "Webinar | CI/CD Best Practices and 2021 Trends from the DZone Report | Opsera",
-     "views": 3,
-     "minutes": 3,
-     "avg_seconds": 109
-    },
-    {
-     "id": "iqaBbpqz0wo",
-     "title": "Compliance Audit for SOC 2, HIPAA, PCI DSS and ISO 27001 in Your IDE | Opsera",
-     "views": 3,
-     "minutes": 3,
-     "avg_seconds": 74
-    },
-    {
-     "id": "Wn303Yojtrs",
-     "title": "The Agentic Future: Scaling Delivery, Securing Code, and Driving ROI in 2026",
-     "views": 3,
+     "id": "smdDnACHAiQ",
+     "title": "How Workday Approaches Enterprise Cloud Management",
+     "views": 4,
      "minutes": 1,
-     "avg_seconds": 23
+     "avg_seconds": 17
     },
     {
-     "id": "xKBxMG8YIos",
-     "title": "How We Standardized Development Tools Across Multiple Teams Using GitHub Copilot",
-     "views": 3,
+     "id": "ul9vMHXvIRQ",
+     "title": "Windsurf AI Dashboard in Opsera: Code Acceptance Rate, Lines Accepted and Active Users",
+     "views": 4,
      "minutes": 0,
-     "avg_seconds": 8
-    },
-    {
-     "id": "5yQD0TNV6C8",
-     "title": "Digital Transformation Leadership: Phased Rollouts and Executive Buy-In",
-     "views": 3,
-     "minutes": 0,
-     "avg_seconds": 5
-    },
-    {
-     "id": "xWm3DpQXv-o",
-     "title": "DevOps Huddle EP12: Salesforce Branching Strategy, Merge Conflicts and Org Syncs | Opsera",
-     "views": 3,
-     "minutes": 2,
-     "avg_seconds": 41
-    },
-    {
-     "id": "tIJeNLlbKsc",
-     "title": "Unused Software Licenses: How Opsera Tracks License Usage Trends",
-     "views": 3,
-     "minutes": 0,
-     "avg_seconds": 18
-    },
-    {
-     "id": "L-bmIX7zRsY",
-     "title": "Webinar | How No-Code DevOps Orchestration Accelerates Software Delivery | Opsera",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 27
+     "avg_seconds": 14
     },
     {
      "id": "1oixmD7z-tU",
@@ -3983,13 +4019,6 @@
      "avg_seconds": 66
     },
     {
-     "id": "jpqIUkWgTaI",
-     "title": "Engineering Productivity: The Investment Balance Dashboard in Opsera",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 27
-    },
-    {
      "id": "2eb-xFsdZKs",
      "title": "DevOps Huddle EP 19 | Measuring GitHub Copilot's Downstream Impact with DORA | Opsera",
      "views": 3,
@@ -3997,88 +4026,11 @@
      "avg_seconds": 541
     },
     {
-     "id": "xAf14qGpxzg",
-     "title": "Webinar | Developer Productivity and GitHub Copilot: Software Development Loops | Opsera",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 20
-    },
-    {
-     "id": "IeBQzZPsNpY",
-     "title": "How to Integrate SnapLogic | Opsera",
-     "views": 3,
-     "minutes": 2,
-     "avg_seconds": 43
-    },
-    {
-     "id": "tPsOcmAxhm8",
-     "title": "What Are Developer Productivity Metrics? Stop Guessing and Start Measuring",
+     "id": "5yQD0TNV6C8",
+     "title": "Digital Transformation Leadership: Phased Rollouts and Executive Buy-In",
      "views": 3,
      "minutes": 0,
-     "avg_seconds": 3
-    },
-    {
-     "id": "Zp6hHnOZ5qQ",
-     "title": "AI Tools in Software Development: How Developer Teams Move from Resistance to Adoption",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 29
-    },
-    {
-     "id": "jInfIMrEPzU",
-     "title": "Webinar - Secure Coding Best Practices: Secret Scanning Across Your SDLC | Opsera",
-     "views": 3,
-     "minutes": 0,
-     "avg_seconds": 4
-    },
-    {
-     "id": "JmNKL3gmWv0",
-     "title": "Copilot Metrics: AI Code Suggestions vs Developer Acceptance in Impact Charts",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 38
-    },
-    {
-     "id": "T74o4aswcP0",
-     "title": "Part 3: GitHub Actions Dashboard Benefits | Opsera",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 36
-    },
-    {
-     "id": "ftn2finsnx4",
-     "title": "GitHub Copilot Metrics: Measuring the Inner Loop vs Outer Loop",
-     "views": 3,
-     "minutes": 1,
-     "avg_seconds": 28
-    },
-    {
-     "id": "nTRkJk4fG5w",
-     "title": "DevOps Huddle EP2: Unified Insights Across Your CI/CD Pipelines | Opsera",
-     "views": 3,
-     "minutes": 2,
-     "avg_seconds": 66
-    },
-    {
-     "id": "czlD6dp30FU",
-     "title": "SBOM in CI/CD Pipelines: Opsera and Lineaje Integration Demo",
-     "views": 3,
-     "minutes": 3,
-     "avg_seconds": 98
-    },
-    {
-     "id": "Nj4EZtMkd80",
-     "title": "Webinar | Digital Transformation Strategy After COVID-19: Workforce Elasticity | Opsera",
-     "views": 3,
-     "minutes": 2,
-     "avg_seconds": 46
-    },
-    {
-     "id": "xeXV3wppqxo",
-     "title": "iOS CI/CD: Automated App Store and TestFlight Releases with Opsera",
-     "views": 3,
-     "minutes": 3,
-     "avg_seconds": 70
+     "avg_seconds": 5
     },
     {
      "id": "9OsdbjYdDUw",
@@ -4088,6 +4040,13 @@
      "avg_seconds": 43
     },
     {
+     "id": "Gb8lp8L-RDg",
+     "title": "GitHub Copilot Fine Tuning: How a Legacy-Language Team Raised Productivity",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 22
+    },
+    {
      "id": "Ghf0ORD9ODk",
      "title": "DevOps Troubleshooting with Opsera Hummingbird AI: Pipeline Failure Explanations and Fixes",
      "views": 3,
@@ -4095,25 +4054,158 @@
      "avg_seconds": 22
     },
     {
-     "id": "SKAWNrZ--gE",
-     "title": "Metadata Transformer Rules | Opsera",
-     "views": 2,
+     "id": "IeBQzZPsNpY",
+     "title": "How to Integrate SnapLogic | Opsera",
+     "views": 3,
+     "minutes": 2,
+     "avg_seconds": 43
+    },
+    {
+     "id": "JmNKL3gmWv0",
+     "title": "Copilot Metrics: AI Code Suggestions vs Developer Acceptance in Impact Charts",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 38
+    },
+    {
+     "id": "L-bmIX7zRsY",
+     "title": "Webinar | How No-Code DevOps Orchestration Accelerates Software Delivery | Opsera",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 27
+    },
+    {
+     "id": "MIwyl2yrjIU",
+     "title": "DevSecOps Explained: Security as a Shared Responsibility",
+     "views": 3,
      "minutes": 0,
-     "avg_seconds": 20
+     "avg_seconds": 16
+    },
+    {
+     "id": "Nj4EZtMkd80",
+     "title": "Webinar | Digital Transformation Strategy After COVID-19: Workforce Elasticity | Opsera",
+     "views": 3,
+     "minutes": 2,
+     "avg_seconds": 46
+    },
+    {
+     "id": "T74o4aswcP0",
+     "title": "Part 3: GitHub Actions Dashboard Benefits | Opsera",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 36
+    },
+    {
+     "id": "Wn303Yojtrs",
+     "title": "The Agentic Future: Scaling Delivery, Securing Code, and Driving ROI in 2026",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 23
+    },
+    {
+     "id": "Zp6hHnOZ5qQ",
+     "title": "AI Tools in Software Development: How Developer Teams Move from Resistance to Adoption",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 29
+    },
+    {
+     "id": "czlD6dp30FU",
+     "title": "SBOM in CI/CD Pipelines: Opsera and Lineaje Integration Demo",
+     "views": 3,
+     "minutes": 3,
+     "avg_seconds": 98
+    },
+    {
+     "id": "ftn2finsnx4",
+     "title": "GitHub Copilot Metrics: Measuring the Inner Loop vs Outer Loop",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 28
+    },
+    {
+     "id": "jInfIMrEPzU",
+     "title": "Webinar - Secure Coding Best Practices: Secret Scanning Across Your SDLC | Opsera",
+     "views": 3,
+     "minutes": 0,
+     "avg_seconds": 4
+    },
+    {
+     "id": "jpqIUkWgTaI",
+     "title": "Engineering Productivity: The Investment Balance Dashboard in Opsera",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 27
     },
     {
      "id": "kVdDSYhWkCU",
      "title": "Part 1 | DORA Metrics Explained: The Four Key Metrics | Opsera",
-     "views": 2,
-     "minutes": 5,
+     "views": 3,
+     "minutes": 6,
      "avg_seconds": 178
     },
     {
-     "id": "w8y0_45LABA",
-     "title": "Deployment Queuing in Opsera: Control and Speed Up Pipeline Deployments",
-     "views": 2,
+     "id": "nTRkJk4fG5w",
+     "title": "DevOps Huddle EP2: Unified Insights Across Your CI/CD Pipelines | Opsera",
+     "views": 3,
+     "minutes": 2,
+     "avg_seconds": 66
+    },
+    {
+     "id": "tIJeNLlbKsc",
+     "title": "Unused Software Licenses: How Opsera Tracks License Usage Trends",
+     "views": 3,
      "minutes": 0,
-     "avg_seconds": 21
+     "avg_seconds": 18
+    },
+    {
+     "id": "tPsOcmAxhm8",
+     "title": "What Are Developer Productivity Metrics? Stop Guessing and Start Measuring",
+     "views": 3,
+     "minutes": 0,
+     "avg_seconds": 3
+    },
+    {
+     "id": "xAf14qGpxzg",
+     "title": "Webinar | Developer Productivity and GitHub Copilot: Software Development Loops | Opsera",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 20
+    },
+    {
+     "id": "xKBxMG8YIos",
+     "title": "How We Standardized Development Tools Across Multiple Teams Using GitHub Copilot",
+     "views": 3,
+     "minutes": 0,
+     "avg_seconds": 8
+    },
+    {
+     "id": "xWm3DpQXv-o",
+     "title": "DevOps Huddle EP12: Salesforce Branching Strategy, Merge Conflicts and Org Syncs | Opsera",
+     "views": 3,
+     "minutes": 2,
+     "avg_seconds": 41
+    },
+    {
+     "id": "xeXV3wppqxo",
+     "title": "iOS CI/CD: Automated App Store and TestFlight Releases with Opsera",
+     "views": 3,
+     "minutes": 3,
+     "avg_seconds": 70
+    },
+    {
+     "id": "z87UHVeMz5A",
+     "title": "Webinar | CI/CD Best Practices and 2021 Trends from the DZone Report | Opsera",
+     "views": 3,
+     "minutes": 3,
+     "avg_seconds": 109
+    },
+    {
+     "id": "-vGV0F4lobo",
+     "title": "DevOps Huddle EP14: DevSecOps: from Code to Commit | Opsera",
+     "views": 2,
+     "minutes": 3,
+     "avg_seconds": 109
     },
     {
      "id": "2PVboasHKYM",
@@ -4130,11 +4222,74 @@
      "avg_seconds": 13
     },
     {
+     "id": "5sThnJNDLDk",
+     "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
+     "views": 2,
+     "minutes": 0,
+     "avg_seconds": 11
+    },
+    {
+     "id": "9kncqxDg5Gs",
+     "title": "AI Coding Assistant Comparison Dashboard: Time Saved and Adoption in Opsera",
+     "views": 2,
+     "minutes": 8,
+     "avg_seconds": 245
+    },
+    {
+     "id": "CULRrpzHv6E",
+     "title": "The Future of DevSecOps: Unified Platforms & No-Code Pipelines",
+     "views": 2,
+     "minutes": 1,
+     "avg_seconds": 79
+    },
+    {
+     "id": "D0yfcBelXBw",
+     "title": "How Cisco Rolled Out GitHub Copilot Globally Using Workday Org Data",
+     "views": 2,
+     "minutes": 0,
+     "avg_seconds": 42
+    },
+    {
+     "id": "KvUYoqokvb8",
+     "title": "Webinar | 2021 DevOps Predictions | Opsera",
+     "views": 2,
+     "minutes": 0,
+     "avg_seconds": 22
+    },
+    {
+     "id": "Kzzr1izpk-Y",
+     "title": "DevOps Skills Gaps on Data Teams",
+     "views": 2,
+     "minutes": 0,
+     "avg_seconds": 26
+    },
+    {
      "id": "L_7_5i_aUtw",
      "title": "DevOps Huddle EP4: Toolchain Automation and Standardization | Opsera",
      "views": 2,
      "minutes": 33,
      "avg_seconds": 1000
+    },
+    {
+     "id": "OLPhCpLD4_I",
+     "title": "Why Developer Productivity Isn't a Dirty Word (And How It Actually Improves Dev Experience)",
+     "views": 2,
+     "minutes": 1,
+     "avg_seconds": 44
+    },
+    {
+     "id": "SKAWNrZ--gE",
+     "title": "Metadata Transformer Rules | Opsera",
+     "views": 2,
+     "minutes": 0,
+     "avg_seconds": 20
+    },
+    {
+     "id": "SKeKELa7sZk",
+     "title": "Tool Sprawl at Honeywell: Too Many Tools, Teams Not Aligned (Webinar Clip)",
+     "views": 2,
+     "minutes": 2,
+     "avg_seconds": 62
     },
     {
      "id": "Vt5i8xK4ccE",
@@ -4151,34 +4306,6 @@
      "avg_seconds": 186
     },
     {
-     "id": "Kzzr1izpk-Y",
-     "title": "DevOps Skills Gaps on Data Teams",
-     "views": 2,
-     "minutes": 0,
-     "avg_seconds": 26
-    },
-    {
-     "id": "SKeKELa7sZk",
-     "title": "Tool Sprawl at Honeywell: Too Many Tools, Teams Not Aligned (Webinar Clip)",
-     "views": 2,
-     "minutes": 2,
-     "avg_seconds": 62
-    },
-    {
-     "id": "D0yfcBelXBw",
-     "title": "How Cisco Rolled Out GitHub Copilot Globally Using Workday Org Data",
-     "views": 2,
-     "minutes": 0,
-     "avg_seconds": 42
-    },
-    {
-     "id": "5sThnJNDLDk",
-     "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
-     "views": 2,
-     "minutes": 0,
-     "avg_seconds": 11
-    },
-    {
      "id": "XkMOEXxqJrM",
      "title": "Code Quality and Security Analysis with AI: How Engineering Teams Fix Issues Faster",
      "views": 2,
@@ -4186,18 +4313,11 @@
      "avg_seconds": 27
     },
     {
-     "id": "KvUYoqokvb8",
-     "title": "Webinar | 2021 DevOps Predictions | Opsera",
+     "id": "ZRxvVYmaGjk",
+     "title": "Webinar | Software Engineering Metrics: Benchmark Teams, Tools and Systems | Opsera",
      "views": 2,
-     "minutes": 0,
-     "avg_seconds": 22
-    },
-    {
-     "id": "9kncqxDg5Gs",
-     "title": "AI Coding Assistant Comparison Dashboard: Time Saved and Adoption in Opsera",
-     "views": 2,
-     "minutes": 8,
-     "avg_seconds": 245
+     "minutes": 3,
+     "avg_seconds": 92
     },
     {
      "id": "j3pIaqi9pFw",
@@ -4214,78 +4334,43 @@
      "avg_seconds": 230
     },
     {
-     "id": "ZRxvVYmaGjk",
-     "title": "Webinar | Software Engineering Metrics: Benchmark Teams, Tools and Systems | Opsera",
+     "id": "w8y0_45LABA",
+     "title": "Deployment Queuing in Opsera: Control and Speed Up Pipeline Deployments",
      "views": 2,
-     "minutes": 3,
-     "avg_seconds": 92
+     "minutes": 0,
+     "avg_seconds": 21
     },
     {
-     "id": "-vGV0F4lobo",
-     "title": "DevOps Huddle EP14: DevSecOps: from Code to Commit | Opsera",
-     "views": 2,
-     "minutes": 3,
-     "avg_seconds": 109
-    },
-    {
-     "id": "CULRrpzHv6E",
-     "title": "The Future of DevSecOps: Unified Platforms & No-Code Pipelines",
-     "views": 2,
-     "minutes": 1,
-     "avg_seconds": 79
-    },
-    {
-     "id": "OLPhCpLD4_I",
-     "title": "Why Developer Productivity Isn't a Dirty Word (And How It Actually Improves Dev Experience)",
-     "views": 2,
-     "minutes": 1,
-     "avg_seconds": 44
-    },
-    {
-     "id": "PiegcheRrU0",
-     "title": "Copilot Usage Report: GitHub Copilot Metrics and Insights in Opsera",
+     "id": "3WJ--C543o8",
+     "title": "GitHub Copilot Unit Test and Legacy Code Help: How Developers Actually Use It",
      "views": 1,
      "minutes": 0,
-     "avg_seconds": 4
+     "avg_seconds": 9
     },
     {
-     "id": "b1FdTTEqXlA",
-     "title": "DevOps Huddle EP5: Troubleshoot Pipelines Faster: Unified Logs and Build Manifests | Opsera",
+     "id": "4gSoyyVJk6w",
+     "title": "Part 2 | DORA Dashboards | Opsera",
+     "views": 1,
+     "minutes": 6,
+     "avg_seconds": 367
+    },
+    {
+     "id": "64wNeXbsKcQ",
+     "title": "Managing 50,000+ Code Repos: Inside a Massive Engineering Organization",
      "views": 1,
      "minutes": 0,
-     "avg_seconds": 0
+     "avg_seconds": 34
     },
     {
-     "id": "E4ZX7YAcagg",
-     "title": "From 4 Security Vendors to 1: How GitHub Advanced Security Transformed Our Engineering Team",
+     "id": "6x1d9r-NSR4",
+     "title": "Building High-Performing Engineering Teams: Feedback, Goals and Continuous Learning",
      "views": 1,
      "minutes": 0,
-     "avg_seconds": 4
+     "avg_seconds": 7
     },
     {
-     "id": "WsFeix16_7w",
-     "title": "DevOps Huddle EP13: Shift from Manual to Automated Security and Quality in Salesforce Apps | Opsera",
-     "views": 1,
-     "minutes": 0,
-     "avg_seconds": 0
-    },
-    {
-     "id": "Ohi5xe_cgNE",
-     "title": "Part 3 | Benefits of DORA Metrics | Opsera",
-     "views": 1,
-     "minutes": 0,
-     "avg_seconds": 31
-    },
-    {
-     "id": "crhP6FrFfIA",
-     "title": "Industry Benchmarks in the GitHub Copilot Insights Dashboard",
-     "views": 1,
-     "minutes": 0,
-     "avg_seconds": 30
-    },
-    {
-     "id": "stur2ja5dY4",
-     "title": "Salesforce Apex Test Coverage: Auto-Map Test Classes with Opsera's Test Matrix",
+     "id": "BxY2o3Wd_ZQ",
+     "title": "AI's Impact on Developer Productivity",
      "views": 1,
      "minutes": 0,
      "avg_seconds": 0
@@ -4296,55 +4381,48 @@
      "views": 1,
      "minutes": 0,
      "avg_seconds": 13
-    },
-    {
-     "id": "grczH4Crbbo",
-     "title": "Copilot Benchmarks: Compare Team Adoption Against Industry Standards",
-     "views": 1,
-     "minutes": 0,
-     "avg_seconds": 4
     }
    ],
    "videos_listed": {
-    "views": 3244,
-    "minutes": 4174
+    "views": 3461,
+    "minutes": 4311
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1352
+     "views": 1438
     },
     {
      "source": "Google",
-     "views": 422
+     "views": 431
     },
     {
      "source": "Direct or unknown",
-     "views": 347
+     "views": 370
     },
     {
      "source": "Our channel page",
-     "views": 275
-    },
-    {
-     "source": "Other websites",
-     "views": 232
+     "views": 284
     },
     {
      "source": "Subscribers' home feeds",
-     "views": 219
+     "views": 267
+    },
+    {
+     "source": "Other websites",
+     "views": 246
     },
     {
      "source": "Suggested videos",
-     "views": 184
+     "views": 208
     },
     {
      "source": "Playlists",
-     "views": 148
+     "views": 151
     },
     {
      "source": "Other YouTube pages",
-     "views": 79
+     "views": 82
     },
     {
      "source": "Notifications",
