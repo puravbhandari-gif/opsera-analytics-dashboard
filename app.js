@@ -818,7 +818,7 @@ function renderDemoOutcomes(sf, leads) {
         { label: "On a deal", value: onDeal, fmt: num, noDelta: true, sub: "A contact on a deal created on or after the request, with or without a meeting" },
       ] });
   }
-  $("leads-demo-note").textContent = "Qualified means a meeting is set or sales is engaging. Not reviewed yet means open or assigned. Already a contact means the person was in Salesforce before. " +
+  $("leads-demo-note").textContent = "Qualified means a meeting is set or sales is engaging. Not reviewed yet means open, assigned or working. Already a contact means the person was in Salesforce before. " +
     (sf.has_x_factor ? "Disqualified means Lead Status Disqualified or X-Factor X4 Basic Lead, whatever the Lead Status. Each request counts once."
       : "X-Factor isn't in the export yet, so some disqualified ones may still count elsewhere.");
 }
@@ -971,7 +971,7 @@ function renderLinkedIn(d) {
   const periods = Object.fromEntries(oct.periods.map((p) => [p.key, p]));
   // the buttons name each export by its dates
   $("li-ko-period").querySelectorAll("button").forEach((btn) => { if (periods[btn.dataset.p]) btn.textContent = periods[btn.dataset.p].label; });
-  let period = periods.nov2_7d ? "nov2_7d" : periods.nov7d ? "nov7d" : "7d";   // the newest export first
+  let period = periods.dec7d ? "dec7d" : periods.nov2_7d ? "nov2_7d" : periods.nov7d ? "nov7d" : "7d";   // the newest export first
   const drawPeriod = () => {
     const p = periods[period];
     const counting = (p.still_counting || oct.still_counting).map(dayYear).join(" and ");

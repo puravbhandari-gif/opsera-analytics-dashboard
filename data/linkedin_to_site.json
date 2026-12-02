@@ -2,7 +2,7 @@
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
  "start_date": "2026-08-03",
  "end_date": "2026-12-01",
- "pulled_at": "2026-12-02T04:52Z",
+ "pulled_at": "2026-12-02T10:06Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -17,8 +17,8 @@
  "product_pages": "(?i)^/(software-factory|forge|unified-insights|agents|agentic-devops|salesforce-devops|brickforge)(/.*)?/?$",
  "demo_page": "/demo",
  "linkedin_ends": {
-  "brand": "2026-11-22",
-  "kumar": "2026-11-24"
+  "brand": "2026-11-30",
+  "kumar": "2026-12-02"
  },
  "landed": [
   [
@@ -4196,6 +4196,14 @@
    "/blog/software-factory-vs-dark-factory",
    1,
    1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
+   1,
+   0
   ]
  ],
  "opened": [
@@ -11476,6 +11484,13 @@
    "2026-12-01",
    "unknown",
    "",
+   "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
    "/forge",
    1
   ],
@@ -12043,13 +12058,49 @@
  ],
  "posts": [
   {
+   "date": "2026-11-30",
+   "account": "brand",
+   "title": "A dark factory is a software factory without the human review gate, so code ships on machine checks ...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7533213631929458688",
+   "seen": 421,
+   "clicks": 17,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [],
+   "scraped": false
+  },
+  {
    "date": "2026-11-26",
    "account": "kumar",
    "title": "Happy Thanksgiving from all of us at Opsera. Truly grateful for our customers, who trusted Forge, ou...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_happy-thanksgiving-from-all-of-us-at-opsera-activity-7531764013014269952-I0d8",
-   "seen": null,
+   "seen": 1024,
    "clicks": null,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
+   "links": [],
+   "scraped": true
+  },
+  {
+   "date": "2026-11-26",
+   "account": "brand",
+   "title": "Happy Thanksgiving from all of us at Opsera. To our customers, partners, investors, advisors and the...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7531764698380267520",
+   "seen": 323,
+   "clicks": 10,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [],
+   "scraped": true
+  },
+  {
+   "date": "2026-11-23",
+   "account": "brand",
+   "title": "90% is not 100%. A model right 9 times in 10 still fails 1 run in 10. Our co-founder and CEO, Kumar ...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7530671290790260737",
+   "seen": 250,
+   "clicks": 3,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
    "links": [],
    "scraped": true
   },
@@ -12058,7 +12109,7 @@
    "account": "kumar",
    "title": "Forbes Technology Council has published my piece, “The Agentic Paradox: Why Smarter AI Requires Stro...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_the-agentic-paradox-why-smarter-ai-requires-activity-7529589392085041153-4bHr",
-   "seen": 838,
+   "seen": 1105,
    "clicks": 5,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [],
@@ -12069,7 +12120,7 @@
    "account": "kumar",
    "title": "Give your coding agent the same task twice - same prompt, same repository, nothing changed between r...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_give-your-coding-agent-the-same-task-twice-activity-7529272501672083457-Bpah",
-   "seen": 1189,
+   "seen": 1371,
    "clicks": null,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [],
@@ -12080,8 +12131,8 @@
    "account": "brand",
    "title": "A moment to celebrate the teams behind the progress 👏 One of the highlights of our first-ever Flutte...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7528865033968291840",
-   "seen": 1615,
-   "clicks": 348,
+   "seen": 1918,
+   "clicks": 405,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
    "links": [],
@@ -12114,7 +12165,7 @@
    "account": "brand",
    "title": "Opsera is expanding Forge to help enterprises understand and secure legacy applications as AI accele...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7528512989235204096",
-   "seen": 257,
+   "seen": 295,
    "clicks": 4,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,

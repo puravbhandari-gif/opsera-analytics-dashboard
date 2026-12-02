@@ -35,6 +35,7 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 - [x] Done 25 Nov: PR cards follow the period picker; "(estimate)" taken off sourced, with one note on what's still estimated (exec view and Pipeline tab); robot note includes the newsletter rule; Flutter hub counts both addresses; SEO view shows page titles on phones; PR and domain rating dates; heat map and Takeaways source lines.
 - [x] Done 25 Nov: average engagement time on Website visits and Content (Yusra); careers pages out of AI tool visits (Aarushi); /forge and /Forge (and other pages split by capital letters) joined; publish tries 3 times; a failed YouTube check skips YouTube only, keeping its last numbers.
+- [x] Done 2 Dec: LinkedIn exports loaded (company page to 30 Nov, Kumar to 2 Dec). Demo requests: Lead Status "Working" counts as not reviewed yet (open). PR: the 25 Nov Unite.AI byline counts, the 25 Nov Medium article is a developer article, a profile page is not counted. The Monday late-run check is turned off. David's 29 Nov exports not switched in: the 1 Q3 deal they'd add has no touch date showing the campaign came before the deal.
 - [x] Done 24 Nov: LinkedIn exports loaded (company page to 22 Nov, Kumar to 24 Nov). New LinkedIn to website tab. One LinkedIn tag rule on every panel (utm_content brand-post, kumar, vishnu). From 25 Nov every post gets its own tag; the tab flags new posts missing a tag or sharing one.
 - [x] Done 24 Nov: for-claude covers every tab and view, and rebuilds on every publish. The Monday Slack post links it for asking Claude.
 - [x] Done 24 Nov: the dashboard's HubSpot key can read companies again, so Who visits updates.
@@ -46,7 +47,7 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 - [x] Closed 23 Nov: no more asks to David (Purav); the current treatment stays. Confirm with David: SDR outreach campaigns count as marketing or sales.
 - [x] Closed 23 Nov: no more asks to David (Purav); the current treatment stays. Ask David for event campaign members with meeting set dates, and campaign members with first associated dates.
 - [ ] Talk to Grover about fixing the Salesforce rule for Primary Campaign Source.
-- [ ] Update Kumar's LinkedIn export every 2 weeks. His exports to 24 Nov are loaded (24 Nov still being counted); the next is due around 8 Dec.
+- [ ] Update Kumar's LinkedIn export every 2 weeks. His exports to 2 Dec are loaded (2 Dec still being counted); the next is due around 16 Dec.
 - [x] 17 Nov: the website visits goal counts all visits, not visits without robots (Purav). The Team metrics tile says so. The exec "Website visitors" card stays without email robots, so the 2 differ: 6,641 against 6,154 for 1 to 15 Nov.
 - [ ] Team members' metrics, as they come in.
 - [ ] Business questions check, after the team replies.

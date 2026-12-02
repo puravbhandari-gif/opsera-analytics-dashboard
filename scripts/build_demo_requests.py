@@ -6,7 +6,7 @@ to each demo request, as counts per day only. The export holds names and emails,
 Agreed with Purav on 5 Nov 2026: groups from Lead Status.
 Made stricter the same day: 5 groups.
 - Qualified: Meeting Set, Engaging
-- Not reviewed yet: Open, Assigned
+- Not reviewed yet: Open, Assigned, Working (Working added by Purav, 2 Dec 2026)
 - Already a contact: the person is already a Salesforce contact
 - Not now: Nurture
 - Disqualified: Disqualified
@@ -34,7 +34,7 @@ EXPORTS = Path(os.path.expanduser("~/Desktop/Data/salesforce-exports"))
 OUT = Path(__file__).resolve().parent.parent / "data" / "demo_requests.json"
 HUBSPOT_MEMBERS = EXPORTS / "hubspot" / "members_demo_and_meetings.json"   # pulled through the HubSpot connection; private
 DEMO_CAMPAIGN_ID = "7014Q000002aJSeQAM"
-GROUPS = {"Meeting Set": "qualified", "Engaging": "qualified", "Open": "open", "Assigned": "open", "Contact": "contact",
+GROUPS = {"Meeting Set": "qualified", "Engaging": "qualified", "Open": "open", "Assigned": "open", "Working": "open", "Contact": "contact",
           "Nurture": "not_now", "Disqualified": "disqualified"}
 ORDER = ("qualified", "open", "contact", "not_now", "disqualified")
 X_FACTORS = {"x1": "X1", "x2": "X2", "x3": "X3", "x4": "X4"}   # X1 Sales Ready, X2 Hot Lead, X3 Mid-Quality, X4 Basic Lead
