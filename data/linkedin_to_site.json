@@ -1,8 +1,8 @@
 {
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
- "start_date": "2026-08-01",
- "end_date": "2026-11-29",
- "pulled_at": "2026-11-30T11:55Z",
+ "start_date": "2026-08-03",
+ "end_date": "2026-12-01",
+ "pulled_at": "2026-12-02T04:52Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -21,102 +21,6 @@
   "kumar": "2026-11-24"
  },
  "landed": [
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "(not set)",
-   1,
-   0
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/",
-   4,
-   1
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/careers/salesforce-devops-sales-engineer",
-   6,
-   4
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/events/ai-budget-burning-how-to-convert-ai-spend-into-tangible-business-results",
-   1,
-   0
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
-   1,
-   0
-  ],
-  [
-   "2026-08-02",
-   "ads",
-   "",
-   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
-   3,
-   0
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/",
-   1,
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1,
-   0
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/blog/jurassic-park-wasnt-ready-for-smart-dinosaurs-is-your-enterprise-ready-for-smart-agents",
-   1,
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/careers/devops-evangelist",
-   1,
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/careers/salesforce-devops-sales-engineer",
-   3,
-   3
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/job-application",
-   1,
-   1
-  ],
   [
    "2026-08-03",
    "ads",
@@ -4186,7 +4090,7 @@
    "unknown",
    "",
    "/",
-   2,
+   1,
    0
   ],
   [
@@ -4212,114 +4116,89 @@
    "/software-factory",
    2,
    1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   2,
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "enterprise-intent-white-paper / brand-post",
+   "/resources/comparison-guides/claude",
+   1,
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/blog/modernizing-with-ai-sdlc",
+   1,
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/blog/software-factory-vs-dark-factory",
+   11,
+   4
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/",
+   3,
+   1
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/blog/software-factory-vs-dark-factory",
+   4,
+   2
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/resources/white-papers/from-enterprise-intent-to-governed-autonomous-change",
+   1,
+   1
+  ],
+  [
+   "2026-12-01",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/",
+   1,
+   0
+  ],
+  [
+   "2026-12-01",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/blog/software-factory-vs-dark-factory",
+   6,
+   4
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog/software-factory-vs-dark-factory",
+   1,
+   1
   ]
  ],
  "opened": [
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/",
-   4
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/about",
-   1
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/careers/salesforce-devops-sales-engineer",
-   6
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/events/ai-budget-burning-how-to-convert-ai-spend-into-tangible-business-results",
-   1
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
-   1
-  ],
-  [
-   "2026-08-01",
-   "unknown",
-   "",
-   "/job-application",
-   2
-  ],
-  [
-   "2026-08-02",
-   "ads",
-   "",
-   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
-   3
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/",
-   2
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/blog",
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/blog/jurassic-park-wasnt-ready-for-smart-dinosaurs-is-your-enterprise-ready-for-smart-agents",
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/careers/devops-evangelist",
-   1
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/careers/salesforce-devops-sales-engineer",
-   4
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/job-application",
-   3
-  ],
-  [
-   "2026-08-02",
-   "unknown",
-   "",
-   "/resources/white-papers/from-velocity-to-durable-value",
-   1
-  ],
   [
    "2026-08-03",
    "ads",
@@ -11431,6 +11310,181 @@
    "",
    "/software-factory",
    2
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   2
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "brand-page / profile-button",
+   "/forge",
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "enterprise-intent-white-paper / brand-post",
+   "/resources/comparison-guides/claude",
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/ai-sdlc",
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/blog/modernizing-with-ai-sdlc",
+   1
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/blog/software-factory-vs-dark-factory",
+   11
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/resources/report/ai-coding-impact-2026-benchmark-report",
+   1
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/",
+   3
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/about",
+   1
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/blog/legacy-application-modernization",
+   1
+  ],
+  [
+   "2026-11-30",
+   "unknown",
+   "",
+   "/blog/software-factory-vs-dark-factory",
+   4
+  ],
+  [
+   "2026-12-01",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/agentic-devops",
+   1
+  ],
+  [
+   "2026-12-01",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/blog/software-factory-vs-dark-factory",
+   7
+  ],
+  [
+   "2026-12-01",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/agents",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog/build-vs-buy-software-factory",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog/forge-team-guide",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog/legacy-application-modernization",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog/shadow-ai-software-development",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/blog/software-factory-vs-dark-factory",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/customer-stories/belcorp-legacy-modernization-with-forge",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/demo",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   "/forge/modernization",
+   1
   ]
  ],
  "steps": [
@@ -11961,13 +12015,37 @@
    2,
    0,
    0
+  ],
+  [
+   "2026-11-30",
+   "brand",
+   "brand-page / profile-button",
+   1,
+   0,
+   0
+  ],
+  [
+   "2026-12-01",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   1,
+   0,
+   0
+  ],
+  [
+   "2026-12-01",
+   "unknown",
+   "",
+   1,
+   1,
+   0
   ]
  ],
  "posts": [
   {
    "date": "2026-11-26",
    "account": "kumar",
-   "title": "Happy thanksgiving from all of",
+   "title": "Happy Thanksgiving from all of us at Opsera. Truly grateful for our customers, who trusted Forge, ou...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_happy-thanksgiving-from-all-of-us-at-opsera-activity-7531764013014269952-I0d8",
    "seen": null,
    "clicks": null,

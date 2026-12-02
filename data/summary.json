@@ -1,5 +1,5 @@
 {
- "written_on": "2026-11-30",
+ "written_on": "2026-12-02",
  "views": {
   "week": {
    "period": "23 to 29 Nov 2026",
@@ -11,12 +11,12 @@
      "tab": "pipeline",
      "source": "Salesforce deals as synced to HubSpot, marketing deals",
      "note": null,
-     "period": "16 to 22 Nov 2026",
-     "period_before": "9 to 15 Nov 2026",
+     "period": "23 to 29 Nov 2026",
+     "period_before": "16 to 22 Nov 2026",
      "notable": false,
      "main": null,
      "why": null,
-     "do": "Link contacts to deals: 19 have no contact.",
+     "do": null,
      "trend": []
     },
     {
@@ -78,26 +78,26 @@
      "period_before": "16 to 22 Nov 2026",
      "notable": true,
      "main": {
-      "key": "meetings_booked",
-      "label": "Meetings booked with marketing contacts",
-      "value": "2",
-      "cur": 2,
-      "prev": 5,
-      "before": "5",
-      "change_pct": -60.0,
-      "good": false,
+      "key": "new_marketing_contacts",
+      "label": "New marketing contacts",
+      "value": "6",
+      "cur": 6,
+      "prev": 4,
+      "before": "4",
+      "change_pct": 50.0,
+      "good": true,
       "min_change_pct": 15
      },
-     "why": null,
+     "why": "Direct visits brought 3 of the 6 contacts.",
      "do": null,
      "trend": [
       {
        "week": "19 to 25 Oct 2026",
-       "value": 0
+       "value": 51
       },
       {
        "week": "26 Oct to 1 Nov 2026",
-       "value": 1
+       "value": 12
       },
       {
        "week": "2 to 8 Nov 2026",
@@ -105,15 +105,15 @@
       },
       {
        "week": "9 to 15 Nov 2026",
-       "value": 1
-      },
-      {
-       "week": "16 to 22 Nov 2026",
        "value": 5
       },
       {
+       "week": "16 to 22 Nov 2026",
+       "value": 4
+      },
+      {
        "week": "23 to 29 Nov 2026",
-       "value": 2
+       "value": 6
       }
      ]
     },
@@ -137,7 +137,7 @@
       "good": false,
       "min_change_pct": 10
      },
-     "why": null,
+     "why": "Engaged visits fell 52.8% to 674.",
      "do": null,
      "trend": [
       {
@@ -172,8 +172,8 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "16 to 22 Nov 2026",
-     "period_before": "9 to 15 Nov 2026",
+     "period": "23 to 29 Nov 2026",
+     "period_before": "16 to 22 Nov 2026",
      "notable": false,
      "main": null,
      "why": null,
@@ -249,7 +249,7 @@
       "good": false,
       "min_change_pct": 15
      },
-     "why": null,
+     "why": "kumar-featured led with 6 visits, 4 engaged.",
      "do": null,
      "trend": [
       {
@@ -312,8 +312,8 @@
       "good": false,
       "min_change_pct": 15
      },
-     "why": null,
-     "do": null,
+     "why": "Claude Code Alternatives led: 67 visits, 29 engaged.",
+     "do": "Write more like Claude Code Alternatives: 29 of 67 engaged.",
      "trend": [
       {
        "week": "19 to 25 Oct 2026",
@@ -489,19 +489,22 @@
      ]
     }
    ],
-   "by_claude": false,
+   "by_claude": true,
    "boxes": {
     "well": [
-     "Times Kumar's posts were seen up 318%",
-     "Demo requests up 50%",
-     "Times the company page's posts were seen up 41.1%"
+     "Demo requests rose to 3, up from 2.",
+     "New marketing contacts rose to 6, up from 4.",
+     "Long video views grew 35.6% to 221."
     ],
     "attention": [
-     "Meetings booked with marketing contacts down 60%",
-     "Visits without email robots down 44.9%",
-     "Visits from tagged campaigns down 44.6%"
+     "Visits without email robots fell 44.9% to 2,277.",
+     "Meetings booked fell to 2, down from 5.",
+     "AI tool visits fell 38.5% to 24."
     ],
-    "do": []
+    "do": [
+     "Write more like Claude Code Alternatives: 29 of 67 engaged.",
+     "Use more kumar-featured links: 4 of 6 visits engaged."
+    ]
    }
   },
   "month": {
@@ -514,27 +517,23 @@
      "tab": "pipeline",
      "source": "Salesforce deals as synced to HubSpot, marketing deals",
      "note": null,
-     "period": "1 to 22 Nov 2026",
-     "period_before": "1 to 22 Oct 2026",
+     "period": "1 to 30 Nov 2026",
+     "period_before": "1 to 31 Oct 2026",
      "notable": true,
      "main": {
       "key": "sourced_deals",
       "label": "Marketing sourced deals",
       "value": "2",
       "cur": 2,
-      "prev": 8,
-      "before": "8",
-      "change_pct": -75.0,
+      "prev": 9,
+      "before": "9",
+      "change_pct": -77.8,
       "good": false,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "12 to 18 Oct 2026",
-       "value": 2
-      },
       {
        "week": "19 to 25 Oct 2026",
        "value": 1
@@ -553,6 +552,10 @@
       },
       {
        "week": "16 to 22 Nov 2026",
+       "value": 0
+      },
+      {
+       "week": "23 to 29 Nov 2026",
        "value": 0
       }
      ]
@@ -710,48 +713,13 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "1 to 28 Nov 2026",
-     "period_before": "1 to 28 Oct 2026",
-     "notable": true,
-     "main": {
-      "key": "times_shown",
-      "label": "Times Google showed our pages",
-      "value": "429,082",
-      "cur": 429082,
-      "prev": 372737,
-      "before": "372,737",
-      "change_pct": 15.1,
-      "good": true,
-      "min_change_pct": 15
-     },
+     "period": "1 to 29 Nov 2026",
+     "period_before": "1 to 29 Oct 2026",
+     "notable": false,
+     "main": null,
      "why": null,
      "do": null,
-     "trend": [
-      {
-       "week": "12 to 18 Oct 2026",
-       "value": 75691
-      },
-      {
-       "week": "19 to 25 Oct 2026",
-       "value": 81434
-      },
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 97831
-      },
-      {
-       "week": "2 to 8 Nov 2026",
-       "value": 101781
-      },
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 111839
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 107297
-      }
-     ]
+     "trend": []
     },
     {
      "key": "aeo",
@@ -1035,7 +1003,7 @@
      "Visits from AI tools up 27.4%"
     ],
     "attention": [
-     "Marketing sourced deals down 75%",
+     "Marketing sourced deals down 77.8%",
      "Times the company page's posts were seen down 72.7%",
      "Visits from tagged campaigns down 49.3%"
     ],
@@ -1070,10 +1038,6 @@
      "do": null,
      "trend": [
       {
-       "week": "12 to 18 Oct 2026",
-       "value": 350000
-      },
-      {
        "week": "19 to 25 Oct 2026",
        "value": 0
       },
@@ -1091,6 +1055,10 @@
       },
       {
        "week": "16 to 22 Nov 2026",
+       "value": 0
+      },
+      {
+       "week": "23 to 29 Nov 2026",
        "value": 0
       }
      ]
@@ -1266,10 +1234,6 @@
      "do": null,
      "trend": [
       {
-       "week": "12 to 18 Oct 2026",
-       "value": 75691
-      },
-      {
        "week": "19 to 25 Oct 2026",
        "value": 81434
       },
@@ -1288,6 +1252,10 @@
       {
        "week": "16 to 22 Nov 2026",
        "value": 107297
+      },
+      {
+       "week": "23 to 29 Nov 2026",
+       "value": 108734
       }
      ]
     },
@@ -1528,8 +1496,8 @@
      "tab": "pipeline",
      "source": "Salesforce deals as synced to HubSpot, marketing deals",
      "note": null,
-     "period": "23 Aug to 22 Nov 2026",
-     "period_before": "23 May to 22 Aug 2026",
+     "period": "31 Aug to 30 Nov 2026",
+     "period_before": "31 May to 30 Aug 2026",
      "notable": true,
      "main": {
       "key": "sourced_value",
@@ -1545,10 +1513,6 @@
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "12 to 18 Oct 2026",
-       "value": 350000
-      },
       {
        "week": "19 to 25 Oct 2026",
        "value": 0
@@ -1567,6 +1531,10 @@
       },
       {
        "week": "16 to 22 Nov 2026",
+       "value": 0
+      },
+      {
+       "week": "23 to 29 Nov 2026",
        "value": 0
       }
      ]
@@ -1724,27 +1692,23 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "29 Aug to 28 Nov 2026",
-     "period_before": "29 May to 28 Aug 2026",
+     "period": "30 Aug to 29 Nov 2026",
+     "period_before": "30 May to 29 Aug 2026",
      "notable": true,
      "main": {
       "key": "times_shown",
       "label": "Times Google showed our pages",
-      "value": "1,437,924",
-      "cur": 1437924,
-      "prev": 3411026,
-      "before": "3,411,026",
-      "change_pct": -57.8,
+      "value": "1,435,181",
+      "cur": 1435181,
+      "prev": 3412739,
+      "before": "3,412,739",
+      "change_pct": -57.9,
       "good": false,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "12 to 18 Oct 2026",
-       "value": 75691
-      },
       {
        "week": "19 to 25 Oct 2026",
        "value": 81434
@@ -1764,6 +1728,10 @@
       {
        "week": "16 to 22 Nov 2026",
        "value": 107297
+      },
+      {
+       "week": "23 to 29 Nov 2026",
+       "value": 108734
       }
      ]
     },
@@ -2023,7 +1991,7 @@
      "Long video views up 60.4%"
     ],
     "attention": [
-     "Times Google showed our pages down 57.8%",
+     "Times Google showed our pages down 57.9%",
      "Visits from tagged campaigns down 42.5%"
     ],
     "do": []

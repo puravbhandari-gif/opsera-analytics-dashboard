@@ -1,87 +1,88 @@
 {
  "written_by": "Claude Code",
- "written_on": "2026-11-24",
+ "written_on": "2026-12-02",
  "week": {
-  "period": "16 to 22 Nov 2026",
-  "period_before": "9 to 15 Nov 2026",
+  "period": "23 to 29 Nov 2026",
+  "period_before": "16 to 22 Nov 2026",
   "boxes": {
    "well": [
-    "Meetings booked rose to 5, up from 1.",
-    "Visits without email robots grew 53.0% to 4,136.",
-    "Engaged visits doubled to 1,428, up from 696."
+    "Demo requests rose to 3, up from 2.",
+    "New marketing contacts rose to 6, up from 4.",
+    "Long video views grew 35.6% to 221."
    ],
    "attention": [
-    "Demo requests fell to 2, down from 5.",
-    "Unlabelled visits jumped to 6,125, mostly newsletter robots."
+    "Visits without email robots fell 44.9% to 2,277.",
+    "Meetings booked fell to 2, down from 5.",
+    "AI tool visits fell 38.5% to 24."
    ],
    "do": [
-    "Write more like Software Factory Pattern: 87 of 109 engaged.",
-    "Link contacts to deals: 19 have no contact."
+    "Write more like Claude Code Alternatives: 29 of 67 engaged.",
+    "Use more kumar-featured links: 4 of 6 visits engaged."
    ]
   },
   "areas": {
    "pipeline": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "",
     "why": "",
-    "do": "Link contacts to deals: 19 have no contact."
+    "do": ""
    },
    "leads": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "demo_requests",
     "why": "",
     "do": ""
    },
    "journey": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
-    "main": "meetings_booked",
-    "why": "Events brought all 5 meetings.",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
+    "main": "new_marketing_contacts",
+    "why": "Direct visits brought 3 of the 6 contacts.",
     "do": ""
    },
    "visits": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "visits_without_email_robots",
-    "why": "Engaged visits doubled to 1,428, up from 696.",
+    "why": "Engaged visits fell 52.8% to 674.",
     "do": ""
    },
    "search": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "",
     "why": "",
     "do": ""
    },
    "aeo": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "ai_visits",
-    "why": "Gemini sent the most: 20 of 39.",
+    "why": "Gemini sent the most: 15 of 24.",
     "do": ""
    },
    "campaigns": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
-    "main": "",
-    "why": "",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
+    "main": "campaign_visits",
+    "why": "kumar-featured led with 6 visits, 4 engaged.",
     "do": ""
    },
    "events": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "",
     "why": "",
     "do": ""
    },
    "content": {
-    "period": "16 to 22 Nov 2026",
-    "period_before": "9 to 15 Nov 2026",
+    "period": "23 to 29 Nov 2026",
+    "period_before": "16 to 22 Nov 2026",
     "main": "content_visits",
-    "why": "Software Factory Pattern led: 109 visits, 87 engaged.",
-    "do": "Write more like Software Factory Pattern: 87 of 109 engaged."
+    "why": "Claude Code Alternatives led: 67 visits, 29 engaged.",
+    "do": "Write more like Claude Code Alternatives: 29 of 67 engaged."
    },
    "linkedin": {
     "period": "16 to 22 Nov 2026",
@@ -98,8 +99,8 @@
     "do": ""
    },
    "youtube": {
-    "period": "9 to 15 Nov 2026",
-    "period_before": "2 to 8 Nov 2026",
+    "period": "16 to 22 Nov 2026",
+    "period_before": "9 to 15 Nov 2026",
     "main": "long_video_views",
     "why": "",
     "do": ""

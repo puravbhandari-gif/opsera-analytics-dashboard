@@ -2,7 +2,7 @@
  "source": "Salesforce reports",
  "deals_source": "HubSpot",
  "exports": {
-  "opportunities": "2026-11-23",
+  "opportunities": "2026-12-01",
   "campaign_touches": "2026-11-22",
   "campaign_touches_older": [
    "2026-11-02",
@@ -16,8 +16,8 @@
  },
  "opportunities_cover_from": "2026-04-01",
  "opportunities_from": "2026-01-05",
- "opportunities_to": "2026-11-20",
- "share_without_contact_pct": 64,
+ "opportunities_to": "2026-11-25",
+ "share_without_contact_pct": 63,
  "window_days": 90,
  "deals_join_date_unknown": 38,
  "deals_left_out_by_window": 4,
@@ -86,7 +86,7 @@
    "influenced_value": 700000,
    "agency_deals": 0,
    "agency_value": 0,
-   "nocontact_deals": 19
+   "nocontact_deals": 18
   },
   {
    "month": "2026-10",
@@ -650,7 +650,7 @@
    "influenced_value": 0,
    "agency_deals": 0,
    "agency_value": 0,
-   "nocontact_deals": 7
+   "nocontact_deals": 6
   },
   {
    "date": "2026-10-01",
@@ -1525,63 +1525,63 @@
   }
  ],
  "open_by_stage": {
-  "as_of": "2026-11-23",
+  "as_of": "2026-12-01",
   "since": "2026-04-01",
   "stages": [
    {
     "stage": "Meeting",
-    "deals": 43,
-    "median_age": 39,
-    "over_90_days": 4,
-    "median_days_in_stage": 39,
-    "in_stage_over_60_days": 6
+    "deals": 47,
+    "median_age": 54,
+    "over_90_days": 8,
+    "median_days_in_stage": 28,
+    "in_stage_over_60_days": 14
    },
    {
     "stage": "Demo",
-    "deals": 22,
-    "median_age": 58.5,
-    "over_90_days": 10,
-    "median_days_in_stage": 48.0,
+    "deals": 20,
+    "median_age": 64.0,
+    "over_90_days": 8,
+    "median_days_in_stage": 55.5,
     "in_stage_over_60_days": 8
    },
    {
     "stage": "POC",
-    "deals": 22,
-    "median_age": 61.0,
-    "over_90_days": 9,
-    "median_days_in_stage": 47.5,
+    "deals": 21,
+    "median_age": 68,
+    "over_90_days": 8,
+    "median_days_in_stage": 55,
     "in_stage_over_60_days": 9
    },
    {
     "stage": "Business Case",
-    "deals": 4,
-    "median_age": 124.0,
+    "deals": 2,
+    "median_age": 198.0,
     "over_90_days": 2,
-    "median_days_in_stage": 105.5,
-    "in_stage_over_60_days": 3
+    "median_days_in_stage": 162.5,
+    "in_stage_over_60_days": 2
    },
    {
     "stage": "Procurement",
-    "deals": 4,
-    "median_age": 133.5,
+    "deals": 6,
+    "median_age": 75.5,
     "over_90_days": 2,
-    "median_days_in_stage": 49.5,
-    "in_stage_over_60_days": 1
+    "median_days_in_stage": 37.0,
+    "in_stage_over_60_days": 2
    },
    {
     "stage": "Partner Suspect",
     "deals": 3,
-    "median_age": 221,
+    "median_age": 229,
     "over_90_days": 3,
-    "median_days_in_stage": 221,
+    "median_days_in_stage": 229,
     "in_stage_over_60_days": 3
    },
    {
     "stage": "Renewal Evaluation",
     "deals": 23,
-    "median_age": 131,
-    "over_90_days": 13,
-    "median_days_in_stage": 131,
+    "median_age": 139,
+    "over_90_days": 22,
+    "median_days_in_stage": 139,
     "in_stage_over_60_days": 22
    }
   ]
@@ -1640,7 +1640,7 @@
   {
    "key": "flutter",
    "campaign": "DG-FY27-Q3-SC-Flutter-Summit",
-   "export": "2026-11-23",
+   "export": "2026-12-01",
    "from": "HubSpot",
    "members": 211,
    "statuses": {
@@ -1654,7 +1654,7 @@
   {
    "key": "gartner",
    "campaign": "DG-FY27-Q3-Gartner-Xpo",
-   "export": "2026-11-23",
+   "export": "2026-12-01",
    "from": "HubSpot",
    "members": 267,
    "statuses": {
@@ -1666,11 +1666,12 @@
   {
    "key": "github_universe",
    "campaign": "DG-FY27-Q3-GitHub-Universe-2026",
-   "export": "2026-11-23",
+   "export": "2026-12-01",
    "from": "HubSpot",
    "members": 240,
    "statuses": {
-    "Booth Scan": 133,
+    "Booth Scan": 121,
+    "Hot Lead": 12,
     "Invited": 107
    },
    "people_with_meeting": 0,
@@ -1679,7 +1680,7 @@
   {
    "key": "tokenomics",
    "campaign": "DG-FY27-Q3-Tokenomics-Webinar",
-   "export": "2026-11-23",
+   "export": "2026-12-01",
    "from": "HubSpot",
    "members": 75,
    "statuses": {
@@ -2359,11 +2360,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY23-Q2-GitHub Actions",
+    "campaign": "MQL Tracking",
     "people": 1
    },
    {
-    "campaign": "MQL Tracking",
+    "campaign": "DG-FY23-Q2-GitHub Actions",
     "people": 1
    },
    {
@@ -2383,11 +2384,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY26-Warmly-Website-Visitor-Leads",
+    "campaign": "DG-FY26-Q4-Trends-Webinar",
     "people": 1
    },
    {
-    "campaign": "DG-FY26-Q4-Trends-Webinar",
+    "campaign": "DG-FY26-Warmly-Website-Visitor-Leads",
     "people": 1
    },
    {
@@ -2403,6 +2404,10 @@
     "people": 1
    },
    {
+    "campaign": "DG-FY26-Arcade-Demo-Form",
+    "people": 1
+   },
+   {
     "campaign": "DG-FY27 Forge Awareness and Outreach",
     "people": 1
    },
@@ -2411,19 +2416,15 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY26-Arcade-Demo-Form",
-    "people": 1
-   },
-   {
     "campaign": "DG-FY23-AWS Reinvent 2023",
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q2-CHI-CxO-Dinner",
+    "campaign": "DG-FY27-Q3-SF-CxO-Dinner",
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q3-SF-CxO-Dinner",
+    "campaign": "DG-FY27-Q2-CHI-CxO-Dinner",
     "people": 1
    },
    {
