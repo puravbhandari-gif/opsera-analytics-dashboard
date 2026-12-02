@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-11-30T11:55+00:00",
+ "pulled_at": "2026-12-02T10:19+00:00",
  "posts": [
   {
    "account": "company",
@@ -641,6 +641,24 @@
    "posted_utc": "2026-11-26T17:03:57.515Z",
    "date_pacific": "2026-11-26",
    "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_a-dark-factory-is-a-software-factory-without-activity-7533213631929458688-N0mH",
+   "posted_utc": "2026-11-30T17:01:30.193Z",
+   "date_pacific": "2026-11-30",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/dqp_Ucmq",
+     "lands_on": "/blog/software-factory-vs-dark-factory",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "software-factory-vs-dark-factory",
+      "utm_content": "brand-post"
+     }
+    }
+   ]
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "source": "Google Analytics, opsera.ai 2026, matched to LinkedIn posts found through Apify",
  "window_days": 3,
- "posts_pulled_at": "2026-11-30T11:55+00:00",
+ "posts_pulled_at": "2026-12-02T10:19+00:00",
  "daily": [
   {
    "date": "2026-09-01",
@@ -596,6 +596,24 @@
    "group": "cant_tell",
    "visits": 4,
    "engaged": 2
+  },
+  {
+   "date": "2026-11-30",
+   "group": "estimated_company",
+   "visits": 4,
+   "engaged": 2
+  },
+  {
+   "date": "2026-12-01",
+   "group": "cant_tell",
+   "visits": 1,
+   "engaged": 0
+  },
+  {
+   "date": "2026-12-01",
+   "group": "estimated_company",
+   "visits": 1,
+   "engaged": 1
   }
  ],
  "matches": [
@@ -697,6 +715,19 @@
    "dates": [
     "2026-09-19",
     "2026-09-20"
+   ]
+  },
+  {
+   "page": "/blog/software-factory-vs-dark-factory",
+   "group": "estimated_company",
+   "visits": 5,
+   "engaged": 3,
+   "accounts": [
+    "company"
+   ],
+   "dates": [
+    "2026-11-30",
+    "2026-12-01"
    ]
   },
   {
@@ -917,10 +948,16 @@
    "date": "2026-11-17",
    "page": "/blog/closing-the-security-gap-in-ai-modernization",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_closing-the-security-gap-in-ai-modernization-activity-7528514101765963777-swkl"
+  },
+  {
+   "account": "company",
+   "date": "2026-11-30",
+   "page": "/blog/software-factory-vs-dark-factory",
+   "post": "https://www.linkedin.com/posts/opsera_a-dark-factory-is-a-software-factory-without-activity-7533213631929458688-N0mH"
   }
  ],
- "untagged_total": 635,
+ "untagged_total": 641,
  "start_date": "2026-09-01",
- "end_date": "2026-11-30",
- "pulled_at": "2026-12-01T11:52+05:30"
+ "end_date": "2026-12-01",
+ "pulled_at": "2026-12-02T15:43+05:30"
 }

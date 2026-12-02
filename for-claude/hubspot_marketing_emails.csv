@@ -7,9 +7,9 @@ sent_on,subject,sends,opens,clicks,open_rate_pct,click_rate_pct
 2026-04-08,We value your feedback on AI.,56,3,1,5.4,1.8
 2026-04-09,Boost Your DevOps Workflow with Opsera's Latest Features 🚀,1,1,0,100.0,0.0
 2026-04-10,Your recording is ready: Meet the Opsera AppSec Agents workshop,21,7,1,33.3,4.8
-2026-04-15, Success with AI Requires Much More than Adoption,770,146,33,19.0,4.3
+2026-04-15, Success with AI Requires Much More than Adoption,772,146,33,18.9,4.3
 2026-04-15,Successful AI DevOps Transformation In 90 Days,828,140,25,17.0,3.0
-2026-04-15, AI Coding Is Fast. Can Your Pipelines Handle It?,1009,157,38,15.8,3.8
+2026-04-15, AI Coding Is Fast. Can Your Pipelines Handle It?,1010,157,38,15.8,3.8
 2026-04-15,Watch the Recording: Meet the Opsera AppSec Agents workshop,19581,669,146,3.5,0.8
 2026-04-20,A gift card for your feedback on Opsera.,273,12,2,4.4,0.7
 2026-04-20,"What's New in Unified Insights: New Dashboards, Enhanced AI & Smarter Analytics ",2608,80,3,3.1,0.1
@@ -149,7 +149,7 @@ sent_on,subject,sends,opens,clicks,open_rate_pct,click_rate_pct
 2026-09-03,Private invitation for {{ contact.firstname }} - join the AI-SDLC conversations at Flutter 2026,557,54,9,10.0,1.7
 2026-09-07,"Opsera Release Notes | Release Branch Filtering in Org Insights, Deployment Checkpoints and Smarter Commit Selection",136,26,0,19.1,0.0
 2026-09-07,Opsera Release Notes | Rename User Groups Without Losing Any Configuration ,1484,81,1,5.5,0.1
-2026-09-08,Tokens are capital now. Are you managing them like it?,52395,854,72,1.6,0.1
+2026-09-08,Tokens are capital now. Are you managing them like it?,52395,855,72,1.6,0.1
 2026-09-09,Private invitation for {{ contact.firstname }} - join the healthcare AI-SDLC conversations at Flutter 2026,2259,33,2,1.5,0.1
 2026-09-10,"Private invitation for {{ personalization_token('contact.firstname', 'you') }} - join the AI-SDLC conversations at Flutter 2026",100,2,0,2.1,0.0
 2026-09-10,Did You Know Your Teams Can Self-Serve Platform Operations? ,1482,72,0,4.9,0.0
@@ -189,7 +189,7 @@ sent_on,subject,sends,opens,clicks,open_rate_pct,click_rate_pct
 2026-10-14,"{{ contact.firstname }} - NBA private suite, Hawks v. Lakers",734,24,4,3.4,0.6
 2026-10-14,"{{ contact.firstname }} - Join us in our NBA private suite, Hawks v. Lakers",139,2,0,1.4,0.0
 2026-10-15,Your request to Opsera.,1,1,0,100.0,0.0
-2026-10-15,Thanks for signing up to see Opsera in action!,309,91,40,32.4,14.2
+2026-10-15,Thanks for signing up to see Opsera in action!,310,91,40,32.3,14.2
 2026-10-15,{{ contact.firstname }} - Accelerate modernization and refactoring.,60,7,0,11.9,0.0
 2026-10-15,{{ contact.firstname }} - Accelerate modernization and refactoring.,12,0,0,0.0,0.0
 2026-10-15,{{ contact.firstname }} - Accelerate modernization and refactoring.,12,0,0,0.0,0.0
@@ -239,7 +239,7 @@ sent_on,subject,sends,opens,clicks,open_rate_pct,click_rate_pct
 2026-10-28,{{ contact.firstname }} - PHP2Shell vulnerabilities at GitHub Universe.,10422,443,20,4.3,0.2
 2026-10-29,Speaker invite for {{ contact.firstname }},130,15,0,11.5,0.0
 2026-10-29,NBA Basketball - private suite for Pacers/Rockets,62,0,0,0.0,0.0
-2026-11-02,{{ contact.firstname }} How's it going with Forge?,108,4,0,3.8,0.0
+2026-11-02,{{ contact.firstname }} How's it going with Forge?,113,5,0,4.5,0.0
 2026-11-02,{{ contact.firstname }} - Modernize legacy estates.,115,17,2,14.9,1.8
 2026-11-02,Opsera Release Notes | Step-Level Branch Control in Dynamic Settings & Smarter Pull Request Validation,1335,33,0,2.5,0.0
 2026-11-02,Opsera Release Notes | Expanded Salesforce Metadata Support for Revenue Cloud and Platform Events,135,4,0,3.0,0.0
@@ -265,5 +265,7 @@ sent_on,subject,sends,opens,clicks,open_rate_pct,click_rate_pct
 2026-11-16,Opsera Release Notes | Deploy to Multiple Environments from a Single Child Pipeline,1333,10,0,0.8,0.0
 2026-11-18,{{ contact.firstname }} PHP2Shell flaws exploited in attacks.,14790,284,8,1.9,0.1
 2026-11-18,{{ contact.firstname }} A couple of seats left for tonight's game.,454,10,0,2.2,0.0
-2026-11-19,Opsera Newsletter: Outages are having a month,30418,840,59,2.8,0.2
-2026-11-24,Your Black Friday gift card is one Gartner review away,2862,62,8,2.2,0.3
+2026-11-19,Opsera Newsletter: Outages are having a month,30418,844,59,2.8,0.2
+2026-11-24,Your Black Friday gift card is one Gartner review away,2862,67,8,2.4,0.3
+2026-11-30,"Opsera Release Notes | Child Pipeline Step Control, Accurate Salesforce User Identification, and Overlapping Package Warnings ",135,7,0,5.2,0.0
+2026-11-30,"Opsera Release Notes | Control Which Child Pipeline Steps Run for Predictable, Reusable Delivery ",1335,13,0,1.0,0.0

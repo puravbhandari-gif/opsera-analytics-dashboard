@@ -29,6 +29,7 @@ page,type,page_title
 /blog/advertise,Blog,Opsera - The context-aware software factory
 /blog/advertise-with-us,Blog,Opsera - The context-aware software factory
 /blog/agentic-ai-security,Blog,Agentic AI Security: Autonomous Vulnerability Scanning - Opsera
+/blog/agentic-engineering,Blog,How Enterprise Teams Practice Agentic Engineering - Opsera
 /blog/agile-slackbot-power,Blog,Opsera — The context-aware software factory
 /blog/ai-agent-guardrails-ontologies,Blog,AI Agent Guardrails: Why Agents Need Ontologies - Opsera
 /blog/ai-agents-are-building-faster-than-you-can-govern,Blog,AI Agents Are Building Faster Than You Can Govern - Opsera
@@ -102,7 +103,7 @@ page,type,page_title
 /blog/devops-observability-measuring-kpis,Blog,DevOps Observability: An introduction | Opsera - Opsera
 /blog/devops-observability-what-is-it-and-how-to-implement-it,Blog,DevOps observability: What is it and how to implement it? - Opsera
 /blog/devops-orchestration,Blog,DevOps Orchestration: Looking Beyond Automation - Opsera
-/blog/devops-security,Blog,7 DevOps Security Best Practices for 2023 | Opsera - Opsera
+/blog/devops-security,Blog,7 DevOps Security Best Practices for 2023 | Opsera
 /blog/devops-security-automation-best-practices,Blog,DevOps Security Automation: Best Practices - Opsera
 /blog/devops-security-challenges,Blog,7 Critical DevOps Security Challenges & How to Overcome them | Opsera - Opsera
 /blog/devops-security-tools,Blog,
@@ -140,6 +141,7 @@ page,type,page_title
 /blog/five-devops-predictions-for-2023,Blog,5 DevOps Predictions for 2023 - Opsera
 /blog/forge-cursor-ai-speed-meets-enterprise-control,Blog,Forge + Cursor: AI Speed Meets Enterprise Control - Opsera
 /blog/forge-ontology-ai-agents,Blog,How Forge Uses an Ontology to Guide AI Agents - Opsera
+/blog/forge-team-guide,Blog,"How Teams Use Forge by Opsera, Assessment to Pull Request - Opsera"
 /blog/from-ai-adoption-to-ai-driven-business-outcomes-4-important-findings-to-drive-success,Blog,From AI Adoption to AI-Driven Business Outcomes: 4 Important Findings to Drive Success - Opsera
 /blog/from-chaos-to-copilot-what-teams-get-wrong-about-github-copilot-adoption,Blog,From Chaos to Copilot: Copilot Adoption Mistakes - Opsera
 /blog/frontier-ai-labs-reveal-the-same-problem-enterprises-face-speed-is-not-software-readiness,Blog,Frontier AI Labs Reveal the Same Problem Enterprises Face: Speed Is Not Software Readiness - Opsera
@@ -191,10 +193,11 @@ page,type,page_title
 /blog/mainframe-modernization-ai,Blog,"Mainframe Modernization With AI, Assessment to Migration - Opsera"
 /blog/mcp-security,Blog,MCP Security for Enterprise AI Coding Agents — Opsera
 /blog/mcp-security-for-enterprise-ai-coding-agents,Blog,Page not found - Opsera
-/blog/measure-ai-roi-software-development,Blog,Measuring AI ROI in Software Development: What Meta Shows — Opsera
+/blog/measure-ai-roi-software-development,Blog,"Meta: 220% More Code, Only 36% Became Features - Opsera"
 /blog/meet-derek-ross-lead-solutions-engineer,Blog,Inside Voices: Meet Derek Ross - Lead Solutions Engineer - Opsera
 /blog/migrate-coldfusion-to-java-spring-boot,Blog,"ColdFusion to Java Migration with Spring Boot, Step by Step - Opsera"
 /blog/migrate-dotnet-framework-to-dotnet-10,Blog,A Step-by-Step .NET Framework Migration to .NET 10 - Opsera
+/blog/modernizing-with-ai-sdlc,Blog,Opsera - The context-aware software factory
 /blog/no-code-kubernetes-pipelines,Blog,No-code Kubernetes pipelines | Opsera Blog - Opsera
 /blog/npm-supply-chain-attacks,Blog,npm Supply Chain Attack Prevention | AppSec Agents - Opsera
 /blog/ny1izxn0lx,Blog,Opsera — The context-aware software factory
@@ -230,7 +233,7 @@ page,type,page_title
 /blog/reach-us,Blog,Opsera - The context-aware software factory
 /blog/reducing-mean-time-to-recovery-mttr,Blog,Best way to reduce Mean-time-to-Recovery (MTTR) - Opsera
 /blog/reflektion-reduced-build-issue-diagnostic-time-by-20,Blog,Reflektion reduced build issue diagnostic time - Opsera
-/blog/release-roundup---august-2024,Blog,
+/blog/release-roundup---august-2024,Blog,Opsera - The context-aware software factory
 /blog/release-roundup---june-2024,Blog,Opsera - The context-aware software factory
 /blog/release-roundup---may,Blog,Opsera - The context-aware software factory
 /blog/release-roundup-august-2024,Blog,Release Roundup - August 2024 | Opsera - Opsera
@@ -245,6 +248,8 @@ page,type,page_title
 /blog/secure-software-factory,Blog,Secure Software Factory: Governing AI Code - Opsera
 /blog/securing-your-secrets-in-opseras-devops-orchestration-platform,Blog,Secure your secrets in Opsera’s DevOps orchestration platform - Opsera
 /blog/series-a-plus-round-to-power-new-generative-ai-initiatives,Blog,Page not found - Opsera
+/blog/shadow-ai-software-development,Blog,How to Govern Shadow AI in Software Development - Opsera
+/blog/shadow-ai-software-developments,Blog,Opsera - The context-aware software factory
 /blog/shift-left-security,Blog,Shift Left Security: Scan Code Before It Ships - Opsera
 /blog/ship-faster-shift-everywhere-stay-secure-the-future-of-ai-powered-devsecops,Blog,The Future of AI-Powered DevSecOps - Opsera
 /blog/simplify-databricks-deployments-with-low-code-yaml-automation,Blog,Simplify Databricks Deployments with Low-Code YAML Automation - Opsera
@@ -382,6 +387,3 @@ page,type,page_title
 /knowledge-base/quality-risk/mean-time-to-restore-mttr-a-practical-guide-for-engineering-and-technology-leaders,Guide (knowledge base),Opsera — The context-aware software factory
 /knowledge-base/quality-risk/patch-management-efficiency,Guide (knowledge base),Patch Management Efficiency - Opsera
 /knowledge-base/quality-risk/time-to-detect-vulnerability-ttdv,Guide (knowledge base),Time to Detect Vulnerability (TTDV) - Opsera
-/knowledge-base/quality-risk/time-to-mitigate-vulnerability-ttmv,Guide (knowledge base),Time to Mitigate Vulnerability (TTMV) - Opsera
-/knowledge-base/quality-risk/understanding-system-hardening-timelines-in-devsecops-environments,Guide (knowledge base),Understanding System Hardening Timelines in DevSecOps Environments - Opsera
-/knowledge-base/quality-risk/what-is-defect-escape-rate-der-and-why-it-matters-a-comprehensive-guide,Guide (knowledge base),Defect Escape Rate (DER): A Comprehensive Guide - Opsera

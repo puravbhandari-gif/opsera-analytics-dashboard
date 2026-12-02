@@ -2,7 +2,7 @@
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
  "start_date": "2026-08-03",
  "end_date": "2026-12-01",
- "pulled_at": "2026-12-02T10:06Z",
+ "pulled_at": "2026-12-02T10:20Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -12066,8 +12066,14 @@
    "clicks": 17,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
-   "links": [],
-   "scraped": false
+   "links": [
+    {
+     "page": "/blog/software-factory-vs-dark-factory",
+     "tag": "software-factory-vs-dark-factory / brand-post",
+     "tagged": true
+    }
+   ],
+   "scraped": true
   },
   {
    "date": "2026-11-26",

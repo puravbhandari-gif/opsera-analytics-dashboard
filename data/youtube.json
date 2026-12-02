@@ -1,12 +1,12 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-11-29",
- "last_day_with_data": "2026-11-27",
- "pulled_at": "2026-11-30T17:22+05:30",
+ "end_date": "2026-12-01",
+ "last_day_with_data": "2026-11-29",
+ "pulled_at": "2026-12-02T15:46+05:30",
  "channel": {
-  "views": 3500,
-  "minutes": 4417,
+  "views": 3523,
+  "minutes": 4479,
   "subs_gained": 40,
   "subs_lost": 26,
   "subs_daily": [
@@ -1214,6 +1214,16 @@
     "date": "2026-11-27",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-11-28",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-11-29",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1222,7 +1232,7 @@
   "search_terms": [
    {
     "term": "measurement of ai productivity",
-    "views": 34
+    "views": 35
    },
    {
     "term": "ai dlc",
@@ -1305,7 +1315,7 @@
     "views": 1
    }
   ],
-  "search_views": 1451,
+  "search_views": 1469,
   "other_sites": [
    {
     "site": "iframely.net",
@@ -1537,9 +1547,9 @@
  },
  "types": {
   "long": {
-   "views": 3483,
-   "minutes": 4415,
-   "avg_seconds": 94,
+   "views": 3506,
+   "minutes": 4477,
+   "avg_seconds": 95,
    "daily": [
     {
      "date": "2026-04-01",
@@ -2986,6 +2996,18 @@
      "type": "long",
      "views": 18,
      "minutes": 3
+    },
+    {
+     "date": "2026-11-28",
+     "type": "long",
+     "views": 9,
+     "minutes": 56
+    },
+    {
+     "date": "2026-11-29",
+     "type": "long",
+     "views": 14,
+     "minutes": 6
     }
    ],
    "videos": [
@@ -3062,9 +3084,9 @@
     {
      "id": "AyzfYJfCwTY",
      "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
-     "views": 66,
-     "minutes": 23,
-     "avg_seconds": 30
+     "views": 67,
+     "minutes": 24,
+     "avg_seconds": 31
     },
     {
      "id": "MCKVWEAn_os",
@@ -3081,18 +3103,18 @@
      "avg_seconds": 227
     },
     {
-     "id": "k1gbs62f0F0",
-     "title": "Kumar Chivukula on the AI SDLC at GitHub Universe 2026",
-     "views": 54,
-     "minutes": 27,
-     "avg_seconds": 57
-    },
-    {
      "id": "MHJH12_8jtQ",
      "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
-     "views": 53,
-     "minutes": 17,
-     "avg_seconds": 53
+     "views": 61,
+     "minutes": 41,
+     "avg_seconds": 120
+    },
+    {
+     "id": "k1gbs62f0F0",
+     "title": "Kumar Chivukula on the AI SDLC at GitHub Universe 2026",
+     "views": 55,
+     "minutes": 27,
+     "avg_seconds": 56
     },
     {
      "id": "ca4GQ7AFtjQ",
@@ -3102,6 +3124,13 @@
      "avg_seconds": 52
     },
     {
+     "id": "pC9mLxz8aOs",
+     "title": "DevOps Tools Integrations: Connect GitHub, Jenkins, AWS and Argo CD in the Opsera Tool Registry",
+     "views": 50,
+     "minutes": 80,
+     "avg_seconds": 140
+    },
+    {
      "id": "KbdJckjHx9M",
      "title": "Introducing Opsera AI Release Notes \u2014 Every Deployment, Fully Documented",
      "views": 49,
@@ -3109,16 +3138,9 @@
      "avg_seconds": 46
     },
     {
-     "id": "pC9mLxz8aOs",
-     "title": "DevOps Tools Integrations: Connect GitHub, Jenkins, AWS and Argo CD in the Opsera Tool Registry",
-     "views": 49,
-     "minutes": 80,
-     "avg_seconds": 144
-    },
-    {
      "id": "XN1BKlrM4fE",
      "title": "Measuring the Impact of AI Code Assistants on Developer Productivity",
-     "views": 46,
+     "views": 47,
      "minutes": 29,
      "avg_seconds": 43
     },
@@ -3179,6 +3201,13 @@
      "avg_seconds": 43
     },
     {
+     "id": "ObbYj_NBAtk",
+     "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
+     "views": 35,
+     "minutes": 35,
+     "avg_seconds": 70
+    },
+    {
      "id": "AdtG3pDyQpE",
      "title": "DORA Report 2025 Lessons: The Future of DevOps, Powered by AI",
      "views": 34,
@@ -3186,11 +3215,11 @@
      "avg_seconds": 282
     },
     {
-     "id": "ObbYj_NBAtk",
-     "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
-     "views": 34,
-     "minutes": 35,
-     "avg_seconds": 73
+     "id": "4cSX0l4pHUM",
+     "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
+     "views": 33,
+     "minutes": 16,
+     "avg_seconds": 63
     },
     {
      "id": "C2UMhD-n9to",
@@ -3207,11 +3236,11 @@
      "avg_seconds": 14
     },
     {
-     "id": "4cSX0l4pHUM",
-     "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
+     "id": "W4hF7W_vHn8",
+     "title": "AI Coding Assistant Benchmark 2026: Data from 250K Developers on Copilot, Cursor and Claude Code",
      "views": 32,
-     "minutes": 16,
-     "avg_seconds": 63
+     "minutes": 63,
+     "avg_seconds": 118
     },
     {
      "id": "dvFgH_jIHSQ",
@@ -3221,18 +3250,18 @@
      "avg_seconds": 74
     },
     {
-     "id": "W4hF7W_vHn8",
-     "title": "AI Coding Assistant Benchmark 2026: Data from 250K Developers on Copilot, Cursor and Claude Code",
-     "views": 31,
-     "minutes": 63,
-     "avg_seconds": 122
-    },
-    {
      "id": "CSw1h9y1OcQ",
      "title": "Self-Service Actions in Opsera IDP",
      "views": 30,
      "minutes": 9,
      "avg_seconds": 32
+    },
+    {
+     "id": "oUUdobK5AkI",
+     "title": "AI SDLC at Belcorp: Venkat Gopalan on the Software Factory and Forge",
+     "views": 28,
+     "minutes": 6,
+     "avg_seconds": 22
     },
     {
      "id": "fA3HAn7QqcM",
@@ -3249,11 +3278,11 @@
      "avg_seconds": 43
     },
     {
-     "id": "oUUdobK5AkI",
-     "title": "AI SDLC at Belcorp: Venkat Gopalan on the Software Factory and Forge",
-     "views": 26,
-     "minutes": 6,
-     "avg_seconds": 23
+     "id": "xLlVX_WJSmA",
+     "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
+     "views": 27,
+     "minutes": 19,
+     "avg_seconds": 48
     },
     {
      "id": "ujuwkQf1ibo",
@@ -3261,13 +3290,6 @@
      "views": 26,
      "minutes": 13,
      "avg_seconds": 42
-    },
-    {
-     "id": "xLlVX_WJSmA",
-     "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
-     "views": 26,
-     "minutes": 18,
-     "avg_seconds": 48
     },
     {
      "id": "USRtZV60n9E",
@@ -3347,6 +3369,13 @@
      "avg_seconds": 43
     },
     {
+     "id": "zcIowgLUiYE",
+     "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
+     "views": 21,
+     "minutes": 5,
+     "avg_seconds": 24
+    },
+    {
      "id": "Te1z9deMAEM",
      "title": "Opsera Notification Center: Every Pipeline Approval, One Click",
      "views": 20,
@@ -3375,13 +3404,6 @@
      "avg_seconds": 67
     },
     {
-     "id": "zcIowgLUiYE",
-     "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
-     "views": 19,
-     "minutes": 5,
-     "avg_seconds": 26
-    },
-    {
      "id": "t3ttjoUDhus",
      "title": "Snyk Vulnerability Scanner in Opsera CI/CD Pipelines: Setup and Security Gates",
      "views": 18,
@@ -3401,6 +3423,13 @@
      "views": 17,
      "minutes": 5,
      "avg_seconds": 20
+    },
+    {
+     "id": "S0KTo3VSwd0",
+     "title": "Webinar | DORA Metrics: Improve DevOps Performance with the Four Key Metrics | Opsera",
+     "views": 17,
+     "minutes": 45,
+     "avg_seconds": 180
     },
     {
      "id": "V9N8jfwciO8",
@@ -3452,13 +3481,6 @@
      "avg_seconds": 57
     },
     {
-     "id": "S0KTo3VSwd0",
-     "title": "Webinar | DORA Metrics: Improve DevOps Performance with the Four Key Metrics | Opsera",
-     "views": 15,
-     "minutes": 14,
-     "avg_seconds": 65
-    },
-    {
      "id": "PzKib1dgNoA",
      "title": "Measuring the ROI of GitHub Copilot Adoption",
      "views": 14,
@@ -3508,6 +3530,13 @@
      "avg_seconds": 50
     },
     {
+     "id": "T8vRLLXC2MA",
+     "title": "Sprint Velocity Dashboard in Opsera: Track Capacity, Goals and Quality",
+     "views": 12,
+     "minutes": 12,
+     "avg_seconds": 109
+    },
+    {
      "id": "eZKKIYsZYz8",
      "title": "GitHub Copilot in DevOps: How Teams Use It Across Software Delivery",
      "views": 12,
@@ -3527,13 +3556,6 @@
      "views": 11,
      "minutes": 8,
      "avg_seconds": 50
-    },
-    {
-     "id": "T8vRLLXC2MA",
-     "title": "Sprint Velocity Dashboard in Opsera: Track Capacity, Goals and Quality",
-     "views": 11,
-     "minutes": 8,
-     "avg_seconds": 86
     },
     {
      "id": "b7tgfJRCYD8",
@@ -4384,13 +4406,13 @@
     }
    ],
    "videos_listed": {
-    "views": 3461,
-    "minutes": 4311
+    "views": 3484,
+    "minutes": 4372
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1438
+     "views": 1456
     },
     {
      "source": "Google",
@@ -4398,7 +4420,7 @@
     },
     {
      "source": "Direct or unknown",
-     "views": 370
+     "views": 372
     },
     {
      "source": "Our channel page",
@@ -4406,7 +4428,7 @@
     },
     {
      "source": "Subscribers' home feeds",
-     "views": 267
+     "views": 270
     },
     {
      "source": "Other websites",
