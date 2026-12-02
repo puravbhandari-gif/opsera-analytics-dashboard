@@ -149,7 +149,7 @@ One row per blog post, report, white paper, eBook, guide (knowledge base article
 - [aeo_ai_bots_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_bots_by_day.csv): AEO tab: AI bots reading opsera.ai by day. Never add these to people visits. Source: Google Analytics, AI bots property. 281 rows.
 - [aeo_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_month.csv): AEO tab: visits from each AI tool and what came next, by month. Sources: Google Analytics, HubSpot. 37 rows.
 - [aeo_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_week.csv): AEO tab: visits from each AI tool and what came next, by week. Sources: Google Analytics, HubSpot. 115 rows.
-- [aeo_chatgpt_hub.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read on the Monday after. Source: ChatGPT Business Hub. 2 rows.
+- [aeo_chatgpt_hub.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read. Source: ChatGPT Business Hub. 2 rows.
 
 ## LinkedIn brand tab (Opsera company page)
 
@@ -208,7 +208,7 @@ Marketing sourced and influenced pipeline: Salesforce deals as synced to HubSpot
 
 Each person's metrics. The baseline is the July to September 2026 monthly average. "To set" means nobody has set a goal yet, so don't invent one. "Metrics coming" means the person hasn't sent their metrics yet.
 
-- [team_metrics.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/team_metrics.csv): Team metrics tab: each person's metrics, with the baseline (July to September 2026 monthly average), this month so far and the goal. 15 rows.
+- [team_metrics.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/team_metrics.csv): Team metrics tab: each person's metrics, with the baseline (July to September 2026 monthly average), this month so far and the goal. 32 rows.
 
 ## GTM calendar markers
 

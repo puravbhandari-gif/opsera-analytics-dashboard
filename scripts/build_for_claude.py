@@ -595,7 +595,7 @@ def extra_tabs():
         write("aeo_chatgpt_hub", ["week_from", "week_to", "mentions", "clicks"],
               [[w.get("week_from", ""), w["week_to"], w["mentions"], "" if w["clicks"] is None else w["clicks"]] for w in sorted(hubw, key=lambda w: w["week_to"])],
               "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. "
-              "An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read on the Monday after. Source: ChatGPT Business Hub")
+              "An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read. Source: ChatGPT Business Hub")
     # Website visits tab panels
     ga = load("analytics.json")
     if ga.get("cta_clicks"):

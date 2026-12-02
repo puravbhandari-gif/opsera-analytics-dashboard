@@ -2337,29 +2337,32 @@ function openTeam() {
 function renderTeam(t) {
   const monthName = (m) => MONTH_NAMES[toDate(`${m}-01`).getUTCMonth()];
   const baseLabel = `${monthName(t.baseline.months[0]).slice(0, 3)} to ${monthName(t.baseline.months[t.baseline.months.length - 1]).slice(0, 3)} average`;
-  const zone = { "Google Analytics": "Pacific time", "LinkedIn exports": "UTC" };
+  const zone = { "Google Analytics": "Pacific time", "LinkedIn exports": "UTC", HubSpot: "Pacific time", "Search Console": "Pacific time", "Ahrefs Brand Radar": "" };
+  // the last full month, until the current month has 2 weeks of data (Purav, 2 Dec 2026)
+  const shownLabel = t.full_month ? `${monthName(t.month)} ${t.month.slice(0, 4)}` : `${monthName(t.month)} so far`;
   const tile = (m) => {
     const along = m.goal && m.so_far != null
       ? `<div class="goal-bar" aria-hidden="true"><span style="width:${Math.min(100, m.goal_share_pct)}%"></span></div>
          <div class="sub">${m.goal_share_pct.toFixed(0)}% of goal, with ${m.days_counted} of ${t.month_days} days counted</div>`
       : "";
     return `<div class="card"><div class="label">${esc(m.label)}</div>
-      <div class="value">${m.so_far == null ? "-" : num(m.so_far)}</div>
-      <div class="sub">This month so far. Baseline: ${num(m.baseline)} a month (${baseLabel})</div>
+      <div class="value">${m.so_far == null ? "-" : num(m.so_far)}${m.out_of != null ? ` <span class="of">of ${num(m.out_of)} checks</span>` : ""}</div>
+      <div class="sub">${shownLabel}${m.days_counted && m.days_counted < t.month_days ? ` (${m.days_counted} of ${t.month_days} days in the data)` : ""}. ${m.baseline == null
+        ? `No baseline: data starts ${dayYear(m.data_from)}` : `Baseline: ${num(m.baseline)} a month (${baseLabel})`}</div>${m.note ? `<div class="sub">${esc(m.note)}</div>` : ""}
       <div class="sub">Goal: ${m.goal ? `${num(m.goal)} a month${m.without_email_robots ? ", counting all visits" : ""}` : "To set"}</div>${along}${m.without_email_robots
-        ? `<div class="sub">Without email robots: ${num(m.without_email_robots.so_far)} so far. Baseline: ${num(m.without_email_robots.baseline)} a month</div>` : ""}</div>`;
+        ? `<div class="sub">Without email robots: ${num(m.without_email_robots.so_far)}${t.full_month ? "" : " so far"}. Baseline: ${num(m.without_email_robots.baseline)} a month</div>` : ""}</div>`;
   };
   const sources = (metrics) => {
     const seen = new Map();
     metrics.forEach((m) => seen.set(m.source, m));
     return [...seen.values()].map((m) => (m.so_far_end
-      ? `${m.source}, ${range(m.so_far_start, m.so_far_end)} (${zone[m.source] || "Pacific time"})`
+      ? `${m.source}, ${range(m.so_far_start, m.so_far_end)}${zone[m.source] === "" ? "" : ` (${zone[m.source] || "Pacific time"})`}`
       : `${m.source}, no data for ${monthName(t.month)} yet`)).join(". ");
   };
   const person = (p) => `<h3 class="section-title person-name">${esc(p.name)}</h3>` + (p.sections.length ? "" : `<p class="muted">Metrics coming</p>`) + p.sections.map((sec) => `
     <h4>${esc(sec.title)}</h4>
     <div class="cards">${sec.metrics.map(tile).join("")}</div>
-    <p class="source">${sec.metrics.length > 1 && new Set(sec.metrics.map((m) => m.source)).size > 1 ? "Sources" : "Source"}: ${esc(sources(sec.metrics))}. Baseline: ${monthName(t.baseline.months[0])} to ${monthName(t.baseline.months[t.baseline.months.length - 1])} ${t.baseline.months[0].slice(0, 4)}.</p>`).join("");
+    <p class="source">${sec.metrics.length > 1 && new Set(sec.metrics.map((m) => m.source)).size > 1 ? "Sources" : "Source"}: ${esc(sources(sec.metrics))}. ${sec.metrics.some((m) => m.baseline != null) ? `Baseline: ${monthName(t.baseline.months[0])} to ${monthName(t.baseline.months[t.baseline.months.length - 1])} ${t.baseline.months[0].slice(0, 4)}.` : ""}</p>`).join("");
   // the person in the address, or the first person in team.json
   let who = [...t.people.map((p) => p.name), "Everyone"].includes(view.person) ? view.person : (t.people[0] ? t.people[0].name : "");
   const draw = () => {

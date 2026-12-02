@@ -55,11 +55,97 @@
     },
     {
       "name": "Yusra Syed",
-      "sections": []
+      "sections": [
+        {
+          "title": "Demo requests",
+          "metrics": [
+            {
+              "metric": "demo_requests",
+              "goal": null
+            },
+            {
+              "metric": "demo_requests_google",
+              "goal": null,
+              "note": "Google search visits only, not paid ads"
+            },
+            {
+              "metric": "demo_requests_forge",
+              "goal": null,
+              "note": "From the page the person was on before /demo"
+            },
+            {
+              "metric": "demo_requests_insights",
+              "goal": null,
+              "note": "From the page the person was on before /demo"
+            }
+          ]
+        },
+        {
+          "title": "AI tools",
+          "metrics": [
+            {
+              "metric": "ai_visits_chatgpt",
+              "goal": null,
+              "note": "Careers pages left out"
+            },
+            {
+              "metric": "ai_visits_gemini",
+              "goal": null,
+              "note": "Careers pages left out"
+            },
+            {
+              "metric": "ai_visits_claude",
+              "goal": null,
+              "note": "Careers pages left out"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "David Howard",
-      "sections": []
+      "sections": [
+        {
+          "title": "Demand",
+          "metrics": [
+            {
+              "metric": "demo_requests",
+              "goal": null,
+              "note": "Demo form fills"
+            },
+            {
+              "metric": "meetings_held",
+              "goal": null,
+              "note": "AE meetings not counted: they're logged in Salesforce and don't reach HubSpot"
+            }
+          ]
+        },
+        {
+          "title": "Google search",
+          "metrics": [
+            {
+              "metric": "gsc_times_shown_software_factory",
+              "goal": null,
+              "note": "Exact search only"
+            },
+            {
+              "metric": "gsc_clicks_software_factory",
+              "goal": null,
+              "note": "Exact search only"
+            },
+            {
+              "metric": "gsc_times_shown_opsera_software_factory",
+              "goal": null,
+              "note": "Exact search only"
+            },
+            {
+              "metric": "gsc_clicks_opsera_software_factory",
+              "goal": null,
+              "note": "Exact search only"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Sudeepa Prakash",
@@ -67,11 +153,74 @@
     },
     {
       "name": "Anand D",
-      "sections": []
+      "sections": [
+        {
+          "title": "Content",
+          "metrics": [
+            {
+              "metric": "content_form_fills",
+              "goal": null
+            }
+          ]
+        },
+        {
+          "title": "Google search",
+          "metrics": [
+            {
+              "metric": "gsc_clicks_opsera_forge",
+              "goal": null,
+              "note": "Exact search only"
+            },
+            {
+              "metric": "gsc_times_shown_opsera_forge",
+              "goal": null,
+              "note": "Exact search only"
+            },
+            {
+              "metric": "gsc_clicks_opsera_software_factory",
+              "goal": null,
+              "note": "Exact search only"
+            },
+            {
+              "metric": "gsc_times_shown_opsera_software_factory",
+              "goal": null,
+              "note": "Exact search only"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Aarushi",
-      "sections": []
+      "sections": [
+        {
+          "title": "AI tools",
+          "metrics": [
+            {
+              "metric": "ai_visits",
+              "goal": null,
+              "note": "Careers pages left out"
+            }
+          ]
+        },
+        {
+          "title": "AI answers",
+          "metrics": [
+            {
+              "metric": "ai_answers_without_name",
+              "goal": null,
+              "note": "ChatGPT and Google AI Mode, 1 check a day per question",
+              "no_baseline": true
+            },
+            {
+              "metric": "ai_answers_with_name",
+              "goal": null,
+              "note": "ChatGPT and Google AI Mode, 1 check a day per question",
+              "no_baseline": true
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Valentina Seveke",

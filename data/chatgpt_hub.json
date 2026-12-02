@@ -1,6 +1,6 @@
 {
  "source": "ChatGPT Business Hub, as it reports it",
- "note": "OpenAI revises past numbers, so each week is recorded as first read on the Monday after.",
+ "note": "OpenAI revises past numbers, so each week is recorded as first read.",
  "how_to_update": "Each Monday, read last week's mentions and clicks in the ChatGPT Business Hub and tell Claude Code \"ChatGPT Hub, <first day> to <last day>: <mentions> mentions, <clicks> clicks\". Claude Code adds a row here. Numbers are copied as the Hub shows them, never estimated; clicks the Hub doesn't show stay empty (null). Topic percentages are never shown (Purav, 2 Dec 2026).",
  "weeks": [
   {"week_from": "2026-11-17", "week_to": "2026-11-23", "mentions": 495, "clicks": null, "entered": "2026-12-02"},

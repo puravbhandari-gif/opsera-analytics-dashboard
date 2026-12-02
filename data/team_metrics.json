@@ -9,8 +9,9 @@
    "2026-09"
   ]
  },
- "month": "2026-12",
- "month_days": 31,
+ "month": "2026-11",
+ "month_days": 30,
+ "full_month": true,
  "people": [
   {
    "name": "Purav Bhandari",
@@ -22,37 +23,43 @@
        "metric": "website_visits",
        "label": "Website visits, overall",
        "source": "Google Analytics",
+       "note": "",
        "baseline": 8113.7,
        "baseline_by_month": {
         "2026-07": 7730,
         "2026-08": 8432,
         "2026-09": 8179
        },
-       "so_far": 414,
-       "so_far_start": "2026-12-01",
-       "so_far_end": "2026-12-01",
-       "days_counted": 1,
+       "data_from": "2026-04-01",
+       "so_far": 19318,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": 15000,
-       "goal_share_pct": 2.8,
+       "goal_share_pct": 128.8,
        "without_email_robots": {
         "baseline": 7840.7,
-        "so_far": 397
+        "so_far": 13074
        }
       },
       {
        "metric": "search_and_ai_visits",
        "label": "Visits from search engines and AI tools",
        "source": "Google Analytics",
+       "note": "",
        "baseline": 3632.0,
        "baseline_by_month": {
         "2026-07": 3742,
         "2026-08": 3445,
         "2026-09": 3709
        },
-       "so_far": 175,
-       "so_far_start": "2026-12-01",
-       "so_far_end": "2026-12-01",
-       "days_counted": 1,
+       "data_from": "2026-04-01",
+       "so_far": 3593,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": null,
        "goal_share_pct": null
       },
@@ -60,16 +67,19 @@
        "metric": "asset_downloads",
        "label": "Asset downloads (reports, white papers, ebooks, comparison guides)",
        "source": "Google Analytics",
+       "note": "",
        "baseline": 41.3,
        "baseline_by_month": {
         "2026-07": 65,
         "2026-08": 38,
         "2026-09": 21
        },
-       "so_far": 7,
-       "so_far_start": "2026-12-01",
-       "so_far_end": "2026-12-01",
-       "days_counted": 1,
+       "data_from": "2026-04-01",
+       "so_far": 11,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": null,
        "goal_share_pct": null
       },
@@ -77,16 +87,19 @@
        "metric": "demo_requests",
        "label": "Demo requests",
        "source": "Google Analytics",
+       "note": "",
        "baseline": 8.0,
        "baseline_by_month": {
         "2026-07": 10,
         "2026-08": 8,
         "2026-09": 6
        },
-       "so_far": 2,
-       "so_far_start": "2026-12-01",
-       "so_far_end": "2026-12-01",
-       "days_counted": 1,
+       "data_from": "2026-04-01",
+       "so_far": 11,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": null,
        "goal_share_pct": null
       }
@@ -99,33 +112,39 @@
        "metric": "linkedin_unpaid_impressions",
        "label": "Impressions, unpaid",
        "source": "LinkedIn exports",
+       "note": "",
        "baseline": 22861.7,
        "baseline_by_month": {
         "2026-07": 23526,
         "2026-08": 27490,
         "2026-09": 17569
        },
-       "so_far": null,
-       "so_far_start": "2026-12-01",
-       "so_far_end": null,
-       "days_counted": 0,
+       "data_from": "2026-07-01",
+       "so_far": 10331,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": 35000,
-       "goal_share_pct": null
+       "goal_share_pct": 29.5
       },
       {
        "metric": "linkedin_visits",
        "label": "Visits to opsera.ai from LinkedIn",
        "source": "Google Analytics",
+       "note": "",
        "baseline": 434.7,
        "baseline_by_month": {
         "2026-07": 624,
         "2026-08": 420,
         "2026-09": 260
        },
-       "so_far": 9,
-       "so_far_start": "2026-12-01",
-       "so_far_end": "2026-12-01",
-       "days_counted": 1,
+       "data_from": "2026-04-01",
+       "so_far": 268,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": null,
        "goal_share_pct": null
       },
@@ -133,16 +152,19 @@
        "metric": "linkedin_asset_downloads",
        "label": "Asset downloads from LinkedIn visits",
        "source": "Google Analytics",
+       "note": "",
        "baseline": 3.0,
        "baseline_by_month": {
         "2026-07": 6,
         "2026-08": 0,
         "2026-09": 3
        },
+       "data_from": "2026-04-01",
        "so_far": 0,
-       "so_far_start": "2026-12-01",
-       "so_far_end": "2026-12-01",
-       "days_counted": 1,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
        "goal": null,
        "goal_share_pct": null
       }
@@ -156,11 +178,293 @@
   },
   {
    "name": "Yusra Syed",
-   "sections": []
+   "sections": [
+    {
+     "title": "Demo requests",
+     "metrics": [
+      {
+       "metric": "demo_requests",
+       "label": "Demo requests",
+       "source": "Google Analytics",
+       "note": "",
+       "baseline": 8.0,
+       "baseline_by_month": {
+        "2026-07": 10,
+        "2026-08": 8,
+        "2026-09": 6
+       },
+       "data_from": "2026-04-01",
+       "so_far": 11,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "demo_requests_google",
+       "label": "Demo requests from Google search",
+       "source": "Google Analytics",
+       "note": "Google search visits only, not paid ads",
+       "baseline": 3.3,
+       "baseline_by_month": {
+        "2026-07": 4,
+        "2026-08": 4,
+        "2026-09": 2
+       },
+       "data_from": "2026-04-01",
+       "so_far": 8,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "demo_requests_forge",
+       "label": "Demo requests, Forge",
+       "source": "Google Analytics",
+       "note": "From the page the person was on before /demo",
+       "baseline": 0.3,
+       "baseline_by_month": {
+        "2026-07": 1,
+        "2026-08": 0,
+        "2026-09": 0
+       },
+       "data_from": "2026-04-01",
+       "so_far": 1,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "demo_requests_insights",
+       "label": "Demo requests, Insights",
+       "source": "Google Analytics",
+       "note": "From the page the person was on before /demo",
+       "baseline": 0.3,
+       "baseline_by_month": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 1
+       },
+       "data_from": "2026-04-01",
+       "so_far": 2,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    },
+    {
+     "title": "AI tools",
+     "metrics": [
+      {
+       "metric": "ai_visits_chatgpt",
+       "label": "AI tool visits, ChatGPT",
+       "source": "Google Analytics",
+       "note": "Careers pages left out",
+       "baseline": 29.3,
+       "baseline_by_month": {
+        "2026-07": 34,
+        "2026-08": 25,
+        "2026-09": 29
+       },
+       "data_from": "2026-04-01",
+       "so_far": 56,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "ai_visits_gemini",
+       "label": "AI tool visits, Gemini",
+       "source": "Google Analytics",
+       "note": "Careers pages left out",
+       "baseline": 23.0,
+       "baseline_by_month": {
+        "2026-07": 22,
+        "2026-08": 22,
+        "2026-09": 25
+       },
+       "data_from": "2026-04-01",
+       "so_far": 61,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "ai_visits_claude",
+       "label": "AI tool visits, Claude",
+       "source": "Google Analytics",
+       "note": "Careers pages left out",
+       "baseline": 7.0,
+       "baseline_by_month": {
+        "2026-07": 12,
+        "2026-08": 6,
+        "2026-09": 3
+       },
+       "data_from": "2026-04-01",
+       "so_far": 6,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "David Howard",
-   "sections": []
+   "sections": [
+    {
+     "title": "Demand",
+     "metrics": [
+      {
+       "metric": "demo_requests",
+       "label": "Demo requests",
+       "source": "Google Analytics",
+       "note": "Demo form fills",
+       "baseline": 8.0,
+       "baseline_by_month": {
+        "2026-07": 10,
+        "2026-08": 8,
+        "2026-09": 6
+       },
+       "data_from": "2026-04-01",
+       "so_far": 11,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "meetings_held",
+       "label": "Meetings held with marketing contacts",
+       "source": "HubSpot",
+       "note": "AE meetings not counted: they're logged in Salesforce and don't reach HubSpot",
+       "baseline": 6.0,
+       "baseline_by_month": {
+        "2026-07": 4,
+        "2026-08": 3,
+        "2026-09": 11
+       },
+       "data_from": "2026-04-01",
+       "so_far": 10,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    },
+    {
+     "title": "Google search",
+     "metrics": [
+      {
+       "metric": "gsc_times_shown_software_factory",
+       "label": "Google times shown, \"software factory\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 908.0,
+       "baseline_by_month": {
+        "2026-07": 1,
+        "2026-08": 9,
+        "2026-09": 2714
+       },
+       "data_from": "2026-04-01",
+       "so_far": 7695,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "gsc_clicks_software_factory",
+       "label": "Google clicks, \"software factory\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 18.0,
+       "baseline_by_month": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 54
+       },
+       "data_from": "2026-04-01",
+       "so_far": 15,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "gsc_times_shown_opsera_software_factory",
+       "label": "Google times shown, \"opsera software factory\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 0.0,
+       "baseline_by_month": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0
+       },
+       "data_from": "2026-04-01",
+       "so_far": 0,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "gsc_clicks_opsera_software_factory",
+       "label": "Google clicks, \"opsera software factory\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 0.0,
+       "baseline_by_month": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0
+       },
+       "data_from": "2026-04-01",
+       "so_far": 0,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Sudeepa Prakash",
@@ -168,11 +472,185 @@
   },
   {
    "name": "Anand D",
-   "sections": []
+   "sections": [
+    {
+     "title": "Content",
+     "metrics": [
+      {
+       "metric": "content_form_fills",
+       "label": "Form fills on report, white paper and webinar pages",
+       "source": "Google Analytics",
+       "note": "",
+       "baseline": 42.0,
+       "baseline_by_month": {
+        "2026-07": 63,
+        "2026-08": 42,
+        "2026-09": 21
+       },
+       "data_from": "2026-04-01",
+       "so_far": 46,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    },
+    {
+     "title": "Google search",
+     "metrics": [
+      {
+       "metric": "gsc_clicks_opsera_forge",
+       "label": "Google clicks, \"opsera forge\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 46.3,
+       "baseline_by_month": {
+        "2026-07": 41,
+        "2026-08": 47,
+        "2026-09": 51
+       },
+       "data_from": "2026-04-01",
+       "so_far": 48,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "gsc_times_shown_opsera_forge",
+       "label": "Google times shown, \"opsera forge\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 75.0,
+       "baseline_by_month": {
+        "2026-07": 66,
+        "2026-08": 70,
+        "2026-09": 89
+       },
+       "data_from": "2026-04-01",
+       "so_far": 78,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "gsc_clicks_opsera_software_factory",
+       "label": "Google clicks, \"opsera software factory\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 0.0,
+       "baseline_by_month": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0
+       },
+       "data_from": "2026-04-01",
+       "so_far": 0,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "gsc_times_shown_opsera_software_factory",
+       "label": "Google times shown, \"opsera software factory\"",
+       "source": "Search Console",
+       "note": "Exact search only",
+       "baseline": 0.0,
+       "baseline_by_month": {
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0
+       },
+       "data_from": "2026-04-01",
+       "so_far": 0,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Aarushi",
-   "sections": []
+   "sections": [
+    {
+     "title": "AI tools",
+     "metrics": [
+      {
+       "metric": "ai_visits",
+       "label": "AI tool visits",
+       "source": "Google Analytics",
+       "note": "Careers pages left out",
+       "baseline": 63.0,
+       "baseline_by_month": {
+        "2026-07": 71,
+        "2026-08": 57,
+        "2026-09": 61
+       },
+       "data_from": "2026-04-01",
+       "so_far": 130,
+       "out_of": null,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-30",
+       "days_counted": 30,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    },
+    {
+     "title": "AI answers",
+     "metrics": [
+      {
+       "metric": "ai_answers_without_name",
+       "label": "AI answers naming Opsera, questions without \"Opsera\" in them",
+       "source": "Ahrefs Brand Radar",
+       "note": "ChatGPT and Google AI Mode, 1 check a day per question",
+       "baseline": null,
+       "baseline_by_month": null,
+       "data_from": "2026-10-26",
+       "so_far": 4,
+       "out_of": 232,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-29",
+       "days_counted": 29,
+       "goal": null,
+       "goal_share_pct": null
+      },
+      {
+       "metric": "ai_answers_with_name",
+       "label": "AI answers naming Opsera, questions with \"Opsera\" in them",
+       "source": "Ahrefs Brand Radar",
+       "note": "ChatGPT and Google AI Mode, 1 check a day per question",
+       "baseline": null,
+       "baseline_by_month": null,
+       "data_from": "2026-10-26",
+       "so_far": 348,
+       "out_of": 348,
+       "so_far_start": "2026-11-01",
+       "so_far_end": "2026-11-29",
+       "days_counted": 29,
+       "goal": null,
+       "goal_share_pct": null
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Valentina Seveke",

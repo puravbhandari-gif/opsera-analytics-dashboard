@@ -162,6 +162,14 @@ jobs:
           CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
         run: python scripts/fetch_published.py
 
+      # Optional: Google clicks and times shown for a few exact searches, for the Team tab (2 Dec 2026). If this fails, last week's stay.
+      - name: Pull exact Google searches for the Team tab (optional)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: python scripts/fetch_search_terms.py
+
       # Optional: if this fails, the Team metrics tab keeps last week's numbers and everything else still updates.
       - name: Work out the team metrics (optional)
         if: github.event_name != 'push'
