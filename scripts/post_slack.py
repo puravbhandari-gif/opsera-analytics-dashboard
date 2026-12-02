@@ -88,13 +88,13 @@ def message():
         f"Opsera marketing numbers, week of {week_name(cur['start'], cur['end'])}",
         "",
         # No "Website visits" line with robots (Purav, 24 Nov 2026): the newsletter goes every 2 weeks and its link checkers
-        # inflate it each time. SLACK_NOTE, for one post, adds a line after "without email robots".
+        # inflate it each time. SLACK_NOTE, for one post, adds a line under the numbers (moved there 2 Dec 2026).
         line("Website visits without email robots", *without, "Google Analytics"),
-        *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),
         line("Engaged visits", *engaged, "Google Analytics"),
         line("Demo requests", *demos, "Google Analytics, demo form"),
         line("Clicks from Google search", *clicks, "Search Console"),
         line("Meetings booked with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
+        *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),
         *early_note,
         "",
         f"Week before: {week_name(prev['start'], prev['end'])}. Google Analytics days follow US Pacific time.",
