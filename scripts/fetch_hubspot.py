@@ -615,7 +615,7 @@ def main():
                                   "campaign": first.get("campaign", ""), "campaign_id": first.get("campaign_id", "")})
 
     # Meetings linked to a marketing contact, dated by when they take place. Each meeting is put in one line:
-    # after sign-up (counted), upcoming, existing customer, or before sign-up. Only the first is a meeting booked.
+    # after sign-up (counted), upcoming, existing customer, or before sign-up. Only the first counts as a meeting held (shown as "Meetings held" from 2 Dec 2026).
     meetings = search(s, "meetings", [{"propertyName": "hs_meeting_start_time", "operator": "GTE", "value": SINCE}], ["hs_meeting_start_time"])
     m_contacts = associations(s, "meetings", "contacts", [m["id"] for m in meetings])
     meeting_rows = []

@@ -190,7 +190,7 @@ def main():
         def deals_for(p, keep):
             rs = [r for r in drows if r["start"] == p["start"] and keep(r)]
             return {k: sum(r.get(k, 0) for r in rs) for k in ("open_count", "open_amount", "won_count", "won_amount", "lost_count", "lost_amount")}
-        write(f"customer_journey_summary_by_{kind}", PERIOD_HEAD + ["demo_requests", "meetings_booked", "open_pipeline_usd", "won_usd", "lost_usd"],
+        write(f"customer_journey_summary_by_{kind}", PERIOD_HEAD + ["demo_requests", "meetings_held", "open_pipeline_usd", "won_usd", "lost_usd"],
               [period_cols(p) + [total(leads["daily"], "demo", p["start"], p["end"]), total(booked, "count", p["start"], p["end"]),
                                  round(deals_for(p, lambda r: True)["open_amount"]), round(deals_for(p, lambda r: True)["won_amount"]),
                                  round(deals_for(p, lambda r: True)["lost_amount"])] for p in ps],

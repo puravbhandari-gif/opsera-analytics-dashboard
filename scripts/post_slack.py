@@ -93,7 +93,7 @@ def message():
         line("Engaged visits", *engaged, "Google Analytics"),
         line("Demo requests", *demos, "Google Analytics, demo form"),
         line("Clicks from Google search", *clicks, "Search Console"),
-        line("Meetings booked with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
+        line("Meetings held with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
         *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),
         *early_note,
         "",

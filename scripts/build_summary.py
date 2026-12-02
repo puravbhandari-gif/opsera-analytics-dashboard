@@ -237,7 +237,7 @@ def journey(mode):
     top = by.most_common(1)
     details = [("top_channel", f"The most new contacts came from {top[0][0]}: {n(top[0][1])} of {n(c)}.")] if top and top[0][1] >= 5 else []
     return area(cur, prev, before, {"new_contacts_by_channel": dict(by.most_common(5))},
-                [("meetings_booked", "Meetings booked with marketing contacts", booked(cur), booked(prev), 3),
+                [("meetings_booked", "Meetings held with marketing contacts", booked(cur), booked(prev), 3),
                  ("new_marketing_contacts", "New marketing contacts", c, contacts(prev), 10)], details)
 
 

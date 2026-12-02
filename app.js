@@ -1287,7 +1287,7 @@ function renderJourney(ga, leads, hub, gsc) {
     source: (a, b) => `Sources: Google Analytics for demo requests and HubSpot for meetings and deals, ${range(a, b)} (Pacific time).`,
     metrics: [
       { label: "Demo requests", value: rangeSum(leads.daily, "demo"), fmt: num, sub: "Website demo form" },
-      { label: "Meetings booked", value: rangeSum(booked, "count"), fmt: num, sub: "With marketing contacts" },
+      { label: "Meetings held", value: rangeSum(booked, "count"), fmt: num, sub: "With marketing contacts" },
       { label: "Pipeline created", value: (a, b) => { const d = dealsIn(hub, periodMode, a, undefined, b); return d ? dealSum(d, "amount") : null; }, fmt: money, sub: "Open, won and lost. HubSpot only sees deals with a marketing contact linked, so see Pipeline tab for the full number." },
       { label: "Won", value: (a, b) => dealsIn(hub, periodMode, a, undefined, b)?.won_amount ?? null, fmt: money },
     ] });
@@ -1430,7 +1430,7 @@ function renderJourney(ga, leads, hub, gsc) {
     card("Not labelled", num((gv["(not set)"] || 0) + (gv[""] || 0)), "Almost none engaged");
   $("journey-google-visits-source").textContent = `Source: Google Analytics, Google organic visits from ${range(start, ga.end_date)} (Pacific time). Search Console counted ${num(gsc.daily.reduce((t2, r) => t2 + r.clicks, 0))} clicks from ${range(gsc.daily[0].date, gsc.last_day_with_data)}.${gscEarlyNote(gsc)}`;
   const mk = (k) => hub.meetings_daily.filter((r) => r.kind === k).reduce((t2, r) => t2 + r.count, 0);
-  $("journey-meetings").innerHTML = card("Meetings booked", num(mk("booked")), "After sign-up, through yesterday") +
+  $("journey-meetings").innerHTML = card("Meetings held", num(mk("booked")), "After sign-up, through yesterday") +
     card("Upcoming", num(mk("upcoming")), "Booked for later") + card("With existing customers", num(mk("existing_customer")), "Left out") +
     card("Before sign-up", num(mk("before_signup")), "Not counted");
   $("journey-meetings-source").textContent = `Source: HubSpot calendar meetings since ${dayYear(start)}, ${hubWhen}. ${num(hub.meetings_all_calendar)} meetings in total.`;
@@ -3454,7 +3454,7 @@ function renderExec(ga, leads, hub, sf, pub, pr) {
       },
       src: "Google Analytics" },
     { label: "Meetings with marketing contacts", start: hub.start_date, last: hub.end_date, fmt: num, value: rangeSum(booked, "count"),
-      line: () => "Booked by people from marketing", src: `HubSpot, updated ${dayYear(hub.pulled_at.slice(0, 10))}` },
+      line: () => "Held with people from marketing", src: `HubSpot, updated ${dayYear(hub.pulled_at.slice(0, 10))}` },
     { label: "Website visitors", start: ga.start_date, last: gaLast, fmt: num, value: (a, b) => sessions(a, b) - robots(a, b),
       line: () => "Visits, without email robots", note: "opsera.ai only", src: "Google Analytics, opsera.ai only" },
   ];
