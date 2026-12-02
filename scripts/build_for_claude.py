@@ -592,8 +592,10 @@ def extra_tabs():
               "LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify)")
     hubw = opt("chatgpt_hub.json").get("weeks", [])
     if hubw:
-        write("aeo_chatgpt_hub", ["week_to", "mentions", "clicks"], [[w["week_to"], w["mentions"], w["clicks"]] for w in sorted(hubw, key=lambda w: w["week_to"])],
-              "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. Source: ChatGPT Business Hub")
+        write("aeo_chatgpt_hub", ["week_from", "week_to", "mentions", "clicks"],
+              [[w.get("week_from", ""), w["week_to"], w["mentions"], "" if w["clicks"] is None else w["clicks"]] for w in sorted(hubw, key=lambda w: w["week_to"])],
+              "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. "
+              "An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read on the Monday after. Source: ChatGPT Business Hub")
     # Website visits tab panels
     ga = load("analytics.json")
     if ga.get("cta_clicks"):

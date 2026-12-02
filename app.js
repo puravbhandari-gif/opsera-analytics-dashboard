@@ -1505,20 +1505,23 @@ function aivDelta(cur, avg) {
 }
 const aivWait = (text) => `<p><strong>Not enough data yet.</strong> ${text}</p>`;
 
-// ChatGPT Business Hub (added 30 Nov 2026): weekly mentions and clicks, entered by hand from the Hub. The AEO tab's weekly rule:
+// ChatGPT Business Hub (added 30 Nov 2026; clean Tuesday to Monday weeks from 2 Dec 2026): weekly mentions and clicks, entered by hand from the Hub. No topic percentages. The AEO tab's weekly rule:
 // each week sits next to the average of the 4 weeks before it, and under 4 weeks of data says "Not enough data yet".
 function renderChatgptHub(h) {
   const weeks = (h.weeks || []).slice().sort((a, b) => a.week_to.localeCompare(b.week_to));
   if (!weeks.length) { $("hub-panel").hidden = true; return; }
+  const shown = (v) => (v == null ? "Not shown" : num(v));   // the Hub doesn't show every week's clicks; never estimated
+  const label = (w) => (w.week_from ? range(w.week_from, w.week_to) : `week to ${dayYear(w.week_to)}`);
   const last = weeks[weeks.length - 1], before = weeks.slice(-5, -1);
-  const avg = (k) => (before.length >= 4 ? before.reduce((t, w) => t + w[k], 0) / before.length : null);
+  const avg = (k) => (before.length >= 4 && before.every((w) => w[k] != null) ? before.reduce((t, w) => t + w[k], 0) / before.length : null);
   const sub = (k) => (avg(k) == null ? `Not enough data yet: ${num(weeks.length)} week${weeks.length === 1 ? "" : "s"} so far` : `4-week average before it: ${num(avg(k))}`);
-  $("hub-cards").innerHTML = card(`Mentions, week to ${dayYear(last.week_to)}`, num(last.mentions), sub("mentions")) +
-    card(`Clicks, week to ${dayYear(last.week_to)}`, num(last.clicks), sub("clicks")) +
-    card("Clicks per 100 mentions", last.mentions ? (last.clicks / last.mentions * 100).toFixed(1) : "-", "Same week");
-  $("hub-weeks").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week to</th><th class="num" scope="col">Mentions</th><th class="num" scope="col">Clicks</th></tr></thead><tbody>${
-    weeks.slice().reverse().map((w) => `<tr><td>${dayYear(w.week_to)}</td><td class="num">${num(w.mentions)}</td><td class="num">${num(w.clicks)}</td></tr>`).join("")}</tbody></table></div>`;
-  $("hub-source").textContent = `Source: ${h.source}, weeks to ${weeks.map((w) => day(w.week_to)).join(", ")}, entered by hand (latest ${dayYear(last.entered)}). Never added to Google Analytics visits.`;
+  $("hub-cards").innerHTML = card(`Mentions, ${label(last)}`, num(last.mentions), sub("mentions")) +
+    card(`Clicks, ${label(last)}`, shown(last.clicks), sub("clicks")) +
+    card("Clicks per 100 mentions", last.mentions && last.clicks != null ? (last.clicks / last.mentions * 100).toFixed(1) : "-", "Same week");
+  $("hub-weeks").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th class="num" scope="col">Mentions</th><th class="num" scope="col">Clicks</th></tr></thead><tbody>${
+    weeks.slice().reverse().map((w) => `<tr><td>${label(w)}</td><td class="num">${num(w.mentions)}</td><td class="num">${shown(w.clicks)}</td></tr>`).join("")}</tbody></table></div>`;
+  const latest = weeks.reduce((m, w) => (w.entered > m ? w.entered : m), "");
+  $("hub-source").textContent = `Source: ${h.source}, ${range(weeks[0].week_from || weeks[0].week_to, last.week_to)}, entered by hand (latest ${dayYear(latest)}). ${h.note ? h.note + " " : ""}Never added to Google Analytics visits.`;
 }
 
 async function renderAiVisibility(ga) {
