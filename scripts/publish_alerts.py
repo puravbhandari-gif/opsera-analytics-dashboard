@@ -52,7 +52,7 @@ def contentful(token):
             if not f.get("slug") or not f.get("title"):
                 continue
             if kind == "post":
-                out.append((f"cf:{e['sys']['id']}", "New blog", f["title"], f"https://opsera.ai/blog/{f['slug']}"))
+                out.append((f"cf:{e['sys']['id']}", "New blog post", f["title"], f"https://opsera.ai/blog/{f['slug']}"))
             elif f.get("kind") in RESOURCE_PATHS:
                 path, label = RESOURCE_PATHS[f["kind"]]
                 out.append((f"cf:{e['sys']['id']}", label, f["title"], f"https://opsera.ai/resources/{path}/{f['slug']}"))
@@ -114,7 +114,8 @@ def main():
     to_post = to_post[:MAX_LINES]
     if later:
         print(f"{len(later)} more wait for the next run (at most {MAX_LINES} lines a run).")
-    lines = [f"{label} live: <{link}|{title}>" for _, label, title, link in to_post]
+    # Blogs say "New blog post LIVE:" (Purav, 4 Dec 2026); every other kind keeps "live:"
+    lines = [f"{label} {'LIVE' if label == 'New blog post' else 'live'}: <{link}|{title}>" for _, label, title, link in to_post]
     print("\n".join(lines) or "Nothing left to post.")
     if dry:
         return
