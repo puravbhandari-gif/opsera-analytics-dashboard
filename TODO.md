@@ -33,6 +33,7 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] Done 7 Dec: visits with the source "Kumar LinkedIn" (HubSpot-tracked links on his posts) count as LinkedIn, Kumar on every panel, the same as utm_content=kumar. 55 visits from 25 Aug to 17 Nov moved from not counted to Kumar.
 - [x] Done 25 Nov: PR cards follow the period picker; "(estimate)" taken off sourced, with one note on what's still estimated (exec view and Pipeline tab); robot note includes the newsletter rule; Flutter hub counts both addresses; SEO view shows page titles on phones; PR and domain rating dates; heat map and Takeaways source lines.
 - [x] Done 25 Nov: average engagement time on Website visits and Content (Yusra); careers pages out of AI tool visits (Aarushi); /forge and /Forge (and other pages split by capital letters) joined; publish tries 3 times; a failed YouTube check skips YouTube only, keeping its last numbers.
 - [x] Done 2 Dec: Team tab shows the last full month until the current month has 2 weeks of data. New tiles for Yusra, David, Aarushi and Anand (goals to set), including exact Google searches pulled each Monday (scripts/fetch_search_terms.py) and AI answer checks. AE meetings are logged in Salesforce and don't reach HubSpot, so David's tile says they aren't counted. ChatGPT Hub: Tuesday to Monday weeks, note "recorded as first read".

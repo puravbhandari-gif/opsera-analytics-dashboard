@@ -1017,7 +1017,8 @@ function renderLinkedIn(d) {
 }
 
 // Kumar's own posts and reposts: counted by month from his profile, two separate lines, never added together
-// Visits from Kumar's tagged links (utm_content=kumar on his posts, utm_campaign=kumar on his profile button), split into the two (added 9 Nov 2026)
+// Visits from Kumar's tagged links (utm_content=kumar on his posts, utm_campaign=kumar on his profile button), split into the two (added 9 Nov 2026).
+// Visits with the source "Kumar LinkedIn" (HubSpot-tracked links on his posts) count as his posts (7 Dec 2026).
 function renderKumarLinks(ga) {
   const rows = ga.kumar_links || [], last = lastFullDayPacific(ga.end_date, ga.pulled_at);
   const q = periodsFor("cq", ga.start_date, last).cur;
@@ -2591,7 +2592,8 @@ function renderLinkedinSite(d) {
     const sumOf = (list, k) => (list.some((p) => p[k] != null) ? list.reduce((t, p) => t + (p[k] || 0), 0) : null);
 
     $("lis-tags-note").textContent = `Tagged links started on ${dayYear(d.tags_from.brand)} for the brand page and ${dayYear(d.tags_from.kumar)} for Kumar. ` +
-      "Before that, and for any link without tags, visits count as \"LinkedIn, account unknown\".";
+      "HubSpot-tracked links with the source \"Kumar LinkedIn\" count as Kumar too. " +
+      "Before that, and for any other link without tags, visits count as \"LinkedIn, account unknown\".";
     const funnel = (title, g) => {
       const tp = tagged(g), s = add(postTags(g));
       const kumar = g === "kumar";

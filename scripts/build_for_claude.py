@@ -788,13 +788,13 @@ Paid means sponsored posts. LinkedIn's own sheets disagree on reposts, so we lea
 
 ## LinkedIn to website tab
 
-From a LinkedIn post to the demo form, by account. Visits are matched to posts by the UTM tags on the post's link: utm_content brand-post (or utm_campaign brand-page, the profile button) is the brand page, utm_content kumar (or utm_campaign kumar) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". Tagged links started on 27 Oct 2026 for the brand page and 17 Nov 2026 for Kumar. Product pages are the site menu's: /software-factory, /forge, /unified-insights, /agents, /agentic-devops, /salesforce-devops and /brickforge. Times seen and clicks come from LinkedIn, visits and steps from Google Analytics: never add them together, and never add the brand page and Kumar together. Brand page clicks are every click on a post; Kumar's are visits to links, only for his 3 latest posts.
+From a LinkedIn post to the demo form, by account. Visits are matched to posts by the UTM tags on the post's link: utm_content brand-post (or utm_campaign brand-page, the profile button) is the brand page, utm_content kumar (or utm_campaign kumar, or the source "Kumar LinkedIn" on HubSpot-tracked links) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". Tagged links started on 27 Oct 2026 for the brand page and 17 Nov 2026 for Kumar. Product pages are the site menu's: /software-factory, /forge, /unified-insights, /agents, /agentic-devops, /salesforce-devops and /brickforge. Times seen and clicks come from LinkedIn, visits and steps from Google Analytics: never add them together, and never add the brand page and Kumar together. Brand page clicks are every click on a post; Kumar's are visits to links, only for his 3 latest posts.
 
 {listing('linkedin_to_site')}
 
 ## LinkedIn visits to opsera.ai
 
-The same rule as the LinkedIn to website tab: utm_content brand-post (or utm_campaign brand-page, the profile button) is the company page, utm_content kumar (or utm_campaign kumar) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". We never add the groups together. The estimate is a best guess, kept apart from the tagged numbers.
+The same rule as the LinkedIn to website tab: utm_content brand-post (or utm_campaign brand-page, the profile button) is the company page, utm_content kumar (or utm_campaign kumar, or the source "Kumar LinkedIn" on HubSpot-tracked links) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". We never add the groups together. The estimate is a best guess, kept apart from the tagged numbers.
 
 {listing('linkedin_visits_to_site')}
 {listing('linkedin_untagged_estimate')}

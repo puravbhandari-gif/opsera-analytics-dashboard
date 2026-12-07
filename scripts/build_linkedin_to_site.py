@@ -4,6 +4,7 @@ From LinkedIn post to demo form, split by who posted. Each post's link carries U
 page, 17 Nov 2026 for Kumar), and Google Analytics sees the same tags on the visit, so visits are matched to posts by tag:
   utm_content brand-post, or utm_campaign brand-page (the profile button)  -> brand page
   utm_content kumar, or utm_campaign kumar (the profile button)            -> Kumar
+  source "Kumar LinkedIn" (HubSpot-tracked links, added 7 Dec 2026)        -> Kumar
   utm_content vishnu                                                        -> other Opsera people
   medium cpc or paidsocial                                                  -> LinkedIn ads
   anything else from LinkedIn                                               -> LinkedIn, account unknown

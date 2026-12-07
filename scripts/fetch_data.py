@@ -55,7 +55,8 @@ LEFT_OUT_PAGES = ("/job-application",)   # job applications aren't sales leads
 # Visits from LinkedIn: source linkedin.com, lnkd.in, or a UTM source of linkedin (any capitals).
 # Three lines, never added together (agreed 22 Oct 2026): company page = utm_campaign "brand-page",
 # Kumar = utm_source "linkedin" with utm_campaign "kumar", untagged = everything else from LinkedIn.
-LINKEDIN_SOURCES = r"(?i)^(linkedin\.com|lnkd\.in|linkedin)$"
+# "Kumar LinkedIn" is the source on HubSpot-tracked links from Kumar's posts; it counts as LinkedIn, Kumar (Purav, 7 Dec 2026)
+LINKEDIN_SOURCES = r"(?i)^(linkedin\.com|lnkd\.in|linkedin|kumar linkedin)$"
 LINKEDIN_LIKE = r"(?i)linkedin|lnkd"
 
 
@@ -63,15 +64,16 @@ def linkedin_group(source, campaign, medium="", content=""):
     """Who a LinkedIn visit came from, by its UTM tags. One rule for every panel (agreed 24 Nov 2026):
     utm_content brand-post, or utm_campaign brand-page (the profile button) -> company page
     utm_content kumar, or utm_campaign kumar (his profile button)           -> Kumar
+    source "Kumar LinkedIn" (HubSpot-tracked links, added 7 Dec 2026)        -> Kumar
     utm_content vishnu                                                       -> other Opsera people
     a paid medium                                                            -> LinkedIn ads
     anything else                                                            -> untagged (shown as "LinkedIn, account unknown")"""
-    campaign, medium, content = campaign.lower(), medium.lower(), content.lower()
+    source, campaign, medium, content = source.lower(), campaign.lower(), medium.lower(), content.lower()
     if medium in ("cpc", "paidsocial", "paid", "ppc"):
         return "ads"
     if content == "brand-post" or campaign == "brand-page":
         return "company"
-    if content == "kumar" or campaign == "kumar":
+    if content == "kumar" or campaign == "kumar" or source == "kumar linkedin":
         return "kumar"
     if content == "vishnu":
         return "people"
@@ -522,11 +524,13 @@ def ai_bots(s, end):
 
 def kumar_links(s, end):
     """Visits from links Kumar shares, by day: his profile button (utm_campaign=kumar, utm_content=profile-button)
-    and his posts (utm_content=kumar, or any other utm_content with utm_campaign=kumar). Added 9 Nov 2026."""
+    and his posts (utm_content=kumar, or any other utm_content with utm_campaign=kumar, or the source "Kumar LinkedIn"
+    on HubSpot-tracked links, added 7 Dec 2026). Added 9 Nov 2026."""
     # his posts carry utm_content=kumar (from 17 Nov 2026); his profile button utm_campaign=kumar (agreed 24 Nov 2026)
     flt = {"orGroup": {"expressions": [
         {"filter": {"fieldName": "sessionCampaignName", "stringFilter": {"matchType": "EXACT", "value": "kumar", "caseSensitive": False}}},
-        {"filter": {"fieldName": "sessionManualAdContent", "stringFilter": {"matchType": "EXACT", "value": "kumar", "caseSensitive": False}}}]}}
+        {"filter": {"fieldName": "sessionManualAdContent", "stringFilter": {"matchType": "EXACT", "value": "kumar", "caseSensitive": False}}},
+        {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "EXACT", "value": "kumar linkedin", "caseSensitive": False}}}]}}
     rows = ga_report(s, end, ["date", "sessionManualAdContent"], ["sessions", "engagedSessions"], flt=flt)
     return [{"date": r["date"], "where": "profile" if r["sessionManualAdContent"].lower() == "profile-button" else "posts",
              "visits": r["sessions"], "engaged": r["engagedSessions"]} for r in sorted(rows, key=lambda r: r["date"])]
