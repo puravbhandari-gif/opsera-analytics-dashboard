@@ -25,7 +25,7 @@ Every number here also appears on the dashboard. We rebuild these files every ti
 
 - Google Analytics and HubSpot: 2026-04-01 to 2026-12-06.
 - Search Console (Google search): 2026-04-01 to 2026-12-05. It runs about 2 days behind.
-- LinkedIn company page: 2026-07-01 to 2026-11-30. LinkedIn Kumar: 2026-07-01 to 2026-12-02, the last day still being counted when exported.
+- LinkedIn company page: 2026-07-01 to 2026-12-05. LinkedIn Kumar: 2026-07-01 to 2026-12-07, the last day still being counted when exported.
 - YouTube: 2026-04-01 to 2026-12-04.
 - Kahoots and Infrasity: July to September 2026, as they reported it.
 
@@ -39,7 +39,7 @@ The front page. Its cards take their numbers from the files below: marketing pip
 
 The Going well, Needs attention and Do this week boxes, and one card per area. Claude Code writes the lines each Monday from the numbers; every line is checked against them.
 
-- [takeaways_boxes.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_boxes.csv): Takeaways tab: the Going well, Needs attention and Do this week lines for each view, written 2026-12-07. Sources: as each card says. 21 rows.
+- [takeaways_boxes.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_boxes.csv): Takeaways tab: the Going well, Needs attention and Do this week lines for each view, written 2026-12-07. Sources: as each card says. 23 rows.
 - [takeaways_cards.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_cards.csv): Takeaways tab: one card per area with its main number, the period before, why it matters and what to do. Blank means nothing notable. 48 rows.
 
 ## Hub and spoke campaigns tab
@@ -145,7 +145,7 @@ One row per blog post, report, white paper, eBook, guide (knowledge base article
 
 ## AEO tab: visits from AI tools
 
-- [aeo_ai_answers.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_answers.csv): AEO tab, AI visibility: whether ChatGPT and Google AI Mode name Opsera for 10 questions, checked daily 2026-10-26 to 2026-11-29. Source: Ahrefs Brand Radar. 20 rows.
+- [aeo_ai_answers.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_answers.csv): AEO tab, AI visibility: whether ChatGPT and Google AI Mode name Opsera for 10 questions, checked daily 2026-10-26 to 2026-12-06. Source: Ahrefs Brand Radar. 20 rows.
 - [aeo_ai_bots_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_bots_by_day.csv): AEO tab: AI bots reading opsera.ai by day. Never add these to people visits. Source: Google Analytics, AI bots property. 329 rows.
 - [aeo_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_month.csv): AEO tab: visits from each AI tool and what came next, by month. Sources: Google Analytics, HubSpot. 37 rows.
 - [aeo_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_week.csv): AEO tab: visits from each AI tool and what came next, by week. Sources: Google Analytics, HubSpot. 115 rows.
@@ -155,15 +155,15 @@ One row per blog post, report, white paper, eBook, guide (knowledge base article
 
 Paid means sponsored posts. LinkedIn's own sheets disagree on reposts, so we leave them out.
 
-- [linkedin_brand_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_by_month.csv): LinkedIn brand tab (Opsera company page), by month. Source: LinkedIn exports, dates in UTC. 5 rows.
+- [linkedin_brand_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_by_month.csv): LinkedIn brand tab (Opsera company page), by month. Source: LinkedIn exports, dates in UTC. 6 rows.
 - [linkedin_brand_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_by_week.csv): LinkedIn brand tab (Opsera company page), by week. Source: LinkedIn exports, dates in UTC. 23 rows.
-- [linkedin_brand_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_posts.csv): Each Opsera company page post. Source: LinkedIn exports. 74 rows.
+- [linkedin_brand_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_posts.csv): Each Opsera company page post. Source: LinkedIn exports. 76 rows.
 
 ## LinkedIn exec tab (Kumar Chivukula)
 
 - [linkedin_exec_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_by_month.csv): LinkedIn exec tab (Kumar Chivukula's profile), by month. Source: LinkedIn exports, dates in UTC. 6 rows.
 - [linkedin_exec_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_by_week.csv): LinkedIn exec tab (Kumar Chivukula's profile), by week. Source: LinkedIn exports, dates in UTC. 23 rows.
-- [linkedin_exec_exports.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_exports.csv): Each LinkedIn export of Kumar's profile as LinkedIn gave it. People reached doesn't add up across days. Source: LinkedIn exports. 11 rows.
+- [linkedin_exec_exports.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_exports.csv): Each LinkedIn export of Kumar's profile as LinkedIn gave it. People reached doesn't add up across days. Source: LinkedIn exports. 12 rows.
 - [linkedin_exec_post_list.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_post_list.csv): Each of Kumar's own LinkedIn posts since 1 Jul 2026 with reactions and comments. Source: his public profile, read with Apify. 34 rows.
 - [linkedin_exec_posts_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_posts_by_month.csv): Kumar's own posts and reposts by month (UTC), 2 separate counts. Source: Kumar's public LinkedIn profile, read with Apify, checked 2026-12-07. 6 rows.
 
@@ -171,7 +171,7 @@ Paid means sponsored posts. LinkedIn's own sheets disagree on reposts, so we lea
 
 From a LinkedIn post to the demo form, by account. Visits are matched to posts by the UTM tags on the post's link: utm_content brand-post (or utm_campaign brand-page, the profile button) is the brand page, utm_content kumar (or utm_campaign kumar, or the source "Kumar LinkedIn" on HubSpot-tracked links) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". Tagged links started on 27 Oct 2026 for the brand page and 17 Nov 2026 for Kumar. Product pages are the site menu's: /software-factory, /forge, /unified-insights, /agents, /agentic-devops, /salesforce-devops and /brickforge. Times seen and clicks come from LinkedIn, visits and steps from Google Analytics: never add them together, and never add the brand page and Kumar together. Brand page clicks are every click on a post; Kumar's are visits to links, only for his 3 latest posts.
 
-- [linkedin_to_site_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_posts.csv): LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify). 79 rows.
+- [linkedin_to_site_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_posts.csv): LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify). 81 rows.
 - [linkedin_to_site_steps.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_steps.csv): LinkedIn to website tab: visits from LinkedIn that opened a product page, /demo and sent the demo form, by day, account and tag. Source: Google Analytics. 77 rows.
 - [linkedin_to_site_visits.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits.csv): LinkedIn to website tab: visits from LinkedIn by day, account, tag (campaign / content) and landing page, 2026-08-08 to 2026-12-06. Source: Google Analytics. 574 rows.
 
@@ -196,12 +196,12 @@ We never add Shorts and long videos together.
 
 Marketing sourced and influenced pipeline: Salesforce deals as synced to HubSpot, counts and totals only. Older campaign touches, past meetings and partner flags come from Salesforce exports frozen on 22 Nov 2026. Deals with a partner listed count as influenced, never sourced. Fiscal quarters: Q1 is Feb to Apr, Q2 May to Jul, Q3 Aug to Oct, Q4 Nov to Jan.
 
-- [marketing_pipeline_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/marketing_pipeline_by_month.csv): Marketing sourced, influenced and booking agency pipeline by month, open, won and lost, with deals that have no contact linked as their own group (not sales). The booking agency (DoGood, CrestingWave) is shown on its own and isn't marketing. Sourced: the Primary Campaign Source is a marketing campaign. Influenced: not sourced, but another campaign on the deal is. Deals with a partner listed count as influenced, never sourced. A campaign counts only if the person joined it within 90 days before the deal. SDR and AE outreach count as sales. Still estimated: both rest on Salesforce's campaign fields, and the Primary Campaign Source rule isn't reliable until it's fixed in Salesforce. For 38 deals nobody knows when the person joined the campaign, so the 90-day rule can't be checked and they still count. 63% of deals have no contact linked, so marketing's share is likely undercounted. Source: Salesforce opportunities created 2026-01-05 to 2026-11-25, exported 2026-10-27, 2026-11-02, 2026-11-09, 2026-11-17, 2026-11-22, 2026-12-01. 8 rows.
-- [marketing_pipeline_campaigns.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/marketing_pipeline_campaigns.csv): The campaign behind each marketing sourced or influenced deal, 1 campaign per deal. Source: Salesforce opportunities created 2026-01-05 to 2026-11-25, exported 2026-10-27, 2026-11-02, 2026-11-09, 2026-11-17, 2026-11-22, 2026-12-01. 32 rows.
+- [marketing_pipeline_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/marketing_pipeline_by_month.csv): Marketing sourced, influenced and booking agency pipeline by month, open, won and lost, with deals that have no contact linked as their own group (not sales). The booking agency (DoGood, CrestingWave) is shown on its own and isn't marketing. Sourced: the Primary Campaign Source is a marketing campaign. Influenced: not sourced, but another campaign on the deal is. Deals with a partner listed count as influenced, never sourced. A campaign counts only if the person joined it within 90 days before the deal. SDR and AE outreach count as sales. Still estimated: both rest on Salesforce's campaign fields, and the Primary Campaign Source rule isn't reliable until it's fixed in Salesforce. For 38 deals nobody knows when the person joined the campaign, so the 90-day rule can't be checked and they still count. 61% of deals have no contact linked, so marketing's share is likely undercounted. Source: Salesforce opportunities created 2026-01-05 to 2026-11-25, exported 2026-10-27, 2026-11-02, 2026-11-09, 2026-11-17, 2026-11-22, 2026-12-07. 8 rows.
+- [marketing_pipeline_campaigns.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/marketing_pipeline_campaigns.csv): The campaign behind each marketing sourced or influenced deal, 1 campaign per deal. Source: Salesforce opportunities created 2026-01-05 to 2026-11-25, exported 2026-10-27, 2026-11-02, 2026-11-09, 2026-11-17, 2026-11-22, 2026-12-07. 32 rows.
 - [marketing_pipeline_meetings.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/marketing_pipeline_meetings.csv): Campaign-influenced meetings: people with a meeting since 1 Apr 2026 who joined a marketing campaign on or before it, each counted once. Source: Salesforce campaign members, exported 2026-11-17. 7 rows.
-- [pipeline_demo_request_funnel.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pipeline_demo_request_funnel.csv): Pipeline tab, from demo request to meeting to deal: each demo request day by status, 2026-04-01 to 2026-11-30. Source: Salesforce campaign DG-Demo Requests as synced to HubSpot. 46 rows.
+- [pipeline_demo_request_funnel.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pipeline_demo_request_funnel.csv): Pipeline tab, from demo request to meeting to deal: each demo request day by status, 2026-04-01 to 2026-12-06. Source: Salesforce campaign DG-Demo Requests as synced to HubSpot. 47 rows.
 - [pipeline_event_campaign_members.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pipeline_event_campaign_members.csv): Pipeline tab: event campaign members in Salesforce by status. Source: HubSpot's copy of Salesforce campaign members. 4 rows.
-- [pipeline_open_deals_by_stage.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pipeline_open_deals_by_stage.csv): Pipeline tab: open deals created since 2026-04-01 by stage, as of 2026-12-01. Age is days since the deal was created. Source: Salesforce deals as synced to HubSpot. 7 rows.
+- [pipeline_open_deals_by_stage.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pipeline_open_deals_by_stage.csv): Pipeline tab: open deals created since 2026-04-01 by stage, as of 2026-12-07. Age is days since the deal was created. Source: Salesforce deals as synced to HubSpot. 6 rows.
 - [deals_one_line_each.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/deals_one_line_each.csv): How each marketing deal came in: 1 line per deal, open, won or lost, with no company or person. Source: HubSpot. The product comes from words in the deal name. 6 rows.
 
 ## Team metrics tab

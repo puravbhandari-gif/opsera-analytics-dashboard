@@ -1,11 +1,11 @@
 {
  "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status",
- "exported": "2026-12-01",
+ "exported": "2026-12-07",
  "start_date": "2026-04-01",
- "end_date": "2026-11-30",
+ "end_date": "2026-12-06",
  "statuses": {
   "Nurture": 33,
-  "Open": 10,
+  "Open": 11,
   "Assigned": 9,
   "Contact": 4,
   "Disqualified": 2,
@@ -715,6 +715,21 @@
    "x2": 2,
    "x3": 0,
    "x4": 1,
+   "meeting": 0,
+   "deal": 0,
+   "deal_after_meeting": 0
+  },
+  {
+   "date": "2026-12-01",
+   "qualified": 0,
+   "open": 1,
+   "contact": 0,
+   "not_now": 0,
+   "disqualified": 0,
+   "x1": 1,
+   "x2": 0,
+   "x3": 0,
+   "x4": 0,
    "meeting": 0,
    "deal": 0,
    "deal_after_meeting": 0

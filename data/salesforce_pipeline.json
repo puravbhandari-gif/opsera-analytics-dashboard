@@ -2,7 +2,7 @@
  "source": "Salesforce reports",
  "deals_source": "HubSpot",
  "exports": {
-  "opportunities": "2026-12-01",
+  "opportunities": "2026-12-07",
   "campaign_touches": "2026-11-22",
   "campaign_touches_older": [
    "2026-11-02",
@@ -17,7 +17,7 @@
  "opportunities_cover_from": "2026-04-01",
  "opportunities_from": "2026-01-05",
  "opportunities_to": "2026-11-25",
- "share_without_contact_pct": 63,
+ "share_without_contact_pct": 61,
  "window_days": 90,
  "deals_join_date_unknown": 38,
  "deals_left_out_by_window": 4,
@@ -94,7 +94,7 @@
    "sourced_deals": 9,
    "sourced_value": 1025000,
    "influenced_deals": 4,
-   "influenced_value": 400000,
+   "influenced_value": 525000,
    "agency_deals": 5,
    "agency_value": 750000,
    "nocontact_deals": 9
@@ -103,7 +103,7 @@
    "month": "2026-11",
    "quarter": "FY27 Q4",
    "sourced_deals": 2,
-   "sourced_value": 150000,
+   "sourced_value": 350000,
    "influenced_deals": 1,
    "influenced_value": 200000,
    "agency_deals": 2,
@@ -707,7 +707,7 @@
    "sourced_deals": 0,
    "sourced_value": 0,
    "influenced_deals": 1,
-   "influenced_value": 0,
+   "influenced_value": 125000,
    "agency_deals": 0,
    "agency_value": 0,
    "nocontact_deals": 0
@@ -745,7 +745,7 @@
   {
    "date": "2026-11-04",
    "sourced_deals": 2,
-   "sourced_value": 150000,
+   "sourced_value": 350000,
    "influenced_deals": 0,
    "influenced_value": 0,
    "agency_deals": 1,
@@ -870,19 +870,19 @@
    "date": "2026-05-08",
    "won_deals": 1,
    "won_value": 48375,
-   "lost_deals": 0,
-   "lost_value": 0,
-   "open_deals": 1,
-   "open_value": 150000
+   "lost_deals": 1,
+   "lost_value": 150000,
+   "open_deals": 0,
+   "open_value": 0
   },
   {
    "date": "2026-05-20",
    "won_deals": 0,
    "won_value": 0,
-   "lost_deals": 1,
-   "lost_value": 100000,
-   "open_deals": 2,
-   "open_value": 200000
+   "lost_deals": 2,
+   "lost_value": 150000,
+   "open_deals": 1,
+   "open_value": 150000
   },
   {
    "date": "2026-06-03",
@@ -1050,10 +1050,10 @@
    "date": "2026-10-06",
    "won_deals": 0,
    "won_value": 0,
-   "lost_deals": 1,
-   "lost_value": 150000,
-   "open_deals": 3,
-   "open_value": 225000
+   "lost_deals": 3,
+   "lost_value": 225000,
+   "open_deals": 1,
+   "open_value": 150000
   },
   {
    "date": "2026-10-07",
@@ -1080,7 +1080,7 @@
    "lost_deals": 0,
    "lost_value": 0,
    "open_deals": 1,
-   "open_value": 0
+   "open_value": 125000
   },
   {
    "date": "2026-10-23",
@@ -1116,7 +1116,7 @@
    "lost_deals": 0,
    "lost_value": 0,
    "open_deals": 2,
-   "open_value": 150000
+   "open_value": 350000
   }
  ],
  "campaigns": [
@@ -1167,6 +1167,12 @@
    "campaign": "DG-FY26-CrestingWave-Meetings",
    "deals": 3,
    "value": 500000
+  },
+  {
+   "bucket": "sourced",
+   "campaign": "DG-FY27-Q4-Gartner-Roundtable",
+   "deals": 2,
+   "value": 350000
   },
   {
    "bucket": "influenced",
@@ -1223,12 +1229,6 @@
    "value": 200000
   },
   {
-   "bucket": "sourced",
-   "campaign": "DG-FY27-Q4-Gartner-Roundtable",
-   "deals": 2,
-   "value": 150000
-  },
-  {
    "bucket": "influenced",
    "campaign": "DG-Demo Requests",
    "deals": 1,
@@ -1251,6 +1251,12 @@
    "campaign": "DG-FY27-Invited-to-Discord-Community",
    "deals": 1,
    "value": 150000
+  },
+  {
+   "bucket": "influenced",
+   "campaign": "DG-FY27-Q3-Event-Dreamforce",
+   "deals": 1,
+   "value": 125000
   },
   {
    "bucket": "sourced",
@@ -1299,12 +1305,6 @@
    "campaign": "DG-2024-Q3-DORA-Webinar",
    "deals": 1,
    "value": 5650
-  },
-  {
-   "bucket": "influenced",
-   "campaign": "DG-FY27-Q3-Event-Dreamforce",
-   "deals": 1,
-   "value": 0
   },
   {
    "bucket": "sourced",
@@ -1500,7 +1500,7 @@
   },
   {
    "date": "2026-10-22",
-   "amount": 0,
+   "amount": 125000,
    "stage": "2 Demo",
    "counted_as": "Marketing influenced",
    "campaigns": [
@@ -1525,64 +1525,56 @@
   }
  ],
  "open_by_stage": {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-07",
   "since": "2026-04-01",
   "stages": [
    {
     "stage": "Meeting",
-    "deals": 47,
-    "median_age": 54,
+    "deals": 46,
+    "median_age": 56.5,
     "over_90_days": 8,
-    "median_days_in_stage": 28,
-    "in_stage_over_60_days": 14
+    "median_days_in_stage": 33.5,
+    "in_stage_over_60_days": 15
    },
    {
     "stage": "Demo",
-    "deals": 20,
-    "median_age": 64.0,
-    "over_90_days": 8,
-    "median_days_in_stage": 55.5,
-    "in_stage_over_60_days": 8
+    "deals": 19,
+    "median_age": 70,
+    "over_90_days": 7,
+    "median_days_in_stage": 61,
+    "in_stage_over_60_days": 10
    },
    {
     "stage": "POC",
-    "deals": 21,
-    "median_age": 68,
+    "deals": 19,
+    "median_age": 76,
     "over_90_days": 8,
-    "median_days_in_stage": 55,
-    "in_stage_over_60_days": 9
+    "median_days_in_stage": 61,
+    "in_stage_over_60_days": 10
    },
    {
     "stage": "Business Case",
     "deals": 2,
-    "median_age": 198.0,
-    "over_90_days": 2,
-    "median_days_in_stage": 162.5,
-    "in_stage_over_60_days": 2
+    "median_age": 119.0,
+    "over_90_days": 1,
+    "median_days_in_stage": 77.5,
+    "in_stage_over_60_days": 1
    },
    {
     "stage": "Procurement",
-    "deals": 6,
-    "median_age": 75.5,
-    "over_90_days": 2,
-    "median_days_in_stage": 37.0,
-    "in_stage_over_60_days": 2
-   },
-   {
-    "stage": "Partner Suspect",
-    "deals": 3,
-    "median_age": 229,
-    "over_90_days": 3,
-    "median_days_in_stage": 229,
-    "in_stage_over_60_days": 3
+    "deals": 4,
+    "median_age": 71.0,
+    "over_90_days": 1,
+    "median_days_in_stage": 22.5,
+    "in_stage_over_60_days": 1
    },
    {
     "stage": "Renewal Evaluation",
-    "deals": 23,
-    "median_age": 139,
-    "over_90_days": 22,
-    "median_days_in_stage": 139,
-    "in_stage_over_60_days": 22
+    "deals": 21,
+    "median_age": 145,
+    "over_90_days": 20,
+    "median_days_in_stage": 145,
+    "in_stage_over_60_days": 20
    }
   ]
  },
@@ -1640,7 +1632,7 @@
   {
    "key": "flutter",
    "campaign": "DG-FY27-Q3-SC-Flutter-Summit",
-   "export": "2026-12-01",
+   "export": "2026-12-07",
    "from": "HubSpot",
    "members": 211,
    "statuses": {
@@ -1654,7 +1646,7 @@
   {
    "key": "gartner",
    "campaign": "DG-FY27-Q3-Gartner-Xpo",
-   "export": "2026-12-01",
+   "export": "2026-12-07",
    "from": "HubSpot",
    "members": 267,
    "statuses": {
@@ -1666,7 +1658,7 @@
   {
    "key": "github_universe",
    "campaign": "DG-FY27-Q3-GitHub-Universe-2026",
-   "export": "2026-12-01",
+   "export": "2026-12-07",
    "from": "HubSpot",
    "members": 240,
    "statuses": {
@@ -1680,7 +1672,7 @@
   {
    "key": "tokenomics",
    "campaign": "DG-FY27-Q3-Tokenomics-Webinar",
-   "export": "2026-12-01",
+   "export": "2026-12-07",
    "from": "HubSpot",
    "members": 75,
    "statuses": {
@@ -2332,11 +2324,11 @@
     "people": 2
    },
    {
-    "campaign": "DG-FY27-Q1-Agentic-Launch",
+    "campaign": "DG-2024-Q2-DevOps-Huddle-Unite GitHub Copilot",
     "people": 2
    },
    {
-    "campaign": "DG-2024-Q2-DevOps-Huddle-Unite GitHub Copilot",
+    "campaign": "DG-FY27-Q1-Agentic-Launch",
     "people": 2
    },
    {
@@ -2368,11 +2360,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY22-Q3-Dreamforce 2022",
+    "campaign": "DG-FY22-Q3-Dreamforce 2022 Tradeshow Booth",
     "people": 1
    },
    {
-    "campaign": "DG-FY22-Q3-Dreamforce 2022 Tradeshow Booth",
+    "campaign": "DG-FY22-Q3-Dreamforce 2022",
     "people": 1
    },
    {
@@ -2404,6 +2396,10 @@
     "people": 1
    },
    {
+    "campaign": "DG-FY27-Q1-DAIS-Healthcare",
+    "people": 1
+   },
+   {
     "campaign": "DG-FY26-Arcade-Demo-Form",
     "people": 1
    },
@@ -2412,19 +2408,15 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q1-DAIS-Healthcare",
-    "people": 1
-   },
-   {
     "campaign": "DG-FY23-AWS Reinvent 2023",
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q3-SF-CxO-Dinner",
+    "campaign": "DG-FY27-Q2-CHI-CxO-Dinner",
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q2-CHI-CxO-Dinner",
+    "campaign": "DG-FY27-Q3-SF-CxO-Dinner",
     "people": 1
    },
    {

@@ -11,8 +11,8 @@
      "tab": "pipeline",
      "source": "Salesforce deals as synced to HubSpot, marketing deals",
      "note": null,
-     "period": "23 to 29 Nov 2026",
-     "period_before": "16 to 22 Nov 2026",
+     "period": "30 Nov to 6 Dec 2026",
+     "period_before": "23 to 29 Nov 2026",
      "notable": false,
      "main": null,
      "why": null,
@@ -39,7 +39,7 @@
       "good": null,
       "min_change_pct": 15
      },
-     "why": null,
+     "why": "Event form fills rose to 1.",
      "do": null,
      "trend": [
       {
@@ -102,7 +102,7 @@
       "good": true,
       "min_change_pct": 10
      },
-     "why": null,
+     "why": "Email brought 1,230 visits, and Thanksgiving week came before.",
      "do": null,
      "trend": [
       {
@@ -214,7 +214,7 @@
       "good": true,
       "min_change_pct": 15
      },
-     "why": "software-factory-vs-dark-factory brought the most: 21 visits, 11 of them engaged.",
+     "why": "software-factory-vs-dark-factory brought the most: 21 visits.",
      "do": null,
      "trend": [
       {
@@ -277,7 +277,7 @@
       "good": true,
       "min_change_pct": 15
      },
-     "why": null,
+     "why": "The November outages piece led: 348 visits, up from 22.",
      "do": null,
      "trend": [
       {
@@ -326,7 +326,7 @@
       "good": false,
       "min_change_pct": 15
      },
-     "why": null,
+     "why": "Clicks fell 67.6% to 160.",
      "do": null,
      "trend": [
       {
@@ -361,27 +361,23 @@
      "tab": "linkedin-exec",
      "source": "Kumar's LinkedIn exports",
      "note": null,
-     "period": "23 to 29 Nov 2026",
-     "period_before": "16 to 22 Nov 2026",
+     "period": "30 Nov to 6 Dec 2026",
+     "period_before": "23 to 29 Nov 2026",
      "notable": true,
      "main": {
       "key": "times_seen",
       "label": "Times Kumar's posts were seen",
-      "value": "2,039",
-      "cur": 2039,
-      "prev": 4770,
-      "before": "4,770",
-      "change_pct": -57.3,
-      "good": false,
+      "value": "2,519",
+      "cur": 2519,
+      "prev": 2039,
+      "before": "2,039",
+      "change_pct": 23.5,
+      "good": true,
       "min_change_pct": 15
      },
-     "why": null,
+     "why": "Followers gained doubled to 66, up from 33.",
      "do": null,
      "trend": [
-      {
-       "week": "19 to 25 Oct 2026",
-       "value": 4071
-      },
       {
        "week": "26 Oct to 1 Nov 2026",
        "value": 2875
@@ -401,6 +397,10 @@
       {
        "week": "23 to 29 Nov 2026",
        "value": 2039
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
+       "value": 2519
       }
      ]
     },
@@ -419,18 +419,21 @@
      "trend": []
     }
    ],
-   "by_claude": false,
+   "by_claude": true,
    "boxes": {
     "well": [
-     "Visits from tagged campaigns up 114.6%",
-     "Content page visits up 112.9%",
-     "Visits without email robots up 79.6%"
+     "Visits without email robots rose 79.6% to 4,090.",
+     "Content page visits rose 112.9% to 1,980.",
+     "Kumar's posts were seen 2,519 times, up 23.5%."
     ],
     "attention": [
-     "Times Kumar's posts were seen down 57.3%",
-     "Times the company page's posts were seen down 34.8%"
+     "Company page posts were seen 1,688 times, down 34.8%.",
+     "Company page clicks fell 67.6% to 160."
     ],
-    "do": []
+    "do": [
+     "Write more like the November outages piece: 348 visits.",
+     "Reuse the enterprise-intent-white-paper link: 10 of 12 engaged."
+    ]
    }
   },
   "month": {
@@ -442,7 +445,7 @@
      "title": "Pipeline",
      "tab": "pipeline",
      "source": "Salesforce deals as synced to HubSpot, marketing deals",
-     "note": null,
+     "note": "December has only 6 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -461,10 +464,6 @@
      "do": null,
      "trend": [
       {
-       "week": "19 to 25 Oct 2026",
-       "value": 1
-      },
-      {
        "week": "26 Oct to 1 Nov 2026",
        "value": 0
       },
@@ -482,6 +481,10 @@
       },
       {
        "week": "23 to 29 Nov 2026",
+       "value": 0
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
        "value": 0
       }
      ]
@@ -813,7 +816,7 @@
      "title": "LinkedIn brand",
      "tab": "linkedin",
      "source": "LinkedIn company page exports",
-     "note": null,
+     "note": "December has only 5 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -862,7 +865,7 @@
      "title": "LinkedIn exec",
      "tab": "linkedin-exec",
      "source": "Kumar's LinkedIn exports",
-     "note": "December has only 2 days so far, so this shows the last full month.",
+     "note": "December has only 7 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -880,10 +883,6 @@
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "19 to 25 Oct 2026",
-       "value": 4071
-      },
       {
        "week": "26 Oct to 1 Nov 2026",
        "value": 2875
@@ -903,6 +902,10 @@
       {
        "week": "23 to 29 Nov 2026",
        "value": 2039
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
+       "value": 2519
       }
      ]
     },
@@ -999,16 +1002,12 @@
      "do": null,
      "trend": [
       {
-       "week": "19 to 25 Oct 2026",
-       "value": 0
-      },
-      {
        "week": "26 Oct to 1 Nov 2026",
        "value": 0
       },
       {
        "week": "2 to 8 Nov 2026",
-       "value": 150000
+       "value": 350000
       },
       {
        "week": "9 to 15 Nov 2026",
@@ -1020,6 +1019,10 @@
       },
       {
        "week": "23 to 29 Nov 2026",
+       "value": 0
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
        "value": 0
       }
      ]
@@ -1457,17 +1460,17 @@
      "tab": "pipeline",
      "source": "Salesforce deals as synced to HubSpot, marketing deals",
      "note": null,
-     "period": "31 Aug to 30 Nov 2026",
-     "period_before": "31 May to 30 Aug 2026",
+     "period": "7 Sep to 6 Dec 2026",
+     "period_before": "7 Jun to 6 Sep 2026",
      "notable": true,
      "main": {
       "key": "sourced_value",
       "label": "Marketing sourced pipeline",
-      "value": "$1,893,000",
-      "cur": 1893000,
-      "prev": 1400000,
-      "before": "$1,400,000",
-      "change_pct": 35.2,
+      "value": "$2,093,000",
+      "cur": 2093000,
+      "prev": 1350000,
+      "before": "$1,350,000",
+      "change_pct": 55.0,
       "good": true,
       "min_change_pct": 15
      },
@@ -1475,16 +1478,12 @@
      "do": null,
      "trend": [
       {
-       "week": "19 to 25 Oct 2026",
-       "value": 0
-      },
-      {
        "week": "26 Oct to 1 Nov 2026",
        "value": 0
       },
       {
        "week": "2 to 8 Nov 2026",
-       "value": 150000
+       "value": 350000
       },
       {
        "week": "9 to 15 Nov 2026",
@@ -1496,6 +1495,10 @@
       },
       {
        "week": "23 to 29 Nov 2026",
+       "value": 0
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
        "value": 0
       }
      ]
@@ -1872,7 +1875,7 @@
      "tab": "linkedin",
      "source": "LinkedIn company page exports",
      "note": null,
-     "period": "31 Aug to 30 Nov 2026",
+     "period": "6 Sep to 5 Dec 2026",
      "period_before": null,
      "notable": false,
      "main": null,
@@ -1886,7 +1889,7 @@
      "tab": "linkedin-exec",
      "source": "Kumar's LinkedIn exports",
      "note": null,
-     "period": "3 Sep to 2 Dec 2026",
+     "period": "8 Sep to 7 Dec 2026",
      "period_before": null,
      "notable": false,
      "main": null,

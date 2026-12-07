@@ -33,6 +33,7 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] Done 7 Dec: Monday update rerun by hand (GitHub dropped both runs). LinkedIn exports loaded (company page to 5 Dec, Kumar to 7 Dec). HubSpot snapshots and AI answer checks refreshed to 6 Dec. Takeaways written for 30 Nov to 6 Dec. Slack post held: Search Console final numbers stop at 5 Dec.
 - [x] Done 7 Dec: visits with the source "Kumar LinkedIn" (HubSpot-tracked links on his posts) count as LinkedIn, Kumar on every panel, the same as utm_content=kumar. 55 visits from 25 Aug to 17 Nov moved from not counted to Kumar.
 - [x] Done 25 Nov: PR cards follow the period picker; "(estimate)" taken off sourced, with one note on what's still estimated (exec view and Pipeline tab); robot note includes the newsletter rule; Flutter hub counts both addresses; SEO view shows page titles on phones; PR and domain rating dates; heat map and Takeaways source lines.
 - [x] Done 25 Nov: average engagement time on Website visits and Content (Yusra); careers pages out of AI tool visits (Aarushi); /forge and /Forge (and other pages split by capital letters) joined; publish tries 3 times; a failed YouTube check skips YouTube only, keeping its last numbers.
@@ -67,7 +68,7 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 - [x] 17 Nov: Gilbert Martin is not Opsera staff (Purav). He is off the staff list in scripts/fetch_pr_media.py and his name is off the 2 PR rows from 2022. The DevOps.com row stays without a name; the SD Times row names Kumar only.
 - [ ] PR before 1 Jul: the weekly search covers 1 Jul onwards, so the Q2 PR count (8) comes from the agency list and manual rows only.
 - [ ] When Valentina sends a new Luma list for an event: save it to Desktop/Data and run `.venv/bin/python scripts/build_luma_flutter.py`.
-- [ ] When a new LinkedIn company export comes in: add its 3 files to convert_linkedin.py (like COMPANY_NOV2) and run it. Purav sends the next one on Monday 30 Nov.
+- [ ] When a new LinkedIn company export comes in: add its 3 files to convert_linkedin.py (like COMPANY_NOV2) and run it. Last one loaded 7 Dec (COMPANY_DEC2).
 - [ ] When new blogs go up: ask Claude Code to tag each one with a type in data/blog_types.json. Untagged blogs show as "Not tagged yet" on the Content tab.
 - [ ] Add publish dates to the guide pages (knowledge base and comparison guides), so they show in "Published this quarter".
 - [ ] When Kumar's newsletter launches, add subscribers, opens and clicks per issue to the dashboard.
