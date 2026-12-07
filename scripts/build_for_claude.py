@@ -592,10 +592,16 @@ def extra_tabs():
               "LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify)")
     hubw = opt("chatgpt_hub.json").get("weeks", [])
     if hubw:
-        write("aeo_chatgpt_hub", ["week_from", "week_to", "mentions", "clicks"],
-              [[w.get("week_from", ""), w["week_to"], w["mentions"], "" if w["clicks"] is None else w["clicks"]] for w in sorted(hubw, key=lambda w: w["week_to"])],
-              "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week, entered by hand as the Hub reports them. "
+        write("aeo_chatgpt_hub", ["week_from", "week_to", "mentions", "clicks", "partial_data_through"],
+              [[w.get("week_from", ""), w["week_to"], w["mentions"], "" if w["clicks"] is None else w["clicks"], w.get("data_through", "") if w.get("partial") else ""]
+               for w in sorted(hubw, key=lambda w: w["week_to"])],
+              "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week (Tuesday to Monday), entered by hand as the Hub reports them. "
+              "A partial_data_through date marks a week still running, with numbers only up to that day. "
               "An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read. Source: ChatGPT Business Hub")
+    hubd = opt("chatgpt_hub.json").get("days", [])
+    if hubd:
+        write("aeo_chatgpt_hub_by_day", ["date_utc", "mentions", "clicks"], [[d["date"], d["mentions"], d["clicks"]] for d in sorted(hubd, key=lambda d: d["date"])],
+              "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by day (UTC), entered by hand as the Hub reports them. Source: ChatGPT Business Hub")
     # Website visits tab panels
     ga = load("analytics.json")
     if ga.get("cta_clicks"):

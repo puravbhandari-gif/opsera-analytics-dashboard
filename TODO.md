@@ -33,6 +33,7 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] Done 7 Dec: ChatGPT Hub daily numbers (UTC) stored from 24 Nov to 4 Dec; 1 to 7 Dec added as a partial week (data through 4 Dec), shown in the table only, not in the cards. Topics left out (not updated since 2 Dec).
 - [x] Done 7 Dec: Monday update rerun by hand (GitHub dropped both runs). LinkedIn exports loaded (company page to 5 Dec, Kumar to 7 Dec). HubSpot snapshots and AI answer checks refreshed to 6 Dec. Takeaways written for 30 Nov to 6 Dec. Slack post held: Search Console final numbers stop at 5 Dec.
 - [x] Done 7 Dec: visits with the source "Kumar LinkedIn" (HubSpot-tracked links on his posts) count as LinkedIn, Kumar on every panel, the same as utm_content=kumar. 55 visits from 25 Aug to 17 Nov moved from not counted to Kumar.
 - [x] Done 25 Nov: PR cards follow the period picker; "(estimate)" taken off sourced, with one note on what's still estimated (exec view and Pipeline tab); robot note includes the newsletter rule; Flutter hub counts both addresses; SEO view shows page titles on phones; PR and domain rating dates; heat map and Takeaways source lines.
