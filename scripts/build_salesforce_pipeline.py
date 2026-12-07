@@ -61,6 +61,9 @@ EXPORTS = Path(os.path.expanduser("~/Desktop/Data/salesforce-exports"))
 OUT = Path(__file__).resolve().parent.parent / "data" / "salesforce_pipeline.json"
 START = dt.date(2026, 4, 1)
 SALES = re.compile(r"sdr|\bae\b", re.I)                       # SDR-Meeting-Set, DG-SDR Outreach (Cold), AE Prospecting, AE Internal Referral
+# "Exec / CEO Internal Referral" (new in Salesforce in Nov 2026) counts as sales, same as AE Internal Referral, until David says
+# otherwise (Purav, 7 Dec 2026).
+SALES_CAMPAIGNS = {"Exec / CEO Internal Referral"}
 # Not marketing either (agreed 28 Oct 2026): a test campaign, a lead-status flag and a bought LinkedIn contact list.
 # Partner deal registrations too, until David confirms (Purav, 18 Nov 2026). Customer and partner expansion, the third-party
 # vendor campaign and any campaign named after a partner (the "partners" list in hand-rules.json) aren't marketing either
@@ -159,7 +162,8 @@ PARTNER_NAMED = partner_named()
 
 
 def marketing(campaign):
-    return bool(campaign) and not SALES.search(campaign) and not AGENCY.search(campaign) and campaign.strip() not in NOT_MARKETING \
+    return bool(campaign) and not SALES.search(campaign) and campaign.strip() not in SALES_CAMPAIGNS and not AGENCY.search(campaign) \
+        and campaign.strip() not in NOT_MARKETING \
         and not PARTNER_NAMED.search(campaign)
 
 
@@ -218,6 +222,13 @@ def event_members(meets):
 def hubspot_opps(frozen):
     """HubSpot deals in the shape of David's opportunities export. `frozen` is the export rows, used only where HubSpot is blank."""
     snap = json.loads(HUBSPOT_DEALS.read_text())
+    # A short pull once saved the campaign on only 70 of 222 deals (7 Dec 2026). Stop if most deals created since 1 Feb have none:
+    # in Salesforce nearly every new deal has a Primary Campaign Source.
+    recent = [d for d in snap["deals"] if d["createdate"] >= "2026-02-01" and d.get("hs_salesforceopportunityid")]
+    with_campaign = sum(1 for d in recent if d.get("primary_campaign_source"))
+    if recent and with_campaign < 0.8 * len(recent):
+        sys.exit(f"deals.json has a Primary Campaign Source on only {with_campaign} of {len(recent)} deals since 1 Feb. "
+                 "Pull the campaign fields again (see TODO.md). Nothing was written.")
     stages = json.loads((EXPORTS / "hubspot" / "stages.json").read_text())
     pulled = dt.date.fromisoformat(snap["pulled"])
     old = {(o.get("Opportunity ID") or "")[:15]: o for o in frozen}
@@ -430,7 +441,7 @@ def main():
             if not has_contact:
                 bucket, campaign = "nocontact", ""
         sources = {"marketing" for c in [primary, *others] if marketing(c)} | {"booking agency" for c in [primary, *others] if AGENCY.search(c)} | \
-                  {"SDR or AE outreach" for c in [primary, *others] if c and SALES.search(c)}
+                  {"SDR or AE outreach" for c in [primary, *others] if c and (SALES.search(c) or c.strip() in SALES_CAMPAIGNS)}
         reasons = ([f"Joined {', '.join(sorted(public(c) for c in near))} 91 to {NEAR_DAYS} days before the deal"] if near else []) + \
                   ([f"Matches more than 1 source: {', '.join(sorted(sources))}"] if len(sources) > 1 else []) + \
                   ([EXISTED_BEFORE] if before_event else []) + \

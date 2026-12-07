@@ -3,7 +3,7 @@
  "deals_source": "HubSpot",
  "exports": {
   "opportunities": "2026-12-07",
-  "campaign_touches": "2026-11-22",
+  "campaign_touches": "2026-12-07",
   "campaign_touches_older": [
    "2026-11-02",
    "2026-11-17"
@@ -19,16 +19,16 @@
  "opportunities_to": "2026-11-25",
  "share_without_contact_pct": 61,
  "window_days": 90,
- "deals_join_date_unknown": 38,
- "deals_left_out_by_window": 4,
+ "deals_join_date_unknown": 42,
+ "deals_left_out_by_window": 3,
  "months": [
   {
    "month": "2026-04",
    "quarter": "FY27 Q1",
    "sourced_deals": 7,
    "sourced_value": 606700,
-   "influenced_deals": 5,
-   "influenced_value": 630500,
+   "influenced_deals": 6,
+   "influenced_value": 730500,
    "agency_deals": 3,
    "agency_value": 400000,
    "nocontact_deals": 13
@@ -82,8 +82,8 @@
    "quarter": "FY27 Q3",
    "sourced_deals": 3,
    "sourced_value": 718000,
-   "influenced_deals": 1,
-   "influenced_value": 700000,
+   "influenced_deals": 2,
+   "influenced_value": 1200000,
    "agency_deals": 0,
    "agency_value": 0,
    "nocontact_deals": 18
@@ -102,12 +102,12 @@
   {
    "month": "2026-11",
    "quarter": "FY27 Q4",
-   "sourced_deals": 2,
-   "sourced_value": 350000,
+   "sourced_deals": 3,
+   "sourced_value": 500000,
    "influenced_deals": 1,
    "influenced_value": 200000,
-   "agency_deals": 2,
-   "agency_value": 350000,
+   "agency_deals": 4,
+   "agency_value": 750000,
    "nocontact_deals": 22
   }
  ],
@@ -216,8 +216,8 @@
    "date": "2026-04-30",
    "sourced_deals": 1,
    "sourced_value": 150000,
-   "influenced_deals": 1,
-   "influenced_value": 36000,
+   "influenced_deals": 2,
+   "influenced_value": 136000,
    "agency_deals": 1,
    "agency_value": 125000,
    "nocontact_deals": 0
@@ -646,8 +646,8 @@
    "date": "2026-09-29",
    "sourced_deals": 0,
    "sourced_value": 0,
-   "influenced_deals": 0,
-   "influenced_value": 0,
+   "influenced_deals": 1,
+   "influenced_value": 500000,
    "agency_deals": 0,
    "agency_value": 0,
    "nocontact_deals": 6
@@ -774,8 +774,8 @@
   },
   {
    "date": "2026-11-17",
-   "sourced_deals": 0,
-   "sourced_value": 0,
+   "sourced_deals": 1,
+   "sourced_value": 150000,
    "influenced_deals": 0,
    "influenced_value": 0,
    "agency_deals": 1,
@@ -788,9 +788,19 @@
    "sourced_value": 0,
    "influenced_deals": 0,
    "influenced_value": 0,
-   "agency_deals": 0,
-   "agency_value": 0,
+   "agency_deals": 1,
+   "agency_value": 200000,
    "nocontact_deals": 1
+  },
+  {
+   "date": "2026-11-25",
+   "sourced_deals": 0,
+   "sourced_value": 0,
+   "influenced_deals": 0,
+   "influenced_value": 0,
+   "agency_deals": 1,
+   "agency_value": 200000,
+   "nocontact_deals": 0
   }
  ],
  "marketing_status_days": [
@@ -861,8 +871,8 @@
    "date": "2026-04-30",
    "won_deals": 0,
    "won_value": 0,
-   "lost_deals": 0,
-   "lost_value": 0,
+   "lost_deals": 1,
+   "lost_value": 100000,
    "open_deals": 2,
    "open_value": 186000
   },
@@ -1038,6 +1048,15 @@
    "open_value": 588000
   },
   {
+   "date": "2026-09-29",
+   "won_deals": 0,
+   "won_value": 0,
+   "lost_deals": 0,
+   "lost_value": 0,
+   "open_deals": 1,
+   "open_value": 500000
+  },
+  {
    "date": "2026-10-01",
    "won_deals": 0,
    "won_value": 0,
@@ -1117,14 +1136,23 @@
    "lost_value": 0,
    "open_deals": 2,
    "open_value": 350000
+  },
+  {
+   "date": "2026-11-17",
+   "won_deals": 0,
+   "won_value": 0,
+   "lost_deals": 0,
+   "lost_value": 0,
+   "open_deals": 1,
+   "open_value": 150000
   }
  ],
  "campaigns": [
   {
    "bucket": "agency",
    "campaign": "DG-FY26-DoGood-Meetings",
-   "deals": 7,
-   "value": 1150000
+   "deals": 9,
+   "value": 1550000
   },
   {
    "bucket": "sourced",
@@ -1169,10 +1197,10 @@
    "value": 500000
   },
   {
-   "bucket": "sourced",
-   "campaign": "DG-FY27-Q4-Gartner-Roundtable",
-   "deals": 2,
-   "value": 350000
+   "bucket": "influenced",
+   "campaign": "DG-FY26-GHAS-Nurture",
+   "deals": 1,
+   "value": 500000
   },
   {
    "bucket": "influenced",
@@ -1197,6 +1225,18 @@
    "campaign": "DG-2024-Q3-DORA-Report",
    "deals": 2,
    "value": 244500
+  },
+  {
+   "bucket": "influenced",
+   "campaign": "DG-FY26-Ongoing-Monthly-Newsletter",
+   "deals": 2,
+   "value": 225000
+  },
+  {
+   "bucket": "sourced",
+   "campaign": "DG-FY27-Q3-Gartner-Xpo",
+   "deals": 1,
+   "value": 200000
   },
   {
    "bucket": "influenced",
@@ -1229,6 +1269,18 @@
    "value": 200000
   },
   {
+   "bucket": "sourced",
+   "campaign": "DG-FY27-Q4-VIP-Atl-Hawks-Lakers",
+   "deals": 1,
+   "value": 150000
+  },
+  {
+   "bucket": "sourced",
+   "campaign": "DG-FY27-Q4-Gartner-Roundtable",
+   "deals": 1,
+   "value": 150000
+  },
+  {
    "bucket": "influenced",
    "campaign": "DG-Demo Requests",
    "deals": 1,
@@ -1251,12 +1303,6 @@
    "campaign": "DG-FY27-Invited-to-Discord-Community",
    "deals": 1,
    "value": 150000
-  },
-  {
-   "bucket": "influenced",
-   "campaign": "DG-FY27-Q3-Event-Dreamforce",
-   "deals": 1,
-   "value": 125000
   },
   {
    "bucket": "sourced",
@@ -1505,6 +1551,7 @@
    "counted_as": "Marketing influenced",
    "campaigns": [
     "AE Prospecting",
+    "DG-FY26-Ongoing-Monthly-Newsletter",
     "DG-FY27-Q3-Event-Dreamforce"
    ],
    "reasons": [
@@ -2376,11 +2423,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY26-Q4-Trends-Webinar",
+    "campaign": "DG-FY26-Warmly-Website-Visitor-Leads",
     "people": 1
    },
    {
-    "campaign": "DG-FY26-Warmly-Website-Visitor-Leads",
+    "campaign": "DG-FY26-Q4-Trends-Webinar",
     "people": 1
    },
    {
@@ -2396,7 +2443,7 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q1-DAIS-Healthcare",
+    "campaign": "DG-FY27 Forge Awareness and Outreach",
     "people": 1
    },
    {
@@ -2404,7 +2451,7 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY27 Forge Awareness and Outreach",
+    "campaign": "DG-FY27-Q1-DAIS-Healthcare",
     "people": 1
    },
    {
@@ -2412,11 +2459,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q2-CHI-CxO-Dinner",
+    "campaign": "DG-FY27-Q3-SF-CxO-Dinner",
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q3-SF-CxO-Dinner",
+    "campaign": "DG-FY27-Q2-CHI-CxO-Dinner",
     "people": 1
    },
    {

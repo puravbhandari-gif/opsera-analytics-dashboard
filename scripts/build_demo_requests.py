@@ -33,6 +33,9 @@ from pathlib import Path
 EXPORTS = Path(os.path.expanduser("~/Desktop/Data/salesforce-exports"))
 OUT = Path(__file__).resolve().parent.parent / "data" / "demo_requests.json"
 HUBSPOT_MEMBERS = EXPORTS / "hubspot" / "members_demo_and_meetings.json"   # pulled through the HubSpot connection; private
+# Each requester's current Lead Status from their HubSpot contact (SFDC Lead Status, "leadstatus"), by email. Agreed with Purav
+# on 7 Dec 2026: the campaign member's copy (lead_contact_status__c) stopped updating, so the contact's status is used.
+HUBSPOT_CONTACTS = EXPORTS / "hubspot" / "demo_contacts.json"
 DEMO_CAMPAIGN_ID = "7014Q000002aJSeQAM"
 GROUPS = {"Meeting Set": "qualified", "Engaging": "qualified", "Open": "open", "Assigned": "open", "Working": "open", "Contact": "contact",
           "Nurture": "not_now", "Disqualified": "disqualified"}
@@ -111,13 +114,19 @@ def main():
         snap = json.loads(HUBSPOT_MEMBERS.read_text())
         hs = [m for m in snap["members"] if (m.get("campaignid") or "")[:15] == DEMO_CAMPAIGN_ID[:15]]
         if hs:
-            rows = [{"Member Type": m.get("type") or "", "Lead/Contact Status": m.get("lead_contact_status__c") or "",
+            contact_status = json.loads(HUBSPOT_CONTACTS.read_text())["statuses"] if HUBSPOT_CONTACTS.exists() else {}
+            missing = [m for m in hs if m.get("type") == "Lead" and (m.get("email") or "").lower() not in contact_status]
+            if contact_status and missing:
+                sys.exit(f"{len(missing)} demo requesters have no HubSpot contact status in demo_contacts.json. Pull them first. Nothing was written.")
+            rows = [{"Member Type": m.get("type") or "",
+                     "Lead/Contact Status": contact_status.get((m.get("email") or "").lower()) or m.get("lead_contact_status__c") or "",
                      "X-Factor": m.get("x_factor__c") or "", "Email": m.get("email") or "",
                      "First Name": m.get("firstname") or "", "Last Name": m.get("lastname") or "",
                      "Member First Associated Date": dt.date.fromisoformat(m["added_to_campaign"]).strftime("%m/%d/%Y")}
                     for m in hs if m.get("added_to_campaign")]
             head = list(rows[0])
-            exported, source = snap["pulled"], "Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status"
+            exported, source = snap["pulled"], ("Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status from each HubSpot contact"
+                                                if contact_status else "Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status")
     status = lambda r: "Contact" if r["Member Type"] == "Contact" else r["Lead/Contact Status"]
     unknown = {status(r) for r in rows} - set(GROUPS)
     if unknown:   # a new Lead Status needs a group before the page can show it

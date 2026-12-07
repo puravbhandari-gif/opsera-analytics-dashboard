@@ -1,23 +1,21 @@
 {
- "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status",
+ "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status from each HubSpot contact",
  "exported": "2026-12-07",
  "start_date": "2026-04-01",
  "end_date": "2026-12-06",
  "statuses": {
-  "Nurture": 33,
-  "Open": 11,
-  "Assigned": 9,
+  "Nurture": 42,
+  "Assigned": 7,
   "Contact": 4,
-  "Disqualified": 2,
+  "Open": 4,
+  "Disqualified": 3,
   "Engaging": 1,
-  "Meeting Set": 1,
-  "Working": 1
+  "Meeting Set": 1
  },
  "has_x_factor": true,
  "x4_by_status": {
-  "Nurture": 9,
-  "Open": 2,
-  "Disqualified": 1
+  "Nurture": 10,
+  "Disqualified": 2
  },
  "funnel_exports": {
   "meetings": [
@@ -25,7 +23,7 @@
    "2026-11-09",
    "2026-11-17"
   ],
-  "campaign_touches": "2026-11-22",
+  "campaign_touches": "2026-12-07",
   "opportunities": "2026-11-22"
  },
  "daily": [
@@ -107,9 +105,9 @@
   {
    "date": "2026-04-29",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 1,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 0,
    "x2": 2,
@@ -542,9 +540,9 @@
   {
    "date": "2026-10-01",
    "qualified": 0,
-   "open": 2,
+   "open": 1,
    "contact": 0,
-   "not_now": 2,
+   "not_now": 3,
    "disqualified": 1,
    "x1": 3,
    "x2": 1,
@@ -632,9 +630,9 @@
   {
    "date": "2026-10-19",
    "qualified": 1,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 1,
    "x2": 1,
@@ -647,9 +645,9 @@
   {
    "date": "2026-10-26",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 1,
    "x2": 0,
@@ -662,9 +660,9 @@
   {
    "date": "2026-10-29",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 0,
    "x2": 1,
@@ -677,9 +675,9 @@
   {
    "date": "2026-10-31",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 1,
    "x2": 0,
@@ -692,9 +690,9 @@
   {
    "date": "2026-11-02",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 1,
    "x2": 0,
@@ -707,9 +705,9 @@
   {
    "date": "2026-11-24",
    "qualified": 0,
-   "open": 4,
+   "open": 3,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 1,
    "x1": 1,
    "x2": 2,
