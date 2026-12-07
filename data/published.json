@@ -2,16 +2,46 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-12-02",
- "youtube_pulled_at": "2026-12-02T15:46+05:30",
+ "checked": "2026-12-07",
+ "youtube_pulled_at": "2026-12-07T16:30+05:30",
  "pages_checked": 83,
  "pages_without_date": 5,
  "items": [
+  {
+   "date": "2026-12-04",
+   "type": "Blog",
+   "title": "How Opsera Made Forge Post Quantum Ready, and How Forge Can Do the Same for Your Code",
+   "link": "https://opsera.ai/blog/post-quantum-readiness"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "Blog",
+   "title": "Prior Authorization Automation for Legacy Claims Systems",
+   "link": "https://opsera.ai/blog/prior-authorization-automation"
+  },
   {
    "date": "2026-12-02",
    "type": "Blog",
    "title": "What Is AI-SDLC And The Software Factory Model",
    "link": "https://opsera.ai/blog/what-is-ai-sdlc-and-the-software-factory-model"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "Blog",
+   "title": "How to Run an Application Portfolio Assessment Before You Modernize",
+   "link": "https://opsera.ai/blog/application-portfolio-assessment"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "Blog",
+   "title": "How to Connect a Legacy EHR With FHIR APIs for EHR Interoperability",
+   "link": "https://opsera.ai/blog/ehr-interoperability-legacy-ehr-fhir"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "Blog",
+   "title": "A Practical Guide to EHR Security for Legacy Systems",
+   "link": "https://opsera.ai/blog/ehr-security-legacy-ehr"
   },
   {
    "date": "2026-12-01",
@@ -120,12 +150,6 @@
    "type": "Blog",
    "title": "LLMs Are Probabilistic. The AI-Harness Makes the Outcome Deterministic.",
    "link": "https://opsera.ai/blog/llms-are-probabilistic-ai-harness-makes-outcome-deterministic"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "Blog",
-   "title": "Grok Brings Speed. Opsera Brings Context and Control.",
-   "link": "https://opsera.ai/blog/grok-brings-speed-opsera-brings-context-and-control"
   },
   {
    "date": "2026-11-17",

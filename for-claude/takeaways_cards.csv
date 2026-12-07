@@ -1,13 +1,13 @@
 view,area,period,period_before,main_number,value,value_before,change_pct,why,what_to_do,source
 last full week,Pipeline,23 to 29 Nov 2026,16 to 22 Nov 2026,,,,,,,"Salesforce deals as synced to HubSpot, marketing deals"
-last full week,Leads,23 to 29 Nov 2026,16 to 22 Nov 2026,Demo requests,3,2,50.0,,,"Google Analytics, form fills"
-last full week,Customer journey,23 to 29 Nov 2026,16 to 22 Nov 2026,New marketing contacts,6,4,50.0,Direct visits brought 3 of the 6 contacts.,,"HubSpot, marketing contacts and meetings"
-last full week,Website visits,23 to 29 Nov 2026,16 to 22 Nov 2026,Visits without email robots,2277,4136,-44.9,Engaged visits fell 52.8% to 674.,,Google Analytics
+last full week,Leads,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,Demo requests,3,3,0.0,,,"Google Analytics, form fills"
+last full week,Customer journey,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,,,,,,,"HubSpot, marketing contacts and meetings"
+last full week,Website visits,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,Visits without email robots,4090,2277,79.6,,,Google Analytics
 last full week,Google search,23 to 29 Nov 2026,16 to 22 Nov 2026,,,,,,,Search Console
-last full week,AEO,23 to 29 Nov 2026,16 to 22 Nov 2026,Visits from AI tools,24,39,-38.5,Gemini sent the most: 15 of 24.,,"Google Analytics, visits from AI tools"
-last full week,Campaigns,23 to 29 Nov 2026,16 to 22 Nov 2026,Visits from tagged campaigns,41,74,-44.6,"kumar-featured led with 6 visits, 4 engaged.",,"Google Analytics, tagged campaign links"
-last full week,Events,23 to 29 Nov 2026,16 to 22 Nov 2026,,,,,,,HubSpot and Salesforce event campaigns
-last full week,Content,23 to 29 Nov 2026,16 to 22 Nov 2026,Content page visits,930,1411,-34.1,"Claude Code Alternatives led: 67 visits, 29 engaged.",Write more like Claude Code Alternatives: 29 of 67 engaged.,"Google Analytics, landing pages"
+last full week,AEO,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,Visits from AI tools,39,24,62.5,Gemini sent the most: 20 of 39.,,"Google Analytics, visits from AI tools"
+last full week,Campaigns,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,Visits from tagged campaigns,88,41,114.6,"software-factory-vs-dark-factory brought the most: 21 visits, 11 of them engaged.",,"Google Analytics, tagged campaign links"
+last full week,Events,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,,,,,,,HubSpot and Salesforce event campaigns
+last full week,Content,30 Nov to 6 Dec 2026,23 to 29 Nov 2026,Content page visits,1980,930,112.9,,,"Google Analytics, landing pages"
 last full week,LinkedIn brand,23 to 29 Nov 2026,16 to 22 Nov 2026,Times the company page's posts were seen,1688,2590,-34.8,,,LinkedIn company page exports
 last full week,LinkedIn exec,23 to 29 Nov 2026,16 to 22 Nov 2026,Times Kumar's posts were seen,2039,4770,-57.3,,,Kumar's LinkedIn exports
 last full week,YouTube,23 to 29 Nov 2026,16 to 22 Nov 2026,,,,,,,YouTube Analytics
@@ -22,7 +22,7 @@ this month so far,Events,1 to 30 Nov 2026,1 to 31 Oct 2026,,,,,,,HubSpot and Sal
 this month so far,Content,1 to 30 Nov 2026,1 to 31 Oct 2026,Content page visits,4942,3960,24.8,,,"Google Analytics, landing pages"
 this month so far,LinkedIn brand,1 to 30 Nov 2026,1 to 31 Oct 2026,Times the company page's posts were seen,10331,37791,-72.7,,,LinkedIn company page exports
 this month so far,LinkedIn exec,1 to 30 Nov 2026,1 to 31 Oct 2026,Times Kumar's posts were seen,9605,16224,-40.8,,,Kumar's LinkedIn exports
-this month so far,YouTube,1 to 29 Nov 2026,1 to 29 Oct 2026,Long video views,732,404,81.2,,,YouTube Analytics
+this month so far,YouTube,1 to 30 Nov 2026,1 to 31 Oct 2026,Long video views,770,418,84.2,,,YouTube Analytics
 last full fiscal quarter,Pipeline,1 Aug to 31 Oct 2026,1 May to 31 Jul 2026,Marketing sourced pipeline,2093000,1298375,61.2,,,"Salesforce deals as synced to HubSpot, marketing deals"
 last full fiscal quarter,Leads,1 Aug to 31 Oct 2026,1 May to 31 Jul 2026,Demo requests,36,28,28.6,"Event sign-ups: 110, up from 82.",,"Google Analytics, form fills"
 last full fiscal quarter,Customer journey,1 Aug to 31 Oct 2026,1 May to 31 Jul 2026,Meetings held with marketing contacts,18,6,200.0,The most new contacts came from events: 196 of 378.,,"HubSpot, marketing contacts and meetings"
@@ -36,14 +36,14 @@ last full fiscal quarter,LinkedIn brand,1 Aug to 31 Oct 2026,,,,,,,,LinkedIn com
 last full fiscal quarter,LinkedIn exec,1 Aug to 31 Oct 2026,,,,,,,,Kumar's LinkedIn exports
 last full fiscal quarter,YouTube,1 Aug to 31 Oct 2026,1 May to 31 Jul 2026,Subscribers gained,17,11,54.5,,,YouTube Analytics
 last 3 months,Pipeline,31 Aug to 30 Nov 2026,31 May to 30 Aug 2026,Marketing sourced pipeline,1893000,1400000,35.2,,,"Salesforce deals as synced to HubSpot, marketing deals"
-last 3 months,Leads,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Demo requests,41,27,51.9,"Event sign-ups: 111, up from 94.",,"Google Analytics, form fills"
-last 3 months,Customer journey,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Meetings held with marketing contacts,27,7,285.7,The most new contacts came from events: 187 of 343.,,"HubSpot, marketing contacts and meetings"
-last 3 months,Website visits,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Visits without email robots,34452,25082,37.4,"Unlabelled visits jumped to 9,071, likely robots.",,Google Analytics
-last 3 months,Google search,31 Aug to 30 Nov 2026,31 May to 30 Aug 2026,Times Google showed our pages,1437857,3418026,-57.9,,,Search Console
-last 3 months,AEO,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Visits from AI tools,300,192,56.2,Visits from AI tools led to 2 demo form fills.,,"Google Analytics, visits from AI tools"
-last 3 months,Campaigns,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Visits from tagged campaigns,1697,3269,-48.1,"DG-FY27-Q3-Tokenomics-Webinar brought the most: 783 visits, 156 of them engaged.",,"Google Analytics, tagged campaign links"
-last 3 months,Events,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Flutter 2026: the AI-SDLC Summit: attended,87,,,174 signed up. 7 had a meeting since.,,HubSpot and Salesforce event campaigns
-last 3 months,Content,2 Sep to 1 Dec 2026,2 Jun to 1 Sep 2026,Content page visits,11352,6233,82.1,,,"Google Analytics, landing pages"
+last 3 months,Leads,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Demo requests,41,26,57.7,"Event sign-ups: 112, up from 94.",,"Google Analytics, form fills"
+last 3 months,Customer journey,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Meetings held with marketing contacts,25,9,177.8,The most new contacts came from direct visits: 99 of 174.,,"HubSpot, marketing contacts and meetings"
+last 3 months,Website visits,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Visits without email robots,36666,23750,54.4,"Unlabelled visits jumped to 9,071, likely robots.",,Google Analytics
+last 3 months,Google search,6 Sep to 5 Dec 2026,6 Jun to 5 Sep 2026,Times Google showed our pages,1420681,3434417,-58.6,,,Search Console
+last 3 months,AEO,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Visits from AI tools,314,185,69.7,Visits from AI tools led to 2 demo form fills.,,"Google Analytics, visits from AI tools"
+last 3 months,Campaigns,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Visits from tagged campaigns,1708,2272,-24.8,"DG-FY27-Q3-Tokenomics-Webinar brought the most: 767 visits, 151 of them engaged.",,"Google Analytics, tagged campaign links"
+last 3 months,Events,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Flutter 2026: the AI-SDLC Summit: attended,87,,,174 signed up. 7 had a meeting since.,,HubSpot and Salesforce event campaigns
+last 3 months,Content,7 Sep to 6 Dec 2026,7 Jun to 6 Sep 2026,Content page visits,12564,6246,101.2,,,"Google Analytics, landing pages"
 last 3 months,LinkedIn brand,31 Aug to 30 Nov 2026,,,,,,,,LinkedIn company page exports
 last 3 months,LinkedIn exec,3 Sep to 2 Dec 2026,,,,,,,,Kumar's LinkedIn exports
-last 3 months,YouTube,30 Aug to 29 Nov 2026,30 May to 29 Aug 2026,Long video views,1573,950,65.6,,,YouTube Analytics
+last 3 months,YouTube,5 Sep to 4 Dec 2026,5 Jun to 4 Sep 2026,Long video views,1700,968,75.6,,,YouTube Analytics

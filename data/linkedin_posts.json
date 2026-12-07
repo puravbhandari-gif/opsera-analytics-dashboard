@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-12-02T10:19+00:00",
+ "pulled_at": "2026-12-07T11:03+00:00",
  "posts": [
   {
    "account": "company",
@@ -659,6 +659,55 @@
      }
     }
    ]
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_in-6-days-of-november-microsoft-the-faa-activity-7533923412012883968-Y_uK",
+   "posted_utc": "2026-12-02T16:01:54.952Z",
+   "date_pacific": "2026-12-02",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_when-the-fix-becomes-the-failure-lessons-activity-7533923532565614592-YqxV",
+   "posted_utc": "2026-12-02T16:02:23.694Z",
+   "date_pacific": "2026-12-02",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/da6edAmc",
+     "lands_on": "/blog/when-the-fix-becomes-the-failure",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "november-outages",
+      "utm_content": "brand-post"
+     }
+    },
+    {
+     "link": "https://opsera.ai/blog/when-the-fix-becomes-the-failure?utm_source=linkedin&utm_medium=social&utm_campaign=november-outages&utm_content=brand-post",
+     "lands_on": "/blog/when-the-fix-becomes-the-failure",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "november-outages",
+      "utm_content": "brand-post"
+     }
+    }
+   ]
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_ai-made-writing-code-faster-now-the-challenge-activity-7534647835556941824-y7Cc",
+   "posted_utc": "2026-12-04T16:00:30.984Z",
+   "date_pacific": "2026-12-04",
+   "opsera_pages": []
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_ai-made-writing-code-faster-now-the-challenge-activity-7534647965504921600-rnS5",
+   "posted_utc": "2026-12-04T16:01:01.966Z",
+   "date_pacific": "2026-12-04",
+   "opsera_pages": []
   }
  ]
 }

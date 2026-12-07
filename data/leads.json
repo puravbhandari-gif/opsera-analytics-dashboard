@@ -1,18 +1,18 @@
 {
  "start_date": "2026-04-01",
- "end_date": "2026-12-01",
- "pulled_at": "2026-12-02T15:43+05:30",
+ "end_date": "2026-12-06",
+ "pulled_at": "2026-12-07T16:27+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286), form event hs_form_submission",
  "time_zone": "America/Los_Angeles",
  "event": "hs_form_submission",
  "lines": {
   "demo": {
    "label": "Demo requests",
-   "count": 85,
+   "count": 86,
    "pages": [
     {
      "page": "/demo",
-     "count": 85
+     "count": 86
     }
    ]
   },
@@ -38,7 +38,7 @@
   },
   "events": {
    "label": "Event sign-ups",
-   "count": 280,
+   "count": 281,
    "pages": [
     {
      "page": "/events/tokenomics-the-currency-of-enterprise-ai",
@@ -83,12 +83,16 @@
     {
      "page": "/events/operationalized-productivity-scaling-and-governing-the-ai-dlc-with-amazon-q-and-opsera",
      "count": 1
+    },
+    {
+     "page": "/events/flutter-2026-recap",
+     "count": 1
     }
    ]
   },
   "other": {
    "label": "Other forms",
-   "count": 327,
+   "count": 330,
    "pages": [
     {
      "page": "/resources/report/ai-coding-impact-2026-benchmark-report",
@@ -135,6 +139,10 @@
      "count": 4
     },
     {
+     "page": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
+     "count": 4
+    },
+    {
      "page": "/resources/white-papers/how-engineering-leaders-use-data-to-drive-productivity",
      "count": 3
     },
@@ -152,10 +160,6 @@
     },
     {
      "page": "/resources/webinars/ai-budget-burning-how-to-convert-ai-spend-into-tangible-business-results",
-     "count": 3
-    },
-    {
-     "page": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
      "count": 3
     },
     {
@@ -188,6 +192,10 @@
     },
     {
      "page": "/resources/webinars/operationalized-productivity-scaling-and-governing-the-ai-dlc-with-amazon-q-and-opsera",
+     "count": 2
+    },
+    {
+     "page": "/resources/ebooks/the-new-dora-report-2023",
      "count": 2
     },
     {
@@ -263,10 +271,6 @@
      "count": 1
     },
     {
-     "page": "/resources/ebooks/the-new-dora-report-2023",
-     "count": 1
-    },
-    {
      "page": "/dreamforce-2024-happy-hour",
      "count": 1
     },
@@ -296,6 +300,10 @@
     },
     {
      "page": "/resources/webinars/meet-the-opsera-appsec-agents-for-ai-builders",
+     "count": 1
+    },
+    {
+     "page": "/resources/ebooks/the-ultimate-devops-platform-buyers-guide",
      "count": 1
     }
    ]
@@ -1805,6 +1813,22 @@
    "gartner_offer": 0,
    "events": 0,
    "other": 7
+  },
+  {
+   "date": "2026-12-02",
+   "demo": 1,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 1,
+   "other": 1
+  },
+  {
+   "date": "2026-12-03",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 2
   }
  ],
  "removed_form_pages": [
@@ -2306,6 +2330,14 @@
    "insights": 0,
    "home": 0,
    "other": 2,
+   "none": 0
+  },
+  {
+   "date": "2026-12-02",
+   "forge": 0,
+   "insights": 1,
+   "home": 0,
+   "other": 0,
    "none": 0
   }
  ]
