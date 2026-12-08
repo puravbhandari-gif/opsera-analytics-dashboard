@@ -575,7 +575,7 @@
      "title": "Customer journey",
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
-     "note": "December has only 6 days so far, so this shows the last full month.",
+     "note": "December has only 7 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -946,7 +946,7 @@
      "title": "YouTube",
      "tab": "youtube",
      "source": "YouTube Analytics",
-     "note": "December has only 4 days so far, so this shows the last full month.",
+     "note": "December has only 5 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -1590,8 +1590,8 @@
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
      "note": null,
-     "period": "7 Sep to 6 Dec 2026",
-     "period_before": "7 Jun to 6 Sep 2026",
+     "period": "8 Sep to 7 Dec 2026",
+     "period_before": "8 Jun to 7 Sep 2026",
      "notable": true,
      "main": {
       "key": "meetings_booked",
@@ -1604,7 +1604,7 @@
       "good": true,
       "min_change_pct": 15
      },
-     "why": "The most new contacts came from direct visits: 99 of 174.",
+     "why": "The most new contacts came from direct visits: 98 of 173.",
      "do": null,
      "trend": [
       {
@@ -1645,8 +1645,8 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "35,172",
-      "cur": 35172,
+      "value": "35,174",
+      "cur": 35174,
       "prev": 22874,
       "before": "22,874",
       "change_pct": 53.8,
@@ -1864,11 +1864,11 @@
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "12,179",
-      "cur": 12179,
+      "value": "12,180",
+      "cur": 12180,
       "prev": 6283,
       "before": "6,283",
-      "change_pct": 93.8,
+      "change_pct": 93.9,
       "good": true,
       "min_change_pct": 15
      },
@@ -1935,17 +1935,17 @@
      "tab": "youtube",
      "source": "YouTube Analytics",
      "note": null,
-     "period": "5 Sep to 4 Dec 2026",
-     "period_before": "5 Jun to 4 Sep 2026",
+     "period": "6 Sep to 5 Dec 2026",
+     "period_before": "6 Jun to 5 Sep 2026",
      "notable": true,
      "main": {
       "key": "long_video_views",
       "label": "Long video views",
-      "value": "1,700",
-      "cur": 1700,
-      "prev": 968,
-      "before": "968",
-      "change_pct": 75.6,
+      "value": "1,707",
+      "cur": 1707,
+      "prev": 956,
+      "before": "956",
+      "change_pct": 78.6,
       "good": true,
       "min_change_pct": 15
      },
@@ -1983,8 +1983,8 @@
    "boxes": {
     "well": [
      "Meetings held with marketing contacts up 177.8%",
-     "Content page visits up 93.8%",
-     "Long video views up 75.6%"
+     "Content page visits up 93.9%",
+     "Long video views up 78.6%"
     ],
     "attention": [
      "Times Google showed our pages down 58.6%",

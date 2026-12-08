@@ -1,8 +1,8 @@
 {
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
- "start_date": "2026-08-08",
- "end_date": "2026-12-06",
- "pulled_at": "2026-12-07T16:01Z",
+ "start_date": "2026-08-09",
+ "end_date": "2026-12-07",
+ "pulled_at": "2026-12-08T10:13Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -21,30 +21,6 @@
   "kumar": "2026-12-07"
  },
  "landed": [
-  [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/",
-   1,
-   1
-  ],
-  [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/careers/devops-evangelist",
-   1,
-   1
-  ],
-  [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/careers/devops-sales-engineer",
-   6,
-   5
-  ],
   [
    "2026-08-09",
    "ads",
@@ -4612,51 +4588,137 @@
    "/",
    1,
    0
-  ]
- ],
- "opened": [
+  ],
   [
-   "2026-08-08",
+   "2026-12-07",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-07",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/events/flutter-2026-recap",
+   1,
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/",
+   2,
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/beyond-php2shell-invisible-threats-systemic-gaps",
+   1,
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/harness-engineering",
+   2,
+   0
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/software-factory-vs-dark-factory",
+   1,
+   0
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/company/about",
+   1,
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/events/flutter-2026-recap",
+   5,
+   5
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/unified-insights",
+   1,
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "kumar / ai-harness-engineering",
+   "/blog/harness-engineering",
+   2,
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   1,
+   0
+  ],
+  [
+   "2026-12-07",
    "unknown",
    "",
    "/",
+   3,
    1
   ],
   [
-   "2026-08-08",
+   "2026-12-07",
    "unknown",
    "",
    "/about",
+   1,
+   0
+  ],
+  [
+   "2026-12-07",
+   "unknown",
+   "",
+   "/events/flutter-2026-recap",
+   1,
    1
   ],
   [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/careers",
+   "2026-12-07",
+   "vishnu",
+   "hugging-face-agents / vishnu",
+   "/",
+   2,
+   0
+  ],
+  [
+   "2026-12-07",
+   "vishnu",
+   "hugging-face-agents / vishnu",
+   "/blog/post-quantum-readiness",
+   1,
    1
-  ],
-  [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/careers/devops-evangelist",
-   1
-  ],
-  [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/careers/devops-sales-engineer",
-   6
-  ],
-  [
-   "2026-08-08",
-   "unknown",
-   "",
-   "/job-application",
-   3
-  ],
+  ]
+ ],
+ "opened": [
   [
    "2026-08-09",
    "ads",
@@ -12727,6 +12789,181 @@
    "",
    "/",
    1
+  ],
+  [
+   "2026-12-07",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   1
+  ],
+  [
+   "2026-12-07",
+   "brand",
+   "brand-page / profile-button",
+   "/careers",
+   1
+  ],
+  [
+   "2026-12-07",
+   "brand",
+   "software-factory-vs-dark-factory / brand-post",
+   "/events/flutter-2026-recap",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/about",
+   2
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/beyond-php2shell-invisible-threats-systemic-gaps",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/ehr-security-legacy-ehr",
+   2
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/harness-engineering",
+   3
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/blog/software-factory-vs-dark-factory",
+   2
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/company",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/company/about",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/events/flutter-2026-recap",
+   5
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/events/github-universe",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/resources/comparison-guides",
+   1
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/unified-insights",
+   2
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "kumar / ai-harness-engineering",
+   "/blog/harness-engineering",
+   2
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   1
+  ],
+  [
+   "2026-12-07",
+   "unknown",
+   "",
+   "/",
+   3
+  ],
+  [
+   "2026-12-07",
+   "unknown",
+   "",
+   "/about",
+   1
+  ],
+  [
+   "2026-12-07",
+   "unknown",
+   "",
+   "/blog",
+   1
+  ],
+  [
+   "2026-12-07",
+   "unknown",
+   "",
+   "/blog/g2-users-recognize-opsera-in-five-key-categories",
+   1
+  ],
+  [
+   "2026-12-07",
+   "unknown",
+   "",
+   "/events/flutter-2026-recap",
+   1
+  ],
+  [
+   "2026-12-07",
+   "vishnu",
+   "hugging-face-agents / vishnu",
+   "/",
+   2
+  ],
+  [
+   "2026-12-07",
+   "vishnu",
+   "hugging-face-agents / vishnu",
+   "/blog/post-quantum-readiness",
+   1
   ]
  ],
  "steps": [
@@ -13343,6 +13580,14 @@
    "unknown",
    "",
    1,
+   0,
+   0
+  ],
+  [
+   "2026-12-07",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   2,
    0,
    0
   ]

@@ -1,12 +1,12 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-12-06",
- "last_day_with_data": "2026-12-04",
- "pulled_at": "2026-12-07T16:30+05:30",
+ "end_date": "2026-12-07",
+ "last_day_with_data": "2026-12-05",
+ "pulled_at": "2026-12-08T15:39+05:30",
  "channel": {
-  "views": 3729,
-  "minutes": 4678,
+  "views": 3740,
+  "minutes": 4681,
   "subs_gained": 41,
   "subs_lost": 26,
   "subs_daily": [
@@ -1249,6 +1249,11 @@
     "date": "2026-12-04",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-12-05",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1344,7 +1349,7 @@
     "views": 1
    }
   ],
-  "search_views": 1534,
+  "search_views": 1542,
   "other_sites": [
    {
     "site": "iframely.net",
@@ -1576,8 +1581,8 @@
  },
  "types": {
   "long": {
-   "views": 3712,
-   "minutes": 4676,
+   "views": 3723,
+   "minutes": 4680,
    "avg_seconds": 93,
    "daily": [
     {
@@ -3067,6 +3072,12 @@
      "type": "long",
      "views": 26,
      "minutes": 10
+    },
+    {
+     "date": "2026-12-05",
+     "type": "long",
+     "views": 11,
+     "minutes": 3
     }
    ],
    "videos": [
@@ -3087,7 +3098,7 @@
     {
      "id": "dym5WnSTKEc",
      "title": "SOC 2, HIPAA and PCI DSS Compliance Audit in Claude Code | Opsera",
-     "views": 122,
+     "views": 123,
      "minutes": 94,
      "avg_seconds": 49
     },
@@ -3108,8 +3119,8 @@
     {
      "id": "vsjqE8QblCI",
      "title": "Shift-Left Security Made Simple with Wiz & Opsera | Early Risk Detection in CI/CD Pipelines",
-     "views": 105,
-     "minutes": 46,
+     "views": 106,
+     "minutes": 47,
      "avg_seconds": 37
     },
     {
@@ -3157,7 +3168,7 @@
     {
      "id": "MHJH12_8jtQ",
      "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
-     "views": 72,
+     "views": 73,
      "minutes": 52,
      "avg_seconds": 113
     },
@@ -3185,7 +3196,7 @@
     {
      "id": "ca4GQ7AFtjQ",
      "title": "Salesforce DevOps 3.0 from Opsera",
-     "views": 52,
+     "views": 53,
      "minutes": 38,
      "avg_seconds": 52
     },
@@ -3274,18 +3285,18 @@
      "avg_seconds": 43
     },
     {
+     "id": "W4hF7W_vHn8",
+     "title": "AI Coding Assistant Benchmark 2026: Data from 250K Developers on Copilot, Cursor and Claude Code",
+     "views": 35,
+     "minutes": 63,
+     "avg_seconds": 108
+    },
+    {
      "id": "AdtG3pDyQpE",
      "title": "DORA Report 2025 Lessons: The Future of DevOps, Powered by AI",
      "views": 34,
      "minutes": 150,
      "avg_seconds": 282
-    },
-    {
-     "id": "W4hF7W_vHn8",
-     "title": "AI Coding Assistant Benchmark 2026: Data from 250K Developers on Copilot, Cursor and Claude Code",
-     "views": 34,
-     "minutes": 63,
-     "avg_seconds": 111
     },
     {
      "id": "C2UMhD-n9to",
@@ -3484,6 +3495,13 @@
      "avg_seconds": 54
     },
     {
+     "id": "V9N8jfwciO8",
+     "title": "Architecture Risk Analysis in Claude Code | Opsera AI Agent",
+     "views": 18,
+     "minutes": 16,
+     "avg_seconds": 60
+    },
+    {
      "id": "fgroxzfnpos",
      "title": "Opsera Pipeline Notifications \u2014 Smart Alerts for DevOps Teams",
      "views": 18,
@@ -3517,13 +3535,6 @@
      "views": 17,
      "minutes": 45,
      "avg_seconds": 180
-    },
-    {
-     "id": "V9N8jfwciO8",
-     "title": "Architecture Risk Analysis in Claude Code | Opsera AI Agent",
-     "views": 17,
-     "minutes": 16,
-     "avg_seconds": 60
     },
     {
      "id": "uHqNqW42Nbc",
@@ -3589,6 +3600,13 @@
      "avg_seconds": 54
     },
     {
+     "id": "T8vRLLXC2MA",
+     "title": "Sprint Velocity Dashboard in Opsera: Track Capacity, Goals and Quality",
+     "views": 13,
+     "minutes": 13,
+     "avg_seconds": 98
+    },
+    {
      "id": "mex5VPttcBA",
      "title": "Webinar | DevOps Transformation Using No-Code Orchestration | Opsera",
      "views": 13,
@@ -3601,13 +3619,6 @@
      "views": 12,
      "minutes": 10,
      "avg_seconds": 56
-    },
-    {
-     "id": "T8vRLLXC2MA",
-     "title": "Sprint Velocity Dashboard in Opsera: Track Capacity, Goals and Quality",
-     "views": 12,
-     "minutes": 12,
-     "avg_seconds": 109
     },
     {
      "id": "eZKKIYsZYz8",
@@ -3694,6 +3705,13 @@
      "avg_seconds": 114
     },
     {
+     "id": "_eASMbspKqs",
+     "title": "Security Audit in Cursor IDE: Secrets, IaC and SQL Injection Checks | Opsera",
+     "views": 10,
+     "minutes": 8,
+     "avg_seconds": 66
+    },
+    {
      "id": "krt9RW1I1S4",
      "title": "Why DORA Metrics Matter for Software Delivery Performance",
      "views": 10,
@@ -3727,13 +3745,6 @@
      "views": 9,
      "minutes": 4,
      "avg_seconds": 67
-    },
-    {
-     "id": "_eASMbspKqs",
-     "title": "Security Audit in Cursor IDE: Secrets, IaC and SQL Injection Checks | Opsera",
-     "views": 9,
-     "minutes": 8,
-     "avg_seconds": 73
     },
     {
      "id": "hPn63stkN0w",
@@ -3811,6 +3822,13 @@
      "views": 7,
      "minutes": 1,
      "avg_seconds": 25
+    },
+    {
+     "id": "PSkAwgDLUt0",
+     "title": "Improve Code Quality with the Code Reliability Dashboard in Opsera",
+     "views": 7,
+     "minutes": 5,
+     "avg_seconds": 78
     },
     {
      "id": "QhW0Hv6XyIs",
@@ -3965,13 +3983,6 @@
      "views": 5,
      "minutes": 9,
      "avg_seconds": 110
-    },
-    {
-     "id": "PSkAwgDLUt0",
-     "title": "Improve Code Quality with the Code Reliability Dashboard in Opsera",
-     "views": 5,
-     "minutes": 4,
-     "avg_seconds": 97
     },
     {
      "id": "Z7mtwiMp5KQ",
@@ -4205,6 +4216,13 @@
      "avg_seconds": 23
     },
     {
+     "id": "XkMOEXxqJrM",
+     "title": "Code Quality and Security Analysis with AI: How Engineering Teams Fix Issues Faster",
+     "views": 3,
+     "minutes": 1,
+     "avg_seconds": 34
+    },
+    {
      "id": "Zp6hHnOZ5qQ",
      "title": "AI Tools in Software Development: How Developer Teams Move from Resistance to Adoption",
      "views": 3,
@@ -4401,13 +4419,6 @@
      "avg_seconds": 186
     },
     {
-     "id": "XkMOEXxqJrM",
-     "title": "Code Quality and Security Analysis with AI: How Engineering Teams Fix Issues Faster",
-     "views": 2,
-     "minutes": 0,
-     "avg_seconds": 27
-    },
-    {
      "id": "ZRxvVYmaGjk",
      "title": "Webinar | Software Engineering Metrics: Benchmark Teams, Tools and Systems | Opsera",
      "views": 2,
@@ -4458,21 +4469,21 @@
     }
    ],
    "videos_listed": {
-    "views": 3682,
-    "minutes": 4566
+    "views": 3693,
+    "minutes": 4570
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1521
+     "views": 1529
     },
     {
      "source": "Google",
-     "views": 435
+     "views": 437
     },
     {
      "source": "Direct or unknown",
-     "views": 414
+     "views": 415
     },
     {
      "source": "Our channel page",

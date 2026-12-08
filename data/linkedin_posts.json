@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-12-07T11:03+00:00",
+ "pulled_at": "2026-12-08T10:12+00:00",
  "posts": [
   {
    "account": "company",
@@ -707,6 +707,13 @@
    "post": "https://www.linkedin.com/posts/kumar-chivukula_ai-made-writing-code-faster-now-the-challenge-activity-7534647965504921600-rnS5",
    "posted_utc": "2026-12-04T16:01:01.966Z",
    "date_pacific": "2026-12-04",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_vasanthavishnu-vasudevan-and-sudeepa-prakash-activity-7535750037109182465-6i1p",
+   "posted_utc": "2026-12-07T17:00:16.312Z",
+   "date_pacific": "2026-12-07",
    "opsera_pages": []
   }
  ]

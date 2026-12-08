@@ -1,7 +1,7 @@
 {
  "start_date": "2026-04-01",
  "end_date": "2026-12-07",
- "pulled_at": "2026-12-08T15:22+05:30",
+ "pulled_at": "2026-12-08T15:36+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286)",
  "time_zone": "America/Los_Angeles",
  "totals": {
@@ -11,7 +11,7 @@
   "userEngagementDuration": 1650257
  },
  "split_sums": {
-  "daily": 87358,
+  "daily": 87360,
   "channels": 87832
  },
  "daily": [
@@ -1767,9 +1767,9 @@
   },
   {
    "date": "2026-12-07",
-   "sessions": 653,
-   "totalUsers": 577,
-   "engagedSessions": 207,
+   "sessions": 655,
+   "totalUsers": 578,
+   "engagedSessions": 208,
    "userEngagementDuration": 10583
   }
  ],
@@ -1786,7 +1786,7 @@
    "sessions": 27509,
    "totalUsers": 17252,
    "engagedSessions": 14009,
-   "averageSessionDuration": 171.85091463833655
+   "averageSessionDuration": 171.85129040190483
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
@@ -2018,16 +2018,16 @@
    "engagedSessions": 48
   },
   {
+   "date": "2026-12-07",
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 284,
+   "engagedSessions": 66
+  },
+  {
    "date": "2026-10-14",
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 283,
    "engagedSessions": 106
-  },
-  {
-   "date": "2026-12-07",
-   "sessionDefaultChannelGroup": "Direct",
-   "sessions": 283,
-   "engagedSessions": 66
   },
   {
    "date": "2026-10-22",
@@ -2186,16 +2186,16 @@
    "engagedSessions": 41
   },
   {
+   "date": "2026-12-07",
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 218,
+   "engagedSessions": 77
+  },
+  {
    "date": "2026-11-05",
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 217,
    "engagedSessions": 39
-  },
-  {
-   "date": "2026-12-07",
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 217,
-   "engagedSessions": 76
   },
   {
    "date": "2026-11-11",
@@ -12448,7 +12448,7 @@
    "sessions": 32410,
    "totalUsers": 29012,
    "engagedSessions": 9476,
-   "averageSessionDuration": 62.750193952329525
+   "averageSessionDuration": 62.75019395232953
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
@@ -12457,7 +12457,7 @@
    "sessions": 26041,
    "totalUsers": 16397,
    "engagedSessions": 13197,
-   "averageSessionDuration": 171.73605242348606
+   "averageSessionDuration": 171.73605242348603
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -12859,10 +12859,10 @@
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "cn.bing.com",
    "sessionMedium": "referral",
-   "sessions": 38,
+   "sessions": 39,
    "totalUsers": 32,
-   "engagedSessions": 17,
-   "averageSessionDuration": 54.884873999999996
+   "engagedSessions": 18,
+   "averageSessionDuration": 53.74261774358975
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
@@ -17800,7 +17800,7 @@
  "pages": [
   {
    "page": "/",
-   "views": 26561,
+   "views": 26562,
    "engagement_seconds": 370185
   },
   {
@@ -18909,6 +18909,11 @@
    "engagement_seconds": 785
   },
   {
+   "page": "/blog/ai-agent-guardrails-ontologies",
+   "views": 48,
+   "engagement_seconds": 633
+  },
+  {
    "page": "/customer-stories/driving-github-copilot-adoption-at-a-global-e-commerce-leader-with-opsera-insights",
    "views": 48,
    "engagement_seconds": 682
@@ -18917,11 +18922,6 @@
    "page": "/blog/copado-vs-opsera-the-devops-showdown-salesforce-teams-deserve",
    "views": 48,
    "engagement_seconds": 932
-  },
-  {
-   "page": "/blog/ai-agent-guardrails-ontologies",
-   "views": 47,
-   "engagement_seconds": 633
   },
   {
    "page": "/blog/github-copilot-alternatives",
@@ -53347,14 +53347,14 @@
   {
    "date": "2026-12-07",
    "channel": "all",
-   "visits": 654,
+   "visits": 656,
    "demo_page": 44,
    "demo_form": 0
   },
   {
    "date": "2026-12-07",
    "channel": "direct",
-   "visits": 283,
+   "visits": 284,
    "demo_page": 10,
    "demo_form": 0
   },
@@ -60207,7 +60207,7 @@
     {
      "date": "2026-12-07",
      "bot": "meta-externalagent",
-     "visits": 1282
+     "visits": 1302
     }
    ],
    "pages": [
