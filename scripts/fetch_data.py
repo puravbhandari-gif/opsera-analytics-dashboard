@@ -347,7 +347,9 @@ ROBOT_PAGES = "/hs/preferences-center"
 ROBOT_CITIES = ["Cupertino", "Palo Alto", "Garner", "Sunnyvale"]
 # Newsletter link checkers (agreed 24 Nov 2026): the 19 Nov newsletter (utm_source dg_newsletter) brought about 5,700 visits
 # averaging 3 seconds. Its visits that weren't engaged count as robots too, in "without email robots" and in content visits.
-NEWSLETTER_SOURCES = ["dg_newsletter"]
+# HubSpot emails (Purav, 8 Dec 2026): the 3 Dec email (utm_source hs_email) brought 1,146 visits, 133 engaged. Its
+# visits that weren't engaged count as robots the same way, for every week since April.
+NEWSLETTER_SOURCES = ["dg_newsletter", "hs_email"]
 
 
 def email_robots(s, end):
