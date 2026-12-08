@@ -183,6 +183,7 @@
           <button role="tab" type="button" data-tab="content">Content</button>
           <button role="tab" type="button" data-tab="hubs">Hub and spoke campaigns</button>
           <button role="tab" type="button" data-tab="pr">PR and media</button>
+          <button role="tab" type="button" data-tab="reviews">Reviews</button>
         </div>
       </div>
       <div class="tab-group" role="presentation">
@@ -223,6 +224,11 @@
       <div class="logo-wall" id="exec-logos"></div>
     </div>
     <p class="source" id="exec-source"></p>
+    <div class="exec-reviews-wrap">
+      <h3>Review sites</h3>
+      <div class="exec-cards" id="exec-reviews"></div>
+      <p class="source" id="exec-reviews-source"></p>
+    </div>
   </section>
 
   <section id="tab-seo" class="tab exec" role="tabpanel" hidden>
@@ -1211,6 +1217,37 @@
   </section>
 
   <!-- Before: Kahoots -->
+  <section id="tab-reviews" class="tab" role="tabpanel" hidden>
+    <h2>Reviews</h2>
+    <p class="lead">Opsera's rating and review count on Gartner Peer Insights and G2, and each review we've logged.</p>
+    <p class="muted" id="rev-status">Loading...</p>
+    <div class="cards" id="rev-cards"></div>
+    <p class="source" id="rev-cards-source"></p>
+    <div class="panel">
+        <h3>Rating over time</h3>
+        <p class="muted">Out of 5 stars, as each site showed it on the day we checked</p>
+        <div class="chart-box short"><canvas id="rev-rating" aria-label="Rating over time by site"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Total reviews over time</h3>
+        <p class="muted">As each site showed it on the day we checked</p>
+        <div class="chart-box short"><canvas id="rev-count" aria-label="Total reviews over time by site"></canvas></div>
+        <p class="source" id="rev-charts-source"></p>
+      </div>
+    <div class="panel">
+      <h3>Rating by market</h3>
+      <p class="muted">Each site's own market or category, on the latest day we checked</p>
+      <div id="rev-markets"></div>
+      <p class="source" id="rev-markets-source"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Every review we've logged</h3><span class="muted" id="rev-count-note"></span></div>
+      <p class="muted">Reviewer names are left out. To add reviews, paste them to Claude Code.</p>
+      <div id="rev-list"></div>
+      <p class="source" id="rev-list-source"></p>
+    </div>
+  </section>
+
   <section id="tab-kahoots" class="tab" role="tabpanel" hidden>
     <h2>Before: Kahoots (Q3 2026)</h2>
     <p class="lead">Kahoots' numbers for July to September 2026, from the old "opsera.ai 2025" account, shown as reported.</p>
@@ -1337,6 +1374,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=176"></script>
+<script src="app.js?v=177"></script>
 </body>
 </html>

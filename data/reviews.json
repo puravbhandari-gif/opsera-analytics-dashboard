@@ -1,0 +1,80 @@
+{
+  "note": "Review site ratings for Opsera. Gartner Peer Insights blocks automated reads (Cloudflare check, tested 8 Dec 2026), so Purav pastes its numbers. G2 comes from the G2 connector (product opsera). Individual G2 reviews aren't on our G2 plan, so only Gartner reviews are listed. No reviewer names.",
+  "sites": [
+    {
+      "key": "gartner",
+      "name": "Gartner Peer Insights",
+      "url": "https://www.gartner.com/reviews/vendor/opsera",
+      "snapshots": [
+        {
+          "date": "2026-12-08",
+          "rating": 4.3,
+          "reviews": 19,
+          "how": "Pasted by Purav",
+          "markets": [
+            {
+              "market": "DevOps Platforms",
+              "rating": 3.9,
+              "reviews": 14
+            },
+            {
+              "market": "Developer Productivity Insight Platforms",
+              "rating": 4.8,
+              "reviews": 4
+            },
+            {
+              "market": "Value Stream Management Platforms",
+              "rating": 4.0,
+              "reviews": 1
+            }
+          ]
+        }
+      ],
+      "how": "Pasted by Purav from Claude in Chrome"
+    },
+    {
+      "key": "g2",
+      "name": "G2",
+      "url": "https://www.g2.com/products/opsera/reviews",
+      "snapshots": [
+        {
+          "date": "2026-12-08",
+          "rating": 4.6,
+          "reviews": 107,
+          "how": "G2 connector"
+        }
+      ],
+      "how": "G2 connector, product opsera: star_rating and review_count"
+    }
+  ],
+  "reviews": [
+    {
+      "site": "gartner",
+      "date": "2026-11-25",
+      "stars": 5,
+      "title": "Excellent Product with Reliable Performance and Great Support",
+      "role": "Software Developer",
+      "industry": "Software",
+      "company_size": "Under $50M"
+    },
+    {
+      "site": "gartner",
+      "date": "2026-11-25",
+      "stars": 5,
+      "title": "CI/CD pipeline integration greatly simplifies code and version management",
+      "role": "IT Associate",
+      "industry": "IT Services",
+      "company_size": "$1B to $3B"
+    },
+    {
+      "site": "gartner",
+      "date": "2026-11-24",
+      "stars": 3,
+      "title": "Una opción interesante, esperando que madure.",
+      "title_en": "An interesting option, waiting for it to mature",
+      "role": "Group Product Manager",
+      "industry": "Consumer Goods",
+      "company_size": "$500M to $1B"
+    }
+  ]
+}

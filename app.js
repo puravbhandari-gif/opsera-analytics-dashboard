@@ -3380,6 +3380,7 @@ function showTab(name) {
   if (name === "hubs") openHubs();
   if (name === "linkedin-site") openLinkedinSite();
   if (name === "pr") openPrMedia();
+  if (name === "reviews") openReviews();
   if (name === "search") openRankings();
   if (name === "campaigns") openCampaigns();
   // the exec view and the footer views aren't in the list, so start them at the top of the page
@@ -3429,7 +3430,7 @@ $("theme-toggle").textContent = `Theme: ${(document.documentElement.dataset.them
 let execLoad = null;
 function openExec() {
   if (!execLoad) execLoad = Promise.all(["analytics.json", "leads.json", "hubspot.json", "salesforce_pipeline.json", "published.json", "pr_media.json"].map(load))
-    .then((files) => renderExec(...files))
+    .then((files) => { renderExec(...files); load("reviews.json").then(renderExecReviews).catch(() => { $("exec-reviews").closest(".exec-reviews-wrap").hidden = true; }); })
     .catch((err) => { $("exec-period").textContent = `Couldn't load the numbers: ${err.message}`; });
 }
 const moneyShort = (v) => (v == null ? "-" : v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `$${Math.round(v / 1e3)}K` : `$${num(v)}`);
@@ -3662,6 +3663,69 @@ $("summary-body").addEventListener("click", (e) => {
   if (!a) return;
   e.preventDefault(); showTab(a.dataset.goto); window.scrollTo(0, 0);
 });
+
+// ---------- Reviews: Gartner Peer Insights and G2 (agreed 8 Dec 2026) ----------
+// G2 comes from the G2 connector each Monday; Gartner blocks automated reads, so its checks are pasted by hand. No reviewer names.
+
+// New reviews in the month of the latest check: against the last check before that month, or from the reviews list when there's none
+function reviewsNew(d, site) {
+  const last = site.snapshots[site.snapshots.length - 1], m0 = `${last.date.slice(0, 7)}-01`;
+  const before = site.snapshots.filter((x) => x.date < m0).pop();
+  const label = `New in ${monthName(m0)}`;
+  if (before) return { label, value: last.reviews - before.reviews, how: `against the ${dayYear(before.date)} check` };
+  const logged = d.reviews.filter((r) => r.site === site.key);
+  if (logged.length) return { label, value: logged.filter((r) => r.date >= m0).length, how: "from the reviews list" };
+  return { label, value: null, how: `tracking from ${dayYear(site.snapshots[0].date)}` };
+}
+const reviewsSource = (d) => `Source: ${d.sites.map((s) => `${s.name}, ${s.key === "g2" ? "from the G2 connector" : "checked by hand"} on ${dayYear(s.snapshots[s.snapshots.length - 1].date)}`).join("; ")}.`;
+
+let reviewsLoad = null;
+function openReviews() {
+  if (!reviewsLoad) reviewsLoad = load("reviews.json").then(renderReviews)
+    .catch((err) => { $("rev-status").textContent = `Couldn't load the reviews: ${err.message}`; });
+}
+function renderReviews(d) {
+  $("rev-status").textContent = "";
+  $("rev-cards").innerHTML = d.sites.map((s) => {
+    const last = s.snapshots[s.snapshots.length - 1], n = reviewsNew(d, s);
+    return card(esc(s.name), `${last.rating.toFixed(1)}`, `Out of 5, from ${num(last.reviews)} reviews. ${n.label}: ${n.value == null ? "not known yet" : num(n.value)}.`);
+  }).join("");
+  $("rev-cards-source").textContent = `${reviewsSource(d)} New this month: ${d.sites.map((s) => `${s.name} ${reviewsNew(d, s).how}`).join("; ")}.` +
+    " Gartner Peer Insights blocks automated reads, so its numbers are pasted by hand.";
+  const dates = [...new Set(d.sites.flatMap((s) => s.snapshots.map((x) => x.date)))].sort();
+  const series = (key, th) => d.sites.map((s, i) => ({ ...line(s.name, dates.map((dt) => (s.snapshots.find((x) => x.date === dt) || {})[key] ?? null), th.s[i]), pointRadius: 4, spanGaps: true }));
+  chart("rev-rating", (th) => ({ type: "line", data: { labels: dates.map(dayYear), datasets: series("rating", th) }, yfmt: (v) => v.toFixed(1) }));
+  chart("rev-count", (th) => ({ type: "line", whole: true, data: { labels: dates.map(dayYear), datasets: series("reviews", th) } }));
+  $("rev-charts-source").textContent = `${reviewsSource(d)} ${num(dates.length)} check${dates.length === 1 ? "" : "s"} so far, from ${dayYear(dates[0])}.`;
+  const markets = d.sites.flatMap((s) => (s.snapshots[s.snapshots.length - 1].markets || []).map((m) => ({ site: s.name, ...m })));
+  table($("rev-markets"), { rows: markets, sortKey: "reviews", columns: [
+    { key: "site", label: "Site" }, { key: "market", label: "Market" },
+    { key: "rating", label: "Rating", num: true, fmt: (v) => v.toFixed(1) }, { key: "reviews", label: "Reviews", num: true, fmt: num },
+  ] });
+  $("rev-markets-source").textContent = `${reviewsSource(d)} Market ratings come from Gartner Peer Insights; the G2 connector gives the overall rating only.`;
+  const names = Object.fromEntries(d.sites.map((s) => [s.key, s.name]));
+  const rows = d.reviews.map((r) => ({ ...r, site_name: names[r.site] || r.site }));
+  table($("rev-list"), { rows, search: "reviews", sortKey: "date", columns: [
+    { key: "date", label: "Date", fmt: (v, r) => esc(r.date_text || dayYear(v)) },
+    { key: "site_name", label: "Site", search: true },
+    { key: "stars", label: "Stars", num: true, fmt: (v) => `${v} of 5` },
+    { key: "role", label: "Role", search: true }, { key: "industry", label: "Industry", search: true },
+    { key: "company_size", label: "Company size", search: true },
+    { key: "title", label: "Title", search: true, fmt: (v, r) => (v ? esc(v) + (r.title_en ? `<br><span class="muted">"${esc(r.title_en)}"</span>` : "") : `<span class="muted">Not recorded</span>`) },
+  ] });
+  $("rev-count-note").textContent = `${num(rows.length)} logged`;
+  $("rev-list-source").textContent = `Source: reviews pasted by hand from Gartner Peer Insights, latest dated ${dayYear(d.reviews.reduce((a, r) => (r.date > a ? r.date : a), d.reviews[0]?.date || dates[0]))}. ` +
+    `The list holds ${num(rows.length)} of the reviews; the totals above come from each site. Individual G2 reviews aren't on our G2 plan, so the list has Gartner reviews only.`;
+}
+// Exec view, at the bottom: one card per review site, the latest check whatever quarter is picked
+function renderExecReviews(d) {
+  $("exec-reviews").innerHTML = d.sites.map((s) => {
+    const last = s.snapshots[s.snapshots.length - 1], n = reviewsNew(d, s);
+    return `<article class="exec-card"><h3>${esc(s.name)}</h3><div class="exec-big value">${last.rating.toFixed(1)}</div>
+      <p class="exec-line">Out of 5, from ${num(last.reviews)} reviews<span class="exec-note">${esc(n.label)}: ${n.value == null ? "not known yet" : num(n.value)}</span></p></article>`;
+  }).join("");
+  $("exec-reviews-source").textContent = `${reviewsSource(d)} These cards show the latest check, whatever quarter is picked above.`;
+}
 
 // ---------- start ----------
 
