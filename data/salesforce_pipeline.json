@@ -19,7 +19,7 @@
  "opportunities_to": "2026-11-25",
  "share_without_contact_pct": 61,
  "window_days": 90,
- "deals_join_date_unknown": 42,
+ "deals_join_date_unknown": 41,
  "deals_left_out_by_window": 3,
  "months": [
   {
@@ -82,8 +82,8 @@
    "quarter": "FY27 Q3",
    "sourced_deals": 3,
    "sourced_value": 718000,
-   "influenced_deals": 2,
-   "influenced_value": 1200000,
+   "influenced_deals": 1,
+   "influenced_value": 700000,
    "agency_deals": 0,
    "agency_value": 0,
    "nocontact_deals": 18
@@ -646,8 +646,8 @@
    "date": "2026-09-29",
    "sourced_deals": 0,
    "sourced_value": 0,
-   "influenced_deals": 1,
-   "influenced_value": 500000,
+   "influenced_deals": 0,
+   "influenced_value": 0,
    "agency_deals": 0,
    "agency_value": 0,
    "nocontact_deals": 6
@@ -1048,15 +1048,6 @@
    "open_value": 588000
   },
   {
-   "date": "2026-09-29",
-   "won_deals": 0,
-   "won_value": 0,
-   "lost_deals": 0,
-   "lost_value": 0,
-   "open_deals": 1,
-   "open_value": 500000
-  },
-  {
    "date": "2026-10-01",
    "won_deals": 0,
    "won_value": 0,
@@ -1194,12 +1185,6 @@
    "bucket": "agency",
    "campaign": "DG-FY26-CrestingWave-Meetings",
    "deals": 3,
-   "value": 500000
-  },
-  {
-   "bucket": "influenced",
-   "campaign": "DG-FY26-GHAS-Nurture",
-   "deals": 1,
    "value": 500000
   },
   {
@@ -2399,11 +2384,11 @@
     "people": 1
    },
    {
-    "campaign": "MQL Tracking",
+    "campaign": "DG-FY23-Q2-GitHub Actions",
     "people": 1
    },
    {
-    "campaign": "DG-FY23-Q2-GitHub Actions",
+    "campaign": "MQL Tracking",
     "people": 1
    },
    {
@@ -2443,15 +2428,15 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY27 Forge Awareness and Outreach",
-    "people": 1
-   },
-   {
     "campaign": "DG-FY26-Arcade-Demo-Form",
     "people": 1
    },
    {
     "campaign": "DG-FY27-Q1-DAIS-Healthcare",
+    "people": 1
+   },
+   {
+    "campaign": "DG-FY27 Forge Awareness and Outreach",
     "people": 1
    },
    {

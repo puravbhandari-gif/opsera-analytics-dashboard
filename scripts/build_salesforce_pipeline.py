@@ -41,6 +41,8 @@ Agreed with Purav on 17 Nov 2026, from David's comments on the Q3 deal sheet:
 Agreed with Purav on 19 Nov 2026, from David: deals are sales, partner or marketing sourced, and partner deals are never
 marketing sourced. Any deal with a partner listed on it (from the Opportunity QA report) counts as marketing influenced,
 even when its source is a marketing campaign, and goes on the To review list.
+Agreed with Purav on 8 Dec 2026: deals listed by opportunity ID under "not_influenced" in hand-rules.json are never counted
+as influenced. A stricter rule (influenced only with a dated touch, DATED_TOUCH_RULE) is written but switched off.
 """
 import collections
 import datetime as dt
@@ -71,6 +73,9 @@ SALES_CAMPAIGNS = {"Exec / CEO Internal Referral"}
 NOT_MARKETING = {"Current Customer Expansion", "Partner Account Expansion", "DG-FY27-3rd Party Vendor Other", "DG-F27 - Partner Deal Reg", "X2-Tracking-Test-Campaign", "DG-FY27 Promoted to X2 Status", "DG-FY27 Wiza LinkedIn Exports", "DG-2025-Lantern_Records"}
 AGENCY = re.compile(r"dogood|crestingwave", re.I)              # outside booking agency (David's "c")
 WINDOW_DAYS = 90
+# Off (Purav, 8 Dec 2026). When True, a deal whose source isn't marketing counts as influenced only with a dated marketing
+# touch within 90 days before it was created. Tried on 8 Dec: it would take FY27 Q3 from $3.59M to $2.69M, so it stays off.
+DATED_TOUCH_RULE = False
 NEAR_DAYS = 120   # joined 91 to 120 days before: just outside the window, for the To review list
 CAMPAIGN_ID = re.compile(r"^701[A-Za-z0-9]{12}([A-Za-z0-9]{3})?$")
 # Each event row on the Events tab (keys from scripts/fetch_hubspot.py) and its Salesforce campaign
@@ -375,6 +380,7 @@ def main():
     hand = json.loads(HAND_RULES.read_text()) if HAND_RULES.exists() else {}
     by_demo_request = set(hand.get("sourced_by_demo_request", {}))
     influenced_only = set(hand.get("influenced_only", {}))   # existed before the event it's credited to (Purav, 9 Nov 2026)
+    not_influenced = {k[:15] for k in hand.get("not_influenced", {})}   # opportunity IDs left out of influenced by hand (Purav, 8 Dec 2026)
 
     BUCKETS = ("sourced", "influenced", "agency", "nocontact")
     STATUSES = ("won", "lost", "open")
@@ -394,15 +400,17 @@ def main():
         amount = round(float(o.get("Amount") or 0))
         people = emails[o["Opportunity Name"]] | by_person_name.get((o.get("Primary Contact") or "").strip().lower(), set())
         has_contact = bool(o.get("Primary Contact") or emails[o["Opportunity Name"]])
-        unknown = False
+        unknown = hand_out = False
         near = set()   # campaigns joined just outside the window
 
-        def counts(c):
+        def counts(c, dated_only=False):
             """A marketing campaign counts if someone on the deal joined it within 90 days before the deal was created.
-            When no join date is known for anyone on the deal, it still counts (and is reported)."""
+            When no join date is known for anyone on the deal, it still counts (and is reported), except with dated_only."""
             nonlocal unknown
             dates = [joined[(e, c)] for e in people if (e, c) in joined]
             if not dates:
+                if dated_only:
+                    return False
                 unknown = True
                 return True
             if any(d and 0 <= (created - d).days <= WINDOW_DAYS for d in dates):
@@ -424,7 +432,9 @@ def main():
             bucket, campaign = "agency", primary
         else:
             unknown = False
-            campaign = next((c for c in others if marketing(c) and counts(c)), "")
+            campaign = next((c for c in others if marketing(c) and counts(c, dated_only=DATED_TOUCH_RULE)), "")
+            if campaign and (o.get("Opportunity ID") or "")[:15] in not_influenced:
+                campaign, hand_out = "", True
             bucket = "influenced" if campaign else None
             if not bucket:
                 campaign = next((c for c in others if AGENCY.search(c)), "")
@@ -437,7 +447,7 @@ def main():
         if partner_deal:
             bucket = "influenced"
         if not bucket:
-            dropped_by_window += had_marketing
+            dropped_by_window += had_marketing and not hand_out
             if not has_contact:
                 bucket, campaign = "nocontact", ""
         sources = {"marketing" for c in [primary, *others] if marketing(c)} | {"booking agency" for c in [primary, *others] if AGENCY.search(c)} | \
