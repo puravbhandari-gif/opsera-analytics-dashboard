@@ -1224,27 +1224,29 @@
     <div class="cards" id="rev-cards"></div>
     <p class="source" id="rev-cards-source"></p>
     <div class="panel">
+      <h3>Gartner rating by market</h3>
+      <p class="muted">Gartner Peer Insights markets, on the latest day we checked</p>
+      <div id="rev-markets"></div>
+      <p class="source" id="rev-markets-source"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Gartner reviews</h3><span class="muted" id="rev-count-note"></span></div>
+      <p class="muted">Reviewer names are left out. To add reviews, paste them to Claude Code.</p>
+      <div id="rev-list"></div>
+      <p class="source" id="rev-list-source"></p>
+    </div>
+    <div id="rev-trends" hidden>
+    <div class="panel">
         <h3>Rating over time</h3>
         <p class="muted">Out of 5 stars, as each site showed it on the day we checked</p>
         <div class="chart-box short"><canvas id="rev-rating" aria-label="Rating over time by site"></canvas></div>
-      </div>
-      <div class="panel">
+    </div>
+    <div class="panel">
         <h3>Total reviews over time</h3>
         <p class="muted">As each site showed it on the day we checked</p>
         <div class="chart-box short"><canvas id="rev-count" aria-label="Total reviews over time by site"></canvas></div>
         <p class="source" id="rev-charts-source"></p>
       </div>
-    <div class="panel">
-      <h3>Rating by market</h3>
-      <p class="muted">Each site's own market or category, on the latest day we checked</p>
-      <div id="rev-markets"></div>
-      <p class="source" id="rev-markets-source"></p>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Every review we've logged</h3><span class="muted" id="rev-count-note"></span></div>
-      <p class="muted">Reviewer names are left out. To add reviews, paste them to Claude Code.</p>
-      <div id="rev-list"></div>
-      <p class="source" id="rev-list-source"></p>
     </div>
   </section>
 
@@ -1374,6 +1376,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=177"></script>
+<script src="app.js?v=178"></script>
 </body>
 </html>

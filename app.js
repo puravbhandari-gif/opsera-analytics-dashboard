@@ -3693,13 +3693,16 @@ function renderReviews(d) {
   $("rev-cards-source").textContent = `${reviewsSource(d)} New this month: ${d.sites.map((s) => `${s.name} ${reviewsNew(d, s).how}`).join("; ")}.` +
     " Gartner Peer Insights blocks automated reads, so its numbers are pasted by hand.";
   const dates = [...new Set(d.sites.flatMap((s) => s.snapshots.map((x) => x.date)))].sort();
+  // The over-time charts stay hidden until there are 4 weekly checks, then show on their own (Purav, 8 Dec 2026)
+  $("rev-trends").hidden = dates.length < 4;
+  if (dates.length < 4) $("rev-cards-source").textContent += ` Charts over time appear once there are 4 weekly checks (${num(dates.length)} so far).`;
   const series = (key, th) => d.sites.map((s, i) => ({ ...line(s.name, dates.map((dt) => (s.snapshots.find((x) => x.date === dt) || {})[key] ?? null), th.s[i]), pointRadius: 4, spanGaps: true }));
-  chart("rev-rating", (th) => ({ type: "line", data: { labels: dates.map(dayYear), datasets: series("rating", th) }, yfmt: (v) => v.toFixed(1) }));
-  chart("rev-count", (th) => ({ type: "line", whole: true, data: { labels: dates.map(dayYear), datasets: series("reviews", th) } }));
+  if (dates.length >= 4) chart("rev-rating", (th) => ({ type: "line", data: { labels: dates.map(dayYear), datasets: series("rating", th) }, yfmt: (v) => v.toFixed(1) }));
+  if (dates.length >= 4) chart("rev-count", (th) => ({ type: "line", whole: true, data: { labels: dates.map(dayYear), datasets: series("reviews", th) } }));
   $("rev-charts-source").textContent = `${reviewsSource(d)} ${num(dates.length)} check${dates.length === 1 ? "" : "s"} so far, from ${dayYear(dates[0])}.`;
   const markets = d.sites.flatMap((s) => (s.snapshots[s.snapshots.length - 1].markets || []).map((m) => ({ site: s.name, ...m })));
   table($("rev-markets"), { rows: markets, sortKey: "reviews", columns: [
-    { key: "site", label: "Site" }, { key: "market", label: "Market" },
+    { key: "market", label: "Market" },
     { key: "rating", label: "Rating", num: true, fmt: (v) => v.toFixed(1) }, { key: "reviews", label: "Reviews", num: true, fmt: num },
   ] });
   $("rev-markets-source").textContent = `${reviewsSource(d)} Market ratings come from Gartner Peer Insights; the G2 connector gives the overall rating only.`;
@@ -3707,7 +3710,6 @@ function renderReviews(d) {
   const rows = d.reviews.map((r) => ({ ...r, site_name: names[r.site] || r.site }));
   table($("rev-list"), { rows, search: "reviews", sortKey: "date", columns: [
     { key: "date", label: "Date", fmt: (v, r) => esc(r.date_text || dayYear(v)) },
-    { key: "site_name", label: "Site", search: true },
     { key: "stars", label: "Stars", num: true, fmt: (v) => `${v} of 5` },
     { key: "role", label: "Role", search: true }, { key: "industry", label: "Industry", search: true },
     { key: "company_size", label: "Company size", search: true },
