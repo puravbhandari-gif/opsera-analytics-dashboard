@@ -571,14 +571,29 @@ function renderSearch(d) {
     { key: "click_rate_pct", label: "Click rate", num: true, fmt: (v) => pct(v) },
     { key: "avg_spot", label: "Average spot", num: true, fmt: spot },
   ];
-  $("search-pages-source").textContent = `${src}, ${range(d.start_date, lastFinal)}.`;
-  table($("search-pages"), {
-    rows: d.pages.map((p) => ({ ...p, path: shortPage(p.page) })), search: "pages", sortKey: "clicks",
-    columns: cols({ key: "path", label: "Page", search: true, fmt: opseraLink }),
-  });
-  $("search-queries-source").textContent = `${src}, ${range(d.start_date, lastFinal)}.`;
-  table($("search-queries"), { rows: d.searches, search: "searches", sortKey: "clicks",
-    columns: cols({ key: "search", label: "Search", search: true }) });
+  // Month view: that month's own pages and searches (Purav, 8 Dec 2026). Other views: everything since the data starts.
+  // In Month view a picker chooses which month, starting on the same month as the cards above
+  const months = Object.keys(d.pages_by_month || {}).sort().reverse(), pick = $("search-month");
+  pick.innerHTML = months.map((m) => `<option value="${m}">${monthName(`${m}-01`)} ${m.slice(0, 4)}${monthEnd(`${m}-01`) > lastFinal ? " so far" : ""}</option>`).join("");
+  const fillTables = (keep) => {
+    const on = periodMode === "month" && months.length;
+    $("search-month-wrap").hidden = !on;
+    if (on && keep !== true) pick.value = months.includes(periodsFor("month", d.start_date, lastFinal).cur.start.slice(0, 7)) ? periodsFor("month", d.start_date, lastFinal).cur.start.slice(0, 7) : months[0];
+    const key = on ? pick.value : null, monthly = key && d.pages_by_month[key];
+    const a = monthly ? `${key}-01` : d.start_date, b = monthly ? (monthEnd(`${key}-01`) < lastFinal ? monthEnd(`${key}-01`) : lastFinal) : lastFinal;
+    const scope = monthly ? `${monthName(a)} on its own` : "every month since the data starts";
+    $("search-pages-source").textContent = `${src}, ${range(a, b)}, ${scope}.`;
+    table($("search-pages"), {
+      rows: (monthly ? d.pages_by_month[key] : d.pages).map((r) => ({ ...r, path: shortPage(r.page) })), search: "pages", sortKey: "clicks",
+      columns: cols({ key: "path", label: "Page", search: true, fmt: opseraLink }),
+    });
+    $("search-queries-source").textContent = `${src}, ${range(a, b)}, ${scope}.` +
+      (monthly ? ` The ${num(d.month_searches_kept)} searches with the most clicks that month.` : "");
+    table($("search-queries"), { rows: monthly ? d.searches_by_month[key] : d.searches, search: "searches", sortKey: "clicks",
+      columns: cols({ key: "search", label: "Search", search: true }) });
+  };
+  fillTables(); monthlyTabs.push(fillTables);
+  pick.addEventListener("change", () => fillTables(true));
 
   const clicks = rangeSum(d.daily, "clicks"), shown = rangeSum(d.daily, "times_shown");
   const spotWeight = rangeSum(d.daily, (r) => r.avg_spot * r.times_shown);
@@ -1094,8 +1109,15 @@ function renderClarity(c, ga) {
       { key: "dead", label: "Dead clicks", num: true, fmt: num },
     ] });
     const allDays = c.days || [];
+    // Hours between one pull's window and the next that Clarity never gave us: recorded from 8 Dec 2026, worked out from the pull times before
+    const missed = days.reduce((t, x) => {
+      if (x.hours_not_captured_before != null) return t + x.hours_not_captured_before;
+      const i = allDays.indexOf(x);
+      return i > 0 ? t + Math.max(0, (Date.parse(x.pulled_at) - Date.parse(allDays[i - 1].pulled_at)) / 36e5 - (x.window_hours || 24)) : t;
+    }, 0);
     $("visits-clarity-source").textContent = days.length
-      ? `Source: ${c.source}, ${range(days[0].date, days[days.length - 1].date)}. ${num(days.length)} daily pull${days.length === 1 ? "" : "s"} in this period, each covering the 24 hours before it. Page addresses without their query, so no email in a link is kept.`
+      ? `Source: ${c.source}, ${range(days[0].date, days[days.length - 1].date)}. ${num(days.length)} pull${days.length === 1 ? "" : "s"} in this period, each covering the 24 to 72 hours before it. ` +
+        (missed >= 1 ? `About ${num(missed)} hours between pulls weren't captured, so sessions are undercounted. ` : "") + "Page addresses without their query, so no email in a link is kept."
       : `Source: ${c.source}. No Clarity pulls in this period: Clarity numbers run from ${allDays.length ? dayYear(allDays[0].date) : "-"} to ${allDays.length ? dayYear(allDays[allDays.length - 1].date) : "-"}.`;
   };
   fill(); monthlyTabs.push(fill);

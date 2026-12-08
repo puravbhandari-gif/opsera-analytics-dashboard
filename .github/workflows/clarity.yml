@@ -1,10 +1,11 @@
 name: Pull Microsoft Clarity
 
-# Clarity's Data Export API only gives the last 1 to 3 days, so this runs every day and keeps the history in
-# data/clarity.json (agreed 10 Nov 2026). It doesn't publish the page: the next update run or push does.
+# Clarity's Data Export API only gives the last 1 to 3 days, so this keeps the history in data/clarity.json (agreed 10 Nov 2026).
+# It checks every hour and calls Clarity only once 24 hours have passed since the last saved window (8 Dec 2026), so late or
+# missed runs leave no gap. It doesn't publish the page: the next update run or push does.
 on:
   schedule:
-    - cron: "30 3 * * *"   # 09:00 India time
+    - cron: "17 * * * *"   # every hour; the script calls Clarity only when a pull is due
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Pull yesterday's Clarity numbers
+      - name: Pull Clarity numbers if due
         env:
           CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
         run: python3 scripts/fetch_clarity.py

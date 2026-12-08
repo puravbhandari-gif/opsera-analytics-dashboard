@@ -181,6 +181,25 @@ def private_ok(search):
     return "@" not in search and not has_email(search) and not CUSTOMER.search(search)
 
 
+MONTH_SEARCHES = 500   # searches kept per month: the most clicks, then the most times shown
+
+
+def gsc_by_month(s, site, last_final):
+    """Pages and searches for each month on its own, so the Month view can show one month (Purav, 8 Dec 2026).
+    Every page is kept; searches keep the top MONTH_SEARCHES. Final numbers only, so the last month ends on last_final."""
+    pages, searches = {}, {}
+    m = dt.date.fromisoformat(START_DATE).replace(day=1)
+    stop_day = dt.date.fromisoformat(last_final)
+    while m <= stop_day:
+        nxt = (m.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+        a, b = m.isoformat(), min(nxt - dt.timedelta(days=1), stop_day).isoformat()
+        pages[m.isoformat()[:7]] = merge_slash_variants(gsc_query(s, site, a, b, ["page"]))
+        rows = [gsc_row(r, "search") for r in gsc_query(s, site, a, b, ["query"]) if private_ok(r["keys"][0])]
+        searches[m.isoformat()[:7]] = sorted(rows, key=lambda r: (-r["clicks"], -r["times_shown"]))[:MONTH_SEARCHES]
+        m = nxt
+    return pages, searches
+
+
 def fetch_gsc(s, end):
     site = find_gsc_site(s)
     print(f"Search Console property: {site}")
@@ -201,12 +220,14 @@ def fetch_gsc(s, end):
     # searches that contain an email address or name a customer are left out, because the page is public (customer list
     # agreed 17 Nov 2026). The daily totals come from their own report, so they still count every search.
     searches = [gsc_row(r, "search") for r in gsc_query(s, site, START_DATE, end, ["query"]) if private_ok(r["keys"][0])]
+    pages_by_month, searches_by_month = gsc_by_month(s, site, last_final)
     return {
         "source": f"Google Search Console, {site}",
         "last_day_with_data": daily[-1]["date"],
         # pages and searches only have Google's final numbers, so they end on last_final_day
         "last_final_day": last_final, "early_days": [r["date"] for r in daily if r.get("early")],
         "daily": daily, "pages": pages, "searches": searches,
+        "pages_by_month": pages_by_month, "searches_by_month": searches_by_month, "month_searches_kept": MONTH_SEARCHES,
     }
 
 
