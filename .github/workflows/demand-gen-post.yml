@@ -1,0 +1,50 @@
+name: Tuesday demo requests post
+
+# Every Tuesday at 8am Pacific: last week's demo requests to #demand-gen-team (agreed with Purav, 11 Dec 2026).
+# 8am Pacific is 16:00 UTC in winter (PST) and 15:00 UTC in summer (PDT), so there are 2 schedules and each run
+# goes ahead only if it is the right one for today's clock. A late run still knows which schedule started it, so
+# the post never goes out twice. scripts/post_demand_gen.py posts nothing unless Monday's update has saved
+# numbers up to the Sunday just gone and they add up.
+on:
+  schedule:
+    - cron: "0 16 * * 2"   # 8am PST, November to March
+    - cron: "0 15 * * 2"   # 8am PDT, March to November
+  workflow_dispatch:       # "Run workflow" button, for a test post
+    inputs:
+      week_ending:
+        description: "Post this Monday-to-Sunday week: its Sunday, e.g. 2026-12-06 (leave empty for the week just gone)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Go ahead only on the schedule that is 8am Pacific today
+        id: clock
+        run: |
+          zone=$(TZ=America/Los_Angeles date +%Z)
+          want="0 16 * * 2"; [ "$zone" = "PDT" ] && want="0 15 * * 2"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "$want" ]; then
+            echo "Pacific time is $zone today, so the other schedule posts. Nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.clock.outputs.go == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.clock.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+      - name: Post last week's demo requests
+        if: steps.clock.outputs.go == 'true'
+        env:
+          SLACK_WEBHOOK_DEMAND_GEN: ${{ secrets.SLACK_WEBHOOK_DEMAND_GEN }}
+          WEEK_ENDING: ${{ inputs.week_ending }}
+        run: |
+          pip install -q requests
+          python scripts/post_demand_gen.py
