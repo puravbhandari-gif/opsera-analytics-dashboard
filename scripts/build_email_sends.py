@@ -3,7 +3,8 @@
 Run by hand each Monday (agreed with Purav, 11 Dec 2026), like the G2 snapshot:
 1. Through the HubSpot connector, save 2 files in ~/Desktop/Data/salesforce-exports/hubspot/email-sends/:
    emails-YYYY-MM-DD.json  search_crm_objects, MARKETING_EMAIL, hs_publish_date >= 2026-10-01,
-                           properties hs_subject, hs_name, hs_publish_date, hs_type
+                           properties hs_subject, hs_name, hs_publish_date, hs_type, hs_from_address, hs_from_name,
+                           hs_campaign_name, hs_published_by_name (all pages: from 1 Apr, so Look up matches too)
    stats-YYYY-MM-DD.json   get_marketing_email_analytics, OVERVIEW, 2026-10-01 to today, frequency TOTAL,
                            dimension MARKETING_EMAIL_OBJECT_ID
    They stay outside the repo: internal email names can hold staff and company names.
@@ -28,6 +29,11 @@ Rules (Purav, 11 Dec 2026):
   Within a group people are its engaged visits, capped at its number of people. Unengaged visits
   stay robots, as everywhere on the dashboard.
 - all_sends: every send since 1 Apr from the same pull, so Look up and Campaigns show the same numbers.
+- Groups (Purav, 11 Dec 2026). Product emails, sent from the product team's address, are left out of the
+  Email tab. Each send gets a topic from words in its internal name (TOPICS; the name itself stays private)
+  and a sender type, Opsera brand or AE alias, from its sender address. The addresses live in
+  hand-rules.json next to the exports, never in the repo; a sender address not listed there stops the build.
+  HubSpot's campaign field is set on too few sends to group by, and every send is a batch email.
 """
 import collections
 import datetime as dt
@@ -59,6 +65,12 @@ EMAIL_TAGS = {
     ("dg_newsletter", "(not set)"): 608190994506,  # 19 Nov newsletter, its hand-made tag: 5,721 visits on 19 Nov
     ("hs_email", "451107725"): 609585957645,     # 24 Nov Gartner review email: tagged with its campaign
 }
+# Topic from words in the internal email name, first match wins (Purav picked these, 11 Dec 2026)
+TOPICS = [("Newsletter", r"newsletter"), ("NBA suite invites", r"hawks|lakers|pacers|rockets|magic"),
+          ("Gartner reviews", r"gartner review"), ("Gartner Symposium and roundtable", r"gartner"), ("GitHub Universe", r"github universe"), ("PHP2Shell", r"php2shell"),
+          ("Flutter", r"flutter"), ("HLTH", r"\bhlth\b"), ("ELC webinar", r"\belc\b"), ("Buying trigger outreach", r"buying trigger"),
+          ("WLDA gala", r"\bwlda\b"), ("Brand relaunch", r"new look")]
+HAND_RULES = Path.home() / "Desktop" / "Data" / "salesforce-exports" / "hand-rules.json"
 EMAIL_ADDRESS = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 TOKEN = re.compile(r"\{\{\s*(?:contact\.firstname|personalization_token\('contact\.firstname'[^)]*\))\s*\}\}")
 OTHER_TOKEN = re.compile(r"\{\{[^}]*\}\}")
@@ -91,6 +103,11 @@ def main():
         stop(f"The email list has {len(emails['results'])} of {emails.get('total')} emails: pull every page.")
     stats = {p["marketingEmailObjectId"]: p["metrics"] for p in json.loads(stats_file.read_text())["statisticsResult"]["dataPoints"]}
 
+    senders = json.loads(HAND_RULES.read_text()).get("email_senders")
+    if not senders:
+        stop(f"{HAND_RULES} has no email_senders.")
+    sender_type = {a.lower(): label for key, label in (("brand", "Opsera brand"), ("ae_alias", "AE alias")) for a in senders[key]}
+    product = {a.lower() for a in senders["product"]}
     left = collections.Counter()
     rows = []
     for e in emails["results"]:
@@ -110,11 +127,21 @@ def main():
         if m["totalDelivered"] < MIN_DELIVERED:
             left["small"] += 1
             continue
+        sender = (p.get("hs_from_address") or "").lower()
+        if not sender:
+            stop(f"Email {e['id']} has no sender address: pull hs_from_address.")
+        if sender in product:
+            left["product"] += 1
+            continue
+        if sender not in sender_type:
+            stop(f"Email {e['id']} comes from a sender address not in hand-rules.json email_senders. Add it as brand or ae_alias.")
         if EMAIL_ADDRESS.search(subject):
             stop(f"Email {e['id']} has an email address in its subject.")
         d, o = m["totalDelivered"], m["uniqueOpensExcludingBots"]
-        rows.append({"id": int(e["id"]), "sent_on": sent, "subject": subject_text(subject), "delivered": d, "opens": o,
-                     "open_rate_pct": round(o / d * 100, 1), "clicks": m["uniqueClicksExcludingBots"],
+        c = m["uniqueClicksExcludingBots"]
+        rows.append({"id": int(e["id"]), "sent_on": sent, "topic": next((tp for tp, rx in TOPICS if re.search(rx, name, re.I)), "Other"),
+                     "sender_type": sender_type[sender], "subject": subject_text(subject), "delivered": d, "opens": o,
+                     "open_rate_pct": round(o / d * 100, 1), "clicks": c, "click_rate_pct": round(c / d * 100, 1),
                      "unsubscribes": m["uniqueUnsubscribed"]})
 
     # Google Analytics, from each send day to the last full day: people, not visits
@@ -172,9 +199,32 @@ def main():
                           "scheduled": m["totalScheduled"], "delivered": m["totalDelivered"], "opens": m["uniqueOpensExcludingBots"],
                           "clicks": m["uniqueClicksExcludingBots"], "unsubscribes": m["uniqueUnsubscribed"]})
 
+    # One subtotal per topic and sender type. Rates are the group's opens and clicks out of its delivered.
+    groups = {}
+    for r in rows:
+        g = groups.setdefault((r["topic"], r["sender_type"]), {"topic": r["topic"], "sender_type": r["sender_type"], "sends": 0,
+                                                               "delivered": 0, "opens": 0, "clicks": 0, "unsubscribes": 0,
+                                                               "ga_people": None, "ga_demo_people": None})
+        g["sends"] += 1
+        for k in ("delivered", "opens", "clicks", "unsubscribes"):
+            g[k] += r[k]
+        for k in ("ga_people", "ga_demo_people"):
+            if r[k] is not None:
+                g[k] = (g[k] or 0) + r[k]
+    for g in groups.values():
+        g["open_rate_pct"] = round(g["opens"] / g["delivered"] * 100, 1)
+        g["click_rate_pct"] = round(g["clicks"] / g["delivered"] * 100, 1)
+    if sum(g["delivered"] for g in groups.values()) != sum(r["delivered"] for r in rows):
+        stop("the group subtotals don't add up to the sends.")
+    topic_size = collections.Counter()
+    for g in groups.values():
+        topic_size[g["topic"]] += g["delivered"]
+    order = lambda g: (g["topic"] == "Other", -topic_size[g["topic"]], g["sender_type"] != "Opsera brand")
+
     out = {
         "hubspot_pulled": pulled, "ga_from": START, "ga_to": ga_to, "min_delivered": MIN_DELIVERED,
-        "left_out": {"workflow": left["workflow"], "target_accounts": left["target_accounts"], "small": left["small"]},
+        "left_out": {"workflow": left["workflow"], "target_accounts": left["target_accounts"], "small": left["small"], "product": left["product"]},
+        "groups": sorted(groups.values(), key=order),
         "unmatched_engaged": sum(unmatched.values()), "unmatched_tags": len(unmatched),
         "rows": [{k: v for k, v in r.items() if k not in ("id", "before")} for r in sorted(rows, key=lambda r: (r["sent_on"], r["delivered"]), reverse=True)],
         "all_from": ALL_FROM, "all_sends": sorted(all_sends, key=lambda x: x["day"]),

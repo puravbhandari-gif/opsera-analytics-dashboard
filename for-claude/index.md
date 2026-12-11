@@ -9,7 +9,7 @@ Every number here also appears on the dashboard. We rebuild these files every ti
 - Weeks run Monday to Sunday. Months are calendar months. `period_not_finished` is "yes" for a week or month still under way.
 - Google Analytics and HubSpot dates follow US Pacific time. LinkedIn exports use UTC.
 - Never add numbers from different sources together (for example Google Analytics visits and Search Console clicks). Each file and column says its source.
-- "Without email robots" leaves out visits by email link checkers: visits with no engagement landing on email subscription pages (/hs/preferences-center), from Cupertino, Palo Alto, Garner or Sunnyvale, from Safari on a Mac desktop, or from the newsletter (utm_source dg_newsletter). All visits stays as Google Analytics counts it. Content visits also leave out the newsletter's visits with no engagement.
+- "Without email robots" leaves out visits by email link checkers: visits with no engagement landing on email subscription pages (/hs/preferences-center), from Cupertino, Palo Alto, Garner or Sunnyvale, from Safari on a Mac desktop, or from HubSpot emails and the newsletter (utm_source hs_email or dg_newsletter). All visits stays as Google Analytics counts it. Content visits also leave out those email visits with no engagement.
 - "Visits" are Google Analytics sessions. "Engaged visits" are visits where someone stayed 10+ seconds, saw 2+ pages or filled a form. They leave out most email robots.
 - Form fills count the HubSpot form event in Google Analytics. We leave out job application forms everywhere.
 - Asset downloads are form fills on pages under /resources/report/, /resources/white-papers/, /resources/ebooks/ or /resources/comparison-guides/. They're part of "other forms".
@@ -99,12 +99,19 @@ Each webinar, roundtable and event since 1 Apr, and the HubSpot sign-up lists, e
 - [hubspot_event_lists.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/hubspot_event_lists.csv): Event sign-up lists in HubSpot, each on its own (never added together). Source: HubSpot. 4 rows.
 - [luma_flutter.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/luma_flutter.csv): Events tab: Flutter 2026 guests on Luma by source tag, exported 2026-11-09. Valentina reported 509 registered. Source: Luma. 14 rows.
 
+## Email tab
+
+Each one-time marketing email send since 1 Oct, grouped by topic (from the email's internal name), then by sender type: Opsera brand or AE alias. Each group has a subtotal row with sends, open rate and click rate. Product emails (release notes and tips from the product team's address), workflow emails and sends delivered to fewer than 50 people are left out. The same HubSpot numbers are used in hubspot_marketing_emails and the campaigns file.
+
+- [email_groups_since_1_oct.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/email_groups_since_1_oct.csv): Email tab subtotals: one row per topic and sender type, rates out of delivered. Source: HubSpot. 15 rows.
+- [email_sends_since_1_oct.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/email_sends_since_1_oct.csv): Email tab: each one-time marketing email send since 1 Oct 2026, grouped by topic, then sender type (Opsera brand or AE alias). Delivered, unique opens and clicks without bots and unsubscribes from HubSpot, pulled 2026-12-11. Real people and those who reached /demo from Google Analytics to 2026-12-10, a strict count with robots and email link scanners removed; blank means the send's links carried no tag. Never add the two sources together. 69 rows.
+
 ## Campaigns tab
 
 Each campaign's link-tag visits and HubSpot emails and deals (the campaigns file below the Look up section), and Google Ads by campaign.
 
 - [google_ads_by_campaign.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_ads_by_campaign.csv): Google Ads spend and ad clicks (counted by Google Ads) with visits and demo requests (counted by Google Analytics), per campaign per month. Brand search visits and demo requests from 16 Jun 2026 are too low because of a tracking problem. Source: Google Analytics, opsera.ai 2026, linked to Google Ads. 12 rows.
-- [hubspot_marketing_emails.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/hubspot_marketing_emails.csv): HubSpot marketing emails since 1 Apr 2026 with sends, opens and clicks. The subject line shows; emails aimed at named target accounts are left out. Source: HubSpot. 276 rows.
+- [hubspot_marketing_emails.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/hubspot_marketing_emails.csv): HubSpot marketing emails since 1 Apr 2026 with delivered, unique opens and clicks without bots, the same numbers as the Email tab (HubSpot pulled 2026-12-11). The subject line shows; emails aimed at named target accounts are left out. Source: HubSpot. 276 rows.
 
 ## Pages, campaigns and assets (the Look up tab)
 

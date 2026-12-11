@@ -3797,25 +3797,33 @@ function openEmail() {
 function renderEmail(d) {
   $("email-status").textContent = "";
   const ga = (v) => (v == null ? `<span class="muted">Not tagged</span>` : num(v));
-  table($("email-table"), { rows: d.rows, search: "subject lines", sortKey: "sent_on", columns: [
-    { key: "sent_on", label: "Sent", fmt: (v) => dayYear(v) },
-    { key: "subject", label: "Subject line", search: true },
-    { key: "delivered", label: "Delivered", num: true, fmt: num },
-    { key: "opens", label: "Opens", num: true, fmt: num },
-    { key: "open_rate_pct", label: "Open rate", num: true, fmt: (v) => pct(v, 1) },
-    { key: "clicks", label: "Clicks", num: true, fmt: num },
-    { key: "unsubscribes", label: "Unsubscribes", num: true, fmt: num },
-    { key: "ga_people", label: "Real people (strict count, may be a little low)", num: true, fmt: ga },
-    { key: "ga_demo_people", label: "Of those, reached /demo", num: true, fmt: ga },
+  const b = (r, html) => (r.subtotal ? `<strong>${html}</strong>` : html);
+  // Grouped by topic, then sender type (Purav, 11 Dec 2026): each group's subtotal row first, then its sends, newest first
+  const rows = d.groups.flatMap((g) => [
+    { ...g, subtotal: true, subject: `${g.topic}, ${g.sender_type}: ${num(g.sends)} send${g.sends === 1 ? "" : "s"}` },
+    ...d.rows.filter((r) => r.topic === g.topic && r.sender_type === g.sender_type).sort((x, y) => y.sent_on.localeCompare(x.sent_on)),
+  ]);
+  table($("email-table"), { rows, pageSize: rows.length, columns: [
+    { key: "sent_on", label: "Sent", sort: false, fmt: (v, r) => (r.subtotal ? "" : dayYear(v)), csv: (r) => (r.subtotal ? "Subtotal" : r.sent_on) },
+    { key: "subject", label: "Subject line", sort: false, fmt: (v, r) => b(r, esc(v)) },
+    { key: "delivered", label: "Delivered", num: true, sort: false, fmt: (v, r) => b(r, num(v)) },
+    { key: "opens", label: "Opens", num: true, sort: false, fmt: (v, r) => b(r, num(v)) },
+    { key: "open_rate_pct", label: "Open rate", num: true, sort: false, fmt: (v, r) => b(r, pct(v, 1)) },
+    { key: "clicks", label: "Clicks", num: true, sort: false, fmt: (v, r) => b(r, num(v)) },
+    { key: "click_rate_pct", label: "Click rate", num: true, sort: false, fmt: (v, r) => b(r, pct(v, 1)) },
+    { key: "unsubscribes", label: "Unsubscribes", num: true, sort: false, fmt: (v, r) => b(r, num(v)) },
+    { key: "ga_people", label: "Real people (strict count, may be a little low)", num: true, sort: false, fmt: (v, r) => b(r, ga(v)) },
+    { key: "ga_demo_people", label: "Of those, reached /demo", num: true, sort: false, fmt: (v, r) => b(r, ga(v)) },
   ] });
   const lo = d.left_out;
-  $("email-source").textContent = `Source: HubSpot marketing emails, pulled ${dayYear(d.hubspot_pulled)}. Opens and clicks are unique people, without bots, as HubSpot's email page shows them; open rate is opens out of delivered. ` +
-    `${num(d.rows.length)} one-time sends. Left out: ${num(lo.workflow)} workflow emails, which go out a few at a time; ${num(lo.small)} sends delivered to fewer than ${num(d.min_delivered)} people` +
-    `${lo.target_accounts ? `; ${num(lo.target_accounts)} target-account emails` : ""}. Subject lines show; [first name] stands for each person's first name.`;
+  $("email-source").textContent = `Source: HubSpot marketing emails, pulled ${dayYear(d.hubspot_pulled)}. Opens and clicks are unique people, without bots, as HubSpot's email page shows them; open and click rates are out of delivered. ` +
+    `${num(d.rows.length)} one-time sends in ${num(d.groups.length)} groups: a topic from the email's internal name, then Opsera brand or AE alias from its sender address. ` +
+    `Each group's subtotal row comes first. Left out: ${num(lo.product)} product emails (release notes and tips) sent from the product team's address; ${num(lo.workflow)} workflow emails, which go out a few at a time; ` +
+    `${num(lo.small)} sends delivered to fewer than ${num(d.min_delivered)} people${lo.target_accounts ? `; ${num(lo.target_accounts)} target-account emails` : ""}. Subject lines show; [first name] stands for each person's first name.`;
   $("email-ga-source").textContent = `Source: Google Analytics, from each send day to ${dayYear(d.ga_to)}. People, not visits. ` +
     `A visit counts for a send when it carries the send's tag: utm_source hs_email with the send's number, or dg_newsletter for the 19 Nov newsletter. ` +
     `Email link checkers open every link, /demo too, so a person counts only in an engaged visit with time on the page, and not from Linux, an unknown or data-centre town, ` +
-    `or a group of ${num(5)} or more on one day from one town on the same browser. ` +
+    `or a group of ${num(5)} or more on one day from one town on the same browser. A group's subtotal adds only its tagged sends. ` +
     `${num(d.unmatched_engaged)} engaged visits from ${num(d.unmatched_tags)} smaller tags couldn't be matched to a send, so they aren't in the table.`;
 }
 
