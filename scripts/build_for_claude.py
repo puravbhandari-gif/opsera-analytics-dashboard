@@ -144,6 +144,27 @@ def period_cols(p):
 PERIOD_HEAD = ["period_start", "period_end", "period_not_finished"]
 
 
+def with_email_numbers(rows, es):
+    """Each stored HubSpot email with its numbers from the Email tab's pull (data/email_sends.json), the same as Look up and
+    Campaigns on the dashboard: matched by subject, then the nearest day and size, each send once. No match keeps its own."""
+    if not es:
+        return [dict(r, delivered=r["sends"]) for r in rows]
+    tidy = lambda x: re.sub(r"\s+", " ", (x or "").replace("\u00a0", " ")).strip()
+    days = lambda a, b: abs((dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days)
+    used, out = set(), []
+    for e in rows:
+        cands = [(i, x) for i, x in enumerate(es["all_sends"]) if i not in used and x["subject"] == tidy(e["subject"])]
+        cands.sort(key=lambda c: (days(c[1]["day"], e["sent_on"]) > 3, abs(c[1]["scheduled"] - e["sends"]), days(c[1]["day"], e["sent_on"])))
+        if not cands or days(cands[0][1]["day"], e["sent_on"]) > 3 or (e.get("kind") == "BATCH_EMAIL" and abs(cands[0][1]["scheduled"] - e["sends"]) > max(5, e["sends"] * 0.1)):
+            out.append(dict(e, delivered=e["sends"]))
+            continue
+        i, x = cands[0]
+        used.add(i)
+        rate = lambda v: round(v / x["delivered"] * 100, 1) if x["delivered"] else None
+        out.append(dict(e, delivered=x["delivered"], opens=x["opens"], clicks=x["clicks"], open_rate_pct=rate(x["opens"]), click_rate_pct=rate(x["clicks"])))
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("*.csv"):
@@ -356,11 +377,29 @@ def main():
     write("deals_one_line_each", ["month", "first_came_from", "first_page", "first_form", "product", "open_won_or_lost", "amount_usd"],
           [[d["month"], d["came_from"], d["first_page"], d["first_form"], d["product"], d["status"], d["amount"]] for d in hub.get("deal_lines", [])],
           "How each marketing deal came in: 1 line per deal, open, won or lost, with no company or person. Source: HubSpot. The product comes from words in the deal name")
+    es = json.loads((DATA / "email_sends.json").read_text()) if (DATA / "email_sends.json").exists() else None
     em = hub.get("emails") or {}
-    if em.get("rows"):
-        write("hubspot_marketing_emails", ["sent_on", "subject", "sends", "opens", "clicks", "open_rate_pct", "click_rate_pct"],
-              [[e["sent_on"], e["subject"], e["sends"], e["opens"], e["clicks"], e["open_rate_pct"], e["click_rate_pct"]] for e in em["rows"]],
-              "HubSpot marketing emails since 1 Apr 2026 with sends, opens and clicks. The subject line shows; emails aimed at named target accounts are left out. Source: HubSpot")
+    hub_emails = with_email_numbers(em.get("rows", []), es)
+    if hub_emails:
+        write("hubspot_marketing_emails", ["sent_on", "subject", "delivered", "opens", "clicks", "open_rate_pct", "click_rate_pct"],
+              [[e["sent_on"], e["subject"], e["delivered"], e["opens"], e["clicks"], e["open_rate_pct"], e["click_rate_pct"]] for e in hub_emails],
+              "HubSpot marketing emails since 1 Apr 2026 with delivered, unique opens and clicks without bots, the same numbers as the Email tab"
+              + (f" (HubSpot pulled {es['hubspot_pulled']})" if es else "") + ". The subject line shows; emails aimed at named target accounts are left out. Source: HubSpot")
+    if es:
+        cols = ["topic", "sender_type", "sent_on", "subject", "delivered", "opens", "open_rate_pct", "clicks", "click_rate_pct", "unsubscribes",
+                "real_people_ga", "reached_demo_ga"]
+        write("email_sends_since_1_oct", cols,
+              [[r["topic"], r["sender_type"], r["sent_on"], r["subject"], r["delivered"], r["opens"], r["open_rate_pct"], r["clicks"], r["click_rate_pct"],
+                r["unsubscribes"], "" if r["ga_people"] is None else r["ga_people"], "" if r["ga_demo_people"] is None else r["ga_demo_people"]]
+               for g in es["groups"] for r in sorted((r for r in es["rows"] if r["topic"] == g["topic"] and r["sender_type"] == g["sender_type"]),
+                                                      key=lambda r: r["sent_on"], reverse=True)],
+              f"Email tab: each one-time marketing email send since 1 Oct 2026, grouped by topic, then sender type (Opsera brand or AE alias). "
+              f"Delivered, unique opens and clicks without bots and unsubscribes from HubSpot, pulled {es['hubspot_pulled']}. Real people and those who reached /demo "
+              f"from Google Analytics to {es['ga_to']}, a strict count with robots and email link scanners removed; blank means the send's links carried no tag. Never add the two sources together")
+        write("email_groups_since_1_oct", ["topic", "sender_type", "sends", "delivered", "opens", "open_rate_pct", "clicks", "click_rate_pct", "unsubscribes"],
+              [[g["topic"], g["sender_type"], g["sends"], g["delivered"], g["opens"], g["open_rate_pct"], g["clicks"], g["click_rate_pct"], g["unsubscribes"]]
+               for g in es["groups"]],
+              "Email tab subtotals: one row per topic and sender type, rates out of delivered. Source: HubSpot")
     kpl = json.loads((DATA / "kumar_post_list.json").read_text()) if (DATA / "kumar_post_list.json").exists() else {"posts": []}
     write("linkedin_exec_post_list", ["posted_on", "post", "link", "reactions", "comments"],
           [[x["date"], x["title"], x["link"], x["reactions"], x["comments"]] for x in kpl["posts"]],
@@ -401,14 +440,14 @@ def main():
         k = campaign_key(look["campaigns"][c]) if c >= 0 else ""
         if k and not left_out(k) and on(dnum) <= ga_last:
             camp[k][2] += n
-    for e in (hub.get("emails") or {}).get("rows", []):
+    for e in hub_emails:
         if e.get("campaign") and not left_out(e["campaign"]):
-            x = camp[e["campaign"]]; x[3] += 1; x[4] += e["sends"]; x[5] += e["opens"]; x[6] += e["clicks"]
+            x = camp[e["campaign"]]; x[3] += 1; x[4] += e["delivered"]; x[5] += e["opens"]; x[6] += e["clicks"]
     for d in hub.get("campaign_deals", []):
         if d["campaign"] and not left_out(d["campaign"]):
             camp[d["campaign"]][7] += 1; camp[d["campaign"]][8] += d["amount"]
     if camp:
-        write("campaigns_since_1_apr", ["campaign", "visits_ga", "engaged_visits_ga", "form_fills_ga", "emails_sent_hubspot", "email_sends", "email_opens",
+        write("campaigns_since_1_apr", ["campaign", "visits_ga", "engaged_visits_ga", "form_fills_ga", "emails_sent_hubspot", "emails_delivered", "email_opens",
                                         "email_clicks", "deals_hubspot", "deal_amount_usd"],
               [[k, *x] for k, x in sorted(camp.items(), key=lambda kv: -kv[1][0]) if x[0] or x[2] or x[4] or x[7]],
               f"Each campaign since 1 Apr 2026: visits, engaged visits and form fills from Google Analytics link tags (to {ga_last}), emails and deals from HubSpot. Never add the two sources together. A deal belongs to the campaign its person first came in on. Target-account campaigns, sales outreach codes and spam sites are left out")
@@ -677,7 +716,7 @@ Every number here also appears on the dashboard. We rebuild these files every ti
 - Weeks run Monday to Sunday. Months are calendar months. `period_not_finished` is "yes" for a week or month still under way.
 - Google Analytics and HubSpot dates follow US Pacific time. LinkedIn exports use UTC.
 - Never add numbers from different sources together (for example Google Analytics visits and Search Console clicks). Each file and column says its source.
-- "Without email robots" leaves out visits by email link checkers: visits with no engagement landing on email subscription pages (/hs/preferences-center), from Cupertino, Palo Alto, Garner or Sunnyvale, from Safari on a Mac desktop, or from the newsletter (utm_source dg_newsletter). All visits stays as Google Analytics counts it. Content visits also leave out the newsletter's visits with no engagement.
+- "Without email robots" leaves out visits by email link checkers: visits with no engagement landing on email subscription pages (/hs/preferences-center), from Cupertino, Palo Alto, Garner or Sunnyvale, from Safari on a Mac desktop, or from HubSpot emails and the newsletter (utm_source hs_email or dg_newsletter). All visits stays as Google Analytics counts it. Content visits also leave out those email visits with no engagement.
 - "Visits" are Google Analytics sessions. "Engaged visits" are visits where someone stayed 10+ seconds, saw 2+ pages or filled a form. They leave out most email robots.
 - Form fills count the HubSpot form event in Google Analytics. We leave out job application forms everywhere.
 - Asset downloads are form fills on pages under /resources/report/, /resources/white-papers/, /resources/ebooks/ or /resources/comparison-guides/. They're part of "other forms".
@@ -750,6 +789,12 @@ Each webinar, roundtable and event since 1 Apr, and the HubSpot sign-up lists, e
 {listing('events_one_row_each')}
 {listing('hubspot_event_lists')}
 {listing('luma')}
+
+## Email tab
+
+Each one-time marketing email send since 1 Oct, grouped by topic (from the email's internal name), then by sender type: Opsera brand or AE alias. Each group has a subtotal row with sends, open rate and click rate. Product emails (release notes and tips from the product team's address), workflow emails and sends delivered to fewer than 50 people are left out. The same HubSpot numbers are used in hubspot_marketing_emails and the campaigns file.
+
+{listing('email_')}
 
 ## Campaigns tab
 
