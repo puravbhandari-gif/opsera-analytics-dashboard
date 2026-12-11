@@ -313,6 +313,11 @@ tr.row-open:hover, tr.row-open[aria-expanded="true"] { background: var(--sunk); 
 tr.row-open:focus-visible { outline: 2px solid var(--axis); outline-offset: -2px; }
 tr.row-open td.pr-date::before { content: "+"; display: inline-block; width: 1em; color: var(--muted); }
 tr.row-open[aria-expanded="true"] td.pr-date::before { content: "\2212"; }
+tr.row-open td.email-camp::before { content: "+"; display: inline-block; width: 1em; color: var(--muted); }
+tr.row-open[aria-expanded="true"] td.email-camp::before { content: "\2212"; }
+table.email-campaigns td.email-camp { font-weight: 500; }
+table.email-sends { font-size: 0.84rem; }
+tr.row-detail .table-wrap { max-height: none; }
 tr.row-detail td { background: var(--sunk); padding-top: 4px; }
 .row-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 20px; margin: 0;
   position: sticky; left: 12px; width: min(100%, calc(100vw - 90px)); }   /* stays in view on a phone while the table scrolls sideways */

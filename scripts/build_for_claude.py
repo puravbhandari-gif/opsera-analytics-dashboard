@@ -792,7 +792,7 @@ Each webinar, roundtable and event since 1 Apr, and the HubSpot sign-up lists, e
 
 ## Email tab
 
-Each one-time marketing email send since 1 Oct, grouped by topic (from the email's internal name), then by sender type: Opsera brand or AE alias. Each group has a subtotal row with sends, open rate and click rate. Product emails (release notes and tips from the product team's address), workflow emails and sends delivered to fewer than 50 people are left out. The same HubSpot numbers are used in hubspot_marketing_emails and the campaigns file.
+One row per campaign (a topic from the email's internal name) and sender type, Opsera brand or AE alias: emails sent, delivered, open rate, click rate and unsubscribes. Clicking a row on the dashboard opens its individual emails (email_sends_since_1_oct); the rows are email_groups_since_1_oct. Product emails (release notes and tips from the product team's address), workflow emails and sends delivered to fewer than 50 people are left out. The same HubSpot numbers are used in hubspot_marketing_emails and the campaigns file.
 
 {listing('email_')}
 
