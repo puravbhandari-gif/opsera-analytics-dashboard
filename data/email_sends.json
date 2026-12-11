@@ -13,14 +13,14 @@
   {
    "topic": "PHP2Shell",
    "sender_type": "Opsera brand",
-   "sends": 4,
-   "delivered": 65881,
-   "opens": 2013,
-   "clicks": 210,
-   "unsubscribes": 45,
+   "sends": 5,
+   "delivered": 76271,
+   "opens": 2456,
+   "clicks": 230,
+   "unsubscribes": 51,
    "ga_people": null,
    "ga_demo_people": null,
-   "open_rate_pct": 3.1,
+   "open_rate_pct": 3.2,
    "click_rate_pct": 0.3
   },
   {
@@ -65,15 +65,15 @@
   {
    "topic": "GitHub Universe",
    "sender_type": "Opsera brand",
-   "sends": 7,
-   "delivered": 30562,
-   "opens": 969,
-   "clicks": 91,
-   "unsubscribes": 22,
+   "sends": 6,
+   "delivered": 20172,
+   "opens": 526,
+   "clicks": 71,
+   "unsubscribes": 16,
    "ga_people": null,
    "ga_demo_people": null,
-   "open_rate_pct": 3.2,
-   "click_rate_pct": 0.3
+   "open_rate_pct": 2.6,
+   "click_rate_pct": 0.4
   },
   {
    "topic": "NBA suite invites",
@@ -167,6 +167,19 @@
    "click_rate_pct": 0.2
   },
   {
+   "topic": "Salesforce trial",
+   "sender_type": "Opsera brand",
+   "sends": 1,
+   "delivered": 341,
+   "opens": 2,
+   "clicks": 0,
+   "unsubscribes": 0,
+   "ga_people": null,
+   "ga_demo_people": null,
+   "open_rate_pct": 0.6,
+   "click_rate_pct": 0.0
+  },
+  {
    "topic": "ELC webinar",
    "sender_type": "Opsera brand",
    "sends": 2,
@@ -191,19 +204,6 @@
    "ga_demo_people": null,
    "open_rate_pct": 17.4,
    "click_rate_pct": 1.1
-  },
-  {
-   "topic": "Other",
-   "sender_type": "Opsera brand",
-   "sends": 1,
-   "delivered": 341,
-   "opens": 2,
-   "clicks": 0,
-   "unsubscribes": 0,
-   "ga_people": null,
-   "ga_demo_people": null,
-   "open_rate_pct": 0.6,
-   "click_rate_pct": 0.0
   }
  ],
  "unmatched_engaged": 63,
@@ -239,7 +239,7 @@
   },
   {
    "sent_on": "2026-12-08",
-   "topic": "Other",
+   "topic": "Salesforce trial",
    "sender_type": "Opsera brand",
    "subject": "Try our new agentic Salesforce delivery platform for free.",
    "delivered": 341,
@@ -575,7 +575,7 @@
   },
   {
    "sent_on": "2026-10-28",
-   "topic": "GitHub Universe",
+   "topic": "PHP2Shell",
    "sender_type": "Opsera brand",
    "subject": "[first name] - PHP2Shell vulnerabilities at GitHub Universe.",
    "delivered": 10390,
