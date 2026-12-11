@@ -180,6 +180,7 @@
         <span class="tab-group-label" aria-hidden="true">What we ran</span>
         <div class="tab-group-buttons" role="presentation">
           <button role="tab" type="button" data-tab="campaigns">Campaigns</button>
+          <button role="tab" type="button" data-tab="email">Email</button>
           <button role="tab" type="button" data-tab="events">Events</button>
           <button role="tab" type="button" data-tab="content">Content</button>
           <button role="tab" type="button" data-tab="hubs">Hub and spoke campaigns</button>
@@ -320,6 +321,20 @@
     </div>
   </section>
 
+  <section id="tab-email" class="tab" role="tabpanel" hidden>
+    <h2>Email</h2>
+    <p class="lead">Each marketing email send since 1 Oct: HubSpot's delivery, opens, clicks and unsubscribes, and the people its links brought to the website.</p>
+    <p class="muted" id="email-status">Loading...</p>
+    <div class="panel">
+      <h3>Every send since 1 Oct</h3>
+      <p class="muted">Every send since 1 Oct, whatever period is picked above</p>
+      <div id="email-table"></div>
+      <p class="note">Robots and email link scanners removed.</p>
+      <p class="source" id="email-source"></p>
+      <p class="source" id="email-ga-source"></p>
+      <p class="note">Delivered, opens, open rate, clicks and unsubscribes come from HubSpot. Real people and those who reached /demo come from Google Analytics. The 2 sources count different things, so clicks and visits won't match, and they're never added together. "Not tagged" means no visit carried a tag for this send, so its visits can't be told apart from other visits.</p>
+    </div>
+  </section>
   <section id="tab-campaigns" class="tab" role="tabpanel" hidden>
     <h2>Campaigns</h2>
     <p class="lead">Each campaign's visits and form fills from its link tags, and its emails and deals from HubSpot.</p>
@@ -1378,6 +1393,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=179"></script>
+<script src="app.js?v=180"></script>
 </body>
 </html>

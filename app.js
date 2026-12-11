@@ -2097,11 +2097,11 @@ function lookupExtras(el, q, hub, li, kp) {
   const n0 = (v) => (v == null ? "-" : num(v));
   const draws = [
     section("lookup-emails", `HubSpot marketing emails matching ${said}`, emails, "No marketing emails match.",
-      `Source: HubSpot, emails sent since ${dayYear(hub.start_date)}, updated ${dayYear(hub.pulled_at.slice(0, 10))}. Rates are opens and clicks out of emails delivered. The subject line shows, never who it went to. Emails aimed at named target accounts are left out.`,
+      `Source: HubSpot, emails sent since ${dayYear(hub.start_date)}. ${emailNumbersNote(hub)} Rates are opens and clicks out of emails delivered. The subject line shows, never who it went to. Emails aimed at named target accounts are left out.`,
       { search: "subjects", sortKey: "sent_on", columns: [
         { key: "sent_on", label: "Sent", fmt: (v) => dayYear(v), csv: (r) => r.sent_on },
         { key: "subject", label: "Subject", search: true },
-        { key: "sends", label: "Sends", num: true, fmt: num }, { key: "opens", label: "Opens", num: true, fmt: num }, { key: "clicks", label: "Clicks", num: true, fmt: num },
+        { key: "delivered", label: "Delivered", num: true, fmt: num }, { key: "opens", label: "Opens", num: true, fmt: num }, { key: "clicks", label: "Clicks", num: true, fmt: num },
         { key: "open_rate_pct", label: "Open rate", num: true, fmt: pct }, { key: "click_rate_pct", label: "Click rate", num: true, fmt: pct } ] }),
     section("lookup-lists", `HubSpot lists matching ${said}`, lists, "No lists match.",
       `Source: HubSpot lists updated since ${dayYear(hub.start_date)}, counted ${dayYear(hub.pulled_at.slice(0, 10))}. List names often hold people's and companies' names, so they don't show. Target-account and automatic lists are left out.`,
@@ -2123,8 +2123,8 @@ function lookupExtras(el, q, hub, li, kp) {
 }
 
 function openLookup() {
-  if (!lookupLoad) lookupLoad = Promise.all(["lookup.json", "hubspot.json", "linkedin.json", "kumar_post_list.json"].map(load))
-    .then(([d, hub, li, kp]) => renderLookup(d, { hub, li, kp }))
+  if (!lookupLoad) lookupLoad = Promise.all(["lookup.json", "hubspot.json", "linkedin.json", "kumar_post_list.json", "email_sends.json"].map(load))
+    .then(([d, hub, li, kp, es]) => renderLookup(d, { hub: withEmailNumbers(hub, es), li, kp }))
     .catch((err) => { $("lookup-status").textContent = `Couldn't load the look up numbers: ${err.message}`; });
   return lookupLoad;
 }
@@ -2977,7 +2977,7 @@ function renderLuma(l) {
 
 let campaignsLoad = null;
 function openCampaigns() {
-  if (!campaignsLoad) campaignsLoad = Promise.all(["lookup.json", "hubspot.json"].map(load)).then(([d, hub]) => renderCampaigns(d, hub))
+  if (!campaignsLoad) campaignsLoad = Promise.all(["lookup.json", "hubspot.json", "email_sends.json"].map(load)).then(([d, hub, es]) => renderCampaigns(d, withEmailNumbers(hub, es)))
     .catch((err) => { $("campaigns-status").textContent = `Couldn't load the campaign numbers: ${err.message}`; });
   return campaignsLoad;
 }
@@ -3004,7 +3004,7 @@ function renderCampaigns(d, hub) {
     }
     for (const e of (hub.emails?.rows || [])) {
       if (!e.campaign || !inRange(e.sent_on) || leftOutCampaign(e.campaign)) continue;
-      const r = row(e.campaign); r.emails += 1; r.sends += e.sends; r.opens += e.opens; r.clicks += e.clicks;
+      const r = row(e.campaign); r.emails += 1; r.sends += e.delivered; r.opens += e.opens; r.clicks += e.clicks;
     }
     for (const x of (hub.campaign_deals || [])) {
       if (!x.campaign || !inRange(x.date) || leftOutCampaign(x.campaign)) continue;
@@ -3019,7 +3019,7 @@ function renderCampaigns(d, hub) {
       { key: "engaged", label: "Engaged visits", num: true, fmt: num },
       { key: "forms", label: "Form fills", num: true, fmt: num },
       { key: "emails", label: "Emails sent", num: true, fmt: num },
-      { key: "sends", label: "Email sends", num: true, fmt: num },
+      { key: "sends", label: "Emails delivered", num: true, fmt: num },
       { key: "opens", label: "Email opens", num: true, fmt: num },
       { key: "clicks", label: "Email clicks", num: true, fmt: num },
       { key: "deals", label: "Deals", num: true, fmt: num },
@@ -3027,7 +3027,7 @@ function renderCampaigns(d, hub) {
     ] });
     $("campaigns-source").textContent = `Visits, engaged visits and form fills: Google Analytics, ${range(cur.start, cur.end)} (Pacific time). Form fills leave out job applications.`;
     drawAdsFor(cur);
-    $("campaigns-hub-source").textContent = `Emails and deals: HubSpot, updated ${dayYear(hub.pulled_at.slice(0, 10))}. Emails by the day they were sent; deals by the day they were created, open, won or lost.`;
+    $("campaigns-hub-source").textContent = `Emails and deals: HubSpot. ${emailNumbersNote(hub)} Deals updated ${dayYear(hub.pulled_at.slice(0, 10))}. Emails by the day they were sent; deals by the day they were created, open, won or lost.`;
   };
   $("campaigns-range").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -3405,6 +3405,7 @@ function showTab(name) {
   if (name === "reviews") openReviews();
   if (name === "search") openRankings();
   if (name === "campaigns") openCampaigns();
+  if (name === "email") openEmail();
   // the exec view and the footer views aren't in the list, so start them at the top of the page
   if (!listed) window.scrollTo(0, 0);
 }
@@ -3785,3 +3786,64 @@ function renderExecReviews(d) {
     console.error(err);
   }
 })();
+
+// Email tab: one row per marketing email send since 1 Oct (Purav, 11 Dec 2026). HubSpot and Google Analytics side by side,
+// never added together. Refreshed by hand each Monday with scripts/build_email_sends.py.
+let emailLoad = null;
+function openEmail() {
+  if (!emailLoad) emailLoad = load("email_sends.json").then(renderEmail)
+    .catch((err) => { $("email-status").textContent = `Couldn't load the email sends: ${err.message}`; });
+}
+function renderEmail(d) {
+  $("email-status").textContent = "";
+  const ga = (v) => (v == null ? `<span class="muted">Not tagged</span>` : num(v));
+  table($("email-table"), { rows: d.rows, search: "subject lines", sortKey: "sent_on", columns: [
+    { key: "sent_on", label: "Sent", fmt: (v) => dayYear(v) },
+    { key: "subject", label: "Subject line", search: true },
+    { key: "delivered", label: "Delivered", num: true, fmt: num },
+    { key: "opens", label: "Opens", num: true, fmt: num },
+    { key: "open_rate_pct", label: "Open rate", num: true, fmt: (v) => pct(v, 1) },
+    { key: "clicks", label: "Clicks", num: true, fmt: num },
+    { key: "unsubscribes", label: "Unsubscribes", num: true, fmt: num },
+    { key: "ga_people", label: "Real people (strict count, may be a little low)", num: true, fmt: ga },
+    { key: "ga_demo_people", label: "Of those, reached /demo", num: true, fmt: ga },
+  ] });
+  const lo = d.left_out;
+  $("email-source").textContent = `Source: HubSpot marketing emails, pulled ${dayYear(d.hubspot_pulled)}. Opens and clicks are unique people, without bots, as HubSpot's email page shows them; open rate is opens out of delivered. ` +
+    `${num(d.rows.length)} one-time sends. Left out: ${num(lo.workflow)} workflow emails, which go out a few at a time; ${num(lo.small)} sends delivered to fewer than ${num(d.min_delivered)} people` +
+    `${lo.target_accounts ? `; ${num(lo.target_accounts)} target-account emails` : ""}. Subject lines show; [first name] stands for each person's first name.`;
+  $("email-ga-source").textContent = `Source: Google Analytics, from each send day to ${dayYear(d.ga_to)}. People, not visits. ` +
+    `A visit counts for a send when it carries the send's tag: utm_source hs_email with the send's number, or dg_newsletter for the 19 Nov newsletter. ` +
+    `Email link checkers open every link, /demo too, so a person counts only in an engaged visit with time on the page, and not from Linux, an unknown or data-centre town, ` +
+    `or a group of ${num(5)} or more on one day from one town on the same browser. ` +
+    `${num(d.unmatched_engaged)} engaged visits from ${num(d.unmatched_tags)} smaller tags couldn't be matched to a send, so they aren't in the table.`;
+}
+
+// Look up and Campaigns show each send's numbers from the Email tab's pull (Purav, 11 Dec 2026): delivered, not sent, and
+// HubSpot's unique opens and clicks without bots. A stored email is matched by subject, then the nearest day and size;
+// each send is used once. One with no match keeps HubSpot's weekly numbers and is counted in the source line.
+function withEmailNumbers(hub, es) {
+  if (!hub.emails?.rows || !es?.all_sends) return hub;
+  const tidy = (x) => (x || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  const days = (a, b) => Math.abs((toDate(a) - toDate(b)) / 864e5);
+  const used = new Set();
+  let matched = 0;
+  const rows = hub.emails.rows.map((e) => {
+    const c = es.all_sends.map((x, i) => ({ x, i })).filter(({ x, i }) => !used.has(i) && x.subject === tidy(e.subject));
+    c.sort((a, b) => (days(a.x.day, e.sent_on) > 3) - (days(b.x.day, e.sent_on) > 3)
+      || Math.abs(a.x.scheduled - e.sends) - Math.abs(b.x.scheduled - e.sends) || days(a.x.day, e.sent_on) - days(b.x.day, e.sent_on));
+    const best = c[0];
+    if (!best || days(best.x.day, e.sent_on) > 3 || (e.kind === "BATCH_EMAIL" && Math.abs(best.x.scheduled - e.sends) > Math.max(5, e.sends * 0.1)))
+      return { ...e, delivered: e.sends, from_email_tab: false };
+    used.add(best.i); matched += 1;
+    const x = best.x, rate = (v) => (x.delivered ? Math.round((v / x.delivered) * 1000) / 10 : null);
+    return { ...e, delivered: x.delivered, opens: x.opens, clicks: x.clicks, open_rate_pct: rate(x.opens), click_rate_pct: rate(x.clicks), from_email_tab: true };
+  });
+  return { ...hub, emails: { ...hub.emails, rows, matched, unmatched: rows.length - matched, email_pull: es.hubspot_pulled } };
+}
+const emailNumbersNote = (hub) => {
+  const e = hub.emails || {};
+  if (!e.email_pull) return `Updated ${dayYear(hub.pulled_at.slice(0, 10))}.`;
+  return `Email numbers pulled ${dayYear(e.email_pull)}, the same as the Email tab: delivered, and unique opens and clicks without bots.` +
+    (e.unmatched ? ` ${num(e.unmatched)} email${e.unmatched === 1 ? "" : "s"} newer than that pull show sent instead of delivered, from the weekly update of ${dayYear(hub.pulled_at.slice(0, 10))}.` : "");
+};
