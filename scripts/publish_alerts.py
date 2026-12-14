@@ -75,7 +75,7 @@ def youtube():
             break
         time.sleep(20 * (attempt + 1))
     if r.status_code != 200:
-        sys.exit(f"The YouTube feed returned {r.status_code}, so nothing was posted.")
+        return None   # main() decides: the daily run goes on without videos, a catch-up stops
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     return [(f"yt:{e.find('yt:videoId', ns).text}", "New YouTube video", e.find("a:title", ns).text,
              f"https://www.youtube.com/watch?v={e.find('yt:videoId', ns).text}", (e.find("a:published", ns).text or "")[:10])
@@ -106,7 +106,12 @@ def main():
     token = os.environ.get("CONTENTFUL_DELIVERY_TOKEN")
     if not token:
         sys.exit("CONTENTFUL_DELIVERY_TOKEN is not set, so nothing was checked or posted.")
-    pieces = contentful(token) + youtube()
+    videos = youtube()
+    if videos is None:
+        if catch_up:
+            sys.exit("The YouTube feed isn't answering, so the catch-up wasn't posted (it would leave the videos out).")
+        print("The YouTube feed isn't answering, so videos wait for the next run. Blogs and resource pages go ahead.")
+    pieces = contentful(token) + (videos or [])
     if not SEEN.exists():
         if not dry:
             SEEN.write_text(json.dumps({"seen": sorted(p[0] for p in pieces)}, indent=1) + "\n")
