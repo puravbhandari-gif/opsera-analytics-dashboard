@@ -8,7 +8,12 @@ weekly post). Run with --dry-run to print the lines instead of posting them.
 - "New" means not in data/publish_alerts_seen.json. The first run only records what's already live and posts nothing.
 - A piece counts once its page opens on opsera.ai. A Contentful entry whose page isn't live yet waits for the next run.
 - More than 10 new pieces at once looks like an import, not a launch day, so nothing is posted and the run says so.
+  Only pieces dated more than 14 days ago count towards that (an import brings old pieces with their old dates). A launch
+  day of fresh pieces goes through, at most 5 lines a run (Purav, 14 Dec 2026: the 9 Dec Flutter launch of 9 posts and
+  9 videos tripped the old count and stopped the alert for 5 days).
 - No emojis. The webhook address is never printed.
+- --catch-up (asked for by Purav each time, by hand): every new live piece goes out in one Slack line instead of one line
+  each, then counts as posted. Used once on 14 Dec 2026 for the pieces the alert missed from 10 to 14 Dec.
 
 Agreed with Purav on 19 Nov 2026, after a blog he had already shared was posted again:
 - The alert is the only thing that announces new blogs and videos; nobody posts them by hand. So it doesn't read the
@@ -16,6 +21,7 @@ Agreed with Purav on 19 Nov 2026, after a blog he had already shared was posted 
 - Never more than 5 lines in one run. The rest wait for the next run.
 - Never run by hand without asking Purav first.
 """
+import datetime as dt
 import json
 import os
 import re
@@ -29,6 +35,7 @@ SPACE = "f2pywbu2ld1m"
 YOUTUBE_CHANNEL = "UCpnT0NdkrOWp8v3bodeCGhQ"
 SEEN = Path(__file__).resolve().parent.parent / "data" / "publish_alerts_seen.json"
 MAX_NEW = 10
+OLD_DAYS = 14   # a new piece dated earlier than this many days ago counts towards the import check
 MAX_LINES = 5
 # Resource kinds in Contentful and where each one lives on opsera.ai (checked 18 Nov 2026)
 RESOURCE_PATHS = {"White paper": ("white-papers", "New white paper"), "Report": ("report", "New report"), "eBook": ("ebooks", "New eBook"),
@@ -38,13 +45,13 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (opsera-analytics-dashboard)"}
 
 
 def contentful(token):
-    """Every published blog post and resource page: (id, label, title, link)."""
+    """Every published blog post and resource page: (id, label, title, link, date)."""
     out = []
     for kind in ("post", "resource"):
         r = requests.get(f"https://cdn.contentful.com/spaces/{SPACE}/environments/master/entries", timeout=60,
                          headers={"Authorization": f"Bearer {token}"},
                          params={"content_type": kind, "limit": 1000, "locale": "en-US",
-                                 "select": "sys.id,fields.title,fields.slug" + (",fields.kind" if kind == "resource" else "")})
+                                 "select": "sys.id,fields.title,fields.slug,fields.date" + (",fields.kind" if kind == "resource" else "")})
         if r.status_code != 200:
             sys.exit(f"Contentful returned {r.status_code} for {kind}, so nothing was posted.")
         for e in r.json().get("items", []):
@@ -52,21 +59,22 @@ def contentful(token):
             if not f.get("slug") or not f.get("title"):
                 continue
             if kind == "post":
-                out.append((f"cf:{e['sys']['id']}", "New blog post", f["title"], f"https://opsera.ai/blog/{f['slug']}"))
+                out.append((f"cf:{e['sys']['id']}", "New blog post", f["title"], f"https://opsera.ai/blog/{f['slug']}", (f.get("date") or "")[:10]))
             elif f.get("kind") in RESOURCE_PATHS:
                 path, label = RESOURCE_PATHS[f["kind"]]
-                out.append((f"cf:{e['sys']['id']}", label, f["title"], f"https://opsera.ai/resources/{path}/{f['slug']}"))
+                out.append((f"cf:{e['sys']['id']}", label, f["title"], f"https://opsera.ai/resources/{path}/{f['slug']}", (f.get("date") or "")[:10]))
     return out
 
 
 def youtube():
-    """The channel's public videos from its feed (the latest 15): (id, label, title, link)."""
+    """The channel's public videos from its feed (the latest 15): (id, label, title, link, date)."""
     r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={YOUTUBE_CHANNEL}", headers=HEADERS, timeout=60)
     if r.status_code != 200:
         sys.exit(f"The YouTube feed returned {r.status_code}, so nothing was posted.")
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     return [(f"yt:{e.find('yt:videoId', ns).text}", "New YouTube video", e.find("a:title", ns).text,
-             f"https://www.youtube.com/watch?v={e.find('yt:videoId', ns).text}") for e in ET.fromstring(r.content).findall("a:entry", ns)]
+             f"https://www.youtube.com/watch?v={e.find('yt:videoId', ns).text}", (e.find("a:published", ns).text or "")[:10])
+            for e in ET.fromstring(r.content).findall("a:entry", ns)]
 
 
 def is_live(link):
@@ -89,6 +97,7 @@ def slack(lines):
 
 def main():
     dry = "--dry-run" in sys.argv
+    catch_up = "--catch-up" in sys.argv
     token = os.environ.get("CONTENTFUL_DELIVERY_TOKEN")
     if not token:
         sys.exit("CONTENTFUL_DELIVERY_TOKEN is not set, so nothing was checked or posted.")
@@ -100,8 +109,12 @@ def main():
         return
     seen = set(json.loads(SEEN.read_text())["seen"])
     new = [p for p in pieces if p[0] not in seen]
-    if len(new) > MAX_NEW:
-        sys.exit(f"{len(new)} new pieces at once looks like an import, so nothing was posted. Check them, then add them to {SEEN.name}.")
+    cutoff = (dt.date.today() - dt.timedelta(days=OLD_DAYS)).isoformat()
+    old = [p for p in new if not p[4] or p[4] < cutoff]   # no date counts as old
+    if len(old) > MAX_NEW:
+        sys.exit(f"{len(old)} new pieces dated before {cutoff} at once looks like an import, so nothing was posted. "
+                 f"Check them, then add them to {SEEN.name}.")
+    new.sort(key=lambda p: p[4] or "")   # oldest first, so a backlog goes out in the order it was published
     live = [p for p in new if p[0].startswith("yt:") or is_live(p[3])]
     waiting = len(new) - len(live)
     if waiting:
@@ -110,12 +123,27 @@ def main():
         print("Nothing new today.")
         return
     to_post = live
+    if catch_up:
+        blogs = [p for p in to_post if p[1] == "New blog post"]
+        videos = [p for p in to_post if p[0].startswith("yt:")]
+        pages = [p for p in to_post if p not in blogs and p not in videos]
+        part = lambda name, ps: f"{len(ps)} new {name}{'' if len(ps) == 1 else 's'}: " + ", ".join(f"<{p[3]}|{p[2]}>" for p in ps)
+        days = sorted(p[4] for p in to_post if p[4])
+        span = f" ({days[0]} to {days[-1]})" if days else ""
+        line = (f"Catch-up, missed by the daily alert{span}: "
+                + ". ".join(part(n, ps) for n, ps in (("blog post", blogs), ("resource page", pages), ("YouTube video", videos)) if ps) + ".")
+        print(line)
+        if dry:
+            return
+        slack([line])
+        SEEN.write_text(json.dumps({"seen": sorted(seen | {p[0] for p in to_post})}, indent=1) + "\n")
+        return
     later = to_post[MAX_LINES:]
     to_post = to_post[:MAX_LINES]
     if later:
         print(f"{len(later)} more wait for the next run (at most {MAX_LINES} lines a run).")
     # Blogs say "New blog post LIVE:" (Purav, 4 Dec 2026); every other kind keeps "live:"
-    lines = [f"{label} {'LIVE' if label == 'New blog post' else 'live'}: <{link}|{title}>" for _, label, title, link in to_post]
+    lines = [f"{label} {'LIVE' if label == 'New blog post' else 'live'}: <{link}|{title}>" for _, label, title, link, _ in to_post]
     print("\n".join(lines) or "Nothing left to post.")
     if dry:
         return

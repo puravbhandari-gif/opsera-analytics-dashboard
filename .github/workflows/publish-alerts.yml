@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "7 4 * * *"
   workflow_dispatch:
+    inputs:
+      catch_up:
+        description: "Post every new piece in one catch-up line (only when Purav asks)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +30,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
           python3 -m pip install -q requests
-          python3 scripts/publish_alerts.py
+          python3 scripts/publish_alerts.py ${{ inputs.catch_up && '--catch-up' || '' }}
       - name: Privacy check
         env:
           CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
