@@ -28,6 +28,8 @@ jobs:
           # test: always sends the warning, to Purav's DM. "TEST " keeps a missing test webhook from falling back to the channel.
           SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
           TEST: ${{ inputs.test }}
+          SLACK_TEST: ${{ inputs.test }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
         run: |
           today=$(date -u +%Y-%m-%d)
           if [ "$TEST" != "true" ] && git log --since="${today}T00:00:00Z" --format=%s | grep -qx "Update numbers ${today}"; then
@@ -35,13 +37,11 @@ jobs:
             exit 0
           fi
           python3 -m pip install -q requests
+          # The bot token (deletable, no link previews), the webhook as a backup: scripts/slack_send.py (14 Dec 2026)
           python3 - <<'PY'
-          import os, re, sys, requests
-          found = re.search(r"https://hooks\.slack\.com/services/[A-Za-z0-9/_-]+", os.environ.get("SLACK_WEBHOOK_URL") or "")
-          if not found:
-              sys.exit("SLACK_WEBHOOK_URL doesn't contain a Slack webhook address, so nothing was posted.")
-          text = ("The Monday dashboard update hasn't run yet today. GitHub skipped or delayed it, "
-                  "so the dashboard still shows last week's numbers.")
-          r = requests.post(found.group(0), json={"text": text}, timeout=30)
-          print("Posted the warning." if r.status_code == 200 else f"Slack returned {r.status_code}.")
+          import sys
+          sys.path.insert(0, "scripts")
+          from slack_send import send
+          send("The Monday dashboard update hasn't run yet today. GitHub skipped or delayed it, "
+               "so the dashboard still shows last week's numbers.", "core", "SLACK_WEBHOOK_URL")
           PY

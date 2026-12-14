@@ -72,17 +72,9 @@ def main():
     if "--dry-run" in sys.argv:
         print(text)
         return
-    secret = os.environ.get("SLACK_WEBHOOK_DEMAND_GEN") or ""
-    # Only the address is used, and it's never printed: the run log is public and it would let anyone post to the channel.
-    found = re.search(r"https://hooks\.slack\.com/services/[A-Za-z0-9/_-]+", secret)
-    if not found:
-        sys.exit("SLACK_WEBHOOK_DEMAND_GEN doesn't contain a Slack webhook address (https://hooks.slack.com/services/...), so nothing was posted.")
-    try:
-        r = requests.post(found.group(0), json={"text": text}, timeout=30)
-    except requests.RequestException as e:
-        sys.exit(f"Couldn't reach Slack ({type(e).__name__}), so nothing was posted.")
-    if r.status_code != 200:
-        sys.exit(f"Slack returned {r.status_code}, so nothing was posted.")
+    # The bot token (deletable, no link previews), the webhook as a backup: scripts/slack_send.py (14 Dec 2026)
+    from slack_send import send
+    send(text, "demand", "SLACK_WEBHOOK_DEMAND_GEN")
     print("Posted to Slack:\n" + text)
 
 

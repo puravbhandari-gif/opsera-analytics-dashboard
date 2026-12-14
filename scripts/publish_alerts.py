@@ -117,14 +117,10 @@ def is_live(link):
 
 
 def slack(lines):
-    secret = os.environ.get("SLACK_WEBHOOK_URL") or ""
-    found = re.search(r"https://hooks\.slack\.com/services/[A-Za-z0-9/_-]+", secret)
-    if not found:
-        sys.exit("SLACK_WEBHOOK_URL doesn't contain a Slack webhook address, so nothing was posted.")
+    """Through scripts/slack_send.py: the bot token (deletable, no link previews), the webhook as a backup."""
+    from slack_send import send
     for line in lines:
-        r = requests.post(found.group(0), json={"text": line}, timeout=30)
-        if r.status_code != 200:
-            sys.exit(f"Slack returned {r.status_code}, so the rest wasn't posted.")
+        send(line, "core", "SLACK_WEBHOOK_URL")
 
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -167,7 +163,8 @@ def main():
     # Refuses unless the workflow handed over the test webhook; never counts anything as posted.
     sample = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--sample=")), "")
     sample_ids = [x.strip() for x in sample.split(",") if x.strip()]
-    if sample_ids and not dry and not (os.environ.get("SLACK_WEBHOOK_URL") or "").startswith("TEST "):
+    if sample_ids and not dry and not ((os.environ.get("SLACK_WEBHOOK_URL") or "").startswith("TEST ")
+                                       and (os.environ.get("SLACK_TEST") or "").lower() == "true"):
         sys.exit("A sample only goes to Purav's DM (the test webhook), so nothing was posted.")
     token = os.environ.get("CONTENTFUL_DELIVERY_TOKEN")
     if not token:

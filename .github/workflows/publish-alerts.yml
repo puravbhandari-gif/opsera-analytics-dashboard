@@ -41,6 +41,8 @@ jobs:
           CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
           # test: Purav's DM instead of #core-marketing-team. "TEST " keeps a missing test webhook from falling back to the channel.
           SLACK_WEBHOOK_URL: ${{ (inputs.test || inputs.sample != '') && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_TEST: ${{ inputs.test || inputs.sample != '' }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}   # only if the public video feed doesn't answer
         run: |
           python3 -m pip install -q requests google-auth

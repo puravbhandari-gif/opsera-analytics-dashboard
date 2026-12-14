@@ -262,6 +262,8 @@ jobs:
         env:
           # test: Purav's DM instead of #core-marketing-team (14 Dec 2026). "TEST " keeps a missing test webhook from falling back to the channel.
           SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_TEST: ${{ inputs.test }}
           WEEK_ENDING: ${{ inputs.slack_week }}
           SLACK_NOTE: ${{ inputs.slack_note }}
         run: python scripts/post_slack.py

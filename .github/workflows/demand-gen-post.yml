@@ -49,6 +49,8 @@ jobs:
         env:
           # test: Purav's DM instead of #demand-gen-team. "TEST " keeps a missing test webhook from falling back to the channel.
           SLACK_WEBHOOK_DEMAND_GEN: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_DEMAND_GEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_TEST: ${{ inputs.test }}
           WEEK_ENDING: ${{ inputs.week_ending }}
         run: |
           pip install -q requests

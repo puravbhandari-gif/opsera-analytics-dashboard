@@ -1,0 +1,26 @@
+name: Delete a Slack post
+
+# Paste the link of one of the dashboard app's own Slack posts (right-click the message, "Copy link") and run.
+# Slack only lets the app's bot token delete the app's own posts; anything else is refused and left alone (Purav, 14 Dec 2026).
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Slack message link of the app's post to delete"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete the post
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          LINK: ${{ inputs.link }}
+        run: |
+          python3 -m pip install -q requests
+          python3 scripts/slack_delete.py "$LINK"
