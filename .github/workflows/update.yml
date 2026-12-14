@@ -81,6 +81,7 @@ jobs:
         continue-on-error: true
         env:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}   # YouTube searches with a customer name are left out
         run: python scripts/fetch_youtube.py
       - name: Say so if YouTube was skipped
         if: github.event_name != 'push' && steps.youtube.outcome == 'failure'
