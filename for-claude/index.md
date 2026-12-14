@@ -25,7 +25,7 @@ Every number here also appears on the dashboard. We rebuild these files every ti
 
 - Google Analytics and HubSpot: 2026-04-01 to 2026-12-13.
 - Search Console (Google search): 2026-04-01 to 2026-12-12. It runs about 2 days behind.
-- LinkedIn company page: 2026-07-01 to 2026-12-05. LinkedIn Kumar: 2026-07-01 to 2026-12-07, the last day still being counted when exported.
+- LinkedIn company page: 2026-07-01 to 2026-12-12. LinkedIn Kumar: 2026-07-01 to 2026-12-14, the last day still being counted when exported.
 - YouTube: 2026-04-01 to 2026-12-11.
 - Kahoots and Infrasity: July to September 2026, as they reported it.
 
@@ -156,22 +156,22 @@ One row per blog post, report, white paper, eBook, guide (knowledge base article
 - [aeo_ai_bots_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_bots_by_day.csv): AEO tab: AI bots reading opsera.ai by day. Never add these to people visits. Source: Google Analytics, AI bots property. 393 rows.
 - [aeo_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_month.csv): AEO tab: visits from each AI tool and what came next, by month. Sources: Google Analytics, HubSpot. 37 rows.
 - [aeo_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_week.csv): AEO tab: visits from each AI tool and what came next, by week. Sources: Google Analytics, HubSpot. 117 rows.
-- [aeo_chatgpt_hub.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week (Tuesday to Monday), entered by hand as the Hub reports them. A partial_data_through date marks a week still running, with numbers only up to that day. An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read. Source: ChatGPT Business Hub. 3 rows.
-- [aeo_chatgpt_hub_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub_by_day.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by day (UTC), entered by hand as the Hub reports them. Source: ChatGPT Business Hub. 11 rows.
+- [aeo_chatgpt_hub.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week (Tuesday to Monday), entered by hand as the Hub reports them. A partial_data_through date marks a week still running, with numbers only up to that day. An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read. Source: ChatGPT Business Hub. 4 rows.
+- [aeo_chatgpt_hub_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub_by_day.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by day (UTC), entered by hand as the Hub reports them. Source: ChatGPT Business Hub. 19 rows.
 
 ## LinkedIn brand tab (Opsera company page)
 
 Paid means sponsored posts. LinkedIn's own sheets disagree on reposts, so we leave them out.
 
 - [linkedin_brand_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_by_month.csv): LinkedIn brand tab (Opsera company page), by month. Source: LinkedIn exports, dates in UTC. 6 rows.
-- [linkedin_brand_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_by_week.csv): LinkedIn brand tab (Opsera company page), by week. Source: LinkedIn exports, dates in UTC. 23 rows.
-- [linkedin_brand_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_posts.csv): Each Opsera company page post. Source: LinkedIn exports. 76 rows.
+- [linkedin_brand_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_by_week.csv): LinkedIn brand tab (Opsera company page), by week. Source: LinkedIn exports, dates in UTC. 24 rows.
+- [linkedin_brand_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_brand_posts.csv): Each Opsera company page post. Source: LinkedIn exports. 79 rows.
 
 ## LinkedIn exec tab (Kumar Chivukula)
 
 - [linkedin_exec_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_by_month.csv): LinkedIn exec tab (Kumar Chivukula's profile), by month. Source: LinkedIn exports, dates in UTC. 6 rows.
-- [linkedin_exec_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_by_week.csv): LinkedIn exec tab (Kumar Chivukula's profile), by week. Source: LinkedIn exports, dates in UTC. 23 rows.
-- [linkedin_exec_exports.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_exports.csv): Each LinkedIn export of Kumar's profile as LinkedIn gave it. People reached doesn't add up across days. Source: LinkedIn exports. 12 rows.
+- [linkedin_exec_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_by_week.csv): LinkedIn exec tab (Kumar Chivukula's profile), by week. Source: LinkedIn exports, dates in UTC. 24 rows.
+- [linkedin_exec_exports.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_exports.csv): Each LinkedIn export of Kumar's profile as LinkedIn gave it. People reached doesn't add up across days. Source: LinkedIn exports. 13 rows.
 - [linkedin_exec_post_list.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_post_list.csv): Each of Kumar's own LinkedIn posts since 1 Jul 2026 with reactions and comments. Source: his public profile, read with Apify. 37 rows.
 - [linkedin_exec_posts_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_posts_by_month.csv): Kumar's own posts and reposts by month (UTC), 2 separate counts. Source: Kumar's public LinkedIn profile, read with Apify, checked 2026-12-14. 6 rows.
 
