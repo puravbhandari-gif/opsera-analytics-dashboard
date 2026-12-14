@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -68,7 +69,11 @@ def contentful(token):
 
 def youtube():
     """The channel's public videos from its feed (the latest 15): (id, label, title, link, date)."""
-    r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={YOUTUBE_CHANNEL}", headers=HEADERS, timeout=60)
+    for attempt in range(3):   # the feed sometimes answers 503 for a moment (14 Dec 2026), so it gets 3 tries
+        r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={YOUTUBE_CHANNEL}", headers=HEADERS, timeout=60)
+        if r.status_code == 200:
+            break
+        time.sleep(20 * (attempt + 1))
     if r.status_code != 200:
         sys.exit(f"The YouTube feed returned {r.status_code}, so nothing was posted.")
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
