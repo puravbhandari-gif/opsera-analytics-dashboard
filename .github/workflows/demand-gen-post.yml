@@ -15,6 +15,10 @@ on:
         description: "Post this Monday-to-Sunday week: its Sunday, e.g. 2026-12-06 (leave empty for the week just gone)"
         required: false
         default: ""
+      test:
+        description: "Test: send the Slack post to Purav's DM instead of the real channel"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +47,8 @@ jobs:
       - name: Post last week's demo requests
         if: steps.clock.outputs.go == 'true'
         env:
-          SLACK_WEBHOOK_DEMAND_GEN: ${{ secrets.SLACK_WEBHOOK_DEMAND_GEN }}
+          # test: Purav's DM instead of #demand-gen-team. "TEST " keeps a missing test webhook from falling back to the channel.
+          SLACK_WEBHOOK_DEMAND_GEN: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_DEMAND_GEN }}
           WEEK_ENDING: ${{ inputs.week_ending }}
         run: |
           pip install -q requests

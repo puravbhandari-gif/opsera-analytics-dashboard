@@ -16,6 +16,10 @@ on:
         description: "Post these pieces again in the catch-up format, IDs with commas (only when Purav asks)"
         required: false
         default: ""
+      test:
+        description: "Test: send the Slack post to Purav's DM instead of the real channel"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +35,8 @@ jobs:
       - name: Post new content to Slack
         env:
           CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          # test: Purav's DM instead of #core-marketing-team. "TEST " keeps a missing test webhook from falling back to the channel.
+          SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}   # only if the public video feed doesn't answer
         run: |
           python3 -m pip install -q requests google-auth
@@ -42,6 +47,7 @@ jobs:
           CUSTOMER_NAMES_PUBLIC_OK: ${{ secrets.CUSTOMER_NAMES_PUBLIC_OK }}
         run: python3 scripts/privacy_check.py
       - name: Save what was posted
+        if: ${{ !inputs.test }}   # a test post to the DM doesn't count as posted
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

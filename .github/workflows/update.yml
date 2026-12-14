@@ -16,6 +16,10 @@ on:
         description: "One extra line in the Slack post, after visits without email robots (leave empty for none)"
         required: false
         default: ""
+      test:
+        description: "Test: send the Slack post to Purav's DM instead of the real channel"
+        type: boolean
+        default: false
   push:
     branches: [main]       # Any change on main republishes the page
 
@@ -256,7 +260,8 @@ jobs:
         if: (github.event_name == 'schedule' || inputs.slack_week != '') && steps.newest.outputs.publish == 'true'
         continue-on-error: true
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          # test: Purav's DM instead of #core-marketing-team (14 Dec 2026). "TEST " keeps a missing test webhook from falling back to the channel.
+          SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
           WEEK_ENDING: ${{ inputs.slack_week }}
           SLACK_NOTE: ${{ inputs.slack_note }}
         run: python scripts/post_slack.py
