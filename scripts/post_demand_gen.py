@@ -59,7 +59,8 @@ def search(s, obj, filters, props):
             body["after"] = after
         r = s.post(f"{API}/crm/v3/objects/{obj}/search", json=body, timeout=60)
         if r.status_code != 200:
-            stop(f"HubSpot answered {r.status_code} for {obj}.")
+            # HubSpot's error text names the field or filter it refused, never a person
+            stop(f"HubSpot answered {r.status_code} for {obj}: {r.json().get('message', '')[:300] if r.headers.get('content-type', '').startswith('application/json') else ''}")
         j = r.json()
         rows += [x["properties"] for x in j.get("results", [])]
         after = (j.get("paging") or {}).get("next", {}).get("after")
@@ -130,8 +131,9 @@ def message(today=None):
             stop(f"{sunday} isn't a Sunday.")
     s = hubspot()
     members = search(s, MEMBERS, [{"propertyName": "campaignid", "operator": "EQ", "value": DEMO_CAMPAIGN},
+                                  # HubSpot's search takes a date as milliseconds at midnight UTC
                                   {"propertyName": "added_to_campaign", "operator": "GTE",
-                                   "value": (sunday - dt.timedelta(days=13)).isoformat()}],
+                                   "value": str(int(dt.datetime.combine(sunday - dt.timedelta(days=13), dt.time(), dt.timezone.utc).timestamp() * 1000))}],
                      ["added_to_campaign", "email", "campaignid"])
     if any((m.get("campaignid") or "")[:15] != DEMO_CAMPAIGN[:15] for m in members):
         stop("HubSpot returned members of another campaign.")
