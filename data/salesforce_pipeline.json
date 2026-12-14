@@ -2,8 +2,8 @@
  "source": "Salesforce reports",
  "deals_source": "HubSpot",
  "exports": {
-  "opportunities": "2026-12-07",
-  "campaign_touches": "2026-12-07",
+  "opportunities": "2026-12-14",
+  "campaign_touches": "2026-12-13",
   "campaign_touches_older": [
    "2026-11-02",
    "2026-11-17"
@@ -1218,26 +1218,8 @@
    "value": 225000
   },
   {
-   "bucket": "sourced",
-   "campaign": "DG-FY27-Q3-Gartner-Xpo",
-   "deals": 1,
-   "value": 200000
-  },
-  {
    "bucket": "influenced",
-   "campaign": "Target-account campaign",
-   "deals": 1,
-   "value": 200000
-  },
-  {
-   "bucket": "influenced",
-   "campaign": "DG-FY27-Q3-GitHub-Universe-2026",
-   "deals": 2,
-   "value": 200000
-  },
-  {
-   "bucket": "influenced",
-   "campaign": "DG-FY26-AWS-Reinvent",
+   "campaign": "DG-FY26-ContactUs-LN",
    "deals": 1,
    "value": 200000
   },
@@ -1249,25 +1231,37 @@
   },
   {
    "bucket": "influenced",
-   "campaign": "DG-FY26-ContactUs-LN",
+   "campaign": "DG-FY26-AWS-Reinvent",
+   "deals": 1,
+   "value": 200000
+  },
+  {
+   "bucket": "influenced",
+   "campaign": "DG-FY27-Q3-GitHub-Universe-2026",
+   "deals": 2,
+   "value": 200000
+  },
+  {
+   "bucket": "influenced",
+   "campaign": "Target-account campaign",
    "deals": 1,
    "value": 200000
   },
   {
    "bucket": "sourced",
-   "campaign": "DG-FY27-Q4-VIP-Atl-Hawks-Lakers",
+   "campaign": "DG-FY27-Q3-Gartner-Xpo",
+   "deals": 1,
+   "value": 200000
+  },
+  {
+   "bucket": "influenced",
+   "campaign": "DG-FY27-Invited-to-Discord-Community",
    "deals": 1,
    "value": 150000
   },
   {
    "bucket": "sourced",
-   "campaign": "DG-FY27-Q4-Gartner-Roundtable",
-   "deals": 1,
-   "value": 150000
-  },
-  {
-   "bucket": "influenced",
-   "campaign": "DG-Demo Requests",
+   "campaign": "DG-Contact Us",
    "deals": 1,
    "value": 150000
   },
@@ -1278,14 +1272,20 @@
    "value": 150000
   },
   {
-   "bucket": "sourced",
-   "campaign": "DG-Contact Us",
+   "bucket": "influenced",
+   "campaign": "DG-Demo Requests",
    "deals": 1,
    "value": 150000
   },
   {
-   "bucket": "influenced",
-   "campaign": "DG-FY27-Invited-to-Discord-Community",
+   "bucket": "sourced",
+   "campaign": "DG-FY27-Q4-Gartner-Roundtable",
+   "deals": 1,
+   "value": 150000
+  },
+  {
+   "bucket": "sourced",
+   "campaign": "DG-FY27-Q4-VIP-Atl-Hawks-Lakers",
    "deals": 1,
    "value": 150000
   },
@@ -1309,13 +1309,13 @@
   },
   {
    "bucket": "sourced",
-   "campaign": "DG-FY25-LinkedIn-Paid",
+   "campaign": "DG-FY26-Q3-Event-Dreamforce",
    "deals": 1,
    "value": 75000
   },
   {
    "bucket": "sourced",
-   "campaign": "DG-FY26-Q3-Event-Dreamforce",
+   "campaign": "DG-FY25-LinkedIn-Paid",
    "deals": 1,
    "value": 75000
   },
@@ -1361,14 +1361,15 @@
   },
   {
    "date": "2026-04-30",
-   "amount": 36000,
-   "stage": "4 Business Case",
-   "counted_as": "Marketing influenced",
+   "amount": 150000,
+   "stage": "8 ClosedLost",
+   "counted_as": "Sales",
    "campaigns": [
-    "DG-FY27-Q1-Partner-Interest"
+    "SDR-Meeting-Set",
+    "Target-account campaign"
    ],
    "reasons": [
-    "Partner on the deal; counted as influenced"
+    "Matches more than 1 source: SDR or AE outreach, marketing"
    ]
   },
   {
@@ -1389,21 +1390,20 @@
   },
   {
    "date": "2026-04-30",
-   "amount": 150000,
-   "stage": "8 ClosedLost",
-   "counted_as": "Sales",
+   "amount": 36000,
+   "stage": "4 Business Case",
+   "counted_as": "Marketing influenced",
    "campaigns": [
-    "SDR-Meeting-Set",
-    "Target-account campaign"
+    "DG-FY27-Q1-Partner-Interest"
    ],
    "reasons": [
-    "Matches more than 1 source: SDR or AE outreach, marketing"
+    "Partner on the deal; counted as influenced"
    ]
   },
   {
    "date": "2026-05-20",
-   "amount": 100000,
-   "stage": "8 ClosedLost",
+   "amount": 150000,
+   "stage": "3 POC",
    "counted_as": "Marketing influenced",
    "campaigns": [
     "DG-2024-Q2-DevOps-Huddle-Unite GitHub Copilot",
@@ -1423,8 +1423,8 @@
   },
   {
    "date": "2026-05-20",
-   "amount": 150000,
-   "stage": "3 POC",
+   "amount": 100000,
+   "stage": "8 ClosedLost",
    "counted_as": "Marketing influenced",
    "campaigns": [
     "DG-2024-Q2-DevOps-Huddle-Unite GitHub Copilot",
@@ -1557,55 +1557,55 @@
   }
  ],
  "open_by_stage": {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-14",
   "since": "2026-04-01",
   "stages": [
    {
     "stage": "Meeting",
     "deals": 46,
-    "median_age": 56.5,
-    "over_90_days": 8,
-    "median_days_in_stage": 33.5,
-    "in_stage_over_60_days": 15
+    "median_age": 63.5,
+    "over_90_days": 9,
+    "median_days_in_stage": 40.5,
+    "in_stage_over_60_days": 20
    },
    {
     "stage": "Demo",
-    "deals": 19,
-    "median_age": 70,
+    "deals": 20,
+    "median_age": 73.0,
     "over_90_days": 7,
-    "median_days_in_stage": 61,
+    "median_days_in_stage": 64.0,
     "in_stage_over_60_days": 10
    },
    {
     "stage": "POC",
-    "deals": 19,
-    "median_age": 76,
-    "over_90_days": 8,
-    "median_days_in_stage": 61,
+    "deals": 18,
+    "median_age": 89.5,
+    "over_90_days": 9,
+    "median_days_in_stage": 68.5,
     "in_stage_over_60_days": 10
    },
    {
     "stage": "Business Case",
     "deals": 2,
-    "median_age": 119.0,
+    "median_age": 126.0,
     "over_90_days": 1,
-    "median_days_in_stage": 77.5,
+    "median_days_in_stage": 84.5,
     "in_stage_over_60_days": 1
    },
    {
     "stage": "Procurement",
-    "deals": 4,
-    "median_age": 71.0,
-    "over_90_days": 1,
-    "median_days_in_stage": 22.5,
+    "deals": 3,
+    "median_age": 96,
+    "over_90_days": 2,
+    "median_days_in_stage": 19,
     "in_stage_over_60_days": 1
    },
    {
     "stage": "Renewal Evaluation",
     "deals": 21,
-    "median_age": 145,
+    "median_age": 152,
     "over_90_days": 20,
-    "median_days_in_stage": 145,
+    "median_days_in_stage": 152,
     "in_stage_over_60_days": 20
    }
   ]
@@ -2356,11 +2356,11 @@
     "people": 2
    },
    {
-    "campaign": "DG-2024-Q2-DevOps-Huddle-Unite GitHub Copilot",
+    "campaign": "DG-FY27-Q1-Agentic-Launch",
     "people": 2
    },
    {
-    "campaign": "DG-FY27-Q1-Agentic-Launch",
+    "campaign": "DG-2024-Q2-DevOps-Huddle-Unite GitHub Copilot",
     "people": 2
    },
    {
@@ -2392,11 +2392,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY22-Q3-Dreamforce 2022 Tradeshow Booth",
+    "campaign": "DG-FY22-Q3-Dreamforce 2022",
     "people": 1
    },
    {
-    "campaign": "DG-FY22-Q3-Dreamforce 2022",
+    "campaign": "DG-FY22-Q3-Dreamforce 2022 Tradeshow Booth",
     "people": 1
    },
    {
@@ -2428,11 +2428,11 @@
     "people": 1
    },
    {
-    "campaign": "DG-FY26-Arcade-Demo-Form",
+    "campaign": "DG-FY27-Q1-DAIS-Healthcare",
     "people": 1
    },
    {
-    "campaign": "DG-FY27-Q1-DAIS-Healthcare",
+    "campaign": "DG-FY26-Arcade-Demo-Form",
     "people": 1
    },
    {
