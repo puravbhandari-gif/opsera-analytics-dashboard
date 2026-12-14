@@ -163,6 +163,12 @@ def main():
     # The already-posted list doesn't change.
     repost = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--repost=")), "")
     repost_ids = [x.strip() for x in repost.split(",") if x.strip()]
+    # --sample=ID,ID,...: these pieces in the daily format, to Purav's DM only, to show a format (Purav, 14 Dec 2026).
+    # Refuses unless the workflow handed over the test webhook; never counts anything as posted.
+    sample = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--sample=")), "")
+    sample_ids = [x.strip() for x in sample.split(",") if x.strip()]
+    if sample_ids and not dry and not (os.environ.get("SLACK_WEBHOOK_URL") or "").startswith("TEST "):
+        sys.exit("A sample only goes to Purav's DM (the test webhook), so nothing was posted.")
     token = os.environ.get("CONTENTFUL_DELIVERY_TOKEN")
     if not token:
         sys.exit("CONTENTFUL_DELIVERY_TOKEN is not set, so nothing was checked or posted.")
@@ -173,6 +179,16 @@ def main():
         print("YouTube isn't answering, so videos wait for the next run. Blogs and resource pages go ahead.")
     pieces = contentful(token) + (videos or [])
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()   # the team's day, India time
+    if sample_ids:
+        by_id = {p[0]: p for p in pieces}
+        missing = [i for i in sample_ids if i not in by_id]
+        if missing:
+            sys.exit(f"{len(missing)} of the sample pieces weren't found ({', '.join(missing)}), so nothing was posted.")
+        text = message(sorted((by_id[i] for i in sample_ids), key=lambda p: p[4] or ""), "New on opsera.ai")
+        print(text)
+        if not dry:
+            slack([text])
+        return
     if repost_ids:
         by_id = {p[0]: p for p in pieces}
         missing = [i for i in repost_ids if i not in by_id]

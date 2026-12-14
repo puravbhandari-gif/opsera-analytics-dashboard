@@ -16,6 +16,10 @@ on:
         description: "Post these pieces again in the catch-up format, IDs with commas (only when Purav asks)"
         required: false
         default: ""
+      sample:
+        description: "Sample: these piece IDs in the daily format, to Purav's DM only (never a channel)"
+        required: false
+        default: ""
       test:
         description: "Test: send the Slack post to Purav's DM instead of the real channel"
         type: boolean
@@ -36,18 +40,18 @@ jobs:
         env:
           CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
           # test: Purav's DM instead of #core-marketing-team. "TEST " keeps a missing test webhook from falling back to the channel.
-          SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ (inputs.test || inputs.sample != '') && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}   # only if the public video feed doesn't answer
         run: |
           python3 -m pip install -q requests google-auth
-          python3 scripts/publish_alerts.py ${{ inputs.catch_up && '--catch-up' || '' }} ${{ inputs.repost != '' && format('--repost={0}', inputs.repost) || '' }}
+          python3 scripts/publish_alerts.py ${{ inputs.catch_up && '--catch-up' || '' }} ${{ inputs.repost != '' && format('--repost={0}', inputs.repost) || '' }} ${{ inputs.sample != '' && format('--sample={0}', inputs.sample) || '' }}
       - name: Privacy check
         env:
           CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
           CUSTOMER_NAMES_PUBLIC_OK: ${{ secrets.CUSTOMER_NAMES_PUBLIC_OK }}
         run: python3 scripts/privacy_check.py
       - name: Save what was posted
-        if: ${{ !inputs.test }}   # a test post to the DM doesn't count as posted
+        if: ${{ !inputs.test && inputs.sample == '' }}   # a test or sample in the DM doesn't count as posted
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
