@@ -304,7 +304,10 @@ def split_check(label, rows, total):
     return parts
 
 
-def leads(form_rows):
+def leads(form_rows, demo_people=None):
+    """Form fills by kind of form, per day. Demo requests count people, not fills (Purav, 14 Dec 2026): someone who
+    sends the demo form more than once on a day counts once that day. `demo_people` is Google Analytics' people per
+    day who sent the demo form; the fills stay in demo_fills."""
     lines = {key: {"label": label, "count": 0, "pages": {}} for key, label, _ in LEAD_LINES}
     lines["other"] = {"label": "Other forms", "count": 0, "pages": {}}
     daily, left_out = {}, {}
@@ -318,6 +321,18 @@ def leads(form_rows):
         lines[key]["pages"][page] = lines[key]["pages"].get(page, 0) + r["eventCount"]
         day = daily.setdefault(r["date"], {k: 0 for k in lines})
         day[key] += r["eventCount"]
+    if demo_people is not None:
+        for d, v in daily.items():
+            v["demo_fills"] = v["demo"]
+            people = demo_people.get(d, 0)
+            if people > v["demo"]:
+                stop(f"{people} people sent the demo form on {d}, more than its {v['demo']} form fills.")
+            v["demo"] = people
+        lines["demo"]["fills"] = lines["demo"]["count"]
+        lines["demo"]["count"] = sum(v["demo"] for v in daily.values())
+        lines["demo"]["counts"] = "people"   # each person once a day
+        fills = sum(lines["demo"]["pages"].values())
+        lines["demo"]["pages"] = {pg: round(c * lines["demo"]["count"] / fills) if fills else 0 for pg, c in lines["demo"]["pages"].items()}
     for line in lines.values():
         line["pages"] = [{"page": p, "count": c} for p, c in sorted(line["pages"].items(), key=lambda x: -x[1])]
     removed = sorted({page_key(r["pagePath"]) for r in form_rows if r["date"] >= NEW_SITE_LIVE}
@@ -689,21 +704,30 @@ def demo_products(s, end, daily):
     requests (what Google doesn't give a page for goes in "none")."""
     demo = {"filter": {"fieldName": "pagePath", "inListFilter": {"values": ["/demo", "/demo/"]}}}
     out = {r["date"]: {"forge": 0, "insights": 0, "home": 0, "other": 0, "none": 0} for r in daily if r.get("demo")}
-    for r in ga_report(s, end, ["date", "pageReferrer"], ["eventCount"], event_names=[FORM_EVENT], flt=demo, start=LEADS_START):
+    for r in ga_report(s, end, ["date", "pageReferrer"], ["totalUsers"], event_names=[FORM_EVENT], flt=demo, start=LEADS_START):
         if r["date"] not in out:
             stop(f"Demo requests by page: {r['date']} has form fills on /demo but none in the Leads numbers.")
         u = urlparse(r["pageReferrer"])
         path = page_key(u.path or "/") if u.netloc in SITE_HOSTS else None
         group = ("none" if path is None or path.startswith(("/demo", "/ty-demo")) else "home" if path == "/" else
                  next((k for k, rx in PRODUCTS.items() if rx.search(path)), "other"))
-        out[r["date"]][group] += r["eventCount"]
+        out[r["date"]][group] += r["totalUsers"]   # people, like the demo requests (14 Dec 2026)
     for r in daily:
         if not r.get("demo"):
             continue
         row = out[r["date"]]
         known = sum(v for k, v in row.items() if k != "none")
         if known > r["demo"]:
-            stop(f"Demo requests by page add up to more than the {r['demo']} demo requests on {r['date']}.")
+            # Someone sent the form from 2 pages that day, so people by page add up to more than the day's people
+            # (14 Dec 2026). The groups are scaled to the day's people, largest remainder first, so they still add up.
+            keys = [k for k in row if k != "none"]
+            exact = {k: row[k] * r["demo"] / known for k in keys}
+            scaled = {k: int(exact[k]) for k in keys}
+            for k in sorted(keys, key=lambda k: exact[k] - scaled[k], reverse=True)[:r["demo"] - sum(scaled.values())]:
+                scaled[k] += 1
+            print(f"Demo requests by page on {r['date']}: {known} people by page scaled to the day's {r['demo']}.")
+            row.update(scaled)
+            known = r["demo"]
         row["none"] = r["demo"] - known
     return [{"date": d, **v} for d, v in sorted(out.items())]
 
@@ -743,6 +767,9 @@ def fetch_ga(s, end):
         secs[key] = secs.get(key, 0) + r["userEngagementDuration"]
     pages = [{"page": p, "views": v, "engagement_seconds": secs.get(p, 0)} for p, v in sorted(views.items(), key=lambda x: -x[1])]
     form_rows = ga_report(s, end, ["date", "pagePath"], ["eventCount"], event_names=[FORM_EVENT], start=LEADS_START)
+    demo_page = {"filter": {"fieldName": "pagePath", "inListFilter": {"values": ["/demo", "/demo/"]}}}
+    demo_people = {r["date"]: r["totalUsers"] for r in
+                   ga_report(s, end, ["date"], ["totalUsers"], event_names=[FORM_EVENT], flt=demo_page, start=LEADS_START)}
 
     return {
         "source": f"Google Analytics 4, {GA_PROPERTY_NAME} (property {GA_PROPERTY_ID})",
@@ -760,7 +787,7 @@ def fetch_ga(s, end):
         "email_robots_daily": email_robots(s, end),
         "google_ads_daily": google_ads(s, end),
         "cta_clicks": cta_clicks(s, end),
-    }, leads(form_rows)
+    }, leads(form_rows, demo_people)
 
 
 # ---------- Look up tab: one page or campaign at a time ----------

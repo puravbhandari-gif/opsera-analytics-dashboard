@@ -91,7 +91,7 @@ def message():
         # inflate it each time. SLACK_NOTE, for one post, adds a line under the numbers (moved there 2 Dec 2026).
         line("Website visits without email robots", *without, "Google Analytics"),
         line("Engaged visits", *engaged, "Google Analytics"),
-        line("Demo requests", *demos, "Google Analytics, demo form"),
+        line("Demo requests", *demos, "Google Analytics, people who sent the demo form"),
         line("Clicks from Google search", *clicks, "Search Console"),
         line("Meetings held with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
         *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),

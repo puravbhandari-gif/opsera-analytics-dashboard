@@ -12,7 +12,7 @@ period_start,period_end,period_not_finished,page,visits_landed_on_page,engaged_v
 2026-12-01,2026-12-13,yes,/blog/cobol-modernization,45,9,0,0,9,15799
 2026-12-01,2026-12-13,yes,/blog/what-is-ai-sdlc-and-the-software-factory-model,45,17,0,0,20,1044
 2026-12-01,2026-12-13,yes,/blog/what-is-agentic-devops,42,13,0,0,27,2550
-2026-12-01,2026-12-13,yes,/blog/ai-agent-guardrails-ontologies,40,20,0,0,16,315
+2026-12-01,2026-12-13,yes,/blog/ai-agent-guardrails-ontologies,41,20,0,0,16,315
 2026-12-01,2026-12-13,yes,/blog/measure-ai-roi-software-development,38,7,0,0,5,645
 2026-12-01,2026-12-13,yes,/blog/spec-driven-development,38,11,0,0,22,3863
 2026-12-01,2026-12-13,yes,/blog/devsecops-tools,36,15,0,0,16,13075
@@ -51,11 +51,11 @@ period_start,period_end,period_not_finished,page,visits_landed_on_page,engaged_v
 2026-12-01,2026-12-13,yes,/blog/what-is-code-smell,9,1,0,0,1,10018
 2026-12-01,2026-12-13,yes,/blog/change-failure-rate,8,1,0,0,1,952
 2026-12-01,2026-12-13,yes,/blog/application-portfolio-assessment,7,2,0,0,0,634
+2026-12-01,2026-12-13,yes,/blog/build-vs-buy-software-factory,7,3,0,0,4,302
 2026-12-01,2026-12-13,yes,/blog/how-to-measure-code-churn,7,2,0,0,3,1314
 2026-12-01,2026-12-13,yes,/blog/llms-are-probabilistic-ai-harness-makes-outcome-deterministic,7,1,0,0,2,206
 2026-12-01,2026-12-13,yes,/blog/shift-left-security,7,1,0,0,0,834
 2026-12-01,2026-12-13,yes,/blog/agentic-ai-security,6,1,0,0,2,330
-2026-12-01,2026-12-13,yes,/blog/build-vs-buy-software-factory,6,3,0,0,4,302
 2026-12-01,2026-12-13,yes,/blog/cognitive-surrender-in-ai-coding,6,1,0,0,0,72
 2026-12-01,2026-12-13,yes,/blog/copado-vs-opsera-the-devops-showdown-salesforce-teams-deserve,6,4,0,0,0,1144
 2026-12-01,2026-12-13,yes,/blog/introducing-opsera-continuous-orchestration-for-next-gen-devops,6,3,0,0,0,91
@@ -81,6 +81,7 @@ period_start,period_end,period_not_finished,page,visits_landed_on_page,engaged_v
 2026-12-01,2026-12-13,yes,/blog/what-is-a-modern-ci-cd-pipeline,5,0,0,0,0,3065
 2026-12-01,2026-12-13,yes,/blog/you-cant-improve-what-you-cant-measure-13-kpis-necessary-for-every-devops-leader,5,2,0,0,2,388
 2026-12-01,2026-12-13,yes,/blog/ai-code-security,4,0,0,0,0,2531
+2026-12-01,2026-12-13,yes,/blog/application-modernization-strategy,4,0,0,0,0,167
 2026-12-01,2026-12-13,yes,/blog/closing-the-security-gap-in-ai-modernization,4,3,0,0,2,84
 2026-12-01,2026-12-13,yes,/blog/devops-for-data-ops-how-opsera-brings-order-to-databricks-software-delivery,4,0,0,0,0,24
 2026-12-01,2026-12-13,yes,/blog/frontier-ai-software-readiness-benchmark,4,1,0,0,1,104
@@ -97,7 +98,6 @@ period_start,period_end,period_not_finished,page,visits_landed_on_page,engaged_v
 2026-12-01,2026-12-13,yes,/blog/what-is-devsecops,4,1,0,0,0,549
 2026-12-01,2026-12-13,yes,/blog/ai-first-devops-at-aws-reinvent-2025-recap,3,0,0,0,1,31
 2026-12-01,2026-12-13,yes,/blog/ai-made-your-developers-faster-it-also-made-your-pipeline-slower,3,0,0,0,0,29
-2026-12-01,2026-12-13,yes,/blog/application-modernization-strategy,3,0,0,0,0,167
 2026-12-01,2026-12-13,yes,/blog/better-context-beats-smarter-model-flutter-2026-panel,3,1,0,0,0,67
 2026-12-01,2026-12-13,yes,/blog/blitzy-alternatives,3,1,0,0,1,404
 2026-12-01,2026-12-13,yes,/blog/blog-devops-automation,3,0,0,0,0,1185
@@ -144,6 +144,7 @@ period_start,period_end,period_not_finished,page,visits_landed_on_page,engaged_v
 2026-12-01,2026-12-13,yes,/blog/legacy-application-modernization,2,1,0,0,0,147
 2026-12-01,2026-12-13,yes,/blog/opsera-io-blog-what-is-security-posture,2,0,0,0,0,271
 2026-12-01,2026-12-13,yes,/blog/opsera-named-an-honorable-mention-in-the-2024-magic-quadrant-for-devops-platforms,2,0,0,0,0,16
+2026-12-01,2026-12-13,yes,/blog/opsera-vs-gearset,2,0,0,0,0,149
 2026-12-01,2026-12-13,yes,/blog/securing-your-secrets-in-opseras-devops-orchestration-platform,2,1,0,0,0,51
 2026-12-01,2026-12-13,yes,/blog/simplify-databricks-deployments-with-low-code-yaml-automation,2,0,0,0,1,214
 2026-12-01,2026-12-13,yes,/blog/software-delivery-industry-experts-share-2022-trends-and-predictions,2,1,0,0,0,0
@@ -198,7 +199,6 @@ period_start,period_end,period_not_finished,page,visits_landed_on_page,engaged_v
 2026-12-01,2026-12-13,yes,/blog/opsera-is-included-as-an-honorable-mention-in-the-2023-gartner-r-magic-quadrant-tm-for-devops-platforms,1,0,0,0,0,14
 2026-12-01,2026-12-13,yes,/blog/opsera-joins-the-claude-marketplace-bringing-agentic-devops-to-your-ai-workflow,1,1,0,0,3,61
 2026-12-01,2026-12-13,yes,/blog/opsera-recognized-in-spring-2024-g2-reports,1,0,0,0,0,1
-2026-12-01,2026-12-13,yes,/blog/opsera-vs-gearset,1,0,0,0,0,149
 2026-12-01,2026-12-13,yes,/blog/release-roundup-august-2024,1,0,0,0,0,10
 2026-12-01,2026-12-13,yes,/blog/release-roundup-may,1,0,0,0,0,20
 2026-12-01,2026-12-13,yes,/blog/rethinking-devops-for-orchestration-insights-security,1,1,0,0,0,0

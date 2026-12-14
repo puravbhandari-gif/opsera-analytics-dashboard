@@ -62,7 +62,7 @@ def message(today=None):
         trend = "no demo requests the week before"
     return "\n".join([
         f"Demo requests, week of {week_name(cur['start'], cur['end'])}: {now:,} (week before {before:,}, {trend}).",
-        "Source: Google Analytics, website demo form, the same as the Leads tab.",
+        "Source: Google Analytics, people who sent the website demo form (each once a day), the same as the Leads tab.",
         f"Leads tab: {LEADS_LINK}",
     ])
 

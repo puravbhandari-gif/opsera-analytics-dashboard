@@ -720,7 +720,7 @@ function renderVisits(d) {
 
 const LEAD_ORDER = ["demo", "contact", "events", "gartner_offer", "other"];
 const LEAD_NOTES = {
-  demo: "Form on /demo",
+  demo: "People who sent the form on /demo, each once a day",
   contact: "Form on /contact",
   events: "Event pages on the website",
   gartner_offer: "Form on /gartner-symposium/free-modernization",
@@ -728,7 +728,8 @@ const LEAD_NOTES = {
 };
 
 function renderLeads(d) {
-  const src = "Sources: Google Analytics and HubSpot form fills";
+  // Demo requests count people, each once a day, not form fills (Purav, 14 Dec 2026); the other lines are form fills
+  const src = "Sources: Google Analytics and HubSpot form fills; demo requests count people, each once a day";
   const when = `${range(d.start_date, d.end_date)} (Pacific time)`;
   $("leads-source").textContent = `${src}, ${when}.`;
   const leadCard = (k) => card(d.lines[k].label, num(d.lines[k].count), LEAD_NOTES[k]);
@@ -783,7 +784,7 @@ function renderLeads(d) {
 
   // Demo requests by product, from the page before /demo (agreed 10 Nov 2026). The 5 groups add up to the demo requests.
   if (d.demo_by_product) compare({ id: "leads-demo-product", start: d.start_date, last: lastFullDayPacific(d.end_date, d.pulled_at),
-    source: (a, b) => `Source: Google Analytics, form fills on /demo by the page before it, ${range(a, b)} (Pacific time). The 5 groups add up to the demo requests.`,
+    source: (a, b) => `Source: Google Analytics, people who sent the form on /demo, by the page before it, ${range(a, b)} (Pacific time). The 5 groups add up to the demo requests.`,
     metrics: DEMO_PRODUCTS.map(([k, label, sub]) => ({ label, value: rangeSum(d.demo_by_product, k), fmt: num, sub })) });
 }
 const DEMO_PRODUCTS = [["forge", "Modernization (Forge)", "From a Forge page"], ["insights", "Insights", "From an Insights page"],
@@ -804,8 +805,8 @@ function renderDemoOutcomes(sf, leads) {
       // no better or worse here: newer requests are often still open
       ...groups.map(([k, label]) => ({ label, value: rangeSum(sf.daily, k), fmt: num, noDelta: true })),
       { label: "Share disqualified", value: (a, b) => (all(a, b) ? (dq(a, b) / all(a, b)) * 100 : null), fmt: (v) => pct(v, 1), noDelta: true },
-      { label: "Demo form fills in Google Analytics", value: ga, fmt: num,
-        sub: "Counts every fill. Salesforce lists each person once, so repeat fills and fills that never reached Salesforce don't show there" },
+      { label: "Demo requests in Google Analytics", value: ga, fmt: num,
+        sub: "People who sent the demo form, each once a day. Salesforce lists each person once, so someone asking on 2 days, or a request that never reached Salesforce, differs" },
     ] });
   // X-Factor on its own (from the 5 Nov 2026 export). Every demo request gets X1 automatically, so X1 isn't a quality signal.
   $("leads-demo-x").hidden = !sf.has_x_factor;
