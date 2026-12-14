@@ -75,11 +75,35 @@ def youtube():
             break
         time.sleep(20 * (attempt + 1))
     if r.status_code != 200:
-        return None   # main() decides: the daily run goes on without videos, a catch-up stops
+        return youtube_api()   # GitHub's servers get 503 from the feed at times (14 Dec 2026); the YouTube API still answers
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     return [(f"yt:{e.find('yt:videoId', ns).text}", "New YouTube video", e.find("a:title", ns).text,
              f"https://www.youtube.com/watch?v={e.find('yt:videoId', ns).text}", (e.find("a:published", ns).text or "")[:10])
             for e in ET.fromstring(r.content).findall("a:entry", ns)]
+
+
+def youtube_api():
+    """The latest 15 public videos through the YouTube Data API, with the same login as the weekly YouTube pull
+    (YOUTUBE_TOKEN). Private, unlisted and scheduled uploads are left out, as the public feed leaves them out.
+    None if there's no login or YouTube doesn't answer: main() decides what to do."""
+    if not os.environ.get("YOUTUBE_TOKEN"):
+        return None
+    try:
+        from fetch_youtube import DATA, session
+        s = session()
+        items = s.get(f"{DATA}/playlistItems", params={"part": "contentDetails", "playlistId": "UU" + YOUTUBE_CHANNEL[2:],
+                                                      "maxResults": 15}, timeout=60)
+        if items.status_code != 200:
+            return None
+        ids = [i["contentDetails"]["videoId"] for i in items.json().get("items", [])]
+        vids = s.get(f"{DATA}/videos", params={"part": "snippet,status", "id": ",".join(ids)}, timeout=60)
+        if vids.status_code != 200:
+            return None
+    except Exception:
+        return None
+    print("Videos read through the YouTube API (the public feed didn't answer).")
+    return [(f"yt:{v['id']}", "New YouTube video", v["snippet"]["title"], f"https://www.youtube.com/watch?v={v['id']}",
+             v["snippet"]["publishedAt"][:10]) for v in vids.json().get("items", []) if v["status"]["privacyStatus"] == "public"]
 
 
 def is_live(link):

@@ -28,8 +28,9 @@ jobs:
         env:
           CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}   # only if the public video feed doesn't answer
         run: |
-          python3 -m pip install -q requests
+          python3 -m pip install -q requests google-auth
           python3 scripts/publish_alerts.py ${{ inputs.catch_up && '--catch-up' || '' }}
       - name: Privacy check
         env:
