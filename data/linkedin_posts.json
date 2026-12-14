@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-12-08T10:12+00:00",
+ "pulled_at": "2026-12-14T08:27+00:00",
  "posts": [
   {
    "account": "company",
@@ -714,6 +714,74 @@
    "post": "https://www.linkedin.com/posts/opsera_vasanthavishnu-vasudevan-and-sudeepa-prakash-activity-7535750037109182465-6i1p",
    "posted_utc": "2026-12-07T17:00:16.312Z",
    "date_pacific": "2026-12-07",
+   "opsera_pages": []
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_what-is-ai-harness-engineering-enterprise-activity-7536097350331809792-sNt_",
+   "posted_utc": "2026-12-08T16:00:22.237Z",
+   "date_pacific": "2026-12-08",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/gyt9znwf",
+     "lands_on": "/blog/harness-engineering",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "kumar",
+      "utm_content": "ai-harness-engineering"
+     }
+    },
+    {
+     "link": "https://opsera.ai/blog/harness-engineering",
+     "lands_on": "/blog/harness-engineering",
+     "utm": {}
+    }
+   ]
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_the-hidden-security-risks-beneath-enterprise-activity-7536459919105986560-0u4R",
+   "posted_utc": "2026-12-09T16:01:05.369Z",
+   "date_pacific": "2026-12-09",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_tokens-now-count-as-part-of-what-it-costs-activity-7536474811867406336-EMnv",
+   "posted_utc": "2026-12-09T17:00:16.080Z",
+   "date_pacific": "2026-12-09",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/dJnMDuBU",
+     "lands_on": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "brand-page",
+      "utm_content": "tokenomics-white-paper"
+     }
+    }
+   ]
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_flutter2026-cio-securesoftwarefactory-activity-7536809902649032707-PhIB",
+   "posted_utc": "2026-12-10T15:11:47.948Z",
+   "date_pacific": "2026-12-10",
+   "opsera_pages": [
+    {
+     "link": "https://www.opsera.ai",
+     "lands_on": "/",
+     "utm": {}
+    }
+   ]
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_sheila-jordan-has-joined-the-opsera-board-activity-7536837167940050945-N0AU",
+   "posted_utc": "2026-12-10T17:00:08.500Z",
+   "date_pacific": "2026-12-10",
    "opsera_pages": []
   }
  ]

@@ -2,11 +2,77 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-12-08",
+ "checked": "2026-12-14",
  "youtube_pulled_at": "2026-12-08T15:39+05:30",
  "pages_checked": 83,
  "pages_without_date": 5,
  "items": [
+  {
+   "date": "2026-12-11",
+   "type": "Blog",
+   "title": "Opsera vs. Gearset: The Gearset Alternative for Enterprise Salesforce Teams",
+   "link": "https://opsera.ai/blog/opsera-vs-gearset"
+  },
+  {
+   "date": "2026-12-11",
+   "type": "Blog",
+   "title": "Opsera vs. Flosum: The Flosum Alternative Built for Enterprise Salesforce Teams",
+   "link": "https://opsera.ai/blog/opsera-vs-flosum"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "Blog",
+   "title": "The Future of the AI-SDLC",
+   "link": "https://opsera.ai/blog/future-of-the-ai-sdlc-flutter-2026-keynote"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "Blog",
+   "title": "The Company Evolved. The Brand Had to Catch Up.",
+   "link": "https://opsera.ai/blog/opsera-rebrand-story-hummingbird-to-origami"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "Blog",
+   "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery: IDC's Jim Mercer at Opsera Flutter 2026",
+   "link": "https://opsera.ai/blog/ai-native-software-factories-enterprise-delivery-jim-mercer-flutter-2026"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "Blog",
+   "title": "\"Judgment Is the Job Now\": Aakash Gupta on the Rise of the Full-Stack Builder at Opsera Flutter 2026",
+   "link": "https://opsera.ai/blog/judgment-is-the-job-now-aakash-gupta-flutter-2026"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "Blog",
+   "title": "The Best Copado Alternatives in 2027",
+   "link": "https://opsera.ai/blog/copado-vs-opsera-which-is-the-best-platform-for-salesforce-devops-and-beyond"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "Blog",
+   "title": "Opsera vs. Copado: The Copado Alternative for Enterprise Salesforce Teams",
+   "link": "https://opsera.ai/blog/copado-vs-opsera-the-devops-showdown-salesforce-teams-deserve"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "Blog",
+   "title": "Modernization Never Ends: What Four Enterprise Leaders Said at Opsera Flutter 2026",
+   "link": "https://opsera.ai/blog/modernization-never-ends-flutter-2026-panel"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "Blog",
+   "title": "Better Context Beats a Smarter Model: What Four Enterprise Leaders Said at Opsera Flutter 2026",
+   "link": "https://opsera.ai/blog/better-context-beats-smarter-model-flutter-2026-panel"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "Blog",
+   "title": "AI is an Enterprise Operating System, Not a Tool: What Sheila Jordan Told Opsera Flutter 2026",
+   "link": "https://opsera.ai/blog/ai-enterprise-operating-system-sheila-jordan-flutter-2026"
+  },
   {
    "date": "2026-12-04",
    "type": "Blog",
@@ -316,7 +382,7 @@
   {
    "date": "2026-09-15",
    "type": "Webinar",
-   "title": "Tokenomics: The Currency of Enterprise AI (On-Demand)",
+   "title": "Tokenomics: Currency of Enterprise AI (On-Demand)",
    "link": "https://opsera.ai/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar"
   },
   {
@@ -430,7 +496,7 @@
   {
    "date": "2026-09-02",
    "type": "Blog",
-   "title": "In AI-SDLC , Spec and Context Matter the Most , Not the Model",
+   "title": "In AI-SDLC, Spec and Context Matter the Most, Not the Model",
    "link": "https://opsera.ai/blog/enterprise-benchmark"
   },
   {
@@ -520,7 +586,7 @@
   {
    "date": "2026-07-01",
    "type": "Guide",
-   "title": "DORA vs SPACE Metrics: Differences and Use Cases",
+   "title": "DORA vs SPACE Metrics and When to Use Each Framework",
    "link": "https://opsera.ai/knowledge-base/core-devex-metrics/dora-vs-space-metrics-key-differences-use-cases-and-when-to-use-each-framework"
   }
  ]

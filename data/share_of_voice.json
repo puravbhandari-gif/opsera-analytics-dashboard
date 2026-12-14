@@ -1,12 +1,12 @@
 {
  "source": "Google News search feed, US English, headlines naming each company",
  "start_date": "2026-07-01",
- "checked": "2026-12-08",
+ "checked": "2026-12-14",
  "quarters": [
   {
    "quarter": "FY27 Q2",
    "counts": {
-    "Harness": 5,
+    "Harness": 4,
     "Opsera": 0,
     "CloudBees": 0,
     "Copado": 0,
@@ -18,21 +18,21 @@
    "quarter": "FY27 Q3",
    "counts": {
     "Opsera": 1,
-    "Harness": 20,
-    "CloudBees": 3,
+    "Harness": 18,
+    "CloudBees": 2,
     "Copado": 5,
-    "Gearset": 2,
+    "Gearset": 1,
     "LinearB": 0
    }
   },
   {
    "quarter": "FY27 Q4",
    "counts": {
-    "Harness": 8,
+    "Opsera": 2,
+    "Harness": 9,
     "CloudBees": 2,
-    "Copado": 4,
-    "LinearB": 6,
-    "Opsera": 0,
+    "Copado": 5,
+    "LinearB": 4,
     "Gearset": 0
    }
   }
@@ -40,12 +40,6 @@
  "days": [
   {
    "date": "2026-07-15",
-   "counts": {
-    "Harness": 1
-   }
-  },
-  {
-   "date": "2026-07-21",
    "counts": {
     "Harness": 1
    }
@@ -71,14 +65,7 @@
   {
    "date": "2026-08-19",
    "counts": {
-    "Harness": 3,
-    "Gearset": 1
-   }
-  },
-  {
-   "date": "2026-08-20",
-   "counts": {
-    "Harness": 1
+    "Harness": 2
    }
   },
   {
@@ -89,6 +76,12 @@
   },
   {
    "date": "2026-08-28",
+   "counts": {
+    "Harness": 1
+   }
+  },
+  {
+   "date": "2026-09-02",
    "counts": {
     "Harness": 1
    }
@@ -144,14 +137,24 @@
   {
    "date": "2026-10-08",
    "counts": {
-    "Harness": 7,
-    "CloudBees": 1
+    "Harness": 6
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "counts": {
+    "Harness": 1
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "counts": {
+    "Harness": 1
    }
   },
   {
    "date": "2026-10-20",
    "counts": {
-    "Harness": 1,
     "Copado": 2
    }
   },
@@ -164,14 +167,13 @@
   {
    "date": "2026-10-22",
    "counts": {
-    "Harness": 1,
     "Gearset": 1
    }
   },
   {
    "date": "2026-11-02",
    "counts": {
-    "LinearB": 5
+    "LinearB": 3
    }
   },
   {
@@ -218,22 +220,28 @@
    }
   },
   {
-   "date": "2026-12-01",
+   "date": "2026-12-08",
+   "counts": {
+    "Copado": 1
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "counts": {
+    "Opsera": 2,
+    "Harness": 3
+   }
+  },
+  {
+   "date": "2026-12-11",
    "counts": {
     "Harness": 1
    }
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-12",
    "counts": {
-    "Harness": 1,
     "CloudBees": 1
-   }
-  },
-  {
-   "date": "2026-12-07",
-   "counts": {
-    "Harness": 1
    }
   }
  ]

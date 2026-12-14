@@ -1,9 +1,9 @@
 {
- "written_on": "2026-12-08",
+ "written_on": "2026-12-14",
  "views": {
   "week": {
-   "period": "30 Nov to 6 Dec 2026",
-   "period_before": "23 to 29 Nov 2026",
+   "period": "7 to 13 Dec 2026",
+   "period_before": "30 Nov to 6 Dec 2026",
    "areas": [
     {
      "key": "pipeline",
@@ -25,27 +25,23 @@
      "tab": "leads",
      "source": "Google Analytics, form fills",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
      "notable": true,
      "main": {
       "key": "demo_requests",
       "label": "Demo requests",
-      "value": "3",
-      "cur": 3,
+      "value": "4",
+      "cur": 4,
       "prev": 3,
       "before": "3",
-      "change_pct": 0.0,
-      "good": null,
+      "change_pct": 33.3,
+      "good": true,
       "min_change_pct": 15
      },
-     "why": "Event form fills rose to 1.",
+     "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 3
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 1
@@ -65,6 +61,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 4
       }
      ]
     },
@@ -74,13 +74,48 @@
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
-     "notable": false,
-     "main": null,
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
+     "notable": true,
+     "main": {
+      "key": "meetings_booked",
+      "label": "Meetings held with marketing contacts",
+      "value": "5",
+      "cur": 5,
+      "prev": 2,
+      "before": "2",
+      "change_pct": 150.0,
+      "good": true,
+      "min_change_pct": 15
+     },
      "why": null,
      "do": null,
-     "trend": []
+     "trend": [
+      {
+       "week": "2 to 8 Nov 2026",
+       "value": 2
+      },
+      {
+       "week": "9 to 15 Nov 2026",
+       "value": 1
+      },
+      {
+       "week": "16 to 22 Nov 2026",
+       "value": 5
+      },
+      {
+       "week": "23 to 29 Nov 2026",
+       "value": 2
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
+       "value": 2
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 5
+      }
+     ]
     },
     {
      "key": "visits",
@@ -88,27 +123,23 @@
      "tab": "visits",
      "source": "Google Analytics",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
      "notable": true,
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "3,058",
-      "cur": 3058,
-      "prev": 2269,
-      "before": "2,269",
-      "change_pct": 34.8,
+      "value": "3,670",
+      "cur": 3670,
+      "prev": 3058,
+      "before": "3,058",
+      "change_pct": 20.0,
       "good": true,
       "min_change_pct": 10
      },
-     "why": null,
+     "why": "Unlabelled visits jumped to 326, likely robots.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 2989
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 3135
@@ -128,6 +159,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3058
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 3670
       }
      ]
     },
@@ -186,48 +221,13 @@
      "tab": "aeo",
      "source": "Google Analytics, visits from AI tools",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
-     "notable": true,
-     "main": {
-      "key": "ai_visits",
-      "label": "Visits from AI tools",
-      "value": "39",
-      "cur": 39,
-      "prev": 24,
-      "before": "24",
-      "change_pct": 62.5,
-      "good": true,
-      "min_change_pct": 15
-     },
-     "why": "Gemini sent the most: 20 of 39.",
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
+     "notable": false,
+     "main": null,
+     "why": "Gemini sent the most: 24 of 37.",
      "do": null,
-     "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 33
-      },
-      {
-       "week": "2 to 8 Nov 2026",
-       "value": 32
-      },
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 23
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 39
-      },
-      {
-       "week": "23 to 29 Nov 2026",
-       "value": 24
-      },
-      {
-       "week": "30 Nov to 6 Dec 2026",
-       "value": 39
-      }
-     ]
+     "trend": []
     },
     {
      "key": "campaigns",
@@ -235,27 +235,23 @@
      "tab": "campaigns",
      "source": "Google Analytics, tagged campaign links",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
      "notable": true,
      "main": {
       "key": "campaign_visits",
       "label": "Visits from tagged campaigns",
-      "value": "89",
-      "cur": 89,
-      "prev": 41,
-      "before": "41",
-      "change_pct": 117.1,
+      "value": "156",
+      "cur": 156,
+      "prev": 89,
+      "before": "89",
+      "change_pct": 75.3,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "software-factory-vs-dark-factory brought the most: 21 visits.",
+     "why": "ai-harness-engineering brought the most: 30 visits, 23 of them engaged.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 72
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 44
@@ -275,6 +271,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 89
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 156
       }
      ]
     },
@@ -284,8 +284,8 @@
      "tab": "events",
      "source": "HubSpot and Salesforce event campaigns",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
      "notable": false,
      "main": null,
      "why": null,
@@ -298,48 +298,13 @@
      "tab": "content",
      "source": "Google Analytics, landing pages",
      "note": null,
-     "period": "30 Nov to 6 Dec 2026",
-     "period_before": "23 to 29 Nov 2026",
-     "notable": true,
-     "main": {
-      "key": "content_visits",
-      "label": "Content page visits",
-      "value": "1,463",
-      "cur": 1463,
-      "prev": 930,
-      "before": "930",
-      "change_pct": 57.3,
-      "good": true,
-      "min_change_pct": 15
-     },
+     "period": "7 to 13 Dec 2026",
+     "period_before": "30 Nov to 6 Dec 2026",
+     "notable": false,
+     "main": null,
      "why": null,
      "do": null,
-     "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1319
-      },
-      {
-       "week": "2 to 8 Nov 2026",
-       "value": 1076
-      },
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 1153
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 1411
-      },
-      {
-       "week": "23 to 29 Nov 2026",
-       "value": 930
-      },
-      {
-       "week": "30 Nov to 6 Dec 2026",
-       "value": 1463
-      }
-     ]
+     "trend": []
     },
     {
      "key": "linkedin",
@@ -454,18 +419,17 @@
      "trend": []
     }
    ],
-   "by_claude": true,
+   "by_claude": false,
    "boxes": {
     "well": [
-     "Kumar's posts were seen 2,519 times, up 23.5%."
+     "Meetings held with marketing contacts up 150%",
+     "Visits from tagged campaigns up 75.3%",
+     "Demo requests up 33.3%"
     ],
     "attention": [
-     "Company page posts were seen 1,688 times, down 34.8%.",
-     "Company page clicks fell 67.6% to 160."
+     "Times the company page's posts were seen down 34.8%"
     ],
-    "do": [
-     "Reuse the enterprise-intent-white-paper link: 10 of 12 engaged."
-    ]
+    "do": []
    }
   },
   "month": {
@@ -526,7 +490,7 @@
      "title": "Leads",
      "tab": "leads",
      "source": "Google Analytics, form fills",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -545,10 +509,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 3
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 1
       },
@@ -567,6 +527,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 4
       }
      ]
     },
@@ -575,7 +539,7 @@
      "title": "Customer journey",
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -594,10 +558,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 2
       },
@@ -616,6 +576,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 2
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 5
       }
      ]
     },
@@ -624,7 +588,7 @@
      "title": "Website visits",
      "tab": "visits",
      "source": "Google Analytics",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -642,10 +606,6 @@
      "why": "Unlabelled visits jumped to 7,405, likely robots.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 2989
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 3135
@@ -665,6 +625,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3058
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 3670
       }
      ]
     },
@@ -673,7 +637,7 @@
      "title": "Google search",
      "tab": "search",
      "source": "Search Console",
-     "note": "December has only 6 days so far, so this shows the last full month.",
+     "note": "December has only 12 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": false,
@@ -687,7 +651,7 @@
      "title": "AEO",
      "tab": "aeo",
      "source": "Google Analytics, visits from AI tools",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -705,10 +669,6 @@
      "why": "Gemini sent the most: 61 of 130.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 33
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 32
@@ -728,6 +688,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 39
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 37
       }
      ]
     },
@@ -736,7 +700,7 @@
      "title": "Campaigns",
      "tab": "campaigns",
      "source": "Google Analytics, tagged campaign links",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -754,10 +718,6 @@
      "why": "harness-engineering brought the most: 30 visits, 13 of them engaged.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 72
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 44
@@ -777,6 +737,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 89
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 156
       }
      ]
     },
@@ -785,7 +749,7 @@
      "title": "Events",
      "tab": "events",
      "source": "HubSpot and Salesforce event campaigns",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": false,
@@ -799,7 +763,7 @@
      "title": "Content",
      "tab": "content",
      "source": "Google Analytics, landing pages",
-     "note": "December has only 7 days so far, so this shows the last full month.",
+     "note": "December has only 13 days so far, so this shows the last full month.",
      "period": "1 to 30 Nov 2026",
      "period_before": "1 to 31 Oct 2026",
      "notable": true,
@@ -817,10 +781,6 @@
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1319
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 1076
@@ -840,6 +800,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 1463
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 1494
       }
      ]
     },
@@ -1083,10 +1047,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 3
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 1
       },
@@ -1105,6 +1065,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 4
       }
      ]
     },
@@ -1132,10 +1096,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 2
       },
@@ -1154,6 +1114,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 2
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 5
       }
      ]
     },
@@ -1181,10 +1145,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 2989
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 3135
       },
@@ -1203,6 +1163,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3058
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 3670
       }
      ]
     },
@@ -1293,10 +1257,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 72
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 44
       },
@@ -1315,6 +1275,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 89
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 156
       }
      ]
     },
@@ -1365,10 +1329,6 @@
      "do": null,
      "trend": [
       {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1319
-      },
-      {
        "week": "2 to 8 Nov 2026",
        "value": 1076
       },
@@ -1387,6 +1347,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 1463
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 1494
       }
      ]
     },
@@ -1483,8 +1447,8 @@
    }
   },
   "quarter": {
-   "period": "8 Sep to 7 Dec 2026",
-   "period_before": "8 Jun to 7 Sep 2026",
+   "period": "14 Sep to 13 Dec 2026",
+   "period_before": "14 Jun to 13 Sep 2026",
    "areas": [
     {
      "key": "pipeline",
@@ -1541,27 +1505,23 @@
      "tab": "leads",
      "source": "Google Analytics, form fills",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "demo_requests",
       "label": "Demo requests",
-      "value": "41",
-      "cur": 41,
-      "prev": 26,
-      "before": "26",
-      "change_pct": 57.7,
+      "value": "45",
+      "cur": 45,
+      "prev": 23,
+      "before": "23",
+      "change_pct": 95.7,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "Event sign-ups: 111, up from 95.",
+     "why": "Event sign-ups: 84, down from 108.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 3
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 1
@@ -1581,6 +1541,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 4
       }
      ]
     },
@@ -1590,27 +1554,23 @@
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "meetings_booked",
       "label": "Meetings held with marketing contacts",
-      "value": "25",
-      "cur": 25,
-      "prev": 9,
-      "before": "9",
-      "change_pct": 177.8,
+      "value": "27",
+      "cur": 27,
+      "prev": 12,
+      "before": "12",
+      "change_pct": 125.0,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "The most new contacts came from direct visits: 98 of 173.",
+     "why": "The most new contacts came from direct visits: 99 of 167.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 2
@@ -1630,6 +1590,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 2
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 5
       }
      ]
     },
@@ -1639,27 +1603,23 @@
      "tab": "visits",
      "source": "Google Analytics",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "35,174",
-      "cur": 35174,
-      "prev": 22874,
-      "before": "22,874",
-      "change_pct": 53.8,
+      "value": "36,462",
+      "cur": 36462,
+      "prev": 22725,
+      "before": "22,725",
+      "change_pct": 60.4,
       "good": true,
       "min_change_pct": 10
      },
-     "why": "Unlabelled visits jumped to 9,069, likely robots.",
+     "why": "Unlabelled visits jumped to 9,310, likely robots.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 2989
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 3135
@@ -1679,6 +1639,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 3058
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 3670
       }
      ]
     },
@@ -1688,17 +1652,17 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "7 Sep to 6 Dec 2026",
-     "period_before": "7 Jun to 6 Sep 2026",
+     "period": "13 Sep to 12 Dec 2026",
+     "period_before": "13 Jun to 12 Sep 2026",
      "notable": true,
      "main": {
       "key": "times_shown",
       "label": "Times Google showed our pages",
-      "value": "1,421,308",
-      "cur": 1421308,
-      "prev": 3429150,
-      "before": "3,429,150",
-      "change_pct": -58.6,
+      "value": "1,447,371",
+      "cur": 1447371,
+      "prev": 3419824,
+      "before": "3,419,824",
+      "change_pct": -57.7,
       "good": false,
       "min_change_pct": 15
      },
@@ -1737,27 +1701,23 @@
      "tab": "aeo",
      "source": "Google Analytics, visits from AI tools",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "ai_visits",
       "label": "Visits from AI tools",
-      "value": "317",
-      "cur": 317,
-      "prev": 189,
-      "before": "189",
-      "change_pct": 67.7,
+      "value": "336",
+      "cur": 336,
+      "prev": 194,
+      "before": "194",
+      "change_pct": 73.2,
       "good": true,
       "min_change_pct": 15
      },
      "why": "Visits from AI tools led to 2 demo form fills.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 33
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 32
@@ -1777,6 +1737,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 39
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 37
       }
      ]
     },
@@ -1786,27 +1750,23 @@
      "tab": "campaigns",
      "source": "Google Analytics, tagged campaign links",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "campaign_visits",
       "label": "Visits from tagged campaigns",
-      "value": "1,777",
-      "cur": 1777,
-      "prev": 2265,
-      "before": "2,265",
-      "change_pct": -21.5,
+      "value": "1,138",
+      "cur": 1138,
+      "prev": 2892,
+      "before": "2,892",
+      "change_pct": -60.7,
       "good": false,
       "min_change_pct": 15
      },
-     "why": "DG-FY27-Q3-Tokenomics-Webinar brought the most: 767 visits, 151 of them engaged.",
+     "why": "DG-FY27-Q3-Tokenomics-Webinar brought the most: 82 visits, 62 of them engaged.",
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 72
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 44
@@ -1826,6 +1786,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 89
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 156
       }
      ]
     },
@@ -1835,8 +1799,8 @@
      "tab": "events",
      "source": "HubSpot and Salesforce event campaigns",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "attended",
@@ -1858,27 +1822,23 @@
      "tab": "content",
      "source": "Google Analytics, landing pages",
      "note": null,
-     "period": "8 Sep to 7 Dec 2026",
-     "period_before": "8 Jun to 7 Sep 2026",
+     "period": "14 Sep to 13 Dec 2026",
+     "period_before": "14 Jun to 13 Sep 2026",
      "notable": true,
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "12,180",
-      "cur": 12180,
-      "prev": 6283,
-      "before": "6,283",
-      "change_pct": 93.9,
+      "value": "12,922",
+      "cur": 12922,
+      "prev": 6239,
+      "before": "6,239",
+      "change_pct": 107.1,
       "good": true,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "26 Oct to 1 Nov 2026",
-       "value": 1319
-      },
       {
        "week": "2 to 8 Nov 2026",
        "value": 1076
@@ -1898,6 +1858,10 @@
       {
        "week": "30 Nov to 6 Dec 2026",
        "value": 1463
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 1494
       }
      ]
     },
@@ -1982,13 +1946,13 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Meetings held with marketing contacts up 177.8%",
-     "Content page visits up 93.9%",
-     "Long video views up 78.6%"
+     "Meetings held with marketing contacts up 125%",
+     "Content page visits up 107.1%",
+     "Demo requests up 95.7%"
     ],
     "attention": [
-     "Times Google showed our pages down 58.6%",
-     "Visits from tagged campaigns down 21.5%"
+     "Visits from tagged campaigns down 60.7%",
+     "Times Google showed our pages down 57.7%"
     ],
     "do": []
    }

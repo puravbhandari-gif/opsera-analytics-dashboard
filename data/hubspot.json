@@ -1,8 +1,8 @@
 {
  "source": "HubSpot",
  "start_date": "2026-04-01",
- "end_date": "2026-12-07",
- "pulled_at": "2026-12-08T15:40+05:30",
+ "end_date": "2026-12-13",
+ "pulled_at": "2026-12-14T13:55+05:30",
  "contacts_daily": [
   {
    "date": "2026-04-01",
@@ -2446,6 +2446,69 @@
    "channel": "search",
    "demo": false,
    "count": 1
+  },
+  {
+   "date": "2026-12-08",
+   "line": "form",
+   "channel": "search",
+   "demo": true,
+   "count": 1
+  },
+  {
+   "date": "2026-12-09",
+   "line": "form",
+   "channel": "direct",
+   "demo": true,
+   "count": 1
+  },
+  {
+   "date": "2026-12-10",
+   "line": "form",
+   "channel": "direct",
+   "demo": false,
+   "count": 3
+  },
+  {
+   "date": "2026-12-10",
+   "line": "form",
+   "channel": "linkedin",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2026-12-10",
+   "line": "form",
+   "channel": "other",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2026-12-10",
+   "line": "form",
+   "channel": "search",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2026-12-11",
+   "line": "form",
+   "channel": "linkedin",
+   "demo": false,
+   "count": 2
+  },
+  {
+   "date": "2026-12-12",
+   "line": "form",
+   "channel": "linkedin",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2026-12-12",
+   "line": "form",
+   "channel": "search",
+   "demo": false,
+   "count": 1
   }
  ],
  "ai_contacts_daily": [
@@ -2513,7 +2576,7 @@
  "first_forms": [
   [
    "AI Coding Impact 2026 Benchmark Report - Opsera: DG-FY26-Q4-AI-BM-Report",
-   93
+   99
   ],
   [
    "Contact - Opsera: Website | Contact Us",
@@ -2565,7 +2628,7 @@
   ],
   [
    "Book a demo - Opsera: Handraiser | Demo Request",
-   8
+   10
   ],
   [
    "GitHub Universe Happy Hour : GitHubUniverse_HappyHour_Signup",
@@ -2600,6 +2663,10 @@
    4
   ],
   [
+   "Tokenomics: Currency of Enterprise AI (On-Demand) - Opsera: DG-FY27-Q3-Tokenomics-Webinar-Recording",
+   4
+  ],
+  [
    "Opsera recognized as a Representative Vendor in the 2025 Gartner\u00ae Market Guide for Developer Productivity Insight Platforms - Opsera: DG-FY26-Q4-Gartner-Market-Guide",
    3
   ],
@@ -2626,10 +2693,6 @@
   [
    "Measuring the True Business Impact of AI Coding Assistants: Beyond Developer Metrics to Enterprise Value - Opsera: DG-FY26-Q2-Whitepaper-Measuring-AI-Assisstants",
    2
-  ],
-  [
-   "Tokenomics: The Currency of Enterprise AI - Opsera: DG-FY27-Q4-Tokenomics-Whitepaper",
-   2
   ]
  ],
  "existing_customers": 4,
@@ -2637,7 +2700,7 @@
  "linkedin_fields": [
   [
    "Original Source: LinkedIn",
-   20
+   24
   ],
   [
    "UTM source: Kumar link",
@@ -2660,7 +2723,7 @@
    1
   ]
  ],
- "linkedin_contacts": 32,
+ "linkedin_contacts": 36,
  "meetings_daily": [
   {
    "date": "2026-04-02",
@@ -3218,7 +3281,31 @@
    "date": "2026-12-08",
    "line": "form",
    "channel": "events",
-   "kind": "upcoming",
+   "kind": "booked",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2026-12-12",
+   "line": "form",
+   "channel": "events",
+   "kind": "booked",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2026-12-13",
+   "line": "form",
+   "channel": "events",
+   "kind": "booked",
+   "demo": false,
+   "count": 2
+  },
+  {
+   "date": "2026-12-13",
+   "line": "luma",
+   "channel": "events",
+   "kind": "booked",
    "demo": false,
    "count": 1
   },
@@ -3231,16 +3318,16 @@
    "count": 1
   },
   {
-   "date": "2026-12-22",
-   "line": "form",
+   "date": "2026-12-17",
+   "line": "luma",
    "channel": "events",
-   "kind": "upcoming",
+   "kind": "existing_customer",
    "demo": false,
    "count": 1
   },
   {
-   "date": "2026-12-25",
-   "line": "luma",
+   "date": "2026-12-22",
+   "line": "form",
    "channel": "events",
    "kind": "upcoming",
    "demo": false,
@@ -3272,6 +3359,14 @@
   },
   {
    "date": "2027-01-19",
+   "line": "form",
+   "channel": "events",
+   "kind": "upcoming",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2027-01-26",
    "line": "form",
    "channel": "events",
    "kind": "upcoming",
@@ -3317,9 +3412,49 @@
    "kind": "upcoming",
    "demo": false,
    "count": 1
+  },
+  {
+   "date": "2027-05-28",
+   "line": "luma",
+   "channel": "events",
+   "kind": "upcoming",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2027-06-08",
+   "line": "luma",
+   "channel": "events",
+   "kind": "upcoming",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2027-08-17",
+   "line": "luma",
+   "channel": "events",
+   "kind": "upcoming",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2027-11-30",
+   "line": "luma",
+   "channel": "events",
+   "kind": "upcoming",
+   "demo": false,
+   "count": 1
+  },
+  {
+   "date": "2028-02-15",
+   "line": "luma",
+   "channel": "events",
+   "kind": "upcoming",
+   "demo": false,
+   "count": 1
   }
  ],
- "meetings_all_calendar": 1019,
+ "meetings_all_calendar": 1084,
  "deals_weekly": [
   {
    "start": "2026-04-27",
@@ -3482,8 +3617,8 @@
  ],
  "deals_quarters": [
   {
-   "start": "2026-09-08",
-   "end": "2026-12-07",
+   "start": "2026-09-14",
+   "end": "2026-12-13",
    "channel": "search",
    "demo": true,
    "tool": null,
@@ -3495,34 +3630,8 @@
    "lost_amount": 0.0
   },
   {
-   "start": "2026-09-08",
-   "end": "2026-12-07",
-   "channel": "search",
-   "demo": false,
-   "tool": null,
-   "open_count": 0,
-   "open_amount": 0.0,
-   "won_count": 0,
-   "won_amount": 0.0,
-   "lost_count": 1,
-   "lost_amount": 30000.0
-  },
-  {
-   "start": "2026-06-08",
-   "end": "2026-09-07",
-   "channel": "other",
-   "demo": true,
-   "tool": null,
-   "open_count": 1,
-   "open_amount": 150000.0,
-   "won_count": 0,
-   "won_amount": 0.0,
-   "lost_count": 0,
-   "lost_amount": 0.0
-  },
-  {
-   "start": "2026-06-08",
-   "end": "2026-09-07",
+   "start": "2026-06-14",
+   "end": "2026-09-13",
    "channel": "direct",
    "demo": true,
    "tool": null,
@@ -3532,6 +3641,19 @@
    "won_amount": 0.0,
    "lost_count": 0,
    "lost_amount": 0.0
+  },
+  {
+   "start": "2026-06-14",
+   "end": "2026-09-13",
+   "channel": "search",
+   "demo": false,
+   "tool": null,
+   "open_count": 0,
+   "open_amount": 0.0,
+   "won_count": 0,
+   "won_amount": 0.0,
+   "lost_count": 1,
+   "lost_amount": 30000.0
   }
  ],
  "deals_total": {
@@ -3747,12 +3869,12 @@
    "note": "Sign-ups include people who asked for the recording",
    "signed_up": 486,
    "attended": null,
-   "meetings_after": 33,
+   "meetings_after": 35,
    "people_with_meeting": 8,
-   "meetings_upcoming": 4,
+   "meetings_upcoming": 3,
    "sf_campaign": "DG-FY27-Q1-AI-Adoption-Webinar",
    "sf_members": 452,
-   "sf_meetings": 32,
+   "sf_meetings": 34,
    "sf_people_with_meeting": 7
   },
   {
@@ -3788,7 +3910,7 @@
    "note": "Sign-ups may overlap with the event page form",
    "signed_up": 83,
    "attended": null,
-   "meetings_after": 9,
+   "meetings_after": 13,
    "people_with_meeting": 2,
    "meetings_upcoming": 7,
    "sf_campaign": "DG-FY27-Q3-Tokenomics-Webinar",
@@ -3808,12 +3930,12 @@
    "note": "Signed up and attended are HubSpot lists from an early copy of the Luma list (2 Sep) and the attendee import. Luma's full list is in Flutter 2026 on Luma above. Includes the fireside chat with Sheila Jordan",
    "signed_up": 174,
    "attended": 87,
-   "meetings_after": 10,
+   "meetings_after": 11,
    "people_with_meeting": 9,
-   "meetings_upcoming": 6,
+   "meetings_upcoming": 11,
    "sf_campaign": "DG-FY27-Q3-SC-Flutter-Summit",
    "sf_members": 211,
-   "sf_meetings": 8,
+   "sf_meetings": 9,
    "sf_people_with_meeting": 7
   },
   {
@@ -3829,13 +3951,13 @@
    "note": "Attended means booth scans",
    "signed_up": null,
    "attended": 267,
-   "meetings_after": 1,
-   "people_with_meeting": 1,
-   "meetings_upcoming": 1,
+   "meetings_after": 2,
+   "people_with_meeting": 2,
+   "meetings_upcoming": 0,
    "sf_campaign": "DG-FY27-Q3-Gartner-Xpo",
    "sf_members": 267,
-   "sf_meetings": 1,
-   "sf_people_with_meeting": 1
+   "sf_meetings": 2,
+   "sf_people_with_meeting": 2
   },
   {
    "key": "github_universe",
@@ -3889,7 +4011,7 @@
    "start": null,
    "contactFirstTouch": 5,
    "contactFirstTouch_also_flutter_guests": 0,
-   "influencedContacts": 1010,
+   "influencedContacts": 1026,
    "influencedContacts_also_flutter_guests": 10
   },
   {
@@ -3905,7 +4027,7 @@
    "start": null,
    "contactFirstTouch": 0,
    "contactFirstTouch_also_flutter_guests": 0,
-   "influencedContacts": 1885,
+   "influencedContacts": 1886,
    "influencedContacts_also_flutter_guests": 27
   },
   {
@@ -3913,15 +4035,15 @@
    "start": null,
    "contactFirstTouch": 0,
    "contactFirstTouch_also_flutter_guests": 0,
-   "influencedContacts": 70,
+   "influencedContacts": 72,
    "influencedContacts_also_flutter_guests": 0
   },
   {
    "name": "DG-FY27-Q3-Tokenomics-Webinar",
    "start": null,
-   "contactFirstTouch": 32,
+   "contactFirstTouch": 33,
    "contactFirstTouch_also_flutter_guests": 0,
-   "influencedContacts": 1506,
+   "influencedContacts": 1512,
    "influencedContacts_also_flutter_guests": 14
   },
   {
@@ -4265,50 +4387,55 @@
    "date": "2026-12-02",
    "use_case": "Appfire Flow Migration",
    "count": 1
+  },
+  {
+   "date": "2026-12-09",
+   "use_case": "Agents",
+   "count": 1
   }
  ],
  "warmly_profile": {
   "days": 90,
-  "from": "2026-09-09",
-  "to": "2026-12-08",
+  "from": "2026-09-15",
+  "to": "2026-12-14",
   "companies": 1066,
   "people": 1248,
   "industry": [
    [
     "Software and IT",
-    232
+    228
    ],
    [
     "Not known",
-    213
+    222
    ],
    [
     "Financial services and insurance",
-    128
+    125
    ],
    [
     "Manufacturing and industrial",
-    121
+    123
    ],
    [
     "Business services and consulting",
-    87
+    89
    ],
    [
     "Healthcare and life sciences",
-    76
-   ],
-   [
-    "Retail and consumer",
-    60
+    72
    ],
    [
     "Media and telecom",
-    60
+    59
+   ],
+   [
+    "Retail and consumer",
+    58
    ],
    [
     "Other industries",
-    35
+    39
    ],
    [
     "Energy, utilities and transport",
@@ -4316,47 +4443,47 @@
    ],
    [
     "Government and education",
-    20
+    17
    ]
   ],
   "size": [
    [
     "Not known",
-    1033
+    1035
    ],
    [
     "1 to 250 people",
-    33
+    31
    ]
   ],
   "seniority": [
    [
     "Not known",
-    784
+    785
    ],
    [
     "Senior",
-    108
+    107
    ],
    [
     "Employee",
-    94
+    92
    ],
    [
     "Director",
-    90
+    91
    ],
    [
     "Manager",
-    66
+    68
    ],
    [
     "VP",
-    60
+    57
    ],
    [
     "Executive, owner or partner",
-    46
+    48
    ]
   ]
  },
@@ -4574,7 +4701,7 @@
     "sent_on": "2026-04-15",
     "subject": "Successful AI DevOps Transformation In 90 Days",
     "kind": "AUTOMATED_EMAIL",
-    "sends": 828,
+    "sends": 829,
     "opens": 140,
     "clicks": 25,
     "open_rate_pct": 17.0,
@@ -4594,9 +4721,9 @@
     "subject": "\u00a0AI Coding Is Fast. Can Your Pipelines Handle It?",
     "kind": "AUTOMATED_EMAIL",
     "sends": 1010,
-    "opens": 157,
+    "opens": 158,
     "clicks": 38,
-    "open_rate_pct": 15.8,
+    "open_rate_pct": 15.9,
     "click_rate_pct": 3.8,
     "campaign": "",
     "words": [
@@ -5539,7 +5666,7 @@
     "subject": "Opsera is a Gartner\u00ae Magic Quadrant\u2122 Leader, see what\u2019s next",
     "kind": "BATCH_EMAIL",
     "sends": 69590,
-    "opens": 2030,
+    "opens": 2032,
     "clicks": 317,
     "open_rate_pct": 3.0,
     "click_rate_pct": 0.5,
@@ -5727,11 +5854,11 @@
     "sent_on": "2026-06-07",
     "subject": "An invitation just for {{ contact.firstname }}",
     "kind": "AUTOMATED_EMAIL",
-    "sends": 1990,
+    "sends": 2001,
     "opens": 554,
     "clicks": 450,
-    "open_rate_pct": 28.3,
-    "click_rate_pct": 23.0,
+    "open_rate_pct": 28.2,
+    "click_rate_pct": 22.9,
     "campaign": "DG-FY27-Invited-to-Discord-Community",
     "words": [
      "13860110",
@@ -6270,7 +6397,7 @@
     "subject": "Opsera Release Notes | DORA Email Reports, Golden Pipeline Adoption Tracking & Claude Code Sub-Agent",
     "kind": "BATCH_EMAIL",
     "sends": 2321,
-    "opens": 92,
+    "opens": 93,
     "clicks": 3,
     "open_rate_pct": 4.0,
     "click_rate_pct": 0.1,
@@ -7509,7 +7636,7 @@
     "subject": "Save the Date: Opsera Flutter 2026, The AI-SDLC Summit",
     "kind": "BATCH_EMAIL",
     "sends": 5703,
-    "opens": 129,
+    "opens": 130,
     "clicks": 20,
     "open_rate_pct": 2.3,
     "click_rate_pct": 0.4,
@@ -7910,7 +8037,7 @@
     "subject": "Opsera Release Notes | Rename User Groups Without Losing Any Configuration\u00a0",
     "kind": "BATCH_EMAIL",
     "sends": 1484,
-    "opens": 81,
+    "opens": 82,
     "clicks": 1,
     "open_rate_pct": 5.5,
     "click_rate_pct": 0.1,
@@ -7935,7 +8062,7 @@
     "subject": "Tokens are capital now. Are you managing them like it?",
     "kind": "BATCH_EMAIL",
     "sends": 52395,
-    "opens": 855,
+    "opens": 856,
     "clicks": 72,
     "open_rate_pct": 1.6,
     "click_rate_pct": 0.1,
@@ -8922,11 +9049,11 @@
     "sent_on": "2026-10-15",
     "subject": "Thanks for signing up to see Opsera in action!",
     "kind": "AUTOMATED_EMAIL",
-    "sends": 311,
-    "opens": 92,
+    "sends": 314,
+    "opens": 93,
     "clicks": 40,
     "open_rate_pct": 32.5,
-    "click_rate_pct": 14.1,
+    "click_rate_pct": 14.0,
     "campaign": "DG-Webinar-DevOpsHuddle-Ep16-03-14",
     "words": [
      "923fa396",
@@ -10053,10 +10180,10 @@
     "sent_on": "2026-11-02",
     "subject": "{{ contact.firstname }} How's it going with Forge?",
     "kind": "AUTOMATED_EMAIL",
-    "sends": 123,
-    "opens": 6,
+    "sends": 137,
+    "opens": 7,
     "clicks": 0,
-    "open_rate_pct": 5.0,
+    "open_rate_pct": 5.2,
     "click_rate_pct": 0.0,
     "campaign": "",
     "words": [
@@ -10602,7 +10729,7 @@
     "subject": "{{ contact.firstname }} PHP2Shell flaws exploited in attacks.",
     "kind": "BATCH_EMAIL",
     "sends": 14790,
-    "opens": 284,
+    "opens": 285,
     "clicks": 8,
     "open_rate_pct": 1.9,
     "click_rate_pct": 0.1,
@@ -10648,7 +10775,7 @@
     "subject": "Opsera Newsletter: Outages are having a month",
     "kind": "BATCH_EMAIL",
     "sends": 30418,
-    "opens": 846,
+    "opens": 849,
     "clicks": 59,
     "open_rate_pct": 2.8,
     "click_rate_pct": 0.2,
@@ -10670,7 +10797,7 @@
     "subject": "Your Black Friday gift card is one Gartner review away",
     "kind": "BATCH_EMAIL",
     "sends": 2862,
-    "opens": 69,
+    "opens": 70,
     "clicks": 10,
     "open_rate_pct": 2.5,
     "click_rate_pct": 0.4,
@@ -10842,8 +10969,8 @@
     "subject": "When the fix becomes the failure",
     "kind": "BATCH_EMAIL",
     "sends": 31093,
-    "opens": 884,
-    "clicks": 61,
+    "opens": 903,
+    "clicks": 64,
     "open_rate_pct": 2.9,
     "click_rate_pct": 0.2,
     "campaign": "",
@@ -10869,7 +10996,7 @@
     "clicks": 0,
     "open_rate_pct": 100.0,
     "click_rate_pct": 0.0,
-    "campaign": "",
+    "campaign": "DG-FY27-Q3-Flutter-AISDLC-Sumit",
     "words": [
      "175c54d9",
      "e11ce5e8",
@@ -10879,6 +11006,125 @@
      "50b8d09c",
      "acf38390",
      "56c6de48"
+    ]
+   },
+   {
+    "sent_on": "2026-12-08",
+    "subject": "Try our new agentic Salesforce delivery platform for free.",
+    "kind": "BATCH_EMAIL",
+    "sends": 346,
+    "opens": 2,
+    "clicks": 0,
+    "open_rate_pct": 0.6,
+    "click_rate_pct": 0.0,
+    "campaign": "",
+    "words": [
+     "28999611",
+     "8a8753c7",
+     "ac1db00e",
+     "a91a3339",
+     "cdfca31a",
+     "7d1fb3a2",
+     "f9c53a55",
+     "2a4a32b2",
+     "acf38390",
+     "99b3eedb"
+    ]
+   },
+   {
+    "sent_on": "2026-12-10",
+    "subject": "Your Bose headphones are waiting",
+    "kind": "BATCH_EMAIL",
+    "sends": 120,
+    "opens": 4,
+    "clicks": 2,
+    "open_rate_pct": 3.4,
+    "click_rate_pct": 1.7,
+    "campaign": "DG-FY26-Q4-ELC-Webinar",
+    "words": [
+     "5d885105",
+     "205a0a01",
+     "5b6c4f70",
+     "00f0e6aa",
+     "df8a2c16",
+     "1d87ea26",
+     "406f344d",
+     "eeda06a8"
+    ]
+   },
+   {
+    "sent_on": "2026-12-10",
+    "subject": "{{ contact.firstname }} When the fix becomes the failure.",
+    "kind": "BATCH_EMAIL",
+    "sends": 15275,
+    "opens": 181,
+    "clicks": 13,
+    "open_rate_pct": 1.2,
+    "click_rate_pct": 0.1,
+    "campaign": "",
+    "words": [
+     "88abb3bb",
+     "ef5001d2",
+     "73d5d200",
+     "4303b923",
+     "6976b5ba",
+     "7f778519",
+     "b40eb21c",
+     "b2e48278",
+     "3060d7a1",
+     "425b7331"
+    ]
+   },
+   {
+    "sent_on": "2026-12-10",
+    "subject": "Opsera Release Notes | Opsera has a new look. Here's what you'll see when you log in",
+    "kind": "BATCH_EMAIL",
+    "sends": 1540,
+    "opens": 21,
+    "clicks": 0,
+    "open_rate_pct": 1.4,
+    "click_rate_pct": 0.0,
+    "campaign": "Release Notes",
+    "words": [
+     "3687395b",
+     "1036ae7e",
+     "83815eca",
+     "28999611",
+     "eb02e49a",
+     "edbf0fe3",
+     "e6ef5696",
+     "213b65cb",
+     "856e942f",
+     "50b8d09c",
+     "b526ec40",
+     "7f778519",
+     "3f515151"
+    ]
+   },
+   {
+    "sent_on": "2026-12-11",
+    "subject": "Opsera Release Notes | Opsera has a new look. Here's what you'll see when you log in",
+    "kind": "BATCH_EMAIL",
+    "sends": 1,
+    "opens": 1,
+    "clicks": 0,
+    "open_rate_pct": 100.0,
+    "click_rate_pct": 0.0,
+    "campaign": "Release Notes",
+    "words": [
+     "3687395b",
+     "1036ae7e",
+     "83815eca",
+     "28999611",
+     "eb02e49a",
+     "edbf0fe3",
+     "e6ef5696",
+     "213b65cb",
+     "856e942f",
+     "50b8d09c",
+     "b526ec40",
+     "7f778519",
+     "3f515151"
     ]
    }
   ]
@@ -12997,8 +13243,8 @@
    },
    {
     "date": "2026-10-15",
-    "status": "Open",
-    "stage": "5 Procurement",
+    "status": "Won",
+    "stage": "7 ClosedWon",
     "pipeline": "Salesforce - Direct",
     "amount": 991875,
     "product": "Forge",
@@ -13505,7 +13751,7 @@
    {
     "date": "2026-11-17",
     "status": "Open",
-    "stage": "3 POC",
+    "stage": "2 Demo",
     "pipeline": "Salesforce - Direct",
     "amount": 75000,
     "product": "Pipelines",
@@ -13560,7 +13806,7 @@
   "error": null,
   "rows": [
    {
-    "people": 103116,
+    "people": 104077,
     "kind": "Active",
     "updated_on": "2026-11-02",
     "words": [
@@ -13570,7 +13816,7 @@
     ]
    },
    {
-    "people": 89125,
+    "people": 89907,
     "kind": "Active",
     "updated_on": "2026-07-02",
     "words": [
@@ -13582,7 +13828,7 @@
     ]
    },
    {
-    "people": 84458,
+    "people": 85105,
     "kind": "Active",
     "updated_on": "2026-04-22",
     "words": [
@@ -13594,7 +13840,7 @@
     ]
    },
    {
-    "people": 70223,
+    "people": 70870,
     "kind": "Active",
     "updated_on": "2026-07-17",
     "words": [
@@ -13602,7 +13848,7 @@
     ]
    },
    {
-    "people": 65883,
+    "people": 65708,
     "kind": "Active",
     "updated_on": "2026-04-22",
     "words": [
@@ -13616,7 +13862,7 @@
     ]
    },
    {
-    "people": 58812,
+    "people": 59518,
     "kind": "Active",
     "updated_on": "2026-11-24",
     "words": [
@@ -13627,7 +13873,7 @@
     ]
    },
    {
-    "people": 57363,
+    "people": 57687,
     "kind": "Active",
     "updated_on": "2026-04-22",
     "words": [
@@ -13641,7 +13887,7 @@
     ]
    },
    {
-    "people": 54571,
+    "people": 54818,
     "kind": "Active",
     "updated_on": "2026-06-08",
     "words": [
@@ -13650,17 +13896,19 @@
     ]
    },
    {
-    "people": 53109,
-    "kind": "Active",
-    "updated_on": "2026-04-27",
+    "people": 54137,
+    "kind": "Static",
+    "updated_on": "2026-12-08",
     "words": [
-     "7a968ed4",
-     "a515afbf",
-     "96e6b96b"
+     "ef01af58",
+     "f5674cd4",
+     "cedcb8f0",
+     "b645a05d",
+     "ab5f03d2"
     ]
    },
    {
-    "people": 51618,
+    "people": 51861,
     "kind": "Active",
     "updated_on": "2026-04-22",
     "words": [
@@ -13669,7 +13917,7 @@
     ]
    },
    {
-    "people": 47159,
+    "people": 47423,
     "kind": "Active",
     "updated_on": "2026-09-01",
     "words": [
@@ -13681,7 +13929,7 @@
     ]
    },
    {
-    "people": 36780,
+    "people": 36936,
     "kind": "Active",
     "updated_on": "2026-10-16",
     "words": [
@@ -13691,7 +13939,7 @@
     ]
    },
    {
-    "people": 35312,
+    "people": 35427,
     "kind": "Active",
     "updated_on": "2026-09-01",
     "words": [
@@ -13704,7 +13952,7 @@
     ]
    },
    {
-    "people": 34371,
+    "people": 34263,
     "kind": "Active",
     "updated_on": "2026-05-21",
     "words": [
@@ -13714,7 +13962,7 @@
     ]
    },
    {
-    "people": 32755,
+    "people": 33032,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
@@ -13723,7 +13971,7 @@
     ]
    },
    {
-    "people": 24762,
+    "people": 25456,
     "kind": "Active",
     "updated_on": "2026-08-17",
     "words": [
@@ -13733,7 +13981,7 @@
     ]
    },
    {
-    "people": 24460,
+    "people": 24373,
     "kind": "Active",
     "updated_on": "2026-04-23",
     "words": [
@@ -13746,7 +13994,7 @@
     ]
    },
    {
-    "people": 24189,
+    "people": 24209,
     "kind": "Active",
     "updated_on": "2026-07-31",
     "words": [
@@ -13758,7 +14006,7 @@
     ]
    },
    {
-    "people": 21946,
+    "people": 22465,
     "kind": "Active",
     "updated_on": "2026-11-23",
     "words": [
@@ -13780,7 +14028,7 @@
     ]
    },
    {
-    "people": 19219,
+    "people": 19202,
     "kind": "Active",
     "updated_on": "2026-05-01",
     "words": [
@@ -13790,7 +14038,7 @@
     ]
    },
    {
-    "people": 18446,
+    "people": 18997,
     "kind": "Active",
     "updated_on": "2026-11-04",
     "words": [
@@ -13801,7 +14049,41 @@
     ]
    },
    {
-    "people": 15276,
+    "people": 17835,
+    "kind": "Static",
+    "updated_on": "2026-12-08",
+    "words": [
+     "ef01af58",
+     "f5674cd4",
+     "cedcb8f0",
+     "e5a4f945",
+     "281f00b7"
+    ]
+   },
+   {
+    "people": 17067,
+    "kind": "Static",
+    "updated_on": "2026-12-08",
+    "words": [
+     "ef01af58",
+     "f5674cd4",
+     "cedcb8f0",
+     "416aec5d",
+     "cff5ef88"
+    ]
+   },
+   {
+    "people": 16583,
+    "kind": "Active",
+    "updated_on": "2026-10-30",
+    "words": [
+     "7d1fb3a2",
+     "bed023b3",
+     "37e24810"
+    ]
+   },
+   {
+    "people": 15660,
     "kind": "Active",
     "updated_on": "2026-04-29",
     "words": [
@@ -13813,17 +14095,7 @@
     ]
    },
    {
-    "people": 14535,
-    "kind": "Active",
-    "updated_on": "2026-10-30",
-    "words": [
-     "7d1fb3a2",
-     "bed023b3",
-     "37e24810"
-    ]
-   },
-   {
-    "people": 14392,
+    "people": 14548,
     "kind": "Active",
     "updated_on": "2026-06-23",
     "words": [
@@ -13832,7 +14104,7 @@
     ]
    },
    {
-    "people": 14392,
+    "people": 14548,
     "kind": "Active",
     "updated_on": "2026-06-19",
     "words": [
@@ -13842,7 +14114,7 @@
     ]
    },
    {
-    "people": 13191,
+    "people": 13234,
     "kind": "Active",
     "updated_on": "2026-08-19",
     "words": [
@@ -13855,7 +14127,19 @@
     ]
    },
    {
-    "people": 11943,
+    "people": 12659,
+    "kind": "Static",
+    "updated_on": "2026-12-08",
+    "words": [
+     "ef01af58",
+     "f5674cd4",
+     "cedcb8f0",
+     "39a21e9b",
+     "6c9a5498"
+    ]
+   },
+   {
+    "people": 12117,
     "kind": "Active",
     "updated_on": "2026-04-21",
     "words": [
@@ -13867,16 +14151,17 @@
     ]
    },
    {
-    "people": 11138,
+    "people": 11173,
     "kind": "Active",
-    "updated_on": "2026-10-09",
+    "updated_on": "2026-06-15",
     "words": [
-     "e367307e",
-     "c224c220"
+     "12a632be",
+     "e4c35bdc",
+     "3e7a1e1b"
     ]
    },
    {
-    "people": 11094,
+    "people": 11107,
     "kind": "Active",
     "updated_on": "2026-09-18",
     "words": [
@@ -13890,17 +14175,7 @@
     ]
    },
    {
-    "people": 11047,
-    "kind": "Active",
-    "updated_on": "2026-06-15",
-    "words": [
-     "12a632be",
-     "e4c35bdc",
-     "3e7a1e1b"
-    ]
-   },
-   {
-    "people": 10395,
+    "people": 10574,
     "kind": "Active",
     "updated_on": "2026-05-29",
     "words": [
@@ -13909,7 +14184,7 @@
     ]
    },
    {
-    "people": 10379,
+    "people": 10392,
     "kind": "Active",
     "updated_on": "2026-12-07",
     "words": [
@@ -13921,7 +14196,7 @@
     ]
    },
    {
-    "people": 10124,
+    "people": 10165,
     "kind": "Active",
     "updated_on": "2026-09-09",
     "words": [
@@ -13932,7 +14207,7 @@
     ]
    },
    {
-    "people": 9736,
+    "people": 9755,
     "kind": "Active",
     "updated_on": "2026-07-06",
     "words": [
@@ -13942,7 +14217,7 @@
     ]
    },
    {
-    "people": 8556,
+    "people": 8573,
     "kind": "Active",
     "updated_on": "2026-10-19",
     "words": [
@@ -13955,7 +14230,7 @@
     ]
    },
    {
-    "people": 8494,
+    "people": 8435,
     "kind": "Active",
     "updated_on": "2026-06-15",
     "words": [
@@ -13975,7 +14250,7 @@
     ]
    },
    {
-    "people": 7992,
+    "people": 8366,
     "kind": "Active",
     "updated_on": "2026-12-05",
     "words": [
@@ -13997,7 +14272,7 @@
     ]
    },
    {
-    "people": 6833,
+    "people": 6932,
     "kind": "Active",
     "updated_on": "2026-11-03",
     "words": [
@@ -14009,7 +14284,7 @@
     ]
    },
    {
-    "people": 6588,
+    "people": 6600,
     "kind": "Active",
     "updated_on": "2026-07-27",
     "words": [
@@ -14021,7 +14296,7 @@
     ]
    },
    {
-    "people": 6456,
+    "people": 6484,
     "kind": "Active",
     "updated_on": "2026-09-24",
     "words": [
@@ -14034,7 +14309,7 @@
     ]
    },
    {
-    "people": 6167,
+    "people": 6190,
     "kind": "Active",
     "updated_on": "2026-09-30",
     "words": [
@@ -14055,7 +14330,7 @@
     ]
    },
    {
-    "people": 5852,
+    "people": 5881,
     "kind": "Active",
     "updated_on": "2026-10-09",
     "words": [
@@ -14066,7 +14341,7 @@
     ]
    },
    {
-    "people": 5822,
+    "people": 5849,
     "kind": "Active",
     "updated_on": "2026-05-01",
     "words": [
@@ -14078,7 +14353,7 @@
     ]
    },
    {
-    "people": 5773,
+    "people": 5844,
     "kind": "Active",
     "updated_on": "2026-09-04",
     "words": [
@@ -14086,6 +14361,30 @@
      "69ce1407",
      "35742be0",
      "cedcb8f0"
+    ]
+   },
+   {
+    "people": 5496,
+    "kind": "Static",
+    "updated_on": "2026-12-08",
+    "words": [
+     "ef01af58",
+     "f5674cd4",
+     "cedcb8f0",
+     "1c8bcfa6",
+     "0bff2a82"
+    ]
+   },
+   {
+    "people": 5461,
+    "kind": "Active",
+    "updated_on": "2026-04-24",
+    "words": [
+     "42278e90",
+     "89b29c10",
+     "0f541687",
+     "c5725fb0",
+     "f72605b5"
     ]
    },
    {
@@ -14101,18 +14400,6 @@
     ]
    },
    {
-    "people": 5428,
-    "kind": "Active",
-    "updated_on": "2026-04-24",
-    "words": [
-     "42278e90",
-     "89b29c10",
-     "0f541687",
-     "c5725fb0",
-     "f72605b5"
-    ]
-   },
-   {
     "people": 5238,
     "kind": "Active",
     "updated_on": "2026-11-24",
@@ -14124,7 +14411,7 @@
     ]
    },
    {
-    "people": 5107,
+    "people": 5109,
     "kind": "Active",
     "updated_on": "2026-07-27",
     "words": [
@@ -14134,7 +14421,7 @@
     ]
    },
    {
-    "people": 5012,
+    "people": 5018,
     "kind": "Active",
     "updated_on": "2026-09-01",
     "words": [
@@ -14195,7 +14482,7 @@
     ]
    },
    {
-    "people": 4374,
+    "people": 4388,
     "kind": "Active",
     "updated_on": "2026-06-22",
     "words": [
@@ -14206,7 +14493,7 @@
     ]
    },
    {
-    "people": 4279,
+    "people": 4285,
     "kind": "Active",
     "updated_on": "2026-09-01",
     "words": [
@@ -14230,7 +14517,29 @@
     ]
    },
    {
-    "people": 3869,
+    "people": 3994,
+    "kind": "Active",
+    "updated_on": "2026-06-30",
+    "words": [
+     "2ae5e1c3",
+     "e82bd96f",
+     "7afe4abf",
+     "d1c5907e"
+    ]
+   },
+   {
+    "people": 3994,
+    "kind": "Active",
+    "updated_on": "2026-06-25",
+    "words": [
+     "50deaba7",
+     "e82bd96f",
+     "7afe4abf",
+     "d1c5907e"
+    ]
+   },
+   {
+    "people": 3898,
     "kind": "Active",
     "updated_on": "2026-09-02",
     "words": [
@@ -14244,7 +14553,7 @@
     ]
    },
    {
-    "people": 3865,
+    "people": 3864,
     "kind": "Active",
     "updated_on": "2026-06-05",
     "words": [
@@ -14256,29 +14565,7 @@
     ]
    },
    {
-    "people": 3825,
-    "kind": "Active",
-    "updated_on": "2026-06-30",
-    "words": [
-     "2ae5e1c3",
-     "e82bd96f",
-     "7afe4abf",
-     "d1c5907e"
-    ]
-   },
-   {
-    "people": 3825,
-    "kind": "Active",
-    "updated_on": "2026-06-25",
-    "words": [
-     "50deaba7",
-     "e82bd96f",
-     "7afe4abf",
-     "d1c5907e"
-    ]
-   },
-   {
-    "people": 3759,
+    "people": 3766,
     "kind": "Active",
     "updated_on": "2026-10-08",
     "words": [
@@ -14289,7 +14576,7 @@
     ]
    },
    {
-    "people": 3640,
+    "people": 3654,
     "kind": "Active",
     "updated_on": "2026-06-24",
     "words": [
@@ -14325,7 +14612,7 @@
     ]
    },
    {
-    "people": 3310,
+    "people": 3312,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
@@ -14335,7 +14622,7 @@
     ]
    },
    {
-    "people": 3310,
+    "people": 3312,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
@@ -14344,7 +14631,7 @@
     ]
    },
    {
-    "people": 3284,
+    "people": 3302,
     "kind": "Active",
     "updated_on": "2026-08-12",
     "words": [
@@ -14354,7 +14641,7 @@
     ]
    },
    {
-    "people": 3208,
+    "people": 3215,
     "kind": "Active",
     "updated_on": "2026-10-09",
     "words": [
@@ -14367,18 +14654,7 @@
     ]
    },
    {
-    "people": 2968,
-    "kind": "Active",
-    "updated_on": "2026-06-04",
-    "words": [
-     "a2c77168",
-     "0f29c2a6",
-     "f3878b7e",
-     "cedcb8f0"
-    ]
-   },
-   {
-    "people": 2854,
+    "people": 3010,
     "kind": "Active",
     "updated_on": "2026-08-21",
     "words": [
@@ -14389,26 +14665,23 @@
     ]
    },
    {
-    "people": 2838,
+    "people": 2967,
+    "kind": "Active",
+    "updated_on": "2026-06-04",
+    "words": [
+     "a2c77168",
+     "0f29c2a6",
+     "f3878b7e",
+     "cedcb8f0"
+    ]
+   },
+   {
+    "people": 2830,
     "kind": "Active",
     "updated_on": "2026-06-12",
     "words": [
      "c0f8db37",
      "8c6e32a8"
-    ]
-   },
-   {
-    "people": 2818,
-    "kind": "Active",
-    "updated_on": "2026-09-02",
-    "words": [
-     "89b29c10",
-     "e44f21fd",
-     "876fffdd",
-     "32608848",
-     "8a8753c7",
-     "0f5781a6",
-     "96e6b96b"
     ]
    },
    {
@@ -14438,18 +14711,7 @@
     ]
    },
    {
-    "people": 2612,
-    "kind": "Active",
-    "updated_on": "2026-05-29",
-    "words": [
-     "f2200e9f",
-     "831eb2f4",
-     "e4c35bdc",
-     "337a0cca"
-    ]
-   },
-   {
-    "people": 2606,
+    "people": 2643,
     "kind": "Active",
     "updated_on": "2026-06-12",
     "words": [
@@ -14463,6 +14725,17 @@
     ]
    },
    {
+    "people": 2619,
+    "kind": "Active",
+    "updated_on": "2026-05-29",
+    "words": [
+     "f2200e9f",
+     "831eb2f4",
+     "e4c35bdc",
+     "337a0cca"
+    ]
+   },
+   {
     "people": 2606,
     "kind": "Active",
     "updated_on": "2026-11-24",
@@ -14472,15 +14745,13 @@
     ]
    },
    {
-    "people": 2595,
+    "people": 2604,
     "kind": "Active",
-    "updated_on": "2026-06-29",
+    "updated_on": "2026-09-10",
     "words": [
-     "8c6e32a8",
-     "0c4afe69",
-     "7afe4abf",
-     "9fbda08d",
-     "d872e2a5"
+     "35742be0",
+     "174d9c62",
+     "0cfb5881"
     ]
    },
    {
@@ -14497,7 +14768,19 @@
     ]
    },
    {
-    "people": 2571,
+    "people": 2583,
+    "kind": "Active",
+    "updated_on": "2026-06-29",
+    "words": [
+     "8c6e32a8",
+     "0c4afe69",
+     "7afe4abf",
+     "9fbda08d",
+     "d872e2a5"
+    ]
+   },
+   {
+    "people": 2560,
     "kind": "Active",
     "updated_on": "2026-10-09",
     "words": [
@@ -14505,16 +14788,6 @@
      "e44f21fd",
      "876fffdd",
      "cedcb8f0"
-    ]
-   },
-   {
-    "people": 2544,
-    "kind": "Active",
-    "updated_on": "2026-09-10",
-    "words": [
-     "35742be0",
-     "174d9c62",
-     "0cfb5881"
     ]
    },
    {
@@ -14531,7 +14804,7 @@
     ]
    },
    {
-    "people": 2504,
+    "people": 2514,
     "kind": "Active",
     "updated_on": "2026-10-12",
     "words": [
@@ -14576,7 +14849,18 @@
     ]
    },
    {
-    "people": 2371,
+    "people": 2374,
+    "kind": "Active",
+    "updated_on": "2026-08-11",
+    "words": [
+     "c09344de",
+     "c615bb47",
+     "63d10eb9",
+     "294fc75c"
+    ]
+   },
+   {
+    "people": 2373,
     "kind": "Active",
     "updated_on": "2026-06-10",
     "words": [
@@ -14586,17 +14870,6 @@
      "28999611",
      "e1ee7746",
      "ba85df6a"
-    ]
-   },
-   {
-    "people": 2369,
-    "kind": "Active",
-    "updated_on": "2026-08-11",
-    "words": [
-     "c09344de",
-     "c615bb47",
-     "63d10eb9",
-     "294fc75c"
     ]
    },
    {
@@ -14617,7 +14890,7 @@
     ]
    },
    {
-    "people": 2270,
+    "people": 2268,
     "kind": "Active",
     "updated_on": "2026-05-22",
     "words": [
@@ -14639,17 +14912,7 @@
     ]
    },
    {
-    "people": 1987,
-    "kind": "Active",
-    "updated_on": "2026-08-11",
-    "words": [
-     "b2fa08eb",
-     "37968efd",
-     "8c6e32a8"
-    ]
-   },
-   {
-    "people": 1950,
+    "people": 1993,
     "kind": "Active",
     "updated_on": "2026-06-09",
     "words": [
@@ -14659,6 +14922,25 @@
      "621caf0e",
      "6db76eef",
      "9b0f2144"
+    ]
+   },
+   {
+    "people": 1990,
+    "kind": "Active",
+    "updated_on": "2026-09-01",
+    "words": [
+     "e5a4f945",
+     "e367307e"
+    ]
+   },
+   {
+    "people": 1989,
+    "kind": "Active",
+    "updated_on": "2026-08-11",
+    "words": [
+     "b2fa08eb",
+     "37968efd",
+     "8c6e32a8"
     ]
    },
    {
@@ -14673,7 +14955,7 @@
     ]
    },
    {
-    "people": 1879,
+    "people": 1874,
     "kind": "Active",
     "updated_on": "2026-10-09",
     "words": [
@@ -14684,7 +14966,7 @@
     ]
    },
    {
-    "people": 1773,
+    "people": 1780,
     "kind": "Active",
     "updated_on": "2026-10-09",
     "words": [
@@ -14695,7 +14977,7 @@
     ]
    },
    {
-    "people": 1730,
+    "people": 1729,
     "kind": "Active",
     "updated_on": "2026-07-31",
     "words": [
@@ -14725,7 +15007,7 @@
     ]
    },
    {
-    "people": 1658,
+    "people": 1653,
     "kind": "Active",
     "updated_on": "2026-07-31",
     "words": [
@@ -14736,7 +15018,7 @@
     ]
    },
    {
-    "people": 1561,
+    "people": 1485,
     "kind": "Active",
     "updated_on": "2026-04-08",
     "words": [
@@ -14748,7 +15030,7 @@
     ]
    },
    {
-    "people": 1405,
+    "people": 1404,
     "kind": "Active",
     "updated_on": "2026-06-27",
     "words": [
@@ -14760,7 +15042,7 @@
     ]
    },
    {
-    "people": 1397,
+    "people": 1395,
     "kind": "Active",
     "updated_on": "2026-09-01",
     "words": [
@@ -14772,7 +15054,7 @@
     ]
    },
    {
-    "people": 1341,
+    "people": 1343,
     "kind": "Active",
     "updated_on": "2026-09-21",
     "words": [
@@ -14784,6 +15066,17 @@
     ]
    },
    {
+    "people": 1310,
+    "kind": "Active",
+    "updated_on": "2026-05-01",
+    "words": [
+     "42278e90",
+     "89b29c10",
+     "ff5ded4d",
+     "815dfa76"
+    ]
+   },
+   {
     "people": 1309,
     "kind": "Static",
     "updated_on": "2026-07-17",
@@ -14792,17 +15085,6 @@
      "57b20f7d",
      "9a3d08ff",
      "40293d93"
-    ]
-   },
-   {
-    "people": 1299,
-    "kind": "Active",
-    "updated_on": "2026-05-01",
-    "words": [
-     "42278e90",
-     "89b29c10",
-     "ff5ded4d",
-     "815dfa76"
     ]
    },
    {
@@ -14827,7 +15109,7 @@
     ]
    },
    {
-    "people": 1242,
+    "people": 1241,
     "kind": "Active",
     "updated_on": "2026-08-04",
     "words": [
@@ -14839,7 +15121,7 @@
     ]
    },
    {
-    "people": 1189,
+    "people": 1190,
     "kind": "Active",
     "updated_on": "2026-10-16",
     "words": [
@@ -14847,9 +15129,22 @@
     ]
    },
    {
-    "people": 1165,
+    "people": 1183,
+    "kind": "Static",
+    "updated_on": "2026-11-12",
+    "words": [
+     "f2200e9f",
+     "64ff7b9f",
+     "6f65abe3",
+     "8cae6ffc",
+     "1b6e7dc9",
+     "34d03e9c"
+    ]
+   },
+   {
+    "people": 1174,
     "kind": "Active",
-    "updated_on": "2026-12-07",
+    "updated_on": "2026-12-08",
     "words": [
      "f2200e9f",
      "9fa93284",
@@ -14868,7 +15163,7 @@
     ]
    },
    {
-    "people": 1160,
+    "people": 1163,
     "kind": "Active",
     "updated_on": "2026-08-21",
     "words": [
@@ -14881,7 +15176,7 @@
     ]
    },
    {
-    "people": 1137,
+    "people": 1152,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
@@ -14899,18 +15194,6 @@
     ]
    },
    {
-    "people": 1104,
-    "kind": "Active",
-    "updated_on": "2026-04-13",
-    "words": [
-     "1a947346",
-     "cedcb8f0",
-     "0ac95089",
-     "dee3036c",
-     "31ac849e"
-    ]
-   },
-   {
     "people": 1074,
     "kind": "Active",
     "updated_on": "2026-11-24",
@@ -14920,7 +15203,19 @@
     ]
    },
    {
-    "people": 1061,
+    "people": 1073,
+    "kind": "Active",
+    "updated_on": "2026-04-08",
+    "words": [
+     "e82bd96f",
+     "4303b923",
+     "7a968ed4",
+     "0c4afe69",
+     "1a947346"
+    ]
+   },
+   {
+    "people": 1068,
     "kind": "Active",
     "updated_on": "2026-10-13",
     "words": [
@@ -14930,7 +15225,7 @@
     ]
    },
    {
-    "people": 992,
+    "people": 993,
     "kind": "Active",
     "updated_on": "2026-08-24",
     "words": [
@@ -14968,39 +15263,31 @@
     ]
    },
    {
-    "people": 943,
+    "people": 954,
     "kind": "Active",
-    "updated_on": "2026-04-08",
+    "updated_on": "2026-04-23",
     "words": [
+     "f9befe96",
+     "0cfb5881",
+     "0f29c2a6",
      "e82bd96f",
-     "4303b923",
-     "7a968ed4",
-     "0c4afe69",
-     "1a947346"
+     "4303b923"
     ]
    },
    {
-    "people": 938,
+    "people": 946,
     "kind": "Active",
-    "updated_on": "2026-09-01",
+    "updated_on": "2026-04-13",
     "words": [
-     "e5a4f945",
-     "e367307e"
+     "1a947346",
+     "cedcb8f0",
+     "0ac95089",
+     "dee3036c",
+     "31ac849e"
     ]
    },
    {
-    "people": 938,
-    "kind": "Active",
-    "updated_on": "2026-10-12",
-    "words": [
-     "d59947bc",
-     "2edc649c",
-     "40293d93",
-     "c54cb882"
-    ]
-   },
-   {
-    "people": 908,
+    "people": 928,
     "kind": "Active",
     "updated_on": "2026-04-15",
     "words": [
@@ -15038,7 +15325,7 @@
     ]
    },
    {
-    "people": 847,
+    "people": 845,
     "kind": "Active",
     "updated_on": "2026-10-28",
     "words": [
@@ -15059,7 +15346,7 @@
     ]
    },
    {
-    "people": 831,
+    "people": 828,
     "kind": "Active",
     "updated_on": "2026-07-13",
     "words": [
@@ -15083,7 +15370,7 @@
     ]
    },
    {
-    "people": 813,
+    "people": 711,
     "kind": "Active",
     "updated_on": "2026-06-24",
     "words": [
@@ -15095,7 +15382,7 @@
     ]
    },
    {
-    "people": 813,
+    "people": 711,
     "kind": "Active",
     "updated_on": "2026-07-06",
     "words": [
@@ -15108,32 +15395,7 @@
     ]
    },
    {
-    "people": 758,
-    "kind": "Static",
-    "updated_on": "2026-11-12",
-    "words": [
-     "f2200e9f",
-     "64ff7b9f",
-     "6f65abe3",
-     "8cae6ffc",
-     "1b6e7dc9",
-     "34d03e9c"
-    ]
-   },
-   {
-    "people": 712,
-    "kind": "Active",
-    "updated_on": "2026-04-23",
-    "words": [
-     "f9befe96",
-     "0cfb5881",
-     "0f29c2a6",
-     "e82bd96f",
-     "4303b923"
-    ]
-   },
-   {
-    "people": 709,
+    "people": 706,
     "kind": "Active",
     "updated_on": "2026-07-25",
     "words": [
@@ -15161,7 +15423,7 @@
     ]
    },
    {
-    "people": 645,
+    "people": 650,
     "kind": "Active",
     "updated_on": "2026-11-04",
     "words": [
@@ -15185,6 +15447,18 @@
     ]
    },
    {
+    "people": 574,
+    "kind": "Active",
+    "updated_on": "2026-06-30",
+    "words": [
+     "886f1733",
+     "7afe4abf",
+     "54eed4d0",
+     "0c4afe69",
+     "2fae3ec5"
+    ]
+   },
+   {
     "people": 565,
     "kind": "Active",
     "updated_on": "2026-07-24",
@@ -15194,15 +15468,24 @@
     ]
    },
    {
-    "people": 557,
+    "people": 556,
     "kind": "Active",
-    "updated_on": "2026-07-14",
+    "updated_on": "2026-11-02",
     "words": [
-     "8c6e32a8",
-     "b40eb21c",
-     "4460277f",
-     "32608848",
-     "0cfb5881"
+     "89b29c10",
+     "e548412c",
+     "ac8c5c51"
+    ]
+   },
+   {
+    "people": 554,
+    "kind": "Active",
+    "updated_on": "2026-07-16",
+    "words": [
+     "89b29c10",
+     "ac8c5c51",
+     "95cd8075",
+     "3757b0a1"
     ]
    },
    {
@@ -15212,6 +15495,18 @@
     "words": [
      "c09344de",
      "5c4ac3bc"
+    ]
+   },
+   {
+    "people": 550,
+    "kind": "Active",
+    "updated_on": "2026-07-14",
+    "words": [
+     "8c6e32a8",
+     "b40eb21c",
+     "4460277f",
+     "32608848",
+     "0cfb5881"
     ]
    },
    {
@@ -15238,16 +15533,6 @@
     ]
    },
    {
-    "people": 538,
-    "kind": "Active",
-    "updated_on": "2026-11-02",
-    "words": [
-     "89b29c10",
-     "e548412c",
-     "ac8c5c51"
-    ]
-   },
-   {
     "people": 537,
     "kind": "Active",
     "updated_on": "2026-05-22",
@@ -15256,29 +15541,6 @@
      "dedc590e",
      "40293d93",
      "f847265f"
-    ]
-   },
-   {
-    "people": 536,
-    "kind": "Active",
-    "updated_on": "2026-07-16",
-    "words": [
-     "89b29c10",
-     "ac8c5c51",
-     "95cd8075",
-     "3757b0a1"
-    ]
-   },
-   {
-    "people": 535,
-    "kind": "Active",
-    "updated_on": "2026-06-30",
-    "words": [
-     "886f1733",
-     "7afe4abf",
-     "54eed4d0",
-     "0c4afe69",
-     "2fae3ec5"
     ]
    },
    {
@@ -15357,7 +15619,7 @@
     ]
    },
    {
-    "people": 467,
+    "people": 468,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
@@ -15366,13 +15628,22 @@
     ]
    },
    {
-    "people": 460,
+    "people": 465,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
      "c09344de",
      "b3b61a0e",
      "5fffea8c"
+    ]
+   },
+   {
+    "people": 449,
+    "kind": "Active",
+    "updated_on": "2026-09-01",
+    "words": [
+     "416aec5d",
+     "e367307e"
     ]
    },
    {
@@ -15389,7 +15660,7 @@
     ]
    },
    {
-    "people": 434,
+    "people": 432,
     "kind": "Active",
     "updated_on": "2026-08-12",
     "words": [
@@ -15423,13 +15694,36 @@
     ]
    },
    {
-    "people": 414,
+    "people": 417,
+    "kind": "Active",
+    "updated_on": "2026-12-07",
+    "words": [
+     "f2200e9f",
+     "63e1d819",
+     "abf095df",
+     "06755279",
+     "cfdb2d7c",
+     "89b29c10",
+     "3687395b"
+    ]
+   },
+   {
+    "people": 415,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
      "c09344de",
      "9151aa80",
      "094b363d"
+    ]
+   },
+   {
+    "people": 409,
+    "kind": "Active",
+    "updated_on": "2026-08-11",
+    "words": [
+     "c09344de",
+     "e313b7d0"
     ]
    },
    {
@@ -15446,15 +15740,6 @@
     ]
    },
    {
-    "people": 401,
-    "kind": "Active",
-    "updated_on": "2026-08-11",
-    "words": [
-     "c09344de",
-     "e313b7d0"
-    ]
-   },
-   {
     "people": 398,
     "kind": "Static",
     "updated_on": "2026-07-28",
@@ -15466,20 +15751,6 @@
      "e4350540",
      "e4009afe",
      "193f4a7a"
-    ]
-   },
-   {
-    "people": 392,
-    "kind": "Active",
-    "updated_on": "2026-12-07",
-    "words": [
-     "f2200e9f",
-     "63e1d819",
-     "abf095df",
-     "06755279",
-     "cfdb2d7c",
-     "89b29c10",
-     "3687395b"
     ]
    },
    {
@@ -15555,7 +15826,7 @@
     ]
    },
    {
-    "people": 360,
+    "people": 362,
     "kind": "Active",
     "updated_on": "2026-04-01",
     "words": [
@@ -15564,6 +15835,16 @@
      "aefd3536",
      "3eaa09b2",
      "4058c747"
+    ]
+   },
+   {
+    "people": 356,
+    "kind": "Active",
+    "updated_on": "2026-09-18",
+    "words": [
+     "e5a4f945",
+     "e367307e",
+     "c09344de"
     ]
    },
    {
@@ -15606,6 +15887,17 @@
    {
     "people": 325,
     "kind": "Active",
+    "updated_on": "2026-06-09",
+    "words": [
+     "2eba068b",
+     "acf38390",
+     "609a6d33",
+     "d1c5907e"
+    ]
+   },
+   {
+    "people": 325,
+    "kind": "Active",
     "updated_on": "2026-04-22",
     "words": [
      "2ae5e1c3",
@@ -15614,17 +15906,6 @@
      "d55997bc",
      "10066ae1",
      "3d8466cb"
-    ]
-   },
-   {
-    "people": 324,
-    "kind": "Active",
-    "updated_on": "2026-06-09",
-    "words": [
-     "2eba068b",
-     "acf38390",
-     "609a6d33",
-     "d1c5907e"
     ]
    },
    {
@@ -15718,6 +15999,25 @@
     ]
    },
    {
+    "people": 285,
+    "kind": "Active",
+    "updated_on": "2026-09-01",
+    "words": [
+     "39a21e9b",
+     "e367307e"
+    ]
+   },
+   {
+    "people": 285,
+    "kind": "Active",
+    "updated_on": "2026-09-18",
+    "words": [
+     "39a21e9b",
+     "e367307e",
+     "c09344de"
+    ]
+   },
+   {
     "people": 284,
     "kind": "Active",
     "updated_on": "2026-04-23",
@@ -15765,15 +16065,6 @@
     ]
    },
    {
-    "people": 263,
-    "kind": "Active",
-    "updated_on": "2026-09-01",
-    "words": [
-     "416aec5d",
-     "e367307e"
-    ]
-   },
-   {
     "people": 258,
     "kind": "Static",
     "updated_on": "2026-11-23",
@@ -15798,7 +16089,7 @@
     ]
    },
    {
-    "people": 255,
+    "people": 256,
     "kind": "Active",
     "updated_on": "2026-10-30",
     "words": [
@@ -15807,7 +16098,7 @@
     ]
    },
    {
-    "people": 250,
+    "people": 252,
     "kind": "Active",
     "updated_on": "2026-04-15",
     "words": [
@@ -15827,6 +16118,20 @@
     ]
    },
    {
+    "people": 239,
+    "kind": "Active",
+    "updated_on": "2026-12-08",
+    "words": [
+     "df93e527",
+     "7d1fb3a2",
+     "29b19c8a",
+     "087253d7",
+     "a4bdaa19",
+     "8a8753c7",
+     "f691d28a"
+    ]
+   },
+   {
     "people": 238,
     "kind": "Active",
     "updated_on": "2026-11-04",
@@ -15836,7 +16141,7 @@
     ]
    },
    {
-    "people": 236,
+    "people": 235,
     "kind": "Active",
     "updated_on": "2026-10-13",
     "words": [
@@ -15903,7 +16208,7 @@
     ]
    },
    {
-    "people": 220,
+    "people": 218,
     "kind": "Active",
     "updated_on": "2026-09-24",
     "words": [
@@ -15950,7 +16255,7 @@
     ]
    },
    {
-    "people": 208,
+    "people": 209,
     "kind": "Active",
     "updated_on": "2026-04-16",
     "words": [
@@ -15963,6 +16268,17 @@
     ]
    },
    {
+    "people": 206,
+    "kind": "Active",
+    "updated_on": "2026-07-24",
+    "words": [
+     "2448ca2f",
+     "1bcf29d8",
+     "60345894",
+     "9b759fb9"
+    ]
+   },
+   {
     "people": 203,
     "kind": "Active",
     "updated_on": "2026-06-15",
@@ -15972,6 +16288,18 @@
      "ce7a9367",
      "edbf0fe3",
      "addf1e8f"
+    ]
+   },
+   {
+    "people": 200,
+    "kind": "Active",
+    "updated_on": "2026-07-06",
+    "words": [
+     "f2200e9f",
+     "8c6e32a8",
+     "63e1d819",
+     "5a45cc6a",
+     "f691d28a"
     ]
    },
    {
@@ -16042,7 +16370,7 @@
     ]
    },
    {
-    "people": 188,
+    "people": 187,
     "kind": "Active",
     "updated_on": "2026-09-01",
     "words": [
@@ -16051,7 +16379,7 @@
     ]
    },
    {
-    "people": 175,
+    "people": 181,
     "kind": "Active",
     "updated_on": "2026-04-14",
     "words": [
@@ -16098,17 +16426,7 @@
     ]
    },
    {
-    "people": 165,
-    "kind": "Active",
-    "updated_on": "2026-08-19",
-    "words": [
-     "8c6e32a8",
-     "3ff21de3",
-     "f5674cd4"
-    ]
-   },
-   {
-    "people": 163,
+    "people": 166,
     "kind": "Active",
     "updated_on": "2026-11-18",
     "words": [
@@ -16118,30 +16436,6 @@
      "06755279",
      "cfdb2d7c",
      "7d1fb3a2"
-    ]
-   },
-   {
-    "people": 160,
-    "kind": "Active",
-    "updated_on": "2026-05-01",
-    "words": [
-     "3dddb9fd",
-     "00e27e4b",
-     "37968efd",
-     "d22f9095",
-     "aa62e8bc",
-     "0cfb5881"
-    ]
-   },
-   {
-    "people": 160,
-    "kind": "Active",
-    "updated_on": "2026-07-24",
-    "words": [
-     "2448ca2f",
-     "1bcf29d8",
-     "60345894",
-     "9b759fb9"
     ]
    },
    {
@@ -16158,13 +16452,25 @@
    {
     "people": 159,
     "kind": "Active",
-    "updated_on": "2026-07-06",
+    "updated_on": "2026-05-01",
     "words": [
-     "f2200e9f",
-     "8c6e32a8",
-     "63e1d819",
-     "5a45cc6a",
-     "f691d28a"
+     "3dddb9fd",
+     "00e27e4b",
+     "37968efd",
+     "d22f9095",
+     "aa62e8bc",
+     "0cfb5881"
+    ]
+   },
+   {
+    "people": 155,
+    "kind": "Static",
+    "updated_on": "2026-11-02",
+    "words": [
+     "89b29c10",
+     "e548412c",
+     "ac8c5c51",
+     "d290c23b"
     ]
    },
    {
@@ -16189,15 +16495,6 @@
     ]
    },
    {
-    "people": 152,
-    "kind": "Active",
-    "updated_on": "2026-09-01",
-    "words": [
-     "c00af369",
-     "e367307e"
-    ]
-   },
-   {
     "people": 151,
     "kind": "Active",
     "updated_on": "2026-11-04",
@@ -16206,16 +16503,6 @@
      "877f0914",
      "4bd02db4",
      "cf381ba3"
-    ]
-   },
-   {
-    "people": 147,
-    "kind": "Active",
-    "updated_on": "2026-09-18",
-    "words": [
-     "e5a4f945",
-     "e367307e",
-     "c09344de"
     ]
    },
    {
@@ -16240,25 +16527,12 @@
     ]
    },
    {
-    "people": 140,
+    "people": 141,
     "kind": "Active",
-    "updated_on": "2026-06-02",
-    "words": [
-     "d6e12155",
-     "a3f90171",
-     "621caf0e",
-     "0dc48142"
-    ]
-   },
-   {
-    "people": 140,
-    "kind": "Active",
-    "updated_on": "2026-11-04",
+    "updated_on": "2026-09-01",
     "words": [
      "c00af369",
-     "877f0914",
-     "4bd02db4",
-     "cf381ba3"
+     "e367307e"
     ]
    },
    {
@@ -16273,14 +16547,37 @@
     ]
    },
    {
-    "people": 137,
-    "kind": "Static",
-    "updated_on": "2026-11-02",
+    "people": 139,
+    "kind": "Active",
+    "updated_on": "2026-06-02",
     "words": [
-     "89b29c10",
-     "e548412c",
-     "ac8c5c51",
-     "d290c23b"
+     "d6e12155",
+     "a3f90171",
+     "621caf0e",
+     "0dc48142"
+    ]
+   },
+   {
+    "people": 139,
+    "kind": "Active",
+    "updated_on": "2026-11-04",
+    "words": [
+     "c00af369",
+     "877f0914",
+     "4bd02db4",
+     "cf381ba3"
+    ]
+   },
+   {
+    "people": 137,
+    "kind": "Active",
+    "updated_on": "2026-05-28",
+    "words": [
+     "f2200e9f",
+     "0f29c2a6",
+     "4d34ee21",
+     "a229d2ec",
+     "328f4c1e"
     ]
    },
    {
@@ -16306,18 +16603,6 @@
      "f7fa3daf",
      "fec3a7d4",
      "7a968ed4"
-    ]
-   },
-   {
-    "people": 135,
-    "kind": "Active",
-    "updated_on": "2026-05-28",
-    "words": [
-     "f2200e9f",
-     "0f29c2a6",
-     "4d34ee21",
-     "a229d2ec",
-     "328f4c1e"
     ]
    },
    {
@@ -16398,6 +16683,25 @@
     ]
    },
    {
+    "people": 126,
+    "kind": "Static",
+    "updated_on": "2026-11-23",
+    "words": [
+     "5d885105",
+     "9dd7e26e",
+     "205a0a01"
+    ]
+   },
+   {
+    "people": 123,
+    "kind": "Active",
+    "updated_on": "2026-09-01",
+    "words": [
+     "1c8bcfa6",
+     "e367307e"
+    ]
+   },
+   {
     "people": 121,
     "kind": "Active",
     "updated_on": "2026-11-03",
@@ -16427,17 +16731,7 @@
     ]
    },
    {
-    "people": 119,
-    "kind": "Static",
-    "updated_on": "2026-11-23",
-    "words": [
-     "5d885105",
-     "9dd7e26e",
-     "205a0a01"
-    ]
-   },
-   {
-    "people": 118,
+    "people": 116,
     "kind": "Active",
     "updated_on": "2026-09-24",
     "words": [
@@ -16461,7 +16755,21 @@
     ]
    },
    {
-    "people": 107,
+    "people": 108,
+    "kind": "Active",
+    "updated_on": "2026-06-22",
+    "words": [
+     "63e1d819",
+     "abf095df",
+     "06755279",
+     "75597a67",
+     "e1fc8517",
+     "875f385d",
+     "7dc29488"
+    ]
+   },
+   {
+    "people": 108,
     "kind": "Active",
     "updated_on": "2026-04-24",
     "words": [
@@ -16483,20 +16791,6 @@
     ]
    },
    {
-    "people": 106,
-    "kind": "Active",
-    "updated_on": "2026-06-22",
-    "words": [
-     "63e1d819",
-     "abf095df",
-     "06755279",
-     "75597a67",
-     "e1fc8517",
-     "875f385d",
-     "7dc29488"
-    ]
-   },
-   {
     "people": 103,
     "kind": "Active",
     "updated_on": "2026-05-27",
@@ -16507,17 +16801,6 @@
      "bed023b3",
      "95858f56",
      "dcc341b0"
-    ]
-   },
-   {
-    "people": 102,
-    "kind": "Active",
-    "updated_on": "2026-09-29",
-    "words": [
-     "7d1fb3a2",
-     "60d56f8c",
-     "aa62e8bc",
-     "e79397f1"
     ]
    },
    {
@@ -16532,19 +16815,6 @@
    },
    {
     "people": 99,
-    "kind": "Active",
-    "updated_on": "2026-09-08",
-    "words": [
-     "8c6e32a8",
-     "b6f40207",
-     "fcefccca",
-     "d872e2a5",
-     "29b19c8a",
-     "06d73a77"
-    ]
-   },
-   {
-    "people": 97,
     "kind": "Active",
     "updated_on": "2026-08-21",
     "words": [
@@ -16647,12 +16917,29 @@
     ]
    },
    {
-    "people": 83,
+    "people": 85,
     "kind": "Active",
-    "updated_on": "2026-09-01",
+    "updated_on": "2026-09-08",
     "words": [
-     "39a21e9b",
-     "e367307e"
+     "8c6e32a8",
+     "b6f40207",
+     "fcefccca",
+     "d872e2a5",
+     "29b19c8a",
+     "06d73a77"
+    ]
+   },
+   {
+    "people": 85,
+    "kind": "Active",
+    "updated_on": "2026-10-26",
+    "words": [
+     "f2200e9f",
+     "63e1d819",
+     "abf095df",
+     "06755279",
+     "cfdb2d7c",
+     "875f385d"
     ]
    },
    {
@@ -16666,19 +16953,6 @@
     ]
    },
    {
-    "people": 83,
-    "kind": "Active",
-    "updated_on": "2026-10-26",
-    "words": [
-     "f2200e9f",
-     "63e1d819",
-     "abf095df",
-     "06755279",
-     "cfdb2d7c",
-     "875f385d"
-    ]
-   },
-   {
     "people": 80,
     "kind": "Active",
     "updated_on": "2026-07-20",
@@ -16687,6 +16961,17 @@
      "57b20f7d",
      "d59947bc",
      "e367307e"
+    ]
+   },
+   {
+    "people": 80,
+    "kind": "Static",
+    "updated_on": "2026-12-09",
+    "words": [
+     "5d885105",
+     "9dd7e26e",
+     "205a0a01",
+     "a947e23c"
     ]
    },
    {
@@ -16723,10 +17008,13 @@
    {
     "people": 76,
     "kind": "Active",
-    "updated_on": "2026-09-01",
+    "updated_on": "2026-06-12",
     "words": [
-     "1c8bcfa6",
-     "e367307e"
+     "f2200e9f",
+     "63e1d819",
+     "815dfa76",
+     "cfdb2d7c",
+     "2edc649c"
     ]
    },
    {
@@ -16739,18 +17027,6 @@
      "7a968ed4",
      "1ac6a97e",
      "2b0b962b"
-    ]
-   },
-   {
-    "people": 75,
-    "kind": "Active",
-    "updated_on": "2026-06-12",
-    "words": [
-     "f2200e9f",
-     "63e1d819",
-     "815dfa76",
-     "cfdb2d7c",
-     "2edc649c"
     ]
    },
    {
@@ -16776,6 +17052,21 @@
     ]
    },
    {
+    "people": 73,
+    "kind": "Active",
+    "updated_on": "2026-12-11",
+    "words": [
+     "b645a05d",
+     "ab5f03d2",
+     "8c6e32a8",
+     "30f467ac",
+     "5d0cb582",
+     "3e875850",
+     "0e272d7a",
+     "1c8bcfa6"
+    ]
+   },
+   {
     "people": 72,
     "kind": "Active",
     "updated_on": "2026-08-28",
@@ -16784,17 +17075,7 @@
     ]
    },
    {
-    "people": 70,
-    "kind": "Static",
-    "updated_on": "2026-10-07",
-    "words": [
-     "e82bd96f",
-     "175c54d9",
-     "5b6c4f70"
-    ]
-   },
-   {
-    "people": 69,
+    "people": 71,
     "kind": "Active",
     "updated_on": "2026-06-25",
     "words": [
@@ -16805,6 +17086,16 @@
      "89b29c10",
      "fce32734",
      "40293d93"
+    ]
+   },
+   {
+    "people": 70,
+    "kind": "Static",
+    "updated_on": "2026-10-07",
+    "words": [
+     "e82bd96f",
+     "175c54d9",
+     "5b6c4f70"
     ]
    },
    {
@@ -16819,34 +17110,12 @@
     ]
    },
    {
-    "people": 66,
-    "kind": "Active",
-    "updated_on": "2026-10-23",
-    "words": [
-     "f2dde8a9",
-     "0d8b883a",
-     "8318e578",
-     "0f29c2a6",
-     "2471847e"
-    ]
-   },
-   {
     "people": 62,
     "kind": "Active",
     "updated_on": "2026-06-29",
     "words": [
      "0e8eae33",
      "bc5d33fd"
-    ]
-   },
-   {
-    "people": 61,
-    "kind": "Active",
-    "updated_on": "2026-09-18",
-    "words": [
-     "39a21e9b",
-     "e367307e",
-     "c09344de"
     ]
    },
    {
@@ -16865,6 +17134,34 @@
     "words": [
      "783a58fa",
      "37e24810"
+    ]
+   },
+   {
+    "people": 58,
+    "kind": "Active",
+    "updated_on": "2026-12-11",
+    "words": [
+     "f2200e9f",
+     "130573cc"
+    ]
+   },
+   {
+    "people": 58,
+    "kind": "Active",
+    "updated_on": "2026-06-01",
+    "words": [
+     "5c8ff3a6",
+     "c6270703"
+    ]
+   },
+   {
+    "people": 56,
+    "kind": "Active",
+    "updated_on": "2026-09-18",
+    "words": [
+     "416aec5d",
+     "e367307e",
+     "c09344de"
     ]
    },
    {
@@ -16920,15 +17217,6 @@
     ]
    },
    {
-    "people": 53,
-    "kind": "Active",
-    "updated_on": "2026-06-01",
-    "words": [
-     "5c8ff3a6",
-     "c6270703"
-    ]
-   },
-   {
     "people": 52,
     "kind": "Static",
     "updated_on": "2026-12-01",
@@ -16965,6 +17253,16 @@
      "9e0e3e7a",
      "40293d93",
      "f847265f"
+    ]
+   },
+   {
+    "people": 50,
+    "kind": "Active",
+    "updated_on": "2026-08-19",
+    "words": [
+     "8c6e32a8",
+     "3ff21de3",
+     "f5674cd4"
     ]
    },
    {
@@ -17081,17 +17379,6 @@
     ]
    },
    {
-    "people": 45,
-    "kind": "Active",
-    "updated_on": "2026-09-18",
-    "words": [
-     "c00af369",
-     "ab320c6c",
-     "e367307e",
-     "c09344de"
-    ]
-   },
-   {
     "people": 44,
     "kind": "Active",
     "updated_on": "2026-05-08",
@@ -17108,12 +17395,24 @@
    },
    {
     "people": 44,
-    "kind": "Active",
-    "updated_on": "2026-04-24",
+    "kind": "Static",
+    "updated_on": "2026-12-09",
     "words": [
-     "29b19c8a",
-     "06d73a77",
-     "7d1fb3a2"
+     "5d885105",
+     "9dd7e26e",
+     "205a0a01",
+     "c5181aa0"
+    ]
+   },
+   {
+    "people": 43,
+    "kind": "Active",
+    "updated_on": "2026-07-15",
+    "words": [
+     "4460277f",
+     "57b20f7d",
+     "e5a4f945",
+     "e367307e"
     ]
    },
    {
@@ -17169,6 +17468,17 @@
     ]
    },
    {
+    "people": 41,
+    "kind": "Active",
+    "updated_on": "2026-04-17",
+    "words": [
+     "f2200e9f",
+     "5a45cc6a",
+     "63e1d819",
+     "f691d28a"
+    ]
+   },
+   {
     "people": 40,
     "kind": "Active",
     "updated_on": "2026-08-14",
@@ -17200,6 +17510,16 @@
    },
    {
     "people": 36,
+    "kind": "Static",
+    "updated_on": "2026-06-23",
+    "words": [
+     "c97160d1",
+     "99863551",
+     "b6032c0f"
+    ]
+   },
+   {
+    "people": 35,
     "kind": "Active",
     "updated_on": "2026-09-30",
     "words": [
@@ -17208,16 +17528,6 @@
      "89b29c10",
      "876fffdd",
      "8c6e32a8"
-    ]
-   },
-   {
-    "people": 36,
-    "kind": "Static",
-    "updated_on": "2026-06-23",
-    "words": [
-     "c97160d1",
-     "99863551",
-     "b6032c0f"
     ]
    },
    {
@@ -17243,17 +17553,6 @@
      "9b732a16",
      "89b29c10",
      "f847265f"
-    ]
-   },
-   {
-    "people": 35,
-    "kind": "Active",
-    "updated_on": "2026-04-17",
-    "words": [
-     "f2200e9f",
-     "5a45cc6a",
-     "63e1d819",
-     "f691d28a"
     ]
    },
    {
@@ -17430,6 +17729,16 @@
     ]
    },
    {
+    "people": 24,
+    "kind": "Active",
+    "updated_on": "2026-04-24",
+    "words": [
+     "29b19c8a",
+     "06d73a77",
+     "7d1fb3a2"
+    ]
+   },
+   {
     "people": 23,
     "kind": "Active",
     "updated_on": "2026-11-04",
@@ -17540,12 +17849,10 @@
    {
     "people": 15,
     "kind": "Active",
-    "updated_on": "2026-07-15",
+    "updated_on": "2026-06-22",
     "words": [
-     "4460277f",
-     "57b20f7d",
-     "c00af369",
-     "e367307e"
+     "31ed74bb",
+     "82416065"
     ]
    },
    {
@@ -17582,6 +17889,25 @@
     ]
    },
    {
+    "people": 15,
+    "kind": "Active",
+    "updated_on": "2026-08-27",
+    "words": [
+     "31ed74bb",
+     "420372be"
+    ]
+   },
+   {
+    "people": 15,
+    "kind": "Active",
+    "updated_on": "2026-07-01",
+    "words": [
+     "0746795c",
+     "7a968ed4",
+     "420372be"
+    ]
+   },
+   {
     "people": 14,
     "kind": "Active",
     "updated_on": "2026-09-03",
@@ -17614,6 +17940,18 @@
    },
    {
     "people": 13,
+    "kind": "Active",
+    "updated_on": "2026-12-11",
+    "words": [
+     "bdf0855a",
+     "cedcb8f0",
+     "acf38390",
+     "dfb502e9",
+     "8c6e32a8"
+    ]
+   },
+   {
+    "people": 13,
     "kind": "Static",
     "updated_on": "2026-10-07",
     "words": [
@@ -17629,20 +17967,6 @@
     "words": [
      "57b20f7d",
      "c5181aa0"
-    ]
-   },
-   {
-    "people": 13,
-    "kind": "Static",
-    "updated_on": "2026-11-24",
-    "words": [
-     "f2200e9f",
-     "3279a17f",
-     "7d1fb3a2",
-     "9a8704f3",
-     "cedcb8f0",
-     "ad27ee58",
-     "67c2444a"
     ]
    },
    {
@@ -17758,16 +18082,6 @@
    {
     "people": 8,
     "kind": "Active",
-    "updated_on": "2026-09-18",
-    "words": [
-     "416aec5d",
-     "e367307e",
-     "c09344de"
-    ]
-   },
-   {
-    "people": 8,
-    "kind": "Active",
     "updated_on": "2026-08-10",
     "words": [
      "3687395b",
@@ -17820,15 +18134,6 @@
    {
     "people": 7,
     "kind": "Active",
-    "updated_on": "2026-06-22",
-    "words": [
-     "31ed74bb",
-     "82416065"
-    ]
-   },
-   {
-    "people": 7,
-    "kind": "Active",
     "updated_on": "2026-10-22",
     "words": [
      "1c8bcfa6",
@@ -17840,10 +18145,11 @@
    {
     "people": 7,
     "kind": "Active",
-    "updated_on": "2026-08-27",
+    "updated_on": "2026-09-18",
     "words": [
-     "31ed74bb",
-     "420372be"
+     "1c8bcfa6",
+     "e367307e",
+     "c09344de"
     ]
    },
    {
@@ -17854,16 +18160,6 @@
      "faca275f",
      "f3c342e6",
      "40293d93"
-    ]
-   },
-   {
-    "people": 7,
-    "kind": "Active",
-    "updated_on": "2026-07-01",
-    "words": [
-     "0746795c",
-     "7a968ed4",
-     "420372be"
     ]
    },
    {
@@ -18012,17 +18308,6 @@
    {
     "people": 4,
     "kind": "Active",
-    "updated_on": "2026-07-15",
-    "words": [
-     "4460277f",
-     "57b20f7d",
-     "2d305535",
-     "e367307e"
-    ]
-   },
-   {
-    "people": 4,
-    "kind": "Active",
     "updated_on": "2026-10-22",
     "words": [
      "d59947bc",
@@ -18044,11 +18329,11 @@
    {
     "people": 4,
     "kind": "Active",
-    "updated_on": "2026-04-06",
+    "updated_on": "2026-06-11",
     "words": [
-     "bdf0855a",
-     "ef01af58",
-     "f89daae5"
+     "9c7f8847",
+     "5c8ff3a6",
+     "c6270703"
     ]
    },
    {
@@ -18103,18 +18388,6 @@
      "1c8bcfa6",
      "175c54d9",
      "5b6c4f70"
-    ]
-   },
-   {
-    "people": 2,
-    "kind": "Active",
-    "updated_on": "2026-12-07",
-    "words": [
-     "bdf0855a",
-     "cedcb8f0",
-     "acf38390",
-     "dfb502e9",
-     "8c6e32a8"
     ]
    },
    {
@@ -18180,11 +18453,22 @@
    {
     "people": 1,
     "kind": "Active",
-    "updated_on": "2026-09-18",
+    "updated_on": "2026-12-09",
     "words": [
-     "1c8bcfa6",
-     "e367307e",
-     "c09344de"
+     "cedcb8f0",
+     "0c4afe69",
+     "ef01af58",
+     "f89daae5"
+    ]
+   },
+   {
+    "people": 1,
+    "kind": "Active",
+    "updated_on": "2026-04-27",
+    "words": [
+     "7a968ed4",
+     "a515afbf",
+     "96e6b96b"
     ]
    },
    {
@@ -18307,7 +18591,18 @@
     "words": [
      "4460277f",
      "57b20f7d",
-     "e5a4f945",
+     "2d305535",
+     "e367307e"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-07-15",
+    "words": [
+     "4460277f",
+     "57b20f7d",
+     "c00af369",
      "e367307e"
     ]
    },
@@ -18325,11 +18620,46 @@
    {
     "people": 0,
     "kind": "Active",
+    "updated_on": "2026-10-12",
+    "words": [
+     "d59947bc",
+     "2edc649c",
+     "40293d93",
+     "c54cb882"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
     "updated_on": "2026-04-02",
     "words": [
      "341bdc2e",
      "0ddb0669",
      "8a8753c7"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-12-10",
+    "words": [
+     "8c6e32a8",
+     "0c4afe69",
+     "e79397f1",
+     "60d56f8c",
+     "7d1fb3a2",
+     "294fc75c"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-12-10",
+    "words": [
+     "8c6e32a8",
+     "0c4afe69",
+     "ef01af58",
+     "f89daae5"
     ]
    },
    {
@@ -18344,6 +18674,20 @@
      "f3d7ff37",
      "ad27ee58",
      "67c2444a"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-09-02",
+    "words": [
+     "89b29c10",
+     "e44f21fd",
+     "876fffdd",
+     "32608848",
+     "8a8753c7",
+     "0f5781a6",
+     "96e6b96b"
     ]
    },
    {
@@ -18395,16 +18739,6 @@
    {
     "people": 0,
     "kind": "Active",
-    "updated_on": "2026-06-11",
-    "words": [
-     "9c7f8847",
-     "5c8ff3a6",
-     "c6270703"
-    ]
-   },
-   {
-    "people": 0,
-    "kind": "Active",
     "updated_on": "2026-10-21",
     "words": [
      "8c6e32a8",
@@ -18434,6 +18768,36 @@
      "d67a0605",
      "6e6f1dc1",
      "8a8753c7"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-04-06",
+    "words": [
+     "bdf0855a",
+     "ef01af58",
+     "f89daae5"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-09-29",
+    "words": [
+     "7d1fb3a2",
+     "60d56f8c",
+     "aa62e8bc",
+     "e79397f1"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-10-09",
+    "words": [
+     "e367307e",
+     "c224c220"
     ]
    },
    {
@@ -18474,6 +18838,29 @@
    },
    {
     "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-10-23",
+    "words": [
+     "f2dde8a9",
+     "0d8b883a",
+     "8318e578",
+     "0f29c2a6",
+     "2471847e"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Active",
+    "updated_on": "2026-09-18",
+    "words": [
+     "c00af369",
+     "ab320c6c",
+     "e367307e",
+     "c09344de"
+    ]
+   },
+   {
+    "people": 0,
     "kind": "Static",
     "updated_on": "2026-11-24",
     "words": [
@@ -18484,6 +18871,20 @@
      "edbf0fe3",
      "cedcb8f0",
      "b9764627"
+    ]
+   },
+   {
+    "people": 0,
+    "kind": "Static",
+    "updated_on": "2026-11-24",
+    "words": [
+     "f2200e9f",
+     "3279a17f",
+     "7d1fb3a2",
+     "9a8704f3",
+     "cedcb8f0",
+     "ad27ee58",
+     "67c2444a"
     ]
    },
    {
