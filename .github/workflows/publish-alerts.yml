@@ -12,6 +12,10 @@ on:
         description: "Post every new piece in one catch-up line (only when Purav asks)"
         type: boolean
         default: false
+      repost:
+        description: "Post these pieces again in the catch-up format, IDs with commas (only when Purav asks)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -31,7 +35,7 @@ jobs:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}   # only if the public video feed doesn't answer
         run: |
           python3 -m pip install -q requests google-auth
-          python3 scripts/publish_alerts.py ${{ inputs.catch_up && '--catch-up' || '' }}
+          python3 scripts/publish_alerts.py ${{ inputs.catch_up && '--catch-up' || '' }} ${{ inputs.repost != '' && format('--repost={0}', inputs.repost) || '' }}
       - name: Privacy check
         env:
           CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}

@@ -12,8 +12,11 @@ weekly post). Run with --dry-run to print the lines instead of posting them.
   day of fresh pieces goes through, at most 5 lines a run (Purav, 14 Dec 2026: the 9 Dec Flutter launch of 9 posts and
   9 videos tripped the old count and stopped the alert for 5 days).
 - No emojis. The webhook address is never printed.
-- --catch-up (asked for by Purav each time, by hand): every new live piece goes out in one Slack line instead of one line
-  each, then counts as posted. Used once on 14 Dec 2026 for the pieces the alert missed from 10 to 14 Dec.
+- --catch-up (asked for by Purav each time, by hand): every new live piece goes out in one message, then counts as posted.
+  Used once on 14 Dec 2026 for the pieces the alert missed from 10 to 14 Dec.
+- Format (Purav, 14 Dec 2026), daily and catch-up: one message with a bold heading, "New on opsera.ai" ("New on opsera.ai,
+  9\u201314 Dec" for a catch-up), then a section per kind that has pieces (Blog posts, Resource pages, YouTube videos), one bullet per
+  piece, each a linked title cut at its first colon or "|".
 
 Agreed with Purav on 19 Nov 2026, after a blog he had already shared was posted again:
 - The alert is the only thing that announces new blogs and videos; nobody posts them by hand. So it doesn't read the
@@ -124,18 +127,63 @@ def slack(lines):
             sys.exit(f"Slack returned {r.status_code}, so the rest wasn't posted.")
 
 
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def short(title):
+    """The title up to its first colon or "|" (Purav, 14 Dec 2026), made safe for a Slack link."""
+    cut = re.split(r"[:|]", title, maxsplit=1)[0].strip() or title.strip()
+    return cut.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def message(pieces, heading):
+    """One Slack message: a bold heading, then a section per kind that has pieces, one linked short title per line."""
+    blogs = [p for p in pieces if p[1] == "New blog post"]
+    videos = [p for p in pieces if p[0].startswith("yt:")]
+    pages = [p for p in pieces if p not in blogs and p not in videos]
+    parts = [f"*{heading}*"]
+    for name, ps in (("Blog posts", blogs), ("Resource pages", pages), ("YouTube videos", videos)):
+        if ps:
+            parts.append(f"*{name}*\n" + "\n".join(f"\u2022 <{p[3]}|{short(p[2])}>" for p in ps))
+    return "\n\n".join(parts)
+
+
+def span(first, last):
+    """"9\u201314 Dec", or "28 Nov\u20133 Dec" across months."""
+    a, b = dt.date.fromisoformat(first), dt.date.fromisoformat(last)
+    if a == b:
+        return f"{b.day} {MONTHS[b.month - 1]}"
+    return f"{a.day}\u2013{b.day} {MONTHS[b.month - 1]}" if a.month == b.month else f"{a.day} {MONTHS[a.month - 1]}\u2013{b.day} {MONTHS[b.month - 1]}"
+
+
 def main():
     dry = "--dry-run" in sys.argv
     catch_up = "--catch-up" in sys.argv
+    # --repost ID,ID,...: post these pieces again in the catch-up format, for a post that had to be redone (asked by Purav).
+    # The already-posted list doesn't change.
+    repost = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--repost=")), "")
+    repost_ids = [x.strip() for x in repost.split(",") if x.strip()]
     token = os.environ.get("CONTENTFUL_DELIVERY_TOKEN")
     if not token:
         sys.exit("CONTENTFUL_DELIVERY_TOKEN is not set, so nothing was checked or posted.")
     videos = youtube()
     if videos is None:
-        if catch_up:
-            sys.exit("The YouTube feed isn't answering, so the catch-up wasn't posted (it would leave the videos out).")
-        print("The YouTube feed isn't answering, so videos wait for the next run. Blogs and resource pages go ahead.")
+        if catch_up or repost_ids:
+            sys.exit("YouTube isn't answering, so nothing was posted (the catch-up would leave the videos out).")
+        print("YouTube isn't answering, so videos wait for the next run. Blogs and resource pages go ahead.")
     pieces = contentful(token) + (videos or [])
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()   # the team's day, India time
+    if repost_ids:
+        by_id = {p[0]: p for p in pieces}
+        missing = [i for i in repost_ids if i not in by_id]
+        if missing:
+            sys.exit(f"{len(missing)} of the pieces to repost weren't found ({', '.join(missing)}), so nothing was posted.")
+        to_post = sorted((by_id[i] for i in repost_ids), key=lambda p: p[4] or "")
+        text = message(to_post, f"New on opsera.ai, {span(min(p[4] for p in to_post), today)}")
+        print(text)
+        if not dry:
+            slack([text])
+        return
     if not SEEN.exists():
         if not dry:
             SEEN.write_text(json.dumps({"seen": sorted(p[0] for p in pieces)}, indent=1) + "\n")
@@ -156,33 +204,19 @@ def main():
     if not live:
         print("Nothing new today.")
         return
-    to_post = live
     if catch_up:
-        blogs = [p for p in to_post if p[1] == "New blog post"]
-        videos = [p for p in to_post if p[0].startswith("yt:")]
-        pages = [p for p in to_post if p not in blogs and p not in videos]
-        part = lambda name, ps: f"{len(ps)} new {name}{'' if len(ps) == 1 else 's'}: " + ", ".join(f"<{p[3]}|{p[2]}>" for p in ps)
-        days = sorted(p[4] for p in to_post if p[4])
-        span = f" ({days[0]} to {days[-1]})" if days else ""
-        line = (f"Catch-up, missed by the daily alert{span}: "
-                + ". ".join(part(n, ps) for n, ps in (("blog post", blogs), ("resource page", pages), ("YouTube video", videos)) if ps) + ".")
-        print(line)
-        if dry:
-            return
-        slack([line])
-        SEEN.write_text(json.dumps({"seen": sorted(seen | {p[0] for p in to_post})}, indent=1) + "\n")
-        return
-    later = to_post[MAX_LINES:]
-    to_post = to_post[:MAX_LINES]
-    if later:
-        print(f"{len(later)} more wait for the next run (at most {MAX_LINES} lines a run).")
-    # Blogs say "New blog post LIVE:" (Purav, 4 Dec 2026); every other kind keeps "live:"
-    lines = [f"{label} {'LIVE' if label == 'New blog post' else 'live'}: <{link}|{title}>" for _, label, title, link, _ in to_post]
-    print("\n".join(lines) or "Nothing left to post.")
+        to_post = live
+        text = message(to_post, f"New on opsera.ai, {span(min(p[4] for p in to_post if p[4]) if any(p[4] for p in to_post) else today, today)}")
+    else:
+        # One message a run with at most 5 pieces (the old rule of at most 5 lines); the rest wait for the next run
+        to_post, later = live[:MAX_LINES], live[MAX_LINES:]
+        if later:
+            print(f"{len(later)} more wait for the next run (at most {MAX_LINES} pieces a run).")
+        text = message(to_post, "New on opsera.ai")
+    print(text)
     if dry:
         return
-    if lines:
-        slack(lines)
+    slack([text])
     SEEN.write_text(json.dumps({"seen": sorted(seen | {p[0] for p in to_post})}, indent=1) + "\n")
 
 
