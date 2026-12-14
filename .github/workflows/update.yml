@@ -254,11 +254,12 @@ jobs:
         if: steps.newest.outputs.publish == 'true' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
-      # Optional, Monday runs (or a run started with a slack_week): once the page is live, post the top numbers to #core-marketing-team.
-      # If SLACK_WEBHOOK_URL is missing, or a number doesn't add up, nothing is posted and the page is unaffected.
-      - name: Post the top numbers to Slack (optional)
-        if: (github.event_name == 'schedule' || inputs.slack_week != '') && steps.newest.outputs.publish == 'true'
-        continue-on-error: true
+      # Only a run started with a slack_week posts the weekly numbers to #core-marketing-team (Purav, 14 Dec 2026): the Monday update
+      # no longer posts, because Search Console's final numbers stop 2 days back. "Weekly numbers post" starts a run with the
+      # week each Tuesday. If a number doesn't add up or Search Console doesn't reach Sunday yet, nothing is posted and the
+      # run fails, so GitHub sends its failure email. The page is published before this step either way.
+      - name: Post the top numbers to Slack
+        if: inputs.slack_week != '' && steps.newest.outputs.publish == 'true'
         env:
           # test: Purav's DM instead of #core-marketing-team (14 Dec 2026). "TEST " keeps a missing test webhook from falling back to the channel.
           SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}

@@ -18,6 +18,9 @@ from pathlib import Path
 from google.auth.transport.requests import AuthorizedSession
 from google.oauth2.credentials import Credentials
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from privacy import customer_pattern  # noqa: E402  (the private customer list)
+
 START_DATE = "2026-04-01"   # from 1 Apr, so "Last 3 months" can compare with the 3 months before
 CHANNEL_ID = "UCpnT0NdkrOWp8v3bodeCGhQ"
 TOKEN_FILE = Path.home() / ".config" / "opsera-dashboard" / "youtube-token.json"
@@ -61,6 +64,11 @@ def session():
     creds = Credentials(None, refresh_token=t["refresh_token"], client_id=t["client_id"],
                         client_secret=t["client_secret"], token_uri=t["token_uri"], scopes=t["scopes"])
     return AuthorizedSession(creds)
+
+
+def allowed_gap(total):
+    """How far YouTube's own splits may be from its totals: 5 views or 0.5%, whichever is bigger (Purav, 14 Dec 2026)."""
+    return max(5, total * 0.005)
 
 
 def get(s, url, **params):
@@ -108,8 +116,13 @@ def main():
         by_type[t] = {"views": r["views"], "minutes": r["estimatedMinutesWatched"], "avg_seconds": r["averageViewDuration"]}
     for t in TYPES.values():
         by_type.setdefault(t, {"views": 0, "minutes": 0, "avg_seconds": 0})
-    if sum(v["views"] for v in by_type.values()) != totals["views"]:
-        stop(f"Shorts and long video views don't add up to the channel's {totals['views']} views.")
+    # YouTube's split by type can be off by a view or two from its own total (14 Dec 2026: 17 + 4,049 = 4,066 against 4,065).
+    # A gap up to 5 views or 0.5%, whichever is bigger, is accepted (Purav, 14 Dec 2026); anything bigger still stops.
+    split = sum(v["views"] for v in by_type.values())
+    if abs(split - totals["views"]) > allowed_gap(totals["views"]):
+        stop(f"Shorts and long video views add up to {split}, not the channel's {totals['views']} views.")
+    if split != totals["views"]:
+        print(f"Shorts and long video views add up to {split}, the channel says {totals['views']}: within the accepted gap.")
 
     daily = []
     for r in report(s, end, dimensions="day,creatorContentType", metrics="views,estimatedMinutesWatched", sort="day"):
@@ -118,7 +131,7 @@ def main():
             daily.append({"date": r["day"], "type": t, "views": r["views"], "minutes": r["estimatedMinutesWatched"]})
     for t, v in by_type.items():
         day_views = sum(r["views"] for r in daily if r["type"] == t)
-        if day_views != v["views"]:
+        if abs(day_views - v["views"]) > allowed_gap(v["views"]):
             stop(f"{t} views by day add up to {day_views}, but the total is {v['views']}.")
 
     subs = [{"date": r["day"], "gained": r["subscribersGained"], "lost": r["subscribersLost"]}
@@ -191,6 +204,7 @@ def main():
     searches = report(s, end, dimensions="insightTrafficSourceDetail", filters="insightTrafficSourceType==YT_SEARCH",
                       metrics="views", sort="-views", maxResults=25)
     cards = report(s, end, metrics="cardImpressions,cardClicks,cardTeaserImpressions,cardTeaserClicks")[0]
+    customer = customer_pattern()
 
     # Videos published: public uploads only (agreed 22 Oct 2026). Type comes from YouTube's own split of each video's views.
     uploads, page = [], None
@@ -221,7 +235,10 @@ def main():
             "subs_daily": subs,
             "card_clicks": cards["cardClicks"], "card_teaser_clicks": cards["cardTeaserClicks"],
             "card_impressions": cards["cardImpressions"],
-            "search_terms": [{"term": r["insightTrafficSourceDetail"], "views": r["views"]} for r in searches],
+            # A search with a customer's name in it is left out: the page is public (14 Dec 2026, the same rule as Google searches)
+            "search_terms": [{"term": r["insightTrafficSourceDetail"], "views": r["views"]} for r in searches
+                             if not customer.search(r["insightTrafficSourceDetail"])],
+            "search_terms_left_out": sum(1 for r in searches if customer.search(r["insightTrafficSourceDetail"])),
             "search_views": sum(sources[t].get("YT_SEARCH", 0) for t in sources),
             "other_sites": listed_other,
             "published": published,
