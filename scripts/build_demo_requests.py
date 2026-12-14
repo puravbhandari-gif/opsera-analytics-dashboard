@@ -110,8 +110,12 @@ def main():
     source = "Salesforce campaign DG-Demo Requests, Lead Status"
     # From 23 Nov 2026 (Purav, after David asked to rely on HubSpot): the campaign's members come from HubSpot's synced
     # Salesforce campaign members, which matched David's export person for person (56). The export is the fallback.
-    if HUBSPOT_MEMBERS.exists():
-        snap = json.loads(HUBSPOT_MEMBERS.read_text())
+    # The newer of the two wins (Purav, 14 Dec 2026): David's export when it's newer than the HubSpot pull, HubSpot otherwise.
+    snap = json.loads(HUBSPOT_MEMBERS.read_text()) if HUBSPOT_MEMBERS.exists() else None
+    if snap and snap["pulled"] < exported:
+        print(f"David's export of {exported} is newer than the HubSpot pull of {snap['pulled']}, so the export is used.")
+        snap = None
+    if snap:
         hs = [m for m in snap["members"] if (m.get("campaignid") or "")[:15] == DEMO_CAMPAIGN_ID[:15]]
         if hs:
             contact_status = json.loads(HUBSPOT_CONTACTS.read_text())["statuses"] if HUBSPOT_CONTACTS.exists() else {}
