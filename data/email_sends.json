@@ -1,7 +1,7 @@
 {
  "hubspot_pulled": "2026-12-11",
  "ga_from": "2026-10-01",
- "ga_to": "2026-12-10",
+ "ga_to": "2026-12-13",
  "min_delivered": 50,
  "left_out": {
   "workflow": 6,
@@ -13,15 +13,28 @@
   {
    "topic": "PHP2Shell",
    "sender_type": "Opsera brand",
-   "sends": 5,
-   "delivered": 76271,
-   "opens": 2456,
-   "clicks": 230,
-   "unsubscribes": 51,
+   "sends": 4,
+   "delivered": 61098,
+   "opens": 2282,
+   "clicks": 217,
+   "unsubscribes": 46,
    "ga_people": null,
    "ga_demo_people": null,
-   "open_rate_pct": 3.2,
-   "click_rate_pct": 0.3
+   "open_rate_pct": 3.7,
+   "click_rate_pct": 0.4
+  },
+  {
+   "topic": "PHP2Shell",
+   "sender_type": "AE alias",
+   "sends": 1,
+   "delivered": 15173,
+   "opens": 174,
+   "clicks": 13,
+   "unsubscribes": 5,
+   "ga_people": null,
+   "ga_demo_people": null,
+   "open_rate_pct": 1.1,
+   "click_rate_pct": 0.1
   },
   {
    "topic": "Newsletter",
@@ -212,7 +225,7 @@
   {
    "sent_on": "2026-12-10",
    "topic": "PHP2Shell",
-   "sender_type": "Opsera brand",
+   "sender_type": "AE alias",
    "subject": "[first name] When the fix becomes the failure.",
    "delivered": 15173,
    "opens": 174,

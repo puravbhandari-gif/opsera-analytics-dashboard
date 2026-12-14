@@ -75,6 +75,10 @@ TOPIC_BY_EMAIL = {
     600917567665: "PHP2Shell",          # "PHP2Shell vulnerabilities at GitHub Universe": a PHP2Shell send, named for the event
     613204933251: "Salesforce trial",   # 8 Dec Salesforce trial offer: its internal name says nothing about the topic
 }
+# Sends counted as another sender type than their sender address says, by HubSpot email record
+SENDER_TYPE_BY_EMAIL = {
+    613710903864: "AE alias",   # 10 Dec "PHP2Shell Vulnerabilites Promo #4": AE send for now (confirmed 14 Dec 2026)
+}
 HAND_RULES = Path.home() / "Desktop" / "Data" / "salesforce-exports" / "hand-rules.json"
 EMAIL_ADDRESS = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 TOKEN = re.compile(r"\{\{\s*(?:contact\.firstname|personalization_token\('contact\.firstname'[^)]*\))\s*\}\}")
@@ -145,7 +149,7 @@ def main():
         d, o = m["totalDelivered"], m["uniqueOpensExcludingBots"]
         c = m["uniqueClicksExcludingBots"]
         rows.append({"id": int(e["id"]), "sent_on": sent, "topic": TOPIC_BY_EMAIL.get(int(e["id"])) or next((tp for tp, rx in TOPICS if re.search(rx, name, re.I)), "Other"),
-                     "sender_type": sender_type[sender], "subject": subject_text(subject), "delivered": d, "opens": o,
+                     "sender_type": SENDER_TYPE_BY_EMAIL.get(int(e["id"]), sender_type[sender]), "subject": subject_text(subject), "delivered": d, "opens": o,
                      "open_rate_pct": round(o / d * 100, 1), "clicks": c, "click_rate_pct": round(c / d * 100, 1),
                      "unsubscribes": m["uniqueUnsubscribed"]})
 
@@ -222,6 +226,9 @@ def main():
     missing = set(TOPIC_BY_EMAIL) - set(by_id)
     if missing:
         stop(f"TOPIC_BY_EMAIL names emails that aren't on the tab: {sorted(missing)}.")
+    missing = set(SENDER_TYPE_BY_EMAIL) - set(by_id)
+    if missing:
+        stop(f"SENDER_TYPE_BY_EMAIL names emails that aren't on the tab: {sorted(missing)}.")
     if sum(g["delivered"] for g in groups.values()) != sum(r["delivered"] for r in rows):
         stop("the group subtotals don't add up to the sends.")
     topic_size = collections.Counter()
