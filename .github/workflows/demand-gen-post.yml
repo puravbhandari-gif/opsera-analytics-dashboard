@@ -33,11 +33,7 @@ jobs:
         run: |
           zone=$(TZ=America/Los_Angeles date +%Z)
           want="0 16 * * 2"; [ "$zone" = "PDT" ] && want="0 15 * * 2"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y-%m-%d)" = "2026-12-15" ]; then
-            # 15 Dec 2026: the post now counts people, so it goes to Purav's DM first and to the channel by hand after his go
-            echo "Held on 15 Dec 2026 for Purav's preview. Nothing posted."
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "$want" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "$want" ]; then
             echo "Pacific time is $zone today, so the other schedule posts. Nothing to do."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
