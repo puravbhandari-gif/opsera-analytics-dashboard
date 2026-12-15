@@ -485,13 +485,29 @@ body.exec-mode .top-controls, body.exec-mode .tabs-row, body.exec-mode footer { 
 .aw-table td .mom.good { color: var(--good); }
 .aw-table td .mom.bad { color: var(--bad); }
 
-/* Awareness goals (15 Dec 2026): one collapsible panel per goal */
-details.aw-goal > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-details.aw-goal > summary::-webkit-details-marker { display: none; }
-details.aw-goal > summary h3 { margin: 0; }
-details.aw-goal > summary::before { content: "+"; color: var(--accent); width: 1ch; }
-details.aw-goal[open] > summary::before { content: "-"; }
-details.aw-goal > summary + * { margin-top: 12px; }
+/* Awareness goals (15 Dec 2026, redesigned for a 10-second read): header, short-term goal, up to 3 tiles, one line, closed Details */
+.aw-goal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.aw-goal-head h3 { margin: 0; }
+.aw-owner { font-size: 0.85rem; color: var(--muted); }
+.aw-short { margin: 8px 0 14px; font-size: 0.95rem; }
+.aw-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.aw-tile { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
+.aw-tile-label { font-size: 0.85rem; color: var(--muted); }
+.aw-tile-num { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin: 4px 0; }
+.aw-tile-sub { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.aw-tile-vs { font-size: 0.85rem; color: var(--ink-2); }
+.aw-arrow { font-size: 0.8rem; }
+.aw-arrow.good { color: var(--good); }
+.aw-arrow.bad { color: var(--bad); }
+.aw-arrow.flat { color: var(--muted); }
+.aw-meaning { margin: 14px 0 0; }
+.aw-details { margin-top: 16px; }
+details.aw-checking > summary { list-style: none; cursor: pointer; }
+details.aw-checking > summary::-webkit-details-marker { display: none; }
+details.aw-checking > summary h3 { display: inline; margin: 0; }
+details.aw-checking > summary::before { content: "+ "; color: var(--accent); }
+details.aw-checking[open] > summary::before { content: "- "; }
 .aw-goals td { vertical-align: top; }
 .aw-goals .mom { display: block; }
 .aw-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 600px) { .aw-tile-num { font-size: 1.6rem; } .aw-tiles { grid-template-columns: 1fr; } }

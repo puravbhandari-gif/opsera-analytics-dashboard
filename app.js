@@ -3919,46 +3919,69 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const pct = (v) => `${Math.round(v * 100)}%`, sum = (rows, k) => rows.reduce((t, r) => t + (typeof k === "function" ? k(r) : r[k] || 0), 0);
   const full = (rows) => rows.filter((r) => r.to === monthEnd(`${r.month}-01`));
   const lastTwo = (rows) => { const f = full(rows); return [f[f.length - 1], f[f.length - 2]]; };
-  const mName = (r) => month(r.month);
+  const mName = (r) => month(r.month), mShort = (r) => MONTHS[+r.month.slice(5) - 1];
   const tag = (t) => `<span class="aw-tag">${esc(t)}</span>`;
-  const row = (measure, latest, dates, rng, source, extra = "") => ({ measure, latest, dates, rng, source, extra });
-  const goal = (n, title, owner, lead, rows, after = "") => `<details class="panel aw-goal" open><summary><h3>${n ? `Goal ${n}: ` : ""}${esc(title)}</h3><span class="muted small">Owner: ${esc(owner)}</span></summary>
-    ${lead ? `<p class="note-inline">${lead}</p>` : ""}<div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest number</th><th scope="col">Dates</th><th scope="col">Normal range (last 12 weeks)</th><th scope="col">Source</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead>
-    <tbody>${rows.map((r) => `<tr><td>${r.measure}${r.extra ? `<div class="muted small">${r.extra}</div>` : ""}</td><td class="num">${r.latest}</td><td>${r.dates}</td><td>${r.rng}</td><td class="small">${esc(r.source)}</td><td>${esc(owner)}</td><td class="muted">To be set</td></tr>`).join("")}</tbody></table></div>${after}</details>`;
-  const SC = "Google Search Console", GA = "Google Analytics";
+  const was = (v) => `<span class="mom">Month before: ${v}</span>`;
+  const monthPair = (cur, prev) => `${mName(cur)}<span class="mom">Month before: ${mName(prev)}</span>`;
+  const median = (xs) => { const v = [...xs].sort((x, y) => x - y), n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
+  const row = (measure, latest, dates, rng = "", extra = "") => ({ measure, latest, dates, rng, extra });
+  // A big number: the latest, an arrow on what it's compared with (green when it went the right way: up, for every measure here)
+  const tile = (label, cur, prev, vs, fmt = num, sub = "") => {
+    const dir = cur > prev ? "up" : cur < prev ? "down" : "flat";
+    const arrow = { up: "▲", down: "▼", flat: "▬" }[dir], cls = { up: "good", down: "bad", flat: "flat" }[dir];
+    return `<div class="aw-tile"><div class="aw-tile-label">${esc(label)}</div><div class="aw-tile-num value">${fmt(cur)}${sub ? `<span class="aw-tile-sub">${sub}</span>` : ""}</div>
+      <div class="aw-tile-vs"><span class="aw-arrow ${cls}" aria-label="${dir === "flat" ? "no change" : dir}">${arrow}</span> ${dir === "flat" ? "No change on" : "vs"} ${vs}</div></div>`;
+  };
+  const goalHtml = ({ n, title, owner, short, tiles, meaning, rows, sources, extra = "" }) => `<section class="panel aw-goal">
+    <header class="aw-goal-head"><h3>${n ? `Goal ${n}: ` : ""}${esc(title)}</h3><span class="aw-owner">Owner: ${esc(owner)}</span></header>
+    <p class="aw-short">${short}</p>
+    <div class="aw-tiles">${tiles.join("")}</div>
+    <p class="aw-meaning"><strong>What it means:</strong> ${meaning}</p>
+    <details class="more aw-details"><summary>Details</summary>
+      <div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest number</th><th scope="col">Dates</th><th scope="col">Normal range (last 12 weeks)</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td>${r.measure}${r.extra ? `<div class="muted small">${r.extra}</div>` : ""}</td><td class="num">${r.latest}</td><td>${r.dates}</td><td>${r.rng}</td></tr>`).join("")}</tbody></table></div>
+      ${extra}<p class="source">${sources}</p></details></section>`;
+  const SC = "Google Search Console", GA = "Google Analytics", AS_OF = "As of 15 Dec 2026:";
   const out = [];
 
   // Goal 1: More people find Opsera on Google
   const [aN, aP] = lastTwo(d.opsera_alone), [bN, bP] = lastTwo(d.brand), [uN, uP] = lastTwo(d.us_clicks), [gN, gP] = lastTwo(d.google_months);
-  const vsM = (r) => `${mName(r)} (before: ${mName(r === aN ? aP : r)})`;
-  const monthPair = (cur, prev) => `${mName(cur)}<span class="mom">Month before: ${mName(prev)}</span>`;
-  const was = (v) => `<span class="mom">Month before: ${v}</span>`;
-  const bw = d.brand_weeks.slice(-12), gw = d.google_weeks.slice(-12), bL = bw[bw.length - 1], gL = gw[gw.length - 1];
-  const monthly = `<span class="muted">Monthly only</span>`;
-  out.push(goal(1, "More people find Opsera on Google", "Purav", "", [
-    row('"opsera" searches: times shown', `${num(aN.times_shown)}${was(num(aP.times_shown))}`, monthPair(aN, aP), monthly, SC, 'The search "opsera" on its own.'),
-    row('"opsera" searches: clicks', `${num(aN.clicks)}${was(num(aP.clicks))}`, monthPair(aN, aP), monthly, SC),
-    row('"opsera" searches: click rate', `${pct(aN.clicks / aN.times_shown)}${was(pct(aP.clicks / aP.times_shown))}`, monthPair(aN, aP), monthly, SC),
-    row('"opsera" searches: average position', `${(Math.round(aN.position * 10) / 10).toFixed(1)}${was((Math.round(aP.position * 10) / 10).toFixed(1))}`, monthPair(aN, aP), monthly, SC),
-    row(`"opsera" searches from outside the US and India ${tag("Cause unproven")}`, `${num(aN.outside.times_shown)} shown, ${num(aN.outside.clicks)} clicks${was(`${num(aP.outside.times_shown)} shown, ${num(aP.outside.clicks)} clicks`)}`,
-      monthPair(aN, aP), monthly, SC, "Where November's extra searches came from: mostly Europe, on desktop. Whether they're other companies called Opsera or tools isn't shown by the data."),
-    row('US "opsera" searches', `${num(aN.us.times_shown)} shown, ${num(aN.us.clicks)} clicks${was(`${num(aP.us.times_shown)} shown, ${num(aP.us.clicks)} clicks`)}`, monthPair(aN, aP), monthly, SC),
-    row("US brand searches: clicks", `${num(uN.brand)}${was(num(uP.brand))}`, monthPair(uN, uP), monthly, SC,
-      `All US clicks ${num(uN.all)} (before: ${num(uP.all)}): brand ${num(uN.brand)}, other searches Google names ${num(uN.other)}, searches Google keeps private ${num(uN.private)}.`),
-    row("Brand clicks, monthly", `${num(bN.clicks)}${was(num(bP.clicks))}`, monthPair(bN, bP), monthly, SC,
-      'Searches with "opsera" in them plus misspellings (ospera, opsea, opser, opsra, opsre, opsyra). Left out: other companies\' names and tool-made searches.'),
-    row(`Brand clicks, weekly ${tag("Short-term goal")}`, num(bL.clicks), range(bL.from, bL.to), awRange(bw.map((w) => w.clicks)), SC, "The same searches as the monthly count, Monday to Sunday."),
-    row("Google search visits, monthly", `${num(gN.all)}<span class="mom">US ${num(gN.us)}</span>${was(`${num(gP.all)}, US ${num(gP.us)}`)}`, monthPair(gN, gP), monthly, GA,
-      `Google organic visits to opsera.ai, added up by day. Best month for reference: ${num(d.google_peak.visits)} in ${month(d.google_peak.month)}, on the old opsera.io site.`),
-    row("Google search visits, weekly", `${num(gL.all)}<span class="mom">US ${num(gL.us)}</span>`, range(gL.from, gL.to),
-      `${awRange(gw.map((w) => w.all))}<div class="small">US: ${awRange(gw.map((w) => w.us))}</div>`, GA),
-  ], `<div class="chart-box"><canvas id="awareness-google" aria-label="Google search visits by month, with the best month as a reference line"></canvas></div>
-     <p class="source">Brand searches: ${esc(d.source_search)}, to ${dayYear(d.search_last_day)}. Google keeps rare searches private and leaves them out, so brand counts read a little low.
-     Tool-made searches (5 or more words, or search operators such as site:) are left out: they got almost no clicks all year. ${Object.entries(d.left_out || {}).filter(([q]) => q.startsWith("give me")).map(([q, t]) => `"${esc(q)}" alone was shown ${num(t.times_shown)} times this year with ${num(t.clicks)} clicks.`).join("")}
-     Visits: ${esc(d.source_visits)}, to ${dayYear(d.visits_last_day)}.</p>`));
+  const bw = d.brand_weeks.slice(-12), gw = d.google_weeks.slice(-12), bL = bw[bw.length - 1], bB = bw[bw.length - 2], gL = gw[gw.length - 1], gB = gw[gw.length - 2];
+  const bwv = bw.map((w) => w.clicks);
+  const pos = (x) => (Math.round(x * 10) / 10).toFixed(1);
+  out.push(goalHtml({ n: 1, title: "More people find Opsera on Google", owner: "Purav",
+    short: `<strong>Short-term goal:</strong> weekly brand clicks. Latest ${num(bL.clicks)} (${range(bL.from, bL.to)}); normal ${num(Math.min(...bwv))} to ${num(Math.max(...bwv))} a week. Target: to be set.`,
+    tiles: [
+      tile("Brand clicks, week", bL.clicks, bB.clicks, `${num(bB.clicks)} the week before`),
+      tile("Google search visits, week", gL.all, gB.all, `${num(gB.all)} the week before`),
+      tile(`Brand searches shown, ${mShort(bN)}`, bN.times_shown, bP.times_shown, `${num(bP.times_shown)} in ${mShort(bP)}`),
+    ],
+    meaning: `${AS_OF} more people searched "opsera" in November, mostly in Europe, but fewer clicked. US searches fell. Cause not proven.`,
+    rows: [
+      row('"opsera" searches: times shown', `${num(aN.times_shown)}${was(num(aP.times_shown))}`, monthPair(aN, aP), "", 'The search "opsera" on its own.'),
+      row('"opsera" searches: clicks', `${num(aN.clicks)}${was(num(aP.clicks))}`, monthPair(aN, aP)),
+      row('"opsera" searches: click rate', `${pct(aN.clicks / aN.times_shown)}${was(pct(aP.clicks / aP.times_shown))}`, monthPair(aN, aP)),
+      row('"opsera" searches: average position', `${pos(aN.position)}${was(pos(aP.position))}`, monthPair(aN, aP)),
+      row(`"opsera" searches from outside the US and India ${tag("Cause unproven")}`, `${num(aN.outside.times_shown)} shown, ${num(aN.outside.clicks)} clicks${was(`${num(aP.outside.times_shown)} shown, ${num(aP.outside.clicks)} clicks`)}`,
+        monthPair(aN, aP), "", "Mostly Europe, on desktop. Whether they're other companies called Opsera or tools isn't shown by the data."),
+      row('US "opsera" searches', `${num(aN.us.times_shown)} shown, ${num(aN.us.clicks)} clicks${was(`${num(aP.us.times_shown)} shown, ${num(aP.us.clicks)} clicks`)}`, monthPair(aN, aP)),
+      row("US brand searches: clicks", `${num(uN.brand)}${was(num(uP.brand))}`, monthPair(uN, uP), "",
+        `All US clicks ${num(uN.all)} (before: ${num(uP.all)}): brand ${num(uN.brand)}, other searches Google names ${num(uN.other)}, searches Google keeps private ${num(uN.private)}.`),
+      row("Brand clicks, monthly", `${num(bN.clicks)}${was(num(bP.clicks))}`, monthPair(bN, bP), "",
+        'Searches with "opsera" in them plus misspellings (ospera, opsea, opser, opsra, opsre, opsyra). Left out: other companies\' names and tool-made searches.'),
+      row(`Brand clicks, weekly ${tag("Short-term goal")}`, num(bL.clicks), range(bL.from, bL.to), awRange(bwv)),
+      row("Brand searches: times shown", `${num(bN.times_shown)}${was(num(bP.times_shown))}`, monthPair(bN, bP), "", "The same searches as brand clicks."),
+      row("Google search visits, monthly", `${num(gN.all)}<span class="mom">US ${num(gN.us)}</span>${was(`${num(gP.all)}, US ${num(gP.us)}`)}`, monthPair(gN, gP), "",
+        `Google organic visits to opsera.ai, added up by day. Best month for reference: ${num(d.google_peak.visits)} in ${month(d.google_peak.month)}, on the old opsera.io site.`),
+      row("Google search visits, weekly", `${num(gL.all)}<span class="mom">US ${num(gL.us)}</span>`, range(gL.from, gL.to),
+        `${awRange(gw.map((w) => w.all))}<div class="small">US: ${awRange(gw.map((w) => w.us))}</div>`),
+    ],
+    extra: `<div class="chart-box"><canvas id="awareness-google" aria-label="Google search visits by month, with the best month as a reference line"></canvas></div>`,
+    sources: `Sources: searches from ${esc(d.source_search)}, to ${dayYear(d.search_last_day)}; visits from ${esc(d.source_visits)}, to ${dayYear(d.visits_last_day)}. Google keeps rare searches private, so brand counts read a little low.
+      Tool-made searches (5 or more words, or search operators such as site:) are left out. ${Object.entries(d.left_out || {}).filter(([q]) => q.startsWith("give me")).map(([q, t]) => `"${esc(q)}" alone was shown ${num(t.times_shown)} times this year with ${num(t.clicks)} clicks.`).join("")}` }));
 
   // Goal 2: Social and exec posts bring people to the site
-  const gaLast = ga.end_date, sw = awWeeks(gaLast), sL = sw[sw.length - 1];
+  const gaLast = ga.end_date, sw = awWeeks(gaLast), sL = sw[sw.length - 1], sB = sw[sw.length - 2];
   const social = (w) => sum(ga.channel_daily.filter((r) => r.date >= w.from && r.date <= w.to && /Social/.test(r.sessionDefaultChannelGroup)), "sessions");
   const liAcc = (w, acc) => sum(lts.landed.filter((r) => r[0] >= w.from && r[0] <= w.to && (!acc || acc.includes(r[1]))), (r) => r[4]);
   const SRC = [["Kumar", ["kumar"]], ["Company page", ["brand"]], ["Staff", ["vishnu"]], ["LinkedIn, untagged", ["unknown"]]];
@@ -3966,66 +3989,99 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const kd = li.kumar_all, kEnd = kd.end_date;
   const kw = Array.from({ length: 12 }, (_, i) => ({ from: addDays(kEnd, -7 * (11 - i) - 6), to: addDays(kEnd, -7 * (11 - i)) }));
   const seen = (rows, k, w) => sum(rows.filter((r) => r.date >= w.from && r.date <= w.to), k);
-  const kv = kw.map((w) => seen(kd.daily, "seen", w)), kL = kw[kw.length - 1];
+  const kv = kw.map((w) => seen(kd.daily, "seen", w)), kL = kw[kw.length - 1], kMed = median(kv.slice(0, -1));
   const cw = awWeeks(li.company.end_date), cv = cw.map((w) => seen(li.company.daily, "seen_total", w)), cL = cw[cw.length - 1];
   const notYet = (t) => `<span class="muted">${t}</span>`;
-  out.push(goal(2, "Social and exec posts bring people to the site", "Purav and Nassir", "", [
-    row("Social visits, all sources", num(social(sL)), range(sL.from, sL.to), awRange(sw.map(social)), GA),
-    ...SRC.map(([label, acc]) => row(`Social visits: ${label}`, num(liAcc(sL, acc)), range(sL.from, sL.to), awRange(sw.map((w) => liAcc(w, acc))), `${GA}, link tags`)),
-    row("Social visits: other social", num(other(sL)), range(sL.from, sL.to), awRange(sw.map(other)), GA, "Every other social site, and LinkedIn ads."),
-    row("Kumar's LinkedIn posts: times seen", num(kL ? kv[kv.length - 1] : 0), range(kL.from, kL.to), awRange(kv), "Kumar's LinkedIn export",
-      `Weeks end on the export's last day.${(kd.still_counting || []).length ? ` ${kd.still_counting.map(dayYear).join(", ")} was still counting.` : ""}`),
-    row("Company page posts: times seen", num(cv[cv.length - 1]), range(cL.from, cL.to), awRange(cv), "LinkedIn company page export"),
-    row("Influencers", notYet("Not tracked yet"), "", "", "", "Needs a tagged link per influencer."),
-    row("YouTube", notYet("Not checked yet"), "", "", "", ""),
-  ], `<p class="source">Social visits: ${GA}, Organic and Paid Social, to ${dayYear(gaLast)}. Who sent a LinkedIn visit comes from its link tag; untagged LinkedIn visits can't be told apart. The LinkedIn rows count every LinkedIn visit, including a few that Google Analytics files outside Social, so the rows can add up to a little more than the total. Other social sites are pulled with the Awareness numbers.</p>`));
+  out.push(goalHtml({ n: 2, title: "Social and exec posts bring people to the site", owner: "Purav and Nassir",
+    short: "<strong>Short-term goal:</strong> to be agreed.",
+    tiles: [
+      tile("Social visits, week", social(sL), social(sB), `${num(social(sB))} the week before`),
+      tile("Kumar's posts seen, week", kv[kv.length - 1], kMed, `his usual week, ${num(Math.round(kMed))} (median of the 11 before)`),
+      tile("Company page posts seen, week", cv[cv.length - 1], cv[cv.length - 2], `${num(cv[cv.length - 2])} the week before`),
+    ],
+    meaning: `${AS_OF} social visits nearly doubled in 7 to 13 Dec, mostly from untagged LinkedIn links and Kumar's posts. That week Kumar's posts were seen far more than in any of the 11 weeks before.`,
+    rows: [
+      row("Social visits, all sources", num(social(sL)), range(sL.from, sL.to), awRange(sw.map(social))),
+      ...SRC.map(([label, acc]) => row(`Social visits: ${label}`, num(liAcc(sL, acc)), range(sL.from, sL.to), awRange(sw.map((w) => liAcc(w, acc))))),
+      row("Social visits: other social", num(other(sL)), range(sL.from, sL.to), awRange(sw.map(other)), "Every other social site, and LinkedIn ads."),
+      row("Kumar's LinkedIn posts: times seen", num(kv[kv.length - 1]), range(kL.from, kL.to), awRange(kv),
+        `Weeks end on the export's last day.${(kd.still_counting || []).length ? ` ${kd.still_counting.map(dayYear).join(", ")} was still counting.` : ""}`),
+      row("Company page posts: times seen", num(cv[cv.length - 1]), range(cL.from, cL.to), awRange(cv)),
+      row("Influencers", notYet("Not tracked yet"), "", "", "Needs a tagged link per influencer."),
+      row("YouTube", notYet("Not checked yet"), ""),
+    ],
+    sources: `Sources: social visits from ${GA}, Organic and Paid Social, to ${dayYear(gaLast)}; who sent a LinkedIn visit comes from its link tag, and untagged LinkedIn visits can't be told apart. The LinkedIn rows count every LinkedIn visit, including a few that Google Analytics files outside Social, so the rows can add up to a little more than the total. Times seen from the LinkedIn exports (Kumar's to ${dayYear(kEnd)}, the company page's to ${dayYear(li.company.end_date)}).` }));
 
   // Goal 3: AI tools name Opsera
   const ours = ans.prompts.filter((p) => !p.group), groups = [...new Set(ans.prompts.filter((p) => p.group).map((p) => p.group))];
-  const tally = (ps, key) => ps.reduce((t, p) => { const c = [...p.checks[key]].filter((x) => x !== "-"); return [t[0] + c.filter((x) => x === "1").length, t[1] + c.length]; }, [0, 0]);
+  const without = ours.filter((p) => !p.names_opsera);
+  const tally = (ps, key, from = ans.first_check, to = ans.last_check) => ps.reduce((t, p) => {
+    const c = [...p.checks[key]].filter((x, i) => { const dd = addDays(ans.first_check, i); return x !== "-" && dd >= from && dd <= to; });
+    return [t[0] + c.filter((x) => x === "1").length, t[1] + c.length]; }, [0, 0]);
   const ansRow = (label, ps, extra) => { const [c1, c1n] = tally(ps, "chatgpt"), [g1, g1n] = tally(ps, "google_ai_mode");
-    return row(label, `ChatGPT ${num(c1)} of ${num(c1n)}<span class="mom">Google AI Mode ${num(g1)} of ${num(g1n)}</span>`, range(ans.first_check, ans.last_check), notYet("Counts since the first check"), "Ahrefs Brand Radar", extra); };
-  const hw = hub.weeks.filter((w) => !w.partial), hL = hw[hw.length - 1];
-  const aw = awWeeks(gaLast), aiV = (w) => sum(ga.ai.daily.filter((r) => r.date >= w.from && r.date <= w.to), "visits"), aL = aw[aw.length - 1];
-  out.push(goal(3, "AI tools name Opsera", "Purav", "", [
-    ansRow('AI answer checks: questions that don\'t name Opsera', ours.filter((p) => !p.names_opsera), `${ours.filter((p) => !p.names_opsera).length} questions. Answers naming Opsera, out of all checks.`),
-    ansRow("AI answer checks: questions that name Opsera", ours.filter((p) => p.names_opsera), `${ours.filter((p) => p.names_opsera).length} questions.`),
-    row("ChatGPT Business Hub mentions", num(hL.mentions), range(hL.week_from, hL.week_to), notYet(hw.length < 12 ? `Only ${hw.length} full weeks of data so far` : awRange(hw.slice(-12).map((w) => w.mentions))),
-      "ChatGPT Business Hub", "Weeks run Tuesday to Monday, as the Hub gives them. OpenAI revises past numbers; each week is kept as first read."),
-    row("Visits from AI tools", num(aiV(aL)), range(aL.from, aL.to), awRange(aw.map(aiV)), GA, "ChatGPT, Gemini, Perplexity, Claude and Copilot."),
-    ...(groups.length ? groups.map((g) => ansRow(`AI answer checks: ${esc(g)} ${tag("Baseline only")}`, ans.prompts.filter((p) => p.group === g), "")) :
-      [row(`AI answer checks: GrowthSpree's questions ${tag("Baseline only")}`, notYet("Not added yet"), "", "", "Ahrefs Brand Radar", "About 40 questions, due 16 Dec 2026. A baseline only: no counts until 4 weeks of checks.")]),
-  ], `<p class="source">AI answers: Ahrefs Brand Radar, 1 check a day per question on ChatGPT and Google AI Mode, ${range(ans.first_check, ans.last_check)}. ${esc(ans.revised_note || "")}</p>`));
+    return row(label, `ChatGPT ${num(c1)} of ${num(c1n)}<span class="mom">Google AI Mode ${num(g1)} of ${num(g1n)}</span>`, range(ans.first_check, ans.last_check), notYet("Counts since the first check"), extra); };
+  const qw = awWeeks(ans.last_check, 2), both = (w) => { const a1 = tally(without, "chatgpt", w.from, w.to), a2 = tally(without, "google_ai_mode", w.from, w.to); return [a1[0] + a2[0], a1[1] + a2[1]]; };
+  const [qN, qNn] = both(qw[1]), [qB, qBn] = both(qw[0]);
+  const hw = hub.weeks.filter((w) => !w.partial), hL = hw[hw.length - 1], hB = hw[hw.length - 2];
+  const aw = awWeeks(gaLast), aiV = (w) => sum(ga.ai.daily.filter((r) => r.date >= w.from && r.date <= w.to), "visits"), aL = aw[aw.length - 1], aB = aw[aw.length - 2];
+  out.push(goalHtml({ n: 3, title: "AI tools name Opsera", owner: "Purav",
+    short: "<strong>Short-term goal:</strong> to be agreed.",
+    tiles: [
+      tile('AI answers naming us, questions without "Opsera"', qN, qB, `${num(qB)} of ${num(qBn)} the week before`, num, ` of ${num(qNn)} checks`),
+      tile("Visits from AI tools, week", aiV(aL), aiV(aB), `${num(aiV(aB))} the week before`),
+      tile("ChatGPT Business Hub mentions, week", hL.mentions, hB.mentions, `${num(hB.mentions)} the week before`),
+    ],
+    meaning: `${AS_OF} AI tools name Opsera when asked about us by name, but almost never on their own: ChatGPT never and Google AI Mode once since 26 Oct. Visits from AI tools rose from 61 in September to 130 in November. The ChatGPT Business Hub has only 3 full weeks of data.`,
+    rows: [
+      ansRow('AI answer checks: questions that don\'t name Opsera', without, `${without.length} questions. Answers naming Opsera, out of all checks.`),
+      ansRow("AI answer checks: questions that name Opsera", ours.filter((p) => p.names_opsera), `${ours.filter((p) => p.names_opsera).length} questions.`),
+      row("ChatGPT Business Hub mentions", num(hL.mentions), range(hL.week_from, hL.week_to), notYet(hw.length < 12 ? `Only ${hw.length} full weeks of data so far` : awRange(hw.slice(-12).map((w) => w.mentions))),
+        "Weeks run Tuesday to Monday, as the Hub gives them. OpenAI revises past numbers; each week is kept as first read."),
+      row("Visits from AI tools", num(aiV(aL)), range(aL.from, aL.to), awRange(aw.map(aiV)), "ChatGPT, Gemini, Perplexity, Claude and Copilot."),
+      ...(groups.length ? groups.map((g) => ansRow(`AI answer checks: ${esc(g)} ${tag("Baseline only")}`, ans.prompts.filter((p) => p.group === g), "")) :
+        [row(`AI answer checks: GrowthSpree's questions ${tag("Baseline only")}`, notYet("Not added yet"), "", "", "About 40 questions, due 16 Dec 2026. A baseline only: no counts until 4 weeks of checks.")]),
+    ],
+    sources: `Sources: AI answers from Ahrefs Brand Radar, 1 check a day per question on ChatGPT and Google AI Mode, ${range(ans.first_check, ans.last_check)}. ${esc(ans.revised_note || "")} Hub mentions from the ChatGPT Business Hub; visits from ${GA}, to ${dayYear(gaLast)}.` }));
 
   // Goal 4: Media coverage builds awareness
   const placed = prRows(pr, { by_link: {} }, { by_domain: {}, by_link: {} }).filter(prPlacement);
   const prMonths = []; for (let m = "2026-07-01"; m <= pr.checked; m = addMonths(m, 1)) prMonths.push(m);
-  const prCount = (m) => placed.filter((r) => r.date.slice(0, 7) === m.slice(0, 7)).length;
+  const prIn = (a, b) => placed.filter((r) => r.date >= a && r.date <= b).length, prCount = (m) => prIn(m, monthEnd(m));
   const prFull = prMonths.filter((m) => monthEnd(m) <= pr.checked), prL = prFull[prFull.length - 1], prNow = prMonths[prMonths.length - 1];
-  out.push(goal(4, "Media coverage builds awareness", "To be agreed", "", [
-    row("PR coverage pieces", `${num(prCount(prL))}<span class="mom">${prFull.slice(-4, -1).map((m) => `${monthName(m).slice(0, 3)} ${num(prCount(m))}`).join(", ")}</span>`,
-      `${month(prL.slice(0, 7))}${prNow !== prL ? `<span class="mom">${monthName(prNow)} so far: ${num(prCount(prNow))}</span>` : ""}`,
-      `${notYet("Monthly")} ${num(Math.min(...prFull.map(prCount)))} to ${num(Math.max(...prFull.map(prCount)))} a month since July`, "PR tab",
-      "Placements only: a press release counts once; briefings, passing mentions and pieces still to review are left out."),
-  ]));
+  const partialNow = prNow !== prL, prevM = addMonths(prNow, -1);
+  const sameDays = partialNow ? addDays(prevM, Math.round((toDate(pr.checked) - toDate(prNow)) / 864e5)) : monthEnd(prevM);
+  const prCur = partialNow ? prIn(prNow, pr.checked) : prCount(prNow), prPrev = prIn(prevM, sameDays < monthEnd(prevM) ? sameDays : monthEnd(prevM));
+  out.push(goalHtml({ n: 4, title: "Media coverage builds awareness", owner: "To be agreed",
+    short: "<strong>Short-term goal:</strong> to be agreed.",
+    tiles: [tile(`PR coverage pieces, ${monthName(prNow)}${partialNow ? " so far" : ""}`, prCur, prPrev,
+      `${num(prPrev)} in ${partialNow ? range(prevM, sameDays) : monthName(prevM)}`)],
+    meaning: `${AS_OF} coverage swings from month to month (0 to 8 pieces a month since July). The Forbes byline of 7 Dec and the press release of 10 Dec still wait for review, so they aren't counted.`,
+    rows: [row("PR coverage pieces", `${num(prCount(prL))}<span class="mom">${prFull.slice(-4, -1).map((m) => `${monthName(m).slice(0, 3)} ${num(prCount(m))}`).join(", ")}</span>`,
+      `${month(prL.slice(0, 7))}${partialNow ? `<span class="mom">${monthName(prNow)} so far: ${num(prCur)}</span>` : ""}`,
+      `${num(Math.min(...prFull.map(prCount)))} to ${num(Math.max(...prFull.map(prCount)))} a month since July`,
+      "Placements only: a press release counts once; briefings, passing mentions and pieces still to review are left out.")],
+    sources: `Source: the PR tab's list, checked ${dayYear(pr.checked)}.` }));
 
   // End result: demo requests
   const dw = awWeeks(demo.exported), dn = (w, k) => sum(demo.daily.filter((r) => r.date >= w.from && r.date <= w.to), k);
-  const dTot = (w) => dn(w, (r) => r.qualified + r.open + r.contact + r.not_now + r.disqualified), dL = dw[dw.length - 1];
-  out.push(goal(0, "End result: demo requests", "Purav and Nassir", "", [
-    row("Demo requests, weekly", `${num(dTot(dL))}<span class="mom">Sales-ready ${num(dn(dL, "x1"))}, disqualified ${num(dn(dL, "disqualified"))}</span>`, range(dL.from, dL.to),
-      awRange(dw.map(dTot)), "Salesforce, DG-Demo Requests", `Export of ${dayYear(demo.exported)}. Moves too much from week to week to be a short-term goal.`),
-  ]));
+  const dTot = (w) => dn(w, (r) => r.qualified + r.open + r.contact + r.not_now + r.disqualified), dL = dw[dw.length - 1], dB = dw[dw.length - 2], dv = dw.map(dTot);
+  out.push(goalHtml({ n: 0, title: "End result: demo requests", owner: "Purav and Nassir",
+    short: "<strong>Short-term goal:</strong> none. Demo requests move too much from week to week.",
+    tiles: [tile("Demo requests, week", dTot(dL), dTot(dB), `${num(dTot(dB))} the week before`, num, "")],
+    meaning: `${AS_OF} ${num(dTot(dL))} demo requests in ${range(dL.from, dL.to)}: ${num(dn(dL, "x1"))} sales-ready, ${num(dn(dL, "disqualified"))} disqualified. They move too much from week to week (${num(Math.min(...dv))} to ${num(Math.max(...dv))} in the last 12 weeks) to be a short-term goal.`,
+    rows: [row("Demo requests, weekly", `${num(dTot(dL))}<span class="mom">Sales-ready ${num(dn(dL, "x1"))}, disqualified ${num(dn(dL, "disqualified"))}</span>`, range(dL.from, dL.to), awRange(dv))],
+    sources: `Source: Salesforce campaign DG-Demo Requests, export of ${dayYear(demo.exported)}.` }));
 
-  // Being checked: direct visits
+  // Being checked: direct visits, closed
   const v = full(d.visits), vN = v[v.length - 1], vP = v[v.length - 2], dk = d.direct_weeks.slice(-12), dkL = dk[dk.length - 1];
   const sep = d.visits.find((r) => r.month === "2026-09"), oct = d.visits.find((r) => r.month === "2026-10");
-  out.push(`<details class="panel aw-goal" open><summary><h3>Being checked</h3></summary>
-    <p class="note-inline">US direct visits nearly tripled in October (${num(sep.direct.us)} in September, ${num(oct.direct.us)} in October) and haven't been checked for robots yet. Until they are, direct visits stay out of the goals.</p>
-    <div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest number</th><th scope="col">Dates</th><th scope="col">Normal range (last 12 weeks)</th><th scope="col">Source</th></tr></thead>
-    <tbody><tr><td>Direct visits, robots removed</td><td class="num">${num(sum(Object.values(vN.direct), (x) => x))}${was(num(sum(Object.values(vP.direct), (x) => x)))}</td><td>${monthPair(vN, vP)}</td><td>${monthly}</td><td class="small">${GA}</td></tr>
-    <tr><td>Direct visits, robots removed, weekly</td><td class="num">${num(dkL.direct)}</td><td>${range(dkL.from, dkL.to)}</td><td>${awRange(dk.map((w) => w.direct))}</td><td class="small">${GA}</td></tr></tbody></table></div>
-    <p class="source">From ${dayYear(d.robots.from)}, direct visits from ${esc(d.robots.country)} that weren't engaged count as robots and are left out: ${full(d.visits).filter((r) => r.robots).map((r) => `${mName(r)} ${num(r.robots)}`).join(", ")}.</p></details>`);
+  const dirAll = (r) => r.direct.us + r.direct.india + r.direct.rest;
+  out.push(`<details class="panel aw-checking"><summary><h3>Being checked</h3></summary>
+    <p class="aw-meaning">US direct visits nearly tripled in October (${num(sep.direct.us)} in September, ${num(oct.direct.us)} in October) and haven't been checked for robots yet. Until they are, direct visits stay out of the goals.</p>
+    <div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest number</th><th scope="col">Dates</th><th scope="col">Normal range (last 12 weeks)</th></tr></thead>
+    <tbody><tr><td>Direct visits, robots removed</td><td class="num">${num(dirAll(vN))}${was(num(dirAll(vP)))}</td><td>${monthPair(vN, vP)}</td><td></td></tr>
+    <tr><td>Direct visits, robots removed, weekly</td><td class="num">${num(dkL.direct)}</td><td>${range(dkL.from, dkL.to)}</td><td>${awRange(dk.map((w) => w.direct))}</td></tr></tbody></table></div>
+    <p class="source">Source: ${GA}, added up by day. From ${dayYear(d.robots.from)}, direct visits from ${esc(d.robots.country)} that weren't engaged count as robots and are left out: ${full(d.visits).filter((r) => r.robots).map((r) => `${mName(r)} ${num(r.robots)}`).join(", ")}.</p></details>`);
 
   $("awareness-goals").innerHTML = out.join("");
   const gm = d.google_months;
