@@ -496,6 +496,13 @@ body.exec-mode .top-controls, body.exec-mode .tabs-row, body.exec-mode footer { 
 .aw-tile-num { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin: 4px 0; }
 .aw-tile-sub { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
 .aw-tile-vs { font-size: 0.85rem; color: var(--ink-2); }
+.aw-tile-what { margin: 2px 0 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.aw-tile-dates { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.aw-tile-range { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+.aw-tile-range.good { color: var(--good); }
+.aw-tile-range.bad { color: var(--bad); }
+.aw-tile-note { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+.aw-howto { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; }
 .aw-arrow { font-size: 0.8rem; }
 .aw-arrow.good { color: var(--good); }
 .aw-arrow.bad { color: var(--bad); }
