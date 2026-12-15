@@ -484,3 +484,14 @@ body.exec-mode .top-controls, body.exec-mode .tabs-row, body.exec-mode footer { 
 .aw-table td .mom { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); }
 .aw-table td .mom.good { color: var(--good); }
 .aw-table td .mom.bad { color: var(--bad); }
+
+/* Awareness goals (15 Dec 2026): one collapsible panel per goal */
+details.aw-goal > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+details.aw-goal > summary::-webkit-details-marker { display: none; }
+details.aw-goal > summary h3 { margin: 0; }
+details.aw-goal > summary::before { content: "+"; color: var(--accent); width: 1ch; }
+details.aw-goal[open] > summary::before { content: "-"; }
+details.aw-goal > summary + * { margin-top: 12px; }
+.aw-goals td { vertical-align: top; }
+.aw-goals .mom { display: block; }
+.aw-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 11px; color: var(--muted); white-space: nowrap; }

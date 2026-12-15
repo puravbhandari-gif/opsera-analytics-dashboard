@@ -3891,70 +3891,150 @@ const emailNumbersNote = (hub) => {
     (e.unmatched ? ` ${num(e.unmatched)} email${e.unmatched === 1 ? "" : "s"} newer than that pull show sent instead of delivered, from the weekly update of ${dayYear(hub.pulled_at.slice(0, 10))}.` : "");
 };
 
-// ---------- Awareness: brand searches and organic plus direct visits by region, by month from Jan 2026 (Purav, 14 Dec 2026) ----------
+// ---------- Awareness: the Awareness Pod's four goals and the end result (Purav, 15 Dec 2026) ----------
+// Every number comes from the weekly refresh: awareness.json (fetch_awareness.py) plus the files other tabs already use.
+// Owners and goals are Purav's; targets read "To be set" until he and Nassir set them.
 
 let awarenessLoad = null;
 function openAwareness() {
-  if (!awarenessLoad) awarenessLoad = load("awareness.json").then(renderAwareness)
+  if (!awarenessLoad) awarenessLoad = Promise.all(["awareness.json", "analytics.json", "linkedin_to_site.json", "linkedin.json", "chatgpt_hub.json",
+    "ai_answers.json", "pr_media.json", "demo_requests.json"].map(load)).then(renderAwareness)
     .catch((err) => { $("awareness-status").textContent = `Couldn't load the awareness numbers: ${err.message}`; });
 }
-function renderAwareness(d) {
+// Monday-to-Sunday weeks, the last n full ones ending on or before last: [{ from, to }]
+function awWeeks(last, n = 12) {
+  const d = toDate(last), back = (d.getUTCDay() + 7) % 7;   // days since the last Sunday
+  const sun = addDays(last, -back);
+  return Array.from({ length: n }, (_, i) => ({ from: addDays(sun, -7 * (n - 1 - i) - 6), to: addDays(sun, -7 * (n - 1 - i)) }));
+}
+// The 12-week range and the median change from one week to the next
+function awRange(vals, fmt = num) {
+  if (vals.length < 4) return "Not enough weeks yet";
+  const ch = vals.slice(1).map((v, i) => (vals[i] ? Math.abs(v - vals[i]) / vals[i] : null)).filter((x) => x != null).sort((a, b) => a - b);
+  const med = ch.length ? (ch.length % 2 ? ch[(ch.length - 1) / 2] : (ch[ch.length / 2 - 1] + ch[ch.length / 2]) / 2) : null;
+  return `${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))}${med == null ? "" : `<span class="mom">Moves ${Math.round(med * 100)}% a week (median)</span>`}`;
+}
+function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   $("awareness-status").textContent = "";
-  const partial = (r) => r.to < monthEnd(`${r.month}-01`);
-  const label = (r, long) => (partial(r) ? `${long ? month(r.month) : MONTHS[+r.month.slice(5) - 1]}, 1 to ${toDate(r.to).getUTCDate()}` : long ? month(r.month) : MONTHS[+r.month.slice(5) - 1]);
-  // Change on the month before; a month still running is compared with the same days of the month before
-  const mom = (cur, prev) => {
-    if (prev == null || !prev) return `<span class="mom">No month before</span>`;
-    const c = ((cur - prev) / prev) * 100;
-    if (Math.abs(c) < 0.05) return `<span class="mom">No change</span>`;
-    return `<span class="mom ${c > 0 ? "good" : "bad"}">${c > 0 ? "+" : ""}${c.toFixed(1)}%</span>`;
-  };
-  const prevOf = (rows, i, get) => (partial(rows[i]) ? get(rows[i].before) : i ? get(rows[i - 1]) : null);
-  const events = (rows) => d.markers.map((m) => ({ ...m, index: rows.findIndex((r) => r.month === m.date.slice(0, 7)) })).filter((m) => m.index >= 0);
-  const tableHtml = (rows, cols) => `<div class="table-wrap"><table class="aw-table"><thead><tr><th scope="col">Month</th>${cols.map((c) => `<th scope="col" class="num">${c.label}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map((r, i) => `<tr><td>${label(r, true)}</td>${cols.map((c) => `<td class="num">${num(c.get(r))}${c.mom === false ? "" : mom(c.get(r), prevOf(rows, i, c.get))}${c.sub ? `<span class="mom">${c.sub(r)}</span>` : ""}</td>`).join("")}</tr>`).reverse().join("")}</tbody></table></div>`;
+  const pct = (v) => `${Math.round(v * 100)}%`, sum = (rows, k) => rows.reduce((t, r) => t + (typeof k === "function" ? k(r) : r[k] || 0), 0);
+  const full = (rows) => rows.filter((r) => r.to === monthEnd(`${r.month}-01`));
+  const lastTwo = (rows) => { const f = full(rows); return [f[f.length - 1], f[f.length - 2]]; };
+  const mName = (r) => month(r.month);
+  const tag = (t) => `<span class="aw-tag">${esc(t)}</span>`;
+  const row = (measure, latest, dates, rng, source, extra = "") => ({ measure, latest, dates, rng, source, extra });
+  const goal = (n, title, owner, lead, rows, after = "") => `<details class="panel aw-goal" open><summary><h3>${n ? `Goal ${n}: ` : ""}${esc(title)}</h3><span class="muted small">Owner: ${esc(owner)}</span></summary>
+    ${lead ? `<p class="note-inline">${lead}</p>` : ""}<div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest number</th><th scope="col">Dates</th><th scope="col">Normal range (last 12 weeks)</th><th scope="col">Source</th><th scope="col">Owner</th><th scope="col">Target</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr><td>${r.measure}${r.extra ? `<div class="muted small">${r.extra}</div>` : ""}</td><td class="num">${r.latest}</td><td>${r.dates}</td><td>${r.rng}</td><td class="small">${esc(r.source)}</td><td>${esc(owner)}</td><td class="muted">To be set</td></tr>`).join("")}</tbody></table></div>${after}</details>`;
+  const SC = "Google Search Console", GA = "Google Analytics";
+  const out = [];
 
-  // 1. Brand searches
-  const b = d.brand;
-  chart("awareness-brand", (th) => ({
-    type: "bar", y2: "Times shown", ytitle: "Clicks", events: events(b),
-    data: { labels: b.map((r) => label(r)), datasets: [
-      bar("Clicks", b.map((r) => r.clicks), th.s[0]),
-      { ...line("Times shown", b.map((r) => r.times_shown), th.s[1]), type: "line", yAxisID: "y2" },
+  // Goal 1: More people find Opsera on Google
+  const [aN, aP] = lastTwo(d.opsera_alone), [bN, bP] = lastTwo(d.brand), [uN, uP] = lastTwo(d.us_clicks), [gN, gP] = lastTwo(d.google_months);
+  const vsM = (r) => `${mName(r)} (before: ${mName(r === aN ? aP : r)})`;
+  const monthPair = (cur, prev) => `${mName(cur)}<span class="mom">Month before: ${mName(prev)}</span>`;
+  const was = (v) => `<span class="mom">Month before: ${v}</span>`;
+  const bw = d.brand_weeks.slice(-12), gw = d.google_weeks.slice(-12), bL = bw[bw.length - 1], gL = gw[gw.length - 1];
+  const monthly = `<span class="muted">Monthly only</span>`;
+  out.push(goal(1, "More people find Opsera on Google", "Purav", "", [
+    row('"opsera" searches: times shown', `${num(aN.times_shown)}${was(num(aP.times_shown))}`, monthPair(aN, aP), monthly, SC, 'The search "opsera" on its own.'),
+    row('"opsera" searches: clicks', `${num(aN.clicks)}${was(num(aP.clicks))}`, monthPair(aN, aP), monthly, SC),
+    row('"opsera" searches: click rate', `${pct(aN.clicks / aN.times_shown)}${was(pct(aP.clicks / aP.times_shown))}`, monthPair(aN, aP), monthly, SC),
+    row('"opsera" searches: average position', `${(Math.round(aN.position * 10) / 10).toFixed(1)}${was((Math.round(aP.position * 10) / 10).toFixed(1))}`, monthPair(aN, aP), monthly, SC),
+    row(`"opsera" searches from outside the US and India ${tag("Cause unproven")}`, `${num(aN.outside.times_shown)} shown, ${num(aN.outside.clicks)} clicks${was(`${num(aP.outside.times_shown)} shown, ${num(aP.outside.clicks)} clicks`)}`,
+      monthPair(aN, aP), monthly, SC, "Where November's extra searches came from: mostly Europe, on desktop. Whether they're other companies called Opsera or tools isn't shown by the data."),
+    row('US "opsera" searches', `${num(aN.us.times_shown)} shown, ${num(aN.us.clicks)} clicks${was(`${num(aP.us.times_shown)} shown, ${num(aP.us.clicks)} clicks`)}`, monthPair(aN, aP), monthly, SC),
+    row("US brand searches: clicks", `${num(uN.brand)}${was(num(uP.brand))}`, monthPair(uN, uP), monthly, SC,
+      `All US clicks ${num(uN.all)} (before: ${num(uP.all)}): brand ${num(uN.brand)}, other searches Google names ${num(uN.other)}, searches Google keeps private ${num(uN.private)}.`),
+    row("Brand clicks, monthly", `${num(bN.clicks)}${was(num(bP.clicks))}`, monthPair(bN, bP), monthly, SC,
+      'Searches with "opsera" in them plus misspellings (ospera, opsea, opser, opsra, opsre, opsyra). Left out: other companies\' names and tool-made searches.'),
+    row(`Brand clicks, weekly ${tag("Short-term goal")}`, num(bL.clicks), range(bL.from, bL.to), awRange(bw.map((w) => w.clicks)), SC, "The same searches as the monthly count, Monday to Sunday."),
+    row("Google search visits, monthly", `${num(gN.all)}<span class="mom">US ${num(gN.us)}</span>${was(`${num(gP.all)}, US ${num(gP.us)}`)}`, monthPair(gN, gP), monthly, GA,
+      `Google organic visits to opsera.ai, added up by day. Best month for reference: ${num(d.google_peak.visits)} in ${month(d.google_peak.month)}, on the old opsera.io site.`),
+    row("Google search visits, weekly", `${num(gL.all)}<span class="mom">US ${num(gL.us)}</span>`, range(gL.from, gL.to),
+      `${awRange(gw.map((w) => w.all))}<div class="small">US: ${awRange(gw.map((w) => w.us))}</div>`, GA),
+  ], `<div class="chart-box"><canvas id="awareness-google" aria-label="Google search visits by month, with the best month as a reference line"></canvas></div>
+     <p class="source">Brand searches: ${esc(d.source_search)}, to ${dayYear(d.search_last_day)}. Google keeps rare searches private and leaves them out, so brand counts read a little low.
+     Tool-made searches (5 or more words, or search operators such as site:) are left out: they got almost no clicks all year. ${Object.entries(d.left_out || {}).filter(([q]) => q.startsWith("give me")).map(([q, t]) => `"${esc(q)}" alone was shown ${num(t.times_shown)} times this year with ${num(t.clicks)} clicks.`).join("")}
+     Visits: ${esc(d.source_visits)}, to ${dayYear(d.visits_last_day)}.</p>`));
+
+  // Goal 2: Social and exec posts bring people to the site
+  const gaLast = ga.end_date, sw = awWeeks(gaLast), sL = sw[sw.length - 1];
+  const social = (w) => sum(ga.channel_daily.filter((r) => r.date >= w.from && r.date <= w.to && /Social/.test(r.sessionDefaultChannelGroup)), "sessions");
+  const liAcc = (w, acc) => sum(lts.landed.filter((r) => r[0] >= w.from && r[0] <= w.to && (!acc || acc.includes(r[1]))), (r) => r[4]);
+  const SRC = [["Kumar", ["kumar"]], ["Company page", ["brand"]], ["Staff", ["vishnu"]], ["LinkedIn, untagged", ["unknown"]]];
+  const other = (w) => (d.social_weeks.find((x) => x.to === w.to) || {}).other ?? 0;
+  const kd = li.kumar_all, kEnd = kd.end_date;
+  const kw = Array.from({ length: 12 }, (_, i) => ({ from: addDays(kEnd, -7 * (11 - i) - 6), to: addDays(kEnd, -7 * (11 - i)) }));
+  const seen = (rows, k, w) => sum(rows.filter((r) => r.date >= w.from && r.date <= w.to), k);
+  const kv = kw.map((w) => seen(kd.daily, "seen", w)), kL = kw[kw.length - 1];
+  const cw = awWeeks(li.company.end_date), cv = cw.map((w) => seen(li.company.daily, "seen_total", w)), cL = cw[cw.length - 1];
+  const notYet = (t) => `<span class="muted">${t}</span>`;
+  out.push(goal(2, "Social and exec posts bring people to the site", "Purav and Nassir", "", [
+    row("Social visits, all sources", num(social(sL)), range(sL.from, sL.to), awRange(sw.map(social)), GA),
+    ...SRC.map(([label, acc]) => row(`Social visits: ${label}`, num(liAcc(sL, acc)), range(sL.from, sL.to), awRange(sw.map((w) => liAcc(w, acc))), `${GA}, link tags`)),
+    row("Social visits: other social", num(other(sL)), range(sL.from, sL.to), awRange(sw.map(other)), GA, "Every other social site, and LinkedIn ads."),
+    row("Kumar's LinkedIn posts: times seen", num(kL ? kv[kv.length - 1] : 0), range(kL.from, kL.to), awRange(kv), "Kumar's LinkedIn export",
+      `Weeks end on the export's last day.${(kd.still_counting || []).length ? ` ${kd.still_counting.map(dayYear).join(", ")} was still counting.` : ""}`),
+    row("Company page posts: times seen", num(cv[cv.length - 1]), range(cL.from, cL.to), awRange(cv), "LinkedIn company page export"),
+    row("Influencers", notYet("Not tracked yet"), "", "", "", "Needs a tagged link per influencer."),
+    row("YouTube", notYet("Not checked yet"), "", "", "", ""),
+  ], `<p class="source">Social visits: ${GA}, Organic and Paid Social, to ${dayYear(gaLast)}. Who sent a LinkedIn visit comes from its link tag; untagged LinkedIn visits can't be told apart. The LinkedIn rows count every LinkedIn visit, including a few that Google Analytics files outside Social, so the rows can add up to a little more than the total. Other social sites are pulled with the Awareness numbers.</p>`));
+
+  // Goal 3: AI tools name Opsera
+  const ours = ans.prompts.filter((p) => !p.group), groups = [...new Set(ans.prompts.filter((p) => p.group).map((p) => p.group))];
+  const tally = (ps, key) => ps.reduce((t, p) => { const c = [...p.checks[key]].filter((x) => x !== "-"); return [t[0] + c.filter((x) => x === "1").length, t[1] + c.length]; }, [0, 0]);
+  const ansRow = (label, ps, extra) => { const [c1, c1n] = tally(ps, "chatgpt"), [g1, g1n] = tally(ps, "google_ai_mode");
+    return row(label, `ChatGPT ${num(c1)} of ${num(c1n)}<span class="mom">Google AI Mode ${num(g1)} of ${num(g1n)}</span>`, range(ans.first_check, ans.last_check), notYet("Counts since the first check"), "Ahrefs Brand Radar", extra); };
+  const hw = hub.weeks.filter((w) => !w.partial), hL = hw[hw.length - 1];
+  const aw = awWeeks(gaLast), aiV = (w) => sum(ga.ai.daily.filter((r) => r.date >= w.from && r.date <= w.to), "visits"), aL = aw[aw.length - 1];
+  out.push(goal(3, "AI tools name Opsera", "Purav", "", [
+    ansRow('AI answer checks: questions that don\'t name Opsera', ours.filter((p) => !p.names_opsera), `${ours.filter((p) => !p.names_opsera).length} questions. Answers naming Opsera, out of all checks.`),
+    ansRow("AI answer checks: questions that name Opsera", ours.filter((p) => p.names_opsera), `${ours.filter((p) => p.names_opsera).length} questions.`),
+    row("ChatGPT Business Hub mentions", num(hL.mentions), range(hL.week_from, hL.week_to), notYet(hw.length < 12 ? `Only ${hw.length} full weeks of data so far` : awRange(hw.slice(-12).map((w) => w.mentions))),
+      "ChatGPT Business Hub", "Weeks run Tuesday to Monday, as the Hub gives them. OpenAI revises past numbers; each week is kept as first read."),
+    row("Visits from AI tools", num(aiV(aL)), range(aL.from, aL.to), awRange(aw.map(aiV)), GA, "ChatGPT, Gemini, Perplexity, Claude and Copilot."),
+    ...(groups.length ? groups.map((g) => ansRow(`AI answer checks: ${esc(g)} ${tag("Baseline only")}`, ans.prompts.filter((p) => p.group === g), "")) :
+      [row(`AI answer checks: GrowthSpree's questions ${tag("Baseline only")}`, notYet("Not added yet"), "", "", "Ahrefs Brand Radar", "About 40 questions, due 16 Dec 2026. A baseline only: no counts until 4 weeks of checks.")]),
+  ], `<p class="source">AI answers: Ahrefs Brand Radar, 1 check a day per question on ChatGPT and Google AI Mode, ${range(ans.first_check, ans.last_check)}. ${esc(ans.revised_note || "")}</p>`));
+
+  // Goal 4: Media coverage builds awareness
+  const placed = prRows(pr, { by_link: {} }, { by_domain: {}, by_link: {} }).filter(prPlacement);
+  const prMonths = []; for (let m = "2026-07-01"; m <= pr.checked; m = addMonths(m, 1)) prMonths.push(m);
+  const prCount = (m) => placed.filter((r) => r.date.slice(0, 7) === m.slice(0, 7)).length;
+  const prFull = prMonths.filter((m) => monthEnd(m) <= pr.checked), prL = prFull[prFull.length - 1], prNow = prMonths[prMonths.length - 1];
+  out.push(goal(4, "Media coverage builds awareness", "To be agreed", "", [
+    row("PR coverage pieces", `${num(prCount(prL))}<span class="mom">${prFull.slice(-4, -1).map((m) => `${monthName(m).slice(0, 3)} ${num(prCount(m))}`).join(", ")}</span>`,
+      `${month(prL.slice(0, 7))}${prNow !== prL ? `<span class="mom">${monthName(prNow)} so far: ${num(prCount(prNow))}</span>` : ""}`,
+      `${notYet("Monthly")} ${num(Math.min(...prFull.map(prCount)))} to ${num(Math.max(...prFull.map(prCount)))} a month since July`, "PR tab",
+      "Placements only: a press release counts once; briefings, passing mentions and pieces still to review are left out."),
+  ]));
+
+  // End result: demo requests
+  const dw = awWeeks(demo.exported), dn = (w, k) => sum(demo.daily.filter((r) => r.date >= w.from && r.date <= w.to), k);
+  const dTot = (w) => dn(w, (r) => r.qualified + r.open + r.contact + r.not_now + r.disqualified), dL = dw[dw.length - 1];
+  out.push(goal(0, "End result: demo requests", "Purav and Nassir", "", [
+    row("Demo requests, weekly", `${num(dTot(dL))}<span class="mom">Sales-ready ${num(dn(dL, "x1"))}, disqualified ${num(dn(dL, "disqualified"))}</span>`, range(dL.from, dL.to),
+      awRange(dw.map(dTot)), "Salesforce, DG-Demo Requests", `Export of ${dayYear(demo.exported)}. Moves too much from week to week to be a short-term goal.`),
+  ]));
+
+  // Being checked: direct visits
+  const v = full(d.visits), vN = v[v.length - 1], vP = v[v.length - 2], dk = d.direct_weeks.slice(-12), dkL = dk[dk.length - 1];
+  const sep = d.visits.find((r) => r.month === "2026-09"), oct = d.visits.find((r) => r.month === "2026-10");
+  out.push(`<details class="panel aw-goal" open><summary><h3>Being checked</h3></summary>
+    <p class="note-inline">US direct visits nearly tripled in October (${num(sep.direct.us)} in September, ${num(oct.direct.us)} in October) and haven't been checked for robots yet. Until they are, direct visits stay out of the goals.</p>
+    <div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest number</th><th scope="col">Dates</th><th scope="col">Normal range (last 12 weeks)</th><th scope="col">Source</th></tr></thead>
+    <tbody><tr><td>Direct visits, robots removed</td><td class="num">${num(sum(Object.values(vN.direct), (x) => x))}${was(num(sum(Object.values(vP.direct), (x) => x)))}</td><td>${monthPair(vN, vP)}</td><td>${monthly}</td><td class="small">${GA}</td></tr>
+    <tr><td>Direct visits, robots removed, weekly</td><td class="num">${num(dkL.direct)}</td><td>${range(dkL.from, dkL.to)}</td><td>${awRange(dk.map((w) => w.direct))}</td><td class="small">${GA}</td></tr></tbody></table></div>
+    <p class="source">From ${dayYear(d.robots.from)}, direct visits from ${esc(d.robots.country)} that weren't engaged count as robots and are left out: ${full(d.visits).filter((r) => r.robots).map((r) => `${mName(r)} ${num(r.robots)}`).join(", ")}.</p></details>`);
+
+  $("awareness-goals").innerHTML = out.join("");
+  const gm = d.google_months;
+  chart("awareness-google", (th) => ({
+    type: "bar", ytitle: "Google search visits",
+    data: { labels: gm.map((r) => `${MONTHS[+r.month.slice(5) - 1]}${r.to < monthEnd(`${r.month}-01`) ? " so far" : ""}`), datasets: [
+      bar("All countries", gm.map((r) => r.all), th.s[0]),
+      bar("US", gm.map((r) => r.us), th.s[1]),
+      { ...line(`Best month, ${month(d.google_peak.month)}`, gm.map(() => d.google_peak.visits), th.muted), type: "line", borderDash: [5, 4], borderWidth: 1.5 },
     ] },
   }));
-  $("awareness-brand-table").innerHTML = tableHtml(b, [
-    { label: "Clicks", get: (r) => r.clicks },
-    { label: "Times shown", get: (r) => r.times_shown },
-  ]);
-  const sp = d.misspellings.filter((w) => d.spellings[w]).map((w) => `${w} (${num(d.spellings[w].clicks)} clicks)`).join("; ");
-  $("awareness-brand-source").textContent = `Source: ${d.source_search}, 1 Jan to ${dayYear(d.search_last_day)}. Searches with "opsera" in them, plus these misspellings: ${sp}. ` +
-    `The change is on the month before. ${label(b[b.length - 1], true)} is compared with ${range(b[b.length - 1].before.from, b[b.length - 1].before.to)}.`;
-  $("awareness-brand-note").textContent = "Google keeps rare searches private and leaves them out, so these counts read a little low. " +
-    "Left out as other companies or words: opsora and opsara (Opsora Global Services); opsers; opserva; opsarc; osera; ossra (a report by Black Duck). " +
-    Object.entries(d.left_out || {}).map(([q, t]) => `Left out of every count: "${q}", ${num(t.clicks)} clicks and shown ${num(t.times_shown)} times this year, mostly June and July; it looks like an AI tool searching, not a person.`).join(" ");
-
-  // 2. Organic search plus direct visits by region
-  const v = d.visits, reg = (r, k) => r.organic[k] + r.direct[k], all = (r) => reg(r, "us") + reg(r, "india") + reg(r, "rest");
-  const split = (k) => (r) => `organic ${num(r.organic[k])}, direct ${num(r.direct[k])}`;
-  chart("awareness-visits", (th) => ({
-    type: "bar", stacked: true, ytitle: "Visits", events: events(v),
-    data: { labels: v.map((r) => label(r)), datasets: [
-      bar("United States", v.map((r) => reg(r, "us")), th.s[0]),
-      bar("India", v.map((r) => reg(r, "india")), th.s[1]),
-      bar("Rest of the world", v.map((r) => reg(r, "rest")), th.s[2]),
-    ] },
-    tooltip: { footer: (items) => `All 3: ${num(all(v[items[0].dataIndex]))}` },
-  }));
-  $("awareness-visits-table").innerHTML = tableHtml(v, [
-    { label: "United States", get: (r) => reg(r, "us"), sub: split("us") },
-    { label: "India", get: (r) => reg(r, "india"), sub: split("india") },
-    { label: "Rest of the world", get: (r) => reg(r, "rest"), sub: split("rest") },
-    { label: "All 3", get: all },
-  ]);
-  const rb = d.robots, rob = v.filter((r) => r.robots && !partial(r));
-  if (rb) $("awareness-robots-note").textContent = `From ${dayYear(rb.from)}, direct visits from ${rb.country} that weren't engaged count as robots and are left out of every number here (rest of the world). ` +
-    rob.map((r) => `${month(r.month)}: ${num(all(r) + r.robots)} before, ${num(all(r))} after (${num(r.robots)} robots)`).join("; ") + ".";
-  $("awareness-visits-source").textContent = `Source: ${d.source_visits}, Organic Search and Direct channels, 1 Jan to ${dayYear(d.visits_last_day)}. ` +
-    `The change is on the month before. ${label(v[v.length - 1], true)} is compared with ${range(v[v.length - 1].before.from, v[v.length - 1].before.to)}.`;
 }

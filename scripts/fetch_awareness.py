@@ -29,12 +29,39 @@ BRAND_RE2 = r"opsera|\b(" + "|".join(MISSPELLINGS) + r")\b"
 # "ospera" searches that aren't about Opsera: a person called James Ospera, a company called Ospera OÜ, and Spanish
 # searches for "ópera" typed without the accent
 NOT_BRAND = re.compile(r"james|\bque\b|oü", re.I)
-# Searches that aren't people looking for Opsera (Purav, 15 Dec 2026): no clicks all year, and shown 19,436 times in 2026,
+# Searches that aren't people (tool-made searches, below, are left out too) looking for Opsera (Purav, 15 Dec 2026): no clicks all year, and shown 19,436 times in 2026,
 # mostly June and July. It looks like an AI tool searching. Left out of every count; its totals are kept in "left_out".
 NOT_A_PERSON = {"give me customer stories for opsera.ai"}
 # Direct visits from Singapore that weren't engaged count as robots from 1 Oct 2026 (Purav, 15 Dec 2026): Singapore's direct
 # visits jumped from October with almost none engaged (Oct 2,671 with 24 engaged, Nov 1,745 with 45, against Sep 581 with 112).
 ROBOT_COUNTRY, ROBOTS_FROM = "Singapore", "2026-10-01"
+# Tool-made searches (Purav, 15 Dec 2026): searches of 5 or more words, and searches with operators (site:, quotes, -word,
+# after:). They read like AI tools and rank trackers, not people: 8 clicks in all of 2026. Left out of every brand count.
+TOOL_MADE = re.compile(r'site:|"|after:|\s-\w')
+
+
+def tool_made(q):
+    return len(q.split()) >= 5 or bool(TOOL_MADE.search(q))
+
+
+def gsc(s, site, a, b, dims, filters):
+    """Search Console rows for a date range, every page of them."""
+    url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{quote(site, safe='')}/searchAnalytics/query"
+    rows, start_row = [], 0
+    while True:
+        body = {"startDate": a.isoformat(), "endDate": b.isoformat(), "dimensions": dims, "rowLimit": 25000, "startRow": start_row}
+        if filters:
+            body["dimensionFilterGroups"] = [{"filters": filters}]
+        batch = f.call(s, "POST", url, body).get("rows", [])
+        rows += batch
+        if len(batch) < 25000 or not dims:
+            return rows
+        start_row += 25000
+
+
+BRAND_FILTER = [{"dimension": "query", "operator": "includingRegex", "expression": BRAND_RE2}]
+ALONE = [{"dimension": "query", "operator": "equals", "expression": "opsera"}]
+US = {"dimension": "country", "operator": "equals", "expression": "usa"}
 REGIONS = {"United States": "us", "India": "india"}   # everything else, "(not set)" too, is the rest of the world
 CHANNELS = {"Organic Search": "organic", "Direct": "direct"}
 MARKERS = [{"date": "2026-09-30", "label": "Relaunch"}, {"date": "2026-12-07", "label": "GrowthSpree starts"}]
@@ -71,7 +98,7 @@ def brand(s, site, a, b, spellings=None, left_out=None):
         q = r["keys"][0].lower()
         if NOT_BRAND.search(q):
             continue
-        if q in NOT_A_PERSON:
+        if q in NOT_A_PERSON or tool_made(q):
             if left_out is not None:
                 lo = left_out.setdefault(q, {"clicks": 0, "times_shown": 0})
                 lo["clicks"] += r["clicks"]
@@ -98,6 +125,60 @@ def visits(rows, a, b):
             out[ch][REGIONS.get(r["country"], "rest")] += r["sessions"] - robots
             out["robots"] += robots
     return out
+
+
+def full_weeks(last, n=14):
+    """The last n full weeks (Monday to Sunday) ending on or before last, as (monday, sunday)."""
+    sun = last - dt.timedelta(days=(last.weekday() + 1) % 7)
+    return [(sun - dt.timedelta(days=7 * i + 6), sun - dt.timedelta(days=7 * i)) for i in range(n - 1, -1, -1)]
+
+
+def add(store, key, **vals):
+    row = store.setdefault(key, {})
+    for k, v in vals.items():
+        row[k] = row.get(k, 0) + v
+
+
+def brand_by_day(s, site, a, b):
+    """{date: clicks, times_shown} for brand searches, the same rules as the monthly count."""
+    out = {}
+    for r in gsc(s, site, a, b, ["date", "query"], BRAND_FILTER):
+        d, q = r["keys"][0], r["keys"][1].lower()
+        if NOT_BRAND.search(q) or q in NOT_A_PERSON or tool_made(q):
+            continue
+        add(out, d, clicks=r["clicks"], times_shown=r["impressions"])
+    return out
+
+
+def opsera_alone(s, site, a, b):
+    """The search "opsera" on its own: totals with average position, and the US and India parts."""
+    tot = (gsc(s, site, a, b, [], ALONE) or [{"clicks": 0, "impressions": 0, "position": 0}])[0]
+    by = {r["keys"][0]: r for r in gsc(s, site, a, b, ["country"], ALONE)}
+    part = lambda c: {"clicks": by.get(c, {}).get("clicks", 0), "times_shown": by.get(c, {}).get("impressions", 0)}
+    us, ind = part("usa"), part("ind")
+    return {"clicks": tot["clicks"], "times_shown": tot["impressions"], "position": round(tot.get("position", 0), 4),
+            "us": us, "india": ind,
+            "outside": {"clicks": tot["clicks"] - us["clicks"] - ind["clicks"], "times_shown": tot["impressions"] - us["times_shown"] - ind["times_shown"]}}
+
+
+def us_clicks(s, site, a, b):
+    """US Search Console clicks: all of them, brand searches, other searches Google names, and searches it keeps private."""
+    tot = (gsc(s, site, a, b, [], [US]) or [{"clicks": 0}])[0]["clicks"]
+    rows = gsc(s, site, a, b, ["query"], [US])
+    named = sum(r["clicks"] for r in rows)
+    brand_c = sum(r["clicks"] for r in rows if re.search(BRAND_RE2, r["keys"][0].lower()) and not NOT_BRAND.search(r["keys"][0].lower())
+                  and r["keys"][0].lower() not in NOT_A_PERSON and not tool_made(r["keys"][0].lower()))
+    return {"all": tot, "brand": brand_c, "other": named - brand_c, "private": tot - named}
+
+
+def ga_daily(s, start, end, dims, flt, prop_hosts=True):
+    """Google Analytics rows, opsera.ai only unless prop_hosts is False (then every host, for the old opsera.io months)."""
+    if prop_hosts:
+        return f.ga_report(s, end, dims, ["sessions", "engagedSessions"], start=start, flt=flt)
+    body = {"dateRanges": [{"startDate": start, "endDate": end}], "dimensions": [{"name": d} for d in dims],
+            "metrics": [{"name": "sessions"}], "limit": 100000, "dimensionFilter": flt}
+    res = f.call(s, "POST", f"https://analyticsdata.googleapis.com/v1beta/properties/{f.GA_PROPERTY_ID}:runReport", body)
+    return [{**{d: v["value"] for d, v in zip(dims, r["dimensionValues"])}, "sessions": int(r["metricValues"][0]["value"])} for r in res.get("rows", [])]
 
 
 def main():
@@ -137,6 +218,44 @@ def main():
         theirs = by_month.get(row["month"], 0)
         if abs(mine - theirs) > max(5, theirs * 0.01):
             f.stop(f"{row['month']}: organic and direct visits by day add up to {mine:,}, Google Analytics says {theirs:,} for the month.")
+    # --- Goal numbers (Purav, 15 Dec 2026): weekly series, and monthly ones the monthly rows above don't hold
+    weeks_s, weeks_v = full_weeks(gsc_last), full_weeks(ga_last)
+    bd = brand_by_day(s, site, weeks_s[0][0], weeks_s[-1][1])
+    brand_weeks = [{"from": a.isoformat(), "to": b.isoformat(),
+                    **{k: sum(v[k] for d, v in bd.items() if a.isoformat() <= d <= b.isoformat()) for k in ("clicks", "times_shown")}}
+                   for a, b in weeks_s]
+    alone_months, us_months = [], []
+    for a, b in months(gsc_last):
+        alone_months.append({"month": a.isoformat()[:7], "to": b.isoformat(), **opsera_alone(s, site, a, b)})
+        us_months.append({"month": a.isoformat()[:7], "to": b.isoformat(), **us_clicks(s, site, a, b)})
+    ex = lambda k, v: {"filter": {"fieldName": k, "stringFilter": {"matchType": "EXACT", "value": v}}}
+    google = {"andGroup": {"expressions": [ex("sessionSource", "google"), ex("sessionMedium", "organic")]}}
+    gd = {}
+    for r in ga_daily(s, START, ga_last.isoformat(), ["date", "country"], google):
+        add(gd, r["date"], all=r["sessions"], us=r["sessions"] if r["country"] == "United States" else 0)
+    in_range = lambda a, b, k: sum(v[k] for d, v in gd.items() if a.isoformat() <= d <= b.isoformat())
+    google_months = [{"month": a.isoformat()[:7], "to": b.isoformat(), "all": in_range(a, b, "all"), "us": in_range(a, b, "us")} for a, b in months(ga_last)]
+    google_weeks = [{"from": a.isoformat(), "to": b.isoformat(), "all": in_range(a, b, "all"), "us": in_range(a, b, "us")} for a, b in weeks_v]
+    # The best month since Jan 2025, every host (2025 was the old opsera.io site), as a reference line
+    old = ga_daily(s, "2025-01-01", ga_last.isoformat(), ["yearMonth"], google, prop_hosts=False)
+    last_full = (ga_last + dt.timedelta(days=1)).replace(day=1) if (ga_last + dt.timedelta(days=1)).day == 1 else ga_last.replace(day=1)
+    full = [r for r in old if f"{r['yearMonth'][:4]}-{r['yearMonth'][4:]}-01" < last_full.isoformat()]
+    peak = max(full, key=lambda r: r["sessions"])
+    google_peak = {"month": f"{peak['yearMonth'][:4]}-{peak['yearMonth'][4:]}", "visits": peak["sessions"], "hosts": "every host (2025 was opsera.io)"}
+    direct_weeks = []
+    for a, b in weeks_v:
+        v = visits(ga, a, b)
+        direct_weeks.append({"from": a.isoformat(), "to": b.isoformat(), "direct": sum(v["direct"].values()), "us": v["direct"]["us"], "robots": v["robots"]})
+    # Social sites other than LinkedIn (LinkedIn visits by account come from linkedin_to_site.json, any channel)
+    soc = {"filter": {"fieldName": "sessionDefaultChannelGroup", "inListFilter": {"values": ["Organic Social", "Paid Social"]}}}
+    od = {}
+    for r in ga_daily(s, weeks_v[0][0].isoformat(), ga_last.isoformat(), ["date", "sessionSource"], soc):
+        if not re.match(f.LINKEDIN_SOURCES, r["sessionSource"]):
+            add(od, r["date"], other=r["sessions"])
+    social_weeks = [{"from": a.isoformat(), "to": b.isoformat(), "other": sum(v["other"] for d, v in od.items() if a.isoformat() <= d <= b.isoformat())} for a, b in weeks_v]
+    print(f"Brand clicks, week {brand_weeks[-1]['from']} to {brand_weeks[-1]['to']}: {brand_weeks[-1]['clicks']:,}")
+    print(f"Google search visits, week {google_weeks[-1]['from']} to {google_weeks[-1]['to']}: {google_weeks[-1]['all']:,} (US {google_weeks[-1]['us']:,})")
+    print(f"Google search visits, best month since Jan 2025: {google_peak['month']} {google_peak['visits']:,}")
     if sum(v["clicks"] for v in spellings.values()) != sum(r["clicks"] for r in brand_rows):
         f.stop("the brand search spellings don't add up to the monthly clicks.")
     OUT.write_text(json.dumps({
@@ -146,6 +265,8 @@ def main():
         "robots": {"country": ROBOT_COUNTRY, "from": ROBOTS_FROM, "rule": "direct visits that weren't engaged"},
         "search_last_day": gsc_last.isoformat(), "visits_last_day": ga_last.isoformat(),
         "markers": MARKERS, "brand": brand_rows, "visits": visit_rows,
+        "brand_weeks": brand_weeks, "opsera_alone": alone_months, "us_clicks": us_months,
+        "google_months": google_months, "google_weeks": google_weeks, "google_peak": google_peak, "direct_weeks": direct_weeks, "social_weeks": social_weeks,
         "pulled_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }, indent=1) + "\n")
     print(f"Wrote {OUT.name}.")
