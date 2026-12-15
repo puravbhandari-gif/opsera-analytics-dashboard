@@ -3927,30 +3927,41 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const mName = (r) => month(r.month);
   const tag = (t) => `<span class="aw-tag">${esc(t)}</span>`;
   const notYet = (t) => `<span class="muted">${t}</span>`;
-  // A tile: what it counts, the number with its dates, what it's compared with (with dates), and an arrow that is green or
-  // red only when the number left its normal range (the 12 weeks before); grey otherwise, and grey when the cause is unproven.
-  const tile = ({ label, what, value, dates, prev, prevDates, vals, fmt = num, sub = "", prevText = null, unproven = false, noRange = "", note = "" }) => {
-    const r = vals ? awNormal(vals) : null, dir = value > prev ? "▲" : value < prev ? "▼" : "▬";
-    let cls = "flat", rangeLine;
-    if (unproven) rangeLine = `${r ? `${value > r.max ? "Above" : value < r.min ? "Below" : "Within"} its normal range (${fmt(r.min)} to ${fmt(r.max)} a week). ` : ""}Cause unproven: we don't know why it moved.`;
-    else if (!r) rangeLine = noRange;
-    else if (value > r.max) { cls = "good"; rangeLine = `Above its normal range (${fmt(r.min)} to ${fmt(r.max)} a week).`; }
-    else if (value < r.min) { cls = "bad"; rangeLine = `Below its normal range (${fmt(r.min)} to ${fmt(r.max)} a week).`; }
-    else rangeLine = `Within its normal range (${fmt(r.min)} to ${fmt(r.max)} a week).`;
-    return `<div class="aw-tile"><div class="aw-tile-label">${esc(label)}</div><p class="aw-tile-what">${what}</p>
-      <div class="aw-tile-num value">${fmt(value)}${sub ? `<span class="aw-tile-sub">${sub}</span>` : ""}</div><div class="aw-tile-dates">${dates}</div>
-      <div class="aw-tile-vs"><span class="aw-arrow ${cls}" aria-hidden="true">${dir}</span> vs ${prevDates}: ${prevText ?? fmt(prev)}</div>
-      <p class="aw-tile-range ${cls}">${rangeLine}</p>${note ? `<p class="aw-tile-note">${note}</p>` : ""}</div>`;
+  // A tile shows 4 lines only (Purav, 15 Dec 2026): name, number, change on the period before, and normal / above normal /
+  // below normal / too few to compare. Green or red only outside the normal range (the 12 weeks before); grey when the cause
+  // is unproven. What it counts, dates, the range and any notes go into the goal's Details.
+  let gNotes = [];
+  const stat = {};
+  const tile = ({ label, what, value, dates, prev, prevDates, vals, range = null, rangeUnit = "a week", fmt = num, sub = "", prevText = null,
+    unproven = false, tooFew = false, noRange = "", note = "", per = "last week" }) => {
+    const r = range || (vals ? awNormal(vals) : null), dir = value > prev ? "▲" : value < prev ? "▼" : "▬";
+    let status = "normal", cls = "flat";
+    if (tooFew || !r) status = "too few to compare";
+    else if (value > r.max) { status = "above normal"; cls = unproven ? "flat" : "good"; }
+    else if (value < r.min) { status = "below normal"; cls = unproven ? "flat" : "bad"; }
+    stat[label] = { status, value, prev };
+    const change = dir === "▬" ? `same as ${per}` : `from ${prevText ?? fmt(prev)} ${per}`;
+    gNotes.push(`<li><strong>${esc(label)}</strong>, ${dates}${prevDates ? ` (compared with ${prevDates})` : ""}: ${what}${r ? ` Normal range: ${fmt(r.min)} to ${fmt(r.max)} ${rangeUnit}.` : noRange ? ` ${noRange}` : ""}${unproven ? " Cause unproven: we don't know why it moved." : ""}${note ? ` ${note}` : ""}</li>`);
+    return `<div class="aw-tile"><div class="aw-tile-label">${esc(label)}</div>
+      <div class="aw-tile-num value">${fmt(value)}${sub ? `<span class="aw-tile-sub">${sub}</span>` : ""}</div>
+      <div class="aw-tile-vs"><span class="aw-arrow ${cls}" aria-hidden="true">${dir}</span> ${change}</div>
+      <div class="aw-tile-status ${cls}">${status}</div></div>`;
   };
   const row = (measure, what, latest, dates, vs, rng = "") => ({ measure, what, latest, dates, vs, rng });
   const table = (rows) => `<div class="table-wrap"><table class="aw-table aw-goals"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Latest</th><th scope="col">Dates</th><th scope="col">Compared with</th><th scope="col">Normal range (12 weeks before)</th></tr></thead>
     <tbody>${rows.map((r) => `<tr><td><strong>${r.measure}</strong><div class="muted small">${r.what}</div></td><td class="num">${r.latest}</td><td>${r.dates}</td><td>${r.vs}</td><td>${r.rng}</td></tr>`).join("")}</tbody></table></div>`;
-  const goalHtml = ({ n, title, owner, short, tiles, meaning, rows, sources, extra = "" }) => `<section class="panel aw-goal">
+  const goalHtml = ({ n, title, owner, short, tiles, meaning, rows, sources, extra = "" }) => {
+    const notes = gNotes; gNotes = [];
+    return `<section class="panel aw-goal">
     <header class="aw-goal-head"><h3>${n ? `Goal ${n}: ` : ""}${esc(title)}</h3><span class="aw-owner">Owner: ${esc(owner)}</span></header>
-    <p class="aw-short">${short}</p>
     <div class="aw-tiles">${tiles.join("")}</div>
     <p class="aw-meaning"><strong>What it means:</strong> ${meaning}</p>
-    <details class="more aw-details"><summary>Details</summary>${table(rows)}${extra}<p class="source">${sources}</p></details></section>`;
+    <p class="aw-short">${short}</p>
+    <details class="more aw-details"><summary>Details</summary><h4>The tiles</h4><ul class="aw-notes">${notes.join("")}</ul><h4>Every measure</h4>${table(rows)}${extra}<p class="source">${sources}</p></details></section>`;
+  };
+  // One sentence, 20 words at most; "We don't know why yet." whenever something moved outside its normal range
+  const isOff = (...labels) => labels.some((l) => /above|below/.test(stat[l]?.status || ""));
+  const was = (l) => ({ normal: "normal", "above normal": "above normal", "below normal": "below normal", "too few to compare": "too few to compare" }[stat[l].status]);
   const mDays = (r) => toDate(monthEnd(`${r.month}-01`)).getUTCDate();
   const monthVs = (r, v) => `${mName(r)} (${mDays(r)} days): ${v}`;
   // "What it means" lines are written from the numbers on every load, so they always describe the latest week or month
@@ -3971,22 +3982,16 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const BRAND = 'Searches for "opsera", including misspellings such as "ospera". Other companies\' names and searches made by tools are left out.';
   const behind = `Google's search numbers arrive a few days late, so this is the latest full week they cover: a week earlier than the visits.`;
   out.push(goalHtml({ n: 1, title: "More people find Opsera on Google", owner: "Purav",
-    short: `<strong>Short-term goal:</strong> weekly brand clicks. ${awDates(bL.from, bL.to)}: ${num(bL.clicks)}. Normal range (12 weeks before): ${num(bR.min)} to ${num(bR.max)} a week. Target: to be set.`,
+    short: `<strong>Short-term goal:</strong> weekly brand clicks, normally ${num(bR.min)} to ${num(bR.max)} a week; target to be set.`,
     tiles: [
       tile({ label: "Brand clicks", what: "Clicks from Google searches for Opsera, including misspellings.", value: bL.clicks, dates: awDates(bL.from, bL.to),
         prev: bB.clicks, prevDates: awDates(bB.from, bB.to), vals: bClicks, note: behind }),
-      tile({ label: "Visits from Google search", what: "Visits to opsera.ai from Google search results, not ads, from every country.", value: gL.all, dates: awDates(gL.from, gL.to),
+      tile({ label: "Google search visits", what: "Visits to opsera.ai from Google search results, not ads, from every country.", value: gL.all, dates: awDates(gL.from, gL.to),
         prev: gB.all, prevDates: awDates(gB.from, gB.to), vals: gAll }),
       tile({ label: "Brand searches shown", what: "Times opsera.ai appeared in Google results for searches for Opsera, including misspellings.", value: bL.times_shown, dates: awDates(bL.from, bL.to),
         prev: bB.times_shown, prevDates: awDates(bB.from, bB.to), vals: bShown, unproven: true, note: behind }),
     ],
-    meaning: (() => {
-      const dShown = aN.times_shown - aP.times_shown, dOut = aN.outside.times_shown - aP.outside.times_shown;
-      const where = dShown > 0 && dOut > dShown / 2 ? ", and most of the rise came from outside the US and India" : dShown < 0 && dOut < dShown / 2 ? ", and most of the fall came from outside the US and India" : "";
-      return `In ${mName(aN)}, opsera.ai was shown ${num(aN.times_shown)} times for the search "opsera", ${vsWord(aN.times_shown, aP.times_shown)} ${num(aP.times_shown)} in ${mName(aP)}${where}. ` +
-        `It got ${num(aN.clicks)} clicks, ${vsWord(aN.clicks, aP.clicks)} ${num(aP.clicks)}. In the US it was shown ${num(aN.us.times_shown)} times, ${vsWord(aN.us.times_shown, aP.us.times_shown)} ${num(aP.us.times_shown)}. ` +
-        `Weekly brand clicks were ${num(bL.clicks)} in ${awDates(bL.from, bL.to)}, ${place(bL.clicks, bClicks)}. ${DONT_KNOW}`;
-    })(),
+    meaning: `Brand clicks were ${was("Brand clicks")} last week; Google search visits were ${was("Google search visits")}.${isOff("Brand clicks", "Google search visits") ? " We don't know why yet." : ""}`,
     rows: [
       row('"opsera": times shown', 'Times opsera.ai appeared in Google results for the search "opsera" on its own.', num(aN.times_shown), `${mName(aN)} (${mDays(aN)} days)`, monthVs(aP, num(aP.times_shown))),
       row('"opsera": clicks', 'Clicks from Google results for the search "opsera" on its own.', num(aN.clicks), `${mName(aN)} (${mDays(aN)} days)`, monthVs(aP, num(aP.clicks))),
@@ -4030,22 +4035,21 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   out.push(goalHtml({ n: 2, title: "Social and exec posts bring people to the site", owner: "Purav and Nassir",
     short: "<strong>Short-term goal:</strong> to be agreed.",
     tiles: [
-      tile({ label: "Visits from social media", what: "Visits to opsera.ai from LinkedIn and other social sites.", value: sv[sv.length - 1], dates: awDates(sL.from, sL.to),
+      tile({ label: "Social visits", what: "Visits to opsera.ai from LinkedIn and other social sites.", value: sv[sv.length - 1], dates: awDates(sL.from, sL.to),
         prev: sv[sv.length - 2], prevDates: awDates(sB.from, sB.to), vals: sv }),
-      tile({ label: "Kumar's posts seen", what: "Times Kumar's LinkedIn posts were seen, as LinkedIn counts them.", value: kv[kv.length - 1], dates: awDates(kL.from, kL.to),
+      tile({ label: "Kumar's post views", what: "Times Kumar's LinkedIn posts were seen, as LinkedIn counts them.", value: kv[kv.length - 1], dates: awDates(kL.from, kL.to),
         prev: kv[kv.length - 2], prevDates: awDates(kB.from, kB.to), vals: kv,
         note: `Tuesday to Monday, not Monday to Sunday: Kumar's LinkedIn file runs to ${day(kEnd)}, so his weeks end there.${still}` }),
-      tile({ label: "Company page posts seen", what: "Times the Opsera LinkedIn page's posts were seen, as LinkedIn counts them.", value: cv[cv.length - 1], dates: awDates(cL.from, cL.to),
+      tile({ label: "Company page views", what: "Times the Opsera LinkedIn page's posts were seen, as LinkedIn counts them.", value: cv[cv.length - 1], dates: awDates(cL.from, cL.to),
         prev: cv[cv.length - 2], prevDates: awDates(cB.from, cB.to), vals: cv,
         note: `A week earlier than the visits: the company page's LinkedIn file runs to ${day(li.company.end_date)}, so this is its latest full week.` }),
     ],
     meaning: (() => {
-      const ch = SRC.map(([label, k]) => ({ label: { "LinkedIn, untagged": "untagged LinkedIn links", Kumar: "Kumar's links", "Company page": "company page links", Staff: "staff links", "Other sites": "other social sites", "LinkedIn ads": "LinkedIn ads" }[label], d: (sL[k] || 0) - (sB[k] || 0), v: sL[k] || 0 }))
-        .filter((x) => x.d !== 0).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 2);
-      const total = social(sL) - social(sB);
-      const most = ch.length && Math.sign(ch[0].d) === Math.sign(total) ? `; the biggest changes were ${ch.map((x) => `${x.label} (${fromTo(x.v - x.d, x.v)})`).join(" and ")}` : "";
-      return `In ${awDates(sL.from, sL.to)}, visits from social media ${moved(social(sL), social(sB))} ${fromTo(social(sB), social(sL))} against ${awDates(sB.from, sB.to)}${most}. ` +
-        `Kumar's posts were seen ${num(kv[kv.length - 1])} times in ${awDates(kL.from, kL.to)}, ${place(kv[kv.length - 1], kv)}. ${DONT_KNOW}`;
+      const cur = social(sL), prev = social(sB), ratio = prev ? cur / prev : 0;
+      const how = cur === prev ? "stayed the same" : ratio >= 1.8 && ratio < 2 ? "nearly doubled" : ratio >= 2 && ratio < 2.2 ? "doubled" : cur > prev ? "rose" : "fell";
+      const li = ["kumar", "company", "people", "untagged", "ads"].reduce((t, k) => t + (sL[k] || 0) - (sB[k] || 0), 0);
+      const mostly = cur !== prev && Math.sign(li) === Math.sign(cur - prev) && Math.abs(li) > Math.abs(cur - prev) / 2 ? ", mostly from LinkedIn" : "";
+      return `Social visits ${how} last week${mostly}.${isOff("Social visits") ? " We don't know why yet." : ""}`;
     })(),
     rows: [
       row("Visits from social media", "Visits to opsera.ai from LinkedIn and other social sites, Monday to Sunday.", num(sv[sv.length - 1]), awDates(sL.from, sL.to), `${awDates(sB.from, sB.to)}: ${num(sv[sv.length - 2])}`, awRangeText(sv)),
@@ -4075,22 +4079,20 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   out.push(goalHtml({ n: 3, title: "AI tools name Opsera", owner: "Purav",
     short: "<strong>Short-term goal:</strong> to be agreed.",
     tiles: [
-      tile({ label: "AI answers naming Opsera", value: qN, dates: awDates(qw[1].from, qw[1].to), prev: qB, prevDates: awDates(qw[0].from, qw[0].to), sub: ` of ${num(qNn)} checks`, prevText: `${num(qB)} of ${num(qBn)} checks`,
+      tile({ label: "AI answer mentions", value: qN, dates: awDates(qw[1].from, qw[1].to), prev: qB, prevDates: awDates(qw[0].from, qw[0].to), sub: ` of ${num(qNn)}`, prevText: `${num(qB)} of ${num(qBn)}`,
         what: `How often ChatGPT and Google AI Mode named Opsera when asked ${allAlong.length} questions that don't mention us. ${num(qNn)} checks = ${allAlong.length} questions × 2 tools × 7 days.`,
         noRange: `No normal range yet: only ${weeksChecked} weeks of checks, and a range needs 12.`,
         note: `${newer.length} newer questions, checked from ${day(newer[0]?.first_check || ans.last_check)}, are left out here so both weeks count the same questions. They're in Details.` }),
-      tile({ label: "Visits from AI tools", what: "Visits to opsera.ai from links in ChatGPT, Gemini, Perplexity, Claude and Copilot.", value: av[av.length - 1], dates: awDates(aL.from, aL.to),
+      tile({ label: "AI tool visits", what: "Visits to opsera.ai from links in ChatGPT, Gemini, Perplexity, Claude and Copilot.", value: av[av.length - 1], dates: awDates(aL.from, aL.to),
         prev: av[av.length - 2], prevDates: awDates(aB.from, aB.to), vals: av }),
-      tile({ label: "ChatGPT Business Hub mentions", what: "Times ChatGPT mentioned Opsera in its answers, as OpenAI's Business Hub reports it.", value: hL.mentions, dates: awDates(hL.week_from, hL.week_to),
+      tile({ label: "ChatGPT Hub mentions", what: "Times ChatGPT mentioned Opsera in its answers, as OpenAI's Business Hub reports it.", value: hL.mentions, dates: awDates(hL.week_from, hL.week_to),
         prev: hB.mentions, prevDates: awDates(hB.week_from, hB.week_to), noRange: `No normal range yet: only ${hw.length} full weeks of data, and a range needs 12.`,
         note: "Tuesday to Monday, as the Hub gives its weeks, so it can't match the other tiles." }),
     ],
     meaning: (() => {
-      const [wc, wcn] = tally(withO, "chatgpt"), [wg, wgn] = tally(withO, "google_ai_mode"), [oc, ocn] = tally(without, "chatgpt"), [og, ogn] = tally(without, "google_ai_mode");
-      const times = (n) => (n === 0 ? "never named us" : n === 1 ? "named us once" : `named us ${num(n)} times`);
-      const named = wc === wcn && wg === wgn ? "ChatGPT and Google AI Mode named us in every check" : `ChatGPT named us in ${num(wc)} of ${num(wcn)} checks and Google AI Mode in ${num(wg)} of ${num(wgn)}`;
-      return `From ${day(ans.first_check)} to ${day(ans.last_check)}, when asked about Opsera by name, ${named}. When asked questions that don't mention us, ChatGPT ${times(oc)} in ${num(ocn)} checks and Google AI Mode ${times(og)} in ${num(ogn)}. ` +
-        `Visits from AI tools were ${num(av[av.length - 1])} in ${awDates(aL.from, aL.to)}, ${place(av[av.length - 1], av)}. ${DONT_KNOW}`;
+      const [oc] = tally(without, "chatgpt"), [og] = tally(without, "google_ai_mode"), n = oc + og;
+      const name = n === 0 ? "never name us" : n <= 3 ? "rarely name us" : "sometimes name us";
+      return `AI tools ${name} unless asked about Opsera by name; AI tool visits were ${was("AI tool visits")} last week.${isOff("AI tool visits") ? " We don't know why yet." : ""}`;
     })(),
     rows: [
       ansRow("AI answers naming Opsera: questions that don't mention us", `${without.length} questions (${newer.length} of them checked only from ${day(newer[0]?.first_check || ans.last_check)}). Each question is asked once a day on each tool; the count is checks where the answer named Opsera, out of all checks.`, without),
@@ -4118,13 +4120,11 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const spanLabel = (m) => awDates(...span(m));
   out.push(goalHtml({ n: 4, title: "Media coverage builds awareness", owner: "To be agreed",
     short: "<strong>Short-term goal:</strong> to be agreed.",
-    tiles: [`<div class="aw-tile"><div class="aw-tile-label">PR coverage pieces</div><p class="aw-tile-what">Articles, bylines and press releases about Opsera in the media. A press release counts once, however many sites ran it.</p>
-      <div class="aw-tile-num value">${num(prCur)}</div><div class="aw-tile-dates">${spanLabel(prNow)}</div>
-      <div class="aw-tile-vs"><span class="aw-arrow ${prCls}" aria-hidden="true">${prCur > prPrev ? "▲" : prCur < prPrev ? "▼" : "▬"}</span> vs ${spanLabel(prevM)}: ${num(prPrev)}</div>
-      <p class="aw-tile-range ${prCls}">${tooFew ? `Too few to compare: ${num(prCur)} and ${num(prPrev)} pieces. A change means little under 5.` : `${prCls === "flat" ? "Within" : prCls === "good" ? "Above" : "Below"} its normal range (${num(sMin)} to ${num(sMax)} in the same days of each month since ${monthName(prMonths[0])}).`}</p>
-      ${partialNow ? `<p class="aw-tile-note">${monthName(prNow)} isn't over, so both months count the same days.</p>` : ""}</div>`],
-    meaning: `${num(prCur)} pieces in ${spanLabel(prNow)}, against ${num(prPrev)} in ${spanLabel(prevM)}. In each full month since ${monthName(prMonths[0])} there were ${num(Math.min(...prFullCounts))} to ${num(Math.max(...prFullCounts))}.` +
-      (toReviewN ? ` ${num(toReviewN)} more ${toReviewN === 1 ? "piece" : "pieces"} from ${monthName(prNow)} ${toReviewN === 1 ? "is" : "are"} waiting for review and not counted yet.` : ""),
+    tiles: [tile({ label: "PR coverage", what: "Articles, bylines and press releases about Opsera in the media; a press release counts once, however many sites ran it.",
+      value: prCur, dates: spanLabel(prNow), prev: prPrev, prevDates: spanLabel(prevM), range: { min: sMin, max: sMax }, rangeUnit: `in the same days of each month since ${monthName(prMonths[0])}`,
+      tooFew, per: "last month", noRange: "Too few to compare: a change means little when either count is under 5.",
+      note: partialNow ? `${monthName(prNow)} isn't over, so both months count the same days.${tooFew ? " Too few to compare: a change means little when either count is under 5." : ""}` : "" })],
+    meaning: `${num(prCur)} ${prCur === 1 ? "piece" : "pieces"} so far this month, against ${num(prPrev)} by the same day last month${tooFew ? "; too few to compare" : ""}.`,
     rows: [
       row("PR coverage pieces, by month", "Articles, bylines and press releases about Opsera; a press release counts once. Briefings, passing mentions and pieces waiting for review are left out.",
         num(prIn(fullMonths[fullMonths.length - 1], monthEnd(fullMonths[fullMonths.length - 1]))), month(fullMonths[fullMonths.length - 1].slice(0, 7)),
@@ -4137,10 +4137,10 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const dw = awWeeks(demo.exported, 13), dn = (w, k) => sum(demo.daily.filter((r) => r.date >= w.from && r.date <= w.to), k);
   const dTot = (w) => dn(w, (r) => r.qualified + r.open + r.contact + r.not_now + r.disqualified), dL = dw[dw.length - 1], dB = dw[dw.length - 2], dv = dw.map(dTot), dR = awNormal(dv);
   out.push(goalHtml({ n: 0, title: "End result: demo requests", owner: "Purav and Nassir",
-    short: "<strong>Short-term goal:</strong> none. Demo requests move too much from week to week.",
+    short: "<strong>Short-term goal:</strong> none, because demo requests swing too much from week to week.",
     tiles: [tile({ label: "Demo requests", what: "People who asked for a demo, as Salesforce records them.", value: dTot(dL), dates: awDates(dL.from, dL.to),
       prev: dTot(dB), prevDates: awDates(dB.from, dB.to), vals: dv, sub: "", note: `Of these, sales rated ${num(dn(dL, "x1"))} sales-ready and ${num(dn(dL, "disqualified"))} disqualified.` })],
-    meaning: `${num(dTot(dL))} demo ${dTot(dL) === 1 ? "request" : "requests"} in ${awDates(dL.from, dL.to)}, against ${num(dTot(dB))} in ${awDates(dB.from, dB.to)}. They swing too much from week to week (${num(dR.min)} to ${num(dR.max)} in the 12 weeks before) to be a short-term goal.`,
+    meaning: `${num(dTot(dL))} demo ${dTot(dL) === 1 ? "request" : "requests"} last week, against ${num(dTot(dB))} the week before; that's ${was("Demo requests")} for us.`,
     rows: [row("Demo requests, by week", "People who asked for a demo, Monday to Sunday, with how sales marked them.", `${num(dTot(dL))}<span class="mom">${num(dn(dL, "x1"))} sales-ready, ${num(dn(dL, "disqualified"))} disqualified</span>`,
       awDates(dL.from, dL.to), `${awDates(dB.from, dB.to)}: ${num(dTot(dB))}`, awRangeText(dv))],
     sources: `Source: Salesforce campaign DG-Demo Requests, file of ${dayYear(demo.exported)}.` }));

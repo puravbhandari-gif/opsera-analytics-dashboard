@@ -489,20 +489,27 @@ body.exec-mode .top-controls, body.exec-mode .tabs-row, body.exec-mode footer { 
 .aw-goal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
 .aw-goal-head h3 { margin: 0; }
 .aw-owner { font-size: 0.85rem; color: var(--muted); }
-.aw-short { margin: 8px 0 14px; font-size: 0.95rem; }
+.aw-short { margin: 8px 0 0; font-size: 0.92rem; color: var(--ink-2); }
 .aw-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .aw-tile { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
 .aw-tile-label { font-size: 0.85rem; color: var(--muted); }
-.aw-tile-num { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin: 4px 0; }
+.aw-tile-num { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin: 6px 0 4px; }
 .aw-tile-sub { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
 .aw-tile-vs { font-size: 0.85rem; color: var(--ink-2); }
 .aw-tile-what { margin: 2px 0 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
 .aw-tile-dates { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
 .aw-tile-range { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+.aw-tile-status { margin-top: 4px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.aw-tile-status.good { color: var(--good); }
+.aw-tile-status.bad { color: var(--bad); }
+.aw-notes { margin: 4px 0 16px; padding-left: 18px; font-size: 0.88rem; }
+.aw-notes li { margin: 4px 0; }
+.aw-details h4 { margin: 12px 0 4px; font-size: 0.9rem; }
 .aw-tile-range.good { color: var(--good); }
 .aw-tile-range.bad { color: var(--bad); }
 .aw-tile-note { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); font-style: italic; }
-.aw-howto { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; }
+.aw-howto { padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; }
+.aw-howto .aw-arrow + .aw-arrow { margin-right: 6px; }
 .aw-arrow { font-size: 0.8rem; }
 .aw-arrow.good { color: var(--good); }
 .aw-arrow.bad { color: var(--bad); }
