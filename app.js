@@ -3994,7 +3994,11 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
       tile({ label: "Brand searches shown", what: "Times opsera.ai appeared in Google results for searches for Opsera, including misspellings.", value: bL.times_shown, dates: awDates(bL.from, bL.to),
         prev: bB.times_shown, prevDates: awDates(bB.from, bB.to), vals: bShown, unproven: true, note: behind }),
     ],
-    meaning: `Brand clicks were ${was("Brand clicks")} last week; Google search visits were ${was("Google search visits")}.${isOff("Brand clicks", "Google search visits") ? " We don't know why yet." : ""}`,
+    meaning: (() => {
+      const verb = (l) => ({ "above normal": "rose above normal", "below normal": "fell below normal" }[was(l)] || was(l));
+      return `Brand searches ${verb("Brand searches shown")}; brand clicks ${was("Brand clicks")}; Google visits ${was("Google search visits")}.` +
+        `${isOff("Brand searches shown", "Brand clicks", "Google search visits") ? " We don't know why yet." : ""}`;
+    })(),
     rows: [
       row('"opsera": times shown', 'Times opsera.ai appeared in Google results for the search "opsera" on its own.', num(aN.times_shown), `${mName(aN)} (${mDays(aN)} days)`, monthVs(aP, num(aP.times_shown))),
       row('"opsera": clicks', 'Clicks from Google results for the search "opsera" on its own.', num(aN.clicks), `${mName(aN)} (${mDays(aN)} days)`, monthVs(aP, num(aP.clicks))),
@@ -4127,7 +4131,7 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
       value: prCur, dates: spanLabel(prNow), prev: prPrev, prevDates: spanLabel(prevM), range: { min: sMin, max: sMax }, rangeUnit: `in the same days of each month since ${monthName(prMonths[0])}`,
       tooFew, sameDays: `same days in ${monthName(prevM).slice(0, 3)}`, noRange: "Too few to compare: a change means little when either count is under 5.",
       note: partialNow ? `${monthName(prNow)} isn't over, so both months count the same days.${tooFew ? " Too few to compare: a change means little when either count is under 5." : ""}` : "" })],
-    meaning: `${num(prCur)} ${prCur === 1 ? "piece" : "pieces"} so far this month, against ${num(prPrev)} by the same day last month${tooFew ? "; too few to compare" : ""}.`,
+    meaning: `${num(prCur)} ${prCur === 1 ? "piece" : "pieces"} so far this month, from ${num(prPrev)} in the same days in ${monthName(prevM).slice(0, 3)}${tooFew ? "; too few to compare" : ""}.`,
     rows: [
       row("PR coverage pieces, by month", "Articles, bylines and press releases about Opsera; a press release counts once. Briefings, passing mentions and pieces waiting for review are left out.",
         num(prIn(fullMonths[fullMonths.length - 1], monthEnd(fullMonths[fullMonths.length - 1]))), month(fullMonths[fullMonths.length - 1].slice(0, 7)),
