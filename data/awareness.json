@@ -12,7 +12,7 @@
  "spellings": {
   "opsera": {
    "clicks": 7627,
-   "times_shown": 67570
+   "times_shown": 48134
   },
   "ospera": {
    "clicks": 277,
@@ -38,6 +38,17 @@
    "clicks": 0,
    "times_shown": 11
   }
+ },
+ "left_out": {
+  "give me customer stories for opsera.ai": {
+   "clicks": 0,
+   "times_shown": 19436
+  }
+ },
+ "robots": {
+  "country": "Singapore",
+  "from": "2026-10-01",
+  "rule": "direct visits that weren't engaged"
  },
  "search_last_day": "2026-12-12",
  "visits_last_day": "2026-12-13",
@@ -104,7 +115,7 @@
    "month": "2026-05",
    "to": "2026-05-31",
    "clicks": 886,
-   "times_shown": 6517,
+   "times_shown": 5426,
    "before": {
     "from": "2026-04-01",
     "to": "2026-04-30",
@@ -116,84 +127,84 @@
    "month": "2026-06",
    "to": "2026-06-30",
    "clicks": 636,
-   "times_shown": 14194,
+   "times_shown": 3592,
    "before": {
     "from": "2026-05-01",
     "to": "2026-05-30",
     "clicks": 838,
-    "times_shown": 6315
+    "times_shown": 5224
    }
   },
   {
    "month": "2026-07",
    "to": "2026-07-31",
    "clicks": 614,
-   "times_shown": 11092,
+   "times_shown": 3669,
    "before": {
     "from": "2026-06-01",
     "to": "2026-06-30",
     "clicks": 636,
-    "times_shown": 14194
+    "times_shown": 3592
    }
   },
   {
    "month": "2026-08",
    "to": "2026-08-31",
    "clicks": 671,
-   "times_shown": 3101,
+   "times_shown": 2878,
    "before": {
     "from": "2026-07-01",
     "to": "2026-07-31",
     "clicks": 614,
-    "times_shown": 11092
+    "times_shown": 3669
    }
   },
   {
    "month": "2026-09",
    "to": "2026-09-30",
    "clicks": 700,
-   "times_shown": 3013,
+   "times_shown": 2998,
    "before": {
     "from": "2026-08-01",
     "to": "2026-08-30",
     "clicks": 641,
-    "times_shown": 3013
+    "times_shown": 2790
    }
   },
   {
    "month": "2026-10",
    "to": "2026-10-31",
    "clicks": 750,
-   "times_shown": 5124,
+   "times_shown": 5087,
    "before": {
     "from": "2026-09-01",
     "to": "2026-09-30",
     "clicks": 700,
-    "times_shown": 3013
+    "times_shown": 2998
    }
   },
   {
    "month": "2026-11",
    "to": "2026-11-30",
    "clicks": 516,
-   "times_shown": 7459,
+   "times_shown": 7431,
    "before": {
     "from": "2026-10-01",
     "to": "2026-10-30",
     "clicks": 742,
-    "times_shown": 4850
+    "times_shown": 4814
    }
   },
   {
    "month": "2026-12",
    "to": "2026-12-12",
    "clicks": 228,
-   "times_shown": 2006,
+   "times_shown": 1989,
    "before": {
     "from": "2026-11-01",
     "to": "2026-11-12",
     "clicks": 216,
-    "times_shown": 3666
+    "times_shown": 3649
    }
   }
  ],
@@ -211,6 +222,7 @@
     "india": 258,
     "rest": 473
    },
+   "robots": 0,
    "before": {
     "from": "2025-12-01",
     "to": "2025-12-31",
@@ -223,7 +235,8 @@
      "us": 1914,
      "india": 311,
      "rest": 486
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -239,6 +252,7 @@
     "india": 368,
     "rest": 1307
    },
+   "robots": 0,
    "before": {
     "from": "2026-01-01",
     "to": "2026-01-28",
@@ -251,7 +265,8 @@
      "us": 3216,
      "india": 223,
      "rest": 442
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -267,6 +282,7 @@
     "india": 552,
     "rest": 645
    },
+   "robots": 0,
    "before": {
     "from": "2026-02-01",
     "to": "2026-02-28",
@@ -279,7 +295,8 @@
      "us": 4368,
      "india": 368,
      "rest": 1307
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -295,6 +312,7 @@
     "india": 372,
     "rest": 661
    },
+   "robots": 0,
    "before": {
     "from": "2026-03-01",
     "to": "2026-03-30",
@@ -307,7 +325,8 @@
      "us": 1111,
      "india": 537,
      "rest": 573
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -323,6 +342,7 @@
     "india": 346,
     "rest": 679
    },
+   "robots": 0,
    "before": {
     "from": "2026-04-01",
     "to": "2026-04-30",
@@ -335,7 +355,8 @@
      "us": 909,
      "india": 372,
      "rest": 661
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -351,6 +372,7 @@
     "india": 426,
     "rest": 896
    },
+   "robots": 0,
    "before": {
     "from": "2026-05-01",
     "to": "2026-05-30",
@@ -363,7 +385,8 @@
      "us": 1043,
      "india": 330,
      "rest": 664
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -379,6 +402,7 @@
     "india": 362,
     "rest": 813
    },
+   "robots": 0,
    "before": {
     "from": "2026-06-01",
     "to": "2026-06-30",
@@ -391,7 +415,8 @@
      "us": 1993,
      "india": 426,
      "rest": 896
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -407,6 +432,7 @@
     "india": 396,
     "rest": 1065
    },
+   "robots": 0,
    "before": {
     "from": "2026-07-01",
     "to": "2026-07-31",
@@ -419,7 +445,8 @@
      "us": 1287,
      "india": 362,
      "rest": 813
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -435,6 +462,7 @@
     "india": 427,
     "rest": 1076
    },
+   "robots": 0,
    "before": {
     "from": "2026-08-01",
     "to": "2026-08-30",
@@ -447,7 +475,8 @@
      "us": 1208,
      "india": 387,
      "rest": 1035
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -461,8 +490,9 @@
    "direct": {
     "us": 3396,
     "india": 540,
-    "rest": 4559
+    "rest": 1909
    },
+   "robots": 2650,
    "before": {
     "from": "2026-09-01",
     "to": "2026-09-30",
@@ -475,7 +505,8 @@
      "us": 1305,
      "india": 427,
      "rest": 1076
-    }
+    },
+    "robots": 0
    }
   },
   {
@@ -489,8 +520,9 @@
    "direct": {
     "us": 3168,
     "india": 293,
-    "rest": 3745
+    "rest": 2045
    },
+   "robots": 1700,
    "before": {
     "from": "2026-10-01",
     "to": "2026-10-30",
@@ -502,8 +534,9 @@
     "direct": {
      "us": 3339,
      "india": 535,
-     "rest": 4438
-    }
+     "rest": 1856
+    },
+    "robots": 2582
    }
   },
   {
@@ -517,8 +550,9 @@
    "direct": {
     "us": 1536,
     "india": 215,
-    "rest": 1521
+    "rest": 836
    },
+   "robots": 685,
    "before": {
     "from": "2026-11-01",
     "to": "2026-11-13",
@@ -530,10 +564,11 @@
     "direct": {
      "us": 1000,
      "india": 120,
-     "rest": 1721
-    }
+     "rest": 877
+    },
+    "robots": 844
    }
   }
  ],
- "pulled_at": "2026-12-14T15:15Z"
+ "pulled_at": "2026-12-15T05:41Z"
 }

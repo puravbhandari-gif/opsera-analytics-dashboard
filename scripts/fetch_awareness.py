@@ -29,6 +29,12 @@ BRAND_RE2 = r"opsera|\b(" + "|".join(MISSPELLINGS) + r")\b"
 # "ospera" searches that aren't about Opsera: a person called James Ospera, a company called Ospera OÜ, and Spanish
 # searches for "ópera" typed without the accent
 NOT_BRAND = re.compile(r"james|\bque\b|oü", re.I)
+# Searches that aren't people looking for Opsera (Purav, 15 Dec 2026): no clicks all year, and shown 19,436 times in 2026,
+# mostly June and July. It looks like an AI tool searching. Left out of every count; its totals are kept in "left_out".
+NOT_A_PERSON = {"give me customer stories for opsera.ai"}
+# Direct visits from Singapore that weren't engaged count as robots from 1 Oct 2026 (Purav, 15 Dec 2026): Singapore's direct
+# visits jumped from October with almost none engaged (Oct 2,671 with 24 engaged, Nov 1,745 with 45, against Sep 581 with 112).
+ROBOT_COUNTRY, ROBOTS_FROM = "Singapore", "2026-10-01"
 REGIONS = {"United States": "us", "India": "india"}   # everything else, "(not set)" too, is the rest of the world
 CHANNELS = {"Organic Search": "organic", "Direct": "direct"}
 MARKERS = [{"date": "2026-09-30", "label": "Relaunch"}, {"date": "2026-12-07", "label": "GrowthSpree starts"}]
@@ -49,7 +55,7 @@ def same_days_before(a, b):
     return pa, min(pa + (b - a), pend)
 
 
-def brand(s, site, a, b, spellings=None):
+def brand(s, site, a, b, spellings=None, left_out=None):
     url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{quote(site, safe='')}/searchAnalytics/query"
     rows, start_row = [], 0
     while True:
@@ -65,6 +71,12 @@ def brand(s, site, a, b, spellings=None):
         q = r["keys"][0].lower()
         if NOT_BRAND.search(q):
             continue
+        if q in NOT_A_PERSON:
+            if left_out is not None:
+                lo = left_out.setdefault(q, {"clicks": 0, "times_shown": 0})
+                lo["clicks"] += r["clicks"]
+                lo["times_shown"] += r["impressions"]
+            continue
         out["clicks"] += r["clicks"]
         out["times_shown"] += r["impressions"]
         if spellings is not None:
@@ -76,10 +88,15 @@ def brand(s, site, a, b, spellings=None):
 
 
 def visits(rows, a, b):
+    """Sessions by channel and region, with Singapore's unengaged direct visits from ROBOTS_FROM taken out as robots."""
     out = {ch: {"us": 0, "india": 0, "rest": 0} for ch in CHANNELS.values()}
+    out["robots"] = 0
     for r in rows:
         if a.isoformat() <= r["date"] <= b.isoformat():
-            out[CHANNELS[r["sessionDefaultChannelGroup"]]][REGIONS.get(r["country"], "rest")] += r["sessions"]
+            ch = CHANNELS[r["sessionDefaultChannelGroup"]]
+            robots = r["sessions"] - r["engagedSessions"] if ch == "direct" and r["country"] == ROBOT_COUNTRY and r["date"] >= ROBOTS_FROM else 0
+            out[ch][REGIONS.get(r["country"], "rest")] += r["sessions"] - robots
+            out["robots"] += robots
     return out
 
 
@@ -88,15 +105,15 @@ def main():
     site = f.find_gsc_site(s)
     gsc_last = dt.date.fromisoformat(json.loads((DATA / "search_console.json").read_text())["last_final_day"])
     ga_last = dt.date.fromisoformat(json.loads((DATA / "analytics.json").read_text())["end_date"])
-    spellings, brand_rows = {}, []
+    spellings, brand_rows, left_out = {}, [], {}
     for a, b in months(gsc_last):
-        row = {"month": a.isoformat()[:7], "to": b.isoformat(), **brand(s, site, a, b, spellings)}
+        row = {"month": a.isoformat()[:7], "to": b.isoformat(), **brand(s, site, a, b, spellings, left_out)}
         pa, pb = same_days_before(a, b)
         row["before"] = {"from": pa.isoformat(), "to": pb.isoformat(), **brand(s, site, pa, pb)}
         brand_rows.append(row)
         print(f"Brand search {row['month']} to {row['to']}: clicks {row['clicks']:,}, times shown {row['times_shown']:,}")
     flt = {"filter": {"fieldName": "sessionDefaultChannelGroup", "inListFilter": {"values": list(CHANNELS)}}}
-    ga = f.ga_report(s, ga_last.isoformat(), ["date", "sessionDefaultChannelGroup", "country"], ["sessions"],
+    ga = f.ga_report(s, ga_last.isoformat(), ["date", "sessionDefaultChannelGroup", "country"], ["sessions", "engagedSessions"],
                      start=(dt.date.fromisoformat(START) - dt.timedelta(days=31)).isoformat(), flt=flt)
     visit_rows = []
     for a, b in months(ga_last):
@@ -105,6 +122,8 @@ def main():
                "before": {"from": pa.isoformat(), "to": pb.isoformat(), **visits(ga, pa, pb)}}
         visit_rows.append(row)
         tot = sum(sum(row[ch].values()) for ch in CHANNELS.values())
+        if row["robots"]:
+            print(f"  Singapore direct robots left out {row['month']}: {row['robots']:,}")
         print(f"Organic and direct visits {row['month']} to {row['to']}: {tot:,}")
     # Check: each month, summed day by day, within 1% of Google Analytics' own figure for that month. Sessions that run
     # past midnight count on both days, so the two differ a little (under 0.5% a month on 14 Dec 2026).
@@ -114,7 +133,8 @@ def main():
         k = f"{r['yearMonth'][:4]}-{r['yearMonth'][4:]}"
         by_month[k] = by_month.get(k, 0) + r["sessions"]
     for row in visit_rows:
-        mine, theirs = sum(sum(row[ch].values()) for ch in CHANNELS.values()), by_month.get(row["month"], 0)
+        mine = sum(sum(row[ch].values()) for ch in CHANNELS.values()) + row["robots"]   # robots back in, to match Google's total
+        theirs = by_month.get(row["month"], 0)
         if abs(mine - theirs) > max(5, theirs * 0.01):
             f.stop(f"{row['month']}: organic and direct visits by day add up to {mine:,}, Google Analytics says {theirs:,} for the month.")
     if sum(v["clicks"] for v in spellings.values()) != sum(r["clicks"] for r in brand_rows):
@@ -122,7 +142,8 @@ def main():
     OUT.write_text(json.dumps({
         "source_search": f"Google Search Console, {site}, final numbers",
         "source_visits": f"Google Analytics 4, {f.GA_PROPERTY_NAME} (property {f.GA_PROPERTY_ID}), sessions",
-        "misspellings": MISSPELLINGS, "spellings": spellings,
+        "misspellings": MISSPELLINGS, "spellings": spellings, "left_out": left_out,
+        "robots": {"country": ROBOT_COUNTRY, "from": ROBOTS_FROM, "rule": "direct visits that weren't engaged"},
         "search_last_day": gsc_last.isoformat(), "visits_last_day": ga_last.isoformat(),
         "markers": MARKERS, "brand": brand_rows, "visits": visit_rows,
         "pulled_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),

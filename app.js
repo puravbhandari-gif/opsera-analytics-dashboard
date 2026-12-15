@@ -1641,11 +1641,16 @@ async function renderAiVisibility(ga) {
     const ans = await load("ai_answers.json");
     const days = Math.round((toDate(ans.last_check) - toDate(ans.first_check)) / 864e5) + 1;
     const names = ans.assistants.map((a) => a.name).join(" and ");
+    // A question with a "group" (e.g. GrowthSpree's set, from 16 Dec 2026) shows in its own table, after ours
+    const ours = ans.prompts.filter((p) => !p.group);
+    const groups = [...new Set(ans.prompts.filter((p) => p.group).map((p) => p.group))];
     const halves = [
-      { id: "aiv-answers-without", rows: ans.prompts.filter((p) => !p.names_opsera), title: 'Questions without "Opsera" in them',
+      { id: "aiv-answers-without", rows: ours.filter((p) => !p.names_opsera), title: 'Questions without "Opsera" in them',
         note: "These show whether AI brings up Opsera on its own." },
-      { id: "aiv-answers-with", rows: ans.prompts.filter((p) => p.names_opsera), title: 'Questions with "Opsera" in them',
+      { id: "aiv-answers-with", rows: ours.filter((p) => p.names_opsera), title: 'Questions with "Opsera" in them',
         note: "These show whether AI knows Opsera once someone asks about us by name." },
+      ...groups.map((g, n) => ({ id: `aiv-answers-group-${n}`, rows: ans.prompts.filter((p) => p.group === g), title: g,
+        note: (ans.group_notes || {})[g] || "" })),
     ];
     const wait = days < AIV_MIN_DAYS;
     $("aiv-answers").innerHTML = `<p class="note-inline"><strong>Covers ${names} only.</strong> We don't check Gemini, Perplexity, Claude or Copilot answers.</p>`
@@ -1655,14 +1660,14 @@ async function renderAiVisibility(ga) {
     if (!wait) {
       // 1 character per day: 1 = named Opsera, 0 = didn't, - = no check ran
       const last = (str) => [...str.slice(-AIV_MIN_DAYS)].filter((c) => c !== "-");
-      halves.forEach((g) => table($(g.id), { rows: g.rows.map((p) => ({ question: p.question,
+      halves.forEach((g) => table($(g.id), { rows: g.rows.map((p) => ({ question: p.question, first_check: p.first_check,
         ...Object.fromEntries(ans.assistants.map((a) => [a.key, last(p.checks[a.key]).filter((c) => c === "1").length])),
         ...Object.fromEntries(ans.assistants.map((a) => [a.key + "_of", last(p.checks[a.key]).length])) })), sortKey: ans.assistants[0].key, pageSize: 20, columns: [
-        { key: "question", label: "Question" },
+        { key: "question", label: "Question", fmt: (v, r) => esc(v) + (r.first_check ? `<div class="muted small">Checked from ${esc(dayYear(r.first_check))}</div>` : "") },
         ...ans.assistants.map((a) => ({ key: a.key, label: `${a.name}: answers naming Opsera`, num: true, fmt: (v, r) => `${num(v)} of the last ${num(r[a.key + "_of"])} checks` })),
       ] }));
     }
-    $("aiv-answers-source").textContent = `Source: ${ans.source}, 1 check a day for each question on ${names} only, ${range(ans.first_check, ans.last_check)}. ${ans.by_hand === false ? "Updated" : "Updated by hand"} on ${dayYear(ans.pulled)}. A check counts when the answer names Opsera.`;
+    $("aiv-answers-source").textContent = `Source: ${ans.source}, 1 check a day for each question on ${names} only, ${range(ans.first_check, ans.last_check)}. ${ans.by_hand === false ? "Updated" : "Updated by hand"} on ${dayYear(ans.pulled)}. A check counts when the answer names Opsera.${ans.revised_note ? ` ${ans.revised_note}` : ""}`;
   } catch (e) {
     $("aiv-answers").innerHTML = aivWait("The AI answer checks didn't load.");
   }
@@ -3927,7 +3932,7 @@ function renderAwareness(d) {
     `The change is on the month before. ${label(b[b.length - 1], true)} is compared with ${range(b[b.length - 1].before.from, b[b.length - 1].before.to)}.`;
   $("awareness-brand-note").textContent = "Google keeps rare searches private and leaves them out, so these counts read a little low. " +
     "Left out as other companies or words: opsora and opsara (Opsora Global Services); opsers; opserva; opsarc; osera; ossra (a report by Black Duck). " +
-    "Times shown in May to July include one search with no clicks, \"give me customer stories for opsera.ai\": 10,602 in June and 7,423 in July. It looks like an AI tool searching, not a person.";
+    Object.entries(d.left_out || {}).map(([q, t]) => `Left out of every count: "${q}", ${num(t.clicks)} clicks and shown ${num(t.times_shown)} times this year, mostly June and July; it looks like an AI tool searching, not a person.`).join(" ");
 
   // 2. Organic search plus direct visits by region
   const v = d.visits, reg = (r, k) => r.organic[k] + r.direct[k], all = (r) => reg(r, "us") + reg(r, "india") + reg(r, "rest");
@@ -3947,6 +3952,9 @@ function renderAwareness(d) {
     { label: "Rest of the world", get: (r) => reg(r, "rest"), sub: split("rest") },
     { label: "All 3", get: all },
   ]);
+  const rb = d.robots, rob = v.filter((r) => r.robots && !partial(r));
+  if (rb) $("awareness-robots-note").textContent = `From ${dayYear(rb.from)}, direct visits from ${rb.country} that weren't engaged count as robots and are left out of every number here (rest of the world). ` +
+    rob.map((r) => `${month(r.month)}: ${num(all(r) + r.robots)} before, ${num(all(r))} after (${num(r.robots)} robots)`).join("; ") + ".";
   $("awareness-visits-source").textContent = `Source: ${d.source_visits}, Organic Search and Direct channels, 1 Jan to ${dayYear(d.visits_last_day)}. ` +
     `The change is on the month before. ${label(v[v.length - 1], true)} is compared with ${range(v[v.length - 1].before.from, v[v.length - 1].before.to)}.`;
 }
