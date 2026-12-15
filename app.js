@@ -3953,7 +3953,13 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
     <details class="more aw-details"><summary>Details</summary>${table(rows)}${extra}<p class="source">${sources}</p></details></section>`;
   const mDays = (r) => toDate(monthEnd(`${r.month}-01`)).getUTCDate();
   const monthVs = (r, v) => `${mName(r)} (${mDays(r)} days): ${v}`;
-  const MONTHS_NOTE = "Calendar months, so October has one day more than November.";
+  // "What it means" lines are written from the numbers on every load, so they always describe the latest week or month
+  // (Purav, 15 Dec 2026). They say only what changed; a cause is never guessed.
+  const moved = (cur, prev) => (cur > prev ? "rose" : cur < prev ? "fell" : "stayed the same");
+  const fromTo = (prev, cur, fmt = num) => (cur === prev ? `at ${fmt(cur)}` : `from ${fmt(prev)} to ${fmt(cur)}`);
+  const place = (v, vals) => { const r = awNormal(vals); return !r ? "" : v > r.max ? "above their normal range" : v < r.min ? "below their normal range" : "within their normal range"; };
+  const DONT_KNOW = "We don't know why yet.";
+  const vsWord = (cur, prev) => (cur > prev ? "up from" : cur < prev ? "down from" : "the same as");
   const out = [];
 
   // ---- Goal 1: More people find Opsera on Google. Search Console runs a few days behind, so its latest full week is a week
@@ -3974,7 +3980,13 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
       tile({ label: "Brand searches shown", what: "Times opsera.ai appeared in Google results for searches for Opsera, including misspellings.", value: bL.times_shown, dates: awDates(bL.from, bL.to),
         prev: bB.times_shown, prevDates: awDates(bB.from, bB.to), vals: bShown, unproven: true, note: behind }),
     ],
-    meaning: `In November, opsera.ai was shown more often for the search "opsera" (${num(aN.times_shown)} times, against ${num(aP.times_shown)} in October), and most of the rise came from Europe. It got fewer clicks (${num(aN.clicks)}, against ${num(aP.clicks)}). In the US the search was shown less (${num(aN.us.times_shown)}, against ${num(aP.us.times_shown)}). We don't know why yet.`,
+    meaning: (() => {
+      const dShown = aN.times_shown - aP.times_shown, dOut = aN.outside.times_shown - aP.outside.times_shown;
+      const where = dShown > 0 && dOut > dShown / 2 ? ", and most of the rise came from outside the US and India" : dShown < 0 && dOut < dShown / 2 ? ", and most of the fall came from outside the US and India" : "";
+      return `In ${mName(aN)}, opsera.ai was shown ${num(aN.times_shown)} times for the search "opsera", ${vsWord(aN.times_shown, aP.times_shown)} ${num(aP.times_shown)} in ${mName(aP)}${where}. ` +
+        `It got ${num(aN.clicks)} clicks, ${vsWord(aN.clicks, aP.clicks)} ${num(aP.clicks)}. In the US it was shown ${num(aN.us.times_shown)} times, ${vsWord(aN.us.times_shown, aP.us.times_shown)} ${num(aP.us.times_shown)}. ` +
+        `Weekly brand clicks were ${num(bL.clicks)} in ${awDates(bL.from, bL.to)}, ${place(bL.clicks, bClicks)}. ${DONT_KNOW}`;
+    })(),
     rows: [
       row('"opsera": times shown', 'Times opsera.ai appeared in Google results for the search "opsera" on its own.', num(aN.times_shown), `${mName(aN)} (${mDays(aN)} days)`, monthVs(aP, num(aP.times_shown))),
       row('"opsera": clicks', 'Clicks from Google results for the search "opsera" on its own.', num(aN.clicks), `${mName(aN)} (${mDays(aN)} days)`, monthVs(aP, num(aP.clicks))),
@@ -3999,14 +4011,16 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
       Searches made by tools are left out: searches of 5 or more words, and searches using operators such as site:. ${Object.entries(d.left_out || {}).filter(([q]) => q.startsWith("give me")).map(([q, t]) => `One of them, "${esc(q)}", was shown ${num(t.times_shown)} times this year and never clicked.`).join("")}` }));
 
   // ---- Goal 2: Social and exec posts bring people to the site (Monday-to-Sunday weeks, except Kumar's, which follow his export)
-  const gaLast = ga.end_date, sw = awWeeks(gaLast, 13), sL = sw[sw.length - 1], sB = sw[sw.length - 2];
-  const social = (w) => sum(ga.channel_daily.filter((r) => r.date >= w.from && r.date <= w.to && /Social/.test(r.sessionDefaultChannelGroup)), "sessions");
-  const liAcc = (w, acc) => sum(lts.landed.filter((r) => r[0] >= w.from && r[0] <= w.to && acc.includes(r[1])), (r) => r[4]);
-  const SRC = [["Kumar", ["kumar"], "Visits from links in Kumar's LinkedIn posts and profile, known by their link tag."],
-    ["Company page", ["brand"], "Visits from links in the Opsera LinkedIn page's posts and profile, known by their link tag."],
-    ["Staff", ["vishnu"], "Visits from tagged links in other Opsera people's LinkedIn posts."],
-    ["LinkedIn, untagged", ["unknown"], "Visits from LinkedIn links without a tag, so we can't tell whose post they came from."]];
-  const other = (w) => (d.social_weeks.find((x) => x.to === w.to) || {}).other ?? 0;
+  const gaLast = ga.end_date, sw = d.social_weeks.slice(-13), sL = sw[sw.length - 1], sB = sw[sw.length - 2];
+  // Every social number comes from one pull (awareness.json social_weeks), so the parts add up to the total
+  const swk = (w) => d.social_weeks.find((x) => x.to === w.to) || {};
+  const social = (w) => swk(w).total ?? 0;
+  const SRC = [["Kumar", "kumar", "Visits from links in Kumar's LinkedIn posts and profile, known by their link tag."],
+    ["Company page", "company", "Visits from links in the Opsera LinkedIn page's posts and profile, known by their link tag."],
+    ["Staff", "people", "Visits from tagged links in other Opsera people's LinkedIn posts."],
+    ["LinkedIn, untagged", "untagged", "Visits from LinkedIn links without a tag, so we can't tell whose post they came from."],
+    ["Other sites", "other", "Visits from every social site other than LinkedIn."],
+    ["LinkedIn ads", "ads", "Visits from paid LinkedIn posts."]];
   const kd = li.kumar_all, kEnd = kd.end_date;
   const kw = Array.from({ length: 13 }, (_, i) => ({ from: addDays(kEnd, -7 * (12 - i) - 6), to: addDays(kEnd, -7 * (12 - i)) }));
   const seen = (rows, k, w) => sum(rows.filter((r) => r.date >= w.from && r.date <= w.to), k);
@@ -4025,18 +4039,24 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
         prev: cv[cv.length - 2], prevDates: awDates(cB.from, cB.to), vals: cv,
         note: `A week earlier than the visits: the company page's LinkedIn file runs to ${day(li.company.end_date)}, so this is its latest full week.` }),
     ],
-    meaning: `In 7–13 Dec, visits from social media nearly doubled (174, against 91 the week before), mostly from untagged LinkedIn links (98) and Kumar's posts (46). Kumar's posts were seen more in 8–14 Dec than in any of the 12 weeks before. We don't know why yet.`,
+    meaning: (() => {
+      const ch = SRC.map(([label, k]) => ({ label: { "LinkedIn, untagged": "untagged LinkedIn links", Kumar: "Kumar's links", "Company page": "company page links", Staff: "staff links", "Other sites": "other social sites", "LinkedIn ads": "LinkedIn ads" }[label], d: (sL[k] || 0) - (sB[k] || 0), v: sL[k] || 0 }))
+        .filter((x) => x.d !== 0).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 2);
+      const total = social(sL) - social(sB);
+      const most = ch.length && Math.sign(ch[0].d) === Math.sign(total) ? `; the biggest changes were ${ch.map((x) => `${x.label} (${fromTo(x.v - x.d, x.v)})`).join(" and ")}` : "";
+      return `In ${awDates(sL.from, sL.to)}, visits from social media ${moved(social(sL), social(sB))} ${fromTo(social(sB), social(sL))} against ${awDates(sB.from, sB.to)}${most}. ` +
+        `Kumar's posts were seen ${num(kv[kv.length - 1])} times in ${awDates(kL.from, kL.to)}, ${place(kv[kv.length - 1], kv)}. ${DONT_KNOW}`;
+    })(),
     rows: [
       row("Visits from social media", "Visits to opsera.ai from LinkedIn and other social sites, Monday to Sunday.", num(sv[sv.length - 1]), awDates(sL.from, sL.to), `${awDates(sB.from, sB.to)}: ${num(sv[sv.length - 2])}`, awRangeText(sv)),
-      ...SRC.map(([label, acc, what]) => { const v = sw.map((w) => liAcc(w, acc));
+      ...SRC.map(([label, k, what]) => { const v = sw.map((w) => w[k] || 0);
         return row(`Social visits: ${label}`, what, num(v[v.length - 1]), awDates(sL.from, sL.to), `${awDates(sB.from, sB.to)}: ${num(v[v.length - 2])}`, awRangeText(v)); }),
-      (() => { const v = sw.map(other); return row("Social visits: other sites", "Visits from every social site other than LinkedIn, and from LinkedIn ads.", num(v[v.length - 1]), awDates(sL.from, sL.to), `${awDates(sB.from, sB.to)}: ${num(v[v.length - 2])}`, awRangeText(v)); })(),
       row("Kumar's posts seen", `Times Kumar's LinkedIn posts were seen. Tuesday to Monday, because his LinkedIn file runs to ${day(kEnd)}.${still}`, num(kv[kv.length - 1]), awDates(kL.from, kL.to), `${awDates(kB.from, kB.to)}: ${num(kv[kv.length - 2])}`, awRangeText(kv)),
       row("Company page posts seen", `Times the Opsera LinkedIn page's posts were seen, Monday to Sunday. Its LinkedIn file runs to ${day(li.company.end_date)}.`, num(cv[cv.length - 1]), awDates(cL.from, cL.to), `${awDates(cB.from, cB.to)}: ${num(cv[cv.length - 2])}`, awRangeText(cv)),
       row("Influencers", "Visits from influencers' posts. Not tracked yet: needs a tagged link per influencer.", notYet("Not tracked yet"), "", ""),
       row("YouTube", "Views of our YouTube videos and visits from YouTube to opsera.ai. Not checked yet: needs those numbers checked for the same weeks before they go here.", notYet("Not checked yet"), "", ""),
     ],
-    sources: `Sources: visits from Google Analytics, to ${dayYear(gaLast)}; whose post sent a LinkedIn visit comes from the tag on its link. The LinkedIn rows count every LinkedIn visit, including a few that Google Analytics doesn't file as social, so the rows can add up to a little more than the total. Times seen come from LinkedIn's files (Kumar's to ${dayYear(kEnd)}, the company page's to ${dayYear(li.company.end_date)}).` }));
+    sources: `Sources: visits from Google Analytics, to ${dayYear(d.visits_last_day)}, all from the same pull, so the rows add up to the total; whose post sent a LinkedIn visit comes from the tag on its link. Only visits Google Analytics files as social are counted, so a few tagged LinkedIn visits it files elsewhere are left out here (the LinkedIn to website tab counts them). Times seen come from LinkedIn's files (Kumar's to ${dayYear(kEnd)}, the company page's to ${dayYear(li.company.end_date)}).` }));
 
   // ---- Goal 3: AI tools name Opsera (Monday-to-Sunday weeks; the Hub gives Tuesday-to-Monday weeks)
   const ours = ans.prompts.filter((p) => !p.group), groups = [...new Set(ans.prompts.filter((p) => p.group).map((p) => p.group))];
@@ -4065,7 +4085,13 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
         prev: hB.mentions, prevDates: awDates(hB.week_from, hB.week_to), noRange: `No normal range yet: only ${hw.length} full weeks of data, and a range needs 12.`,
         note: "Tuesday to Monday, as the Hub gives its weeks, so it can't match the other tiles." }),
     ],
-    meaning: `When asked about Opsera by name, ChatGPT and Google AI Mode named us in every check. When asked questions that don't mention us, ChatGPT never named us and Google AI Mode named us once, from 26 Oct to ${day(ans.last_check)}. Visits from AI tools went from 61 in September to 130 in November. We don't know why yet.`,
+    meaning: (() => {
+      const [wc, wcn] = tally(withO, "chatgpt"), [wg, wgn] = tally(withO, "google_ai_mode"), [oc, ocn] = tally(without, "chatgpt"), [og, ogn] = tally(without, "google_ai_mode");
+      const times = (n) => (n === 0 ? "never named us" : n === 1 ? "named us once" : `named us ${num(n)} times`);
+      const named = wc === wcn && wg === wgn ? "ChatGPT and Google AI Mode named us in every check" : `ChatGPT named us in ${num(wc)} of ${num(wcn)} checks and Google AI Mode in ${num(wg)} of ${num(wgn)}`;
+      return `From ${day(ans.first_check)} to ${day(ans.last_check)}, when asked about Opsera by name, ${named}. When asked questions that don't mention us, ChatGPT ${times(oc)} in ${num(ocn)} checks and Google AI Mode ${times(og)} in ${num(ogn)}. ` +
+        `Visits from AI tools were ${num(av[av.length - 1])} in ${awDates(aL.from, aL.to)}, ${place(av[av.length - 1], av)}. ${DONT_KNOW}`;
+    })(),
     rows: [
       ansRow("AI answers naming Opsera: questions that don't mention us", `${without.length} questions (${newer.length} of them checked only from ${day(newer[0]?.first_check || ans.last_check)}). Each question is asked once a day on each tool; the count is checks where the answer named Opsera, out of all checks.`, without),
       ansRow("AI answers naming Opsera: questions that mention us", `${withO.length} questions that have "Opsera" in them, asked once a day on each tool.`, withO),
@@ -4084,7 +4110,10 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   const span = (m) => [m, partialNow ? addDays(m, nDays) : monthEnd(m)];
   const prCur = prIn(...span(prNow)), prevM = addMonths(prNow, -1), prPrev = prIn(...span(prevM));
   const before = prMonths.slice(0, -1), sameSpan = before.map((m) => prIn(...span(m))), sMin = Math.min(...sameSpan), sMax = Math.max(...sameSpan);
-  const prCls = prCur > sMax ? "good" : prCur < sMin ? "bad" : "flat";
+  const tooFew = prCur < 5 || prPrev < 5;   // under 5 pieces a change means little (Purav, 15 Dec 2026)
+  const prCls = tooFew ? "flat" : prCur > sMax ? "good" : prCur < sMin ? "bad" : "flat";
+  const toReview = pr.items.filter((x) => x.status === "To review" && x.date >= prNow && x.date <= pr.checked && PR_PLACED.includes(x.type));
+  const toReviewN = new Set(toReview.map((x) => (x.type === "Press release" ? prWords(x.title) : x.link))).size;   // a release once
   const fullMonths = prMonths.filter((m) => monthEnd(m) <= pr.checked), prFullCounts = fullMonths.map((m) => prIn(m, monthEnd(m)));
   const spanLabel = (m) => awDates(...span(m));
   out.push(goalHtml({ n: 4, title: "Media coverage builds awareness", owner: "To be agreed",
@@ -4092,9 +4121,10 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
     tiles: [`<div class="aw-tile"><div class="aw-tile-label">PR coverage pieces</div><p class="aw-tile-what">Articles, bylines and press releases about Opsera in the media. A press release counts once, however many sites ran it.</p>
       <div class="aw-tile-num value">${num(prCur)}</div><div class="aw-tile-dates">${spanLabel(prNow)}</div>
       <div class="aw-tile-vs"><span class="aw-arrow ${prCls}" aria-hidden="true">${prCur > prPrev ? "▲" : prCur < prPrev ? "▼" : "▬"}</span> vs ${spanLabel(prevM)}: ${num(prPrev)}</div>
-      <p class="aw-tile-range ${prCls}">${prCls === "flat" ? "Within" : prCls === "good" ? "Above" : "Below"} its normal range (${num(sMin)} to ${num(sMax)} in the same days of each month since ${monthName(prMonths[0])}).</p>
+      <p class="aw-tile-range ${prCls}">${tooFew ? `Too few to compare: ${num(prCur)} and ${num(prPrev)} pieces. A change means little under 5.` : `${prCls === "flat" ? "Within" : prCls === "good" ? "Above" : "Below"} its normal range (${num(sMin)} to ${num(sMax)} in the same days of each month since ${monthName(prMonths[0])}).`}</p>
       ${partialNow ? `<p class="aw-tile-note">${monthName(prNow)} isn't over, so both months count the same days.</p>` : ""}</div>`],
-    meaning: `Coverage swings from month to month: ${num(Math.min(...prFullCounts))} to ${num(Math.max(...prFullCounts))} pieces in each full month since July. Two December pieces, the Forbes byline of 7 Dec and the press release of 10 Dec, are waiting for review and aren't counted yet.`,
+    meaning: `${num(prCur)} pieces in ${spanLabel(prNow)}, against ${num(prPrev)} in ${spanLabel(prevM)}. In each full month since ${monthName(prMonths[0])} there were ${num(Math.min(...prFullCounts))} to ${num(Math.max(...prFullCounts))}.` +
+      (toReviewN ? ` ${num(toReviewN)} more ${toReviewN === 1 ? "piece" : "pieces"} from ${monthName(prNow)} ${toReviewN === 1 ? "is" : "are"} waiting for review and not counted yet.` : ""),
     rows: [
       row("PR coverage pieces, by month", "Articles, bylines and press releases about Opsera; a press release counts once. Briefings, passing mentions and pieces waiting for review are left out.",
         num(prIn(fullMonths[fullMonths.length - 1], monthEnd(fullMonths[fullMonths.length - 1]))), month(fullMonths[fullMonths.length - 1].slice(0, 7)),
@@ -4110,7 +4140,7 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
     short: "<strong>Short-term goal:</strong> none. Demo requests move too much from week to week.",
     tiles: [tile({ label: "Demo requests", what: "People who asked for a demo, as Salesforce records them.", value: dTot(dL), dates: awDates(dL.from, dL.to),
       prev: dTot(dB), prevDates: awDates(dB.from, dB.to), vals: dv, sub: "", note: `Of these, sales rated ${num(dn(dL, "x1"))} sales-ready and ${num(dn(dL, "disqualified"))} disqualified.` })],
-    meaning: `${num(dTot(dL))} demo requests in ${awDates(dL.from, dL.to)}, against ${num(dTot(dB))} in ${awDates(dB.from, dB.to)}. They swing too much from week to week (${num(dR.min)} to ${num(dR.max)} in the 12 weeks before) to be a short-term goal.`,
+    meaning: `${num(dTot(dL))} demo ${dTot(dL) === 1 ? "request" : "requests"} in ${awDates(dL.from, dL.to)}, against ${num(dTot(dB))} in ${awDates(dB.from, dB.to)}. They swing too much from week to week (${num(dR.min)} to ${num(dR.max)} in the 12 weeks before) to be a short-term goal.`,
     rows: [row("Demo requests, by week", "People who asked for a demo, Monday to Sunday, with how sales marked them.", `${num(dTot(dL))}<span class="mom">${num(dn(dL, "x1"))} sales-ready, ${num(dn(dL, "disqualified"))} disqualified</span>`,
       awDates(dL.from, dL.to), `${awDates(dB.from, dB.to)}: ${num(dTot(dB))}`, awRangeText(dv))],
     sources: `Source: Salesforce campaign DG-Demo Requests, file of ${dayYear(demo.exported)}.` }));

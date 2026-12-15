@@ -246,13 +246,23 @@ def main():
     for a, b in weeks_v:
         v = visits(ga, a, b)
         direct_weeks.append({"from": a.isoformat(), "to": b.isoformat(), "direct": sum(v["direct"].values()), "us": v["direct"]["us"], "robots": v["robots"]})
-    # Social sites other than LinkedIn (LinkedIn visits by account come from linkedin_to_site.json, any channel)
+    # Social visits by who sent them, all from this one pull so the parts add up to the total (Purav, 15 Dec 2026):
+    # every visit Google Analytics files as Organic or Paid Social; LinkedIn ones split by link tag (fetch_data.linkedin_group).
     soc = {"filter": {"fieldName": "sessionDefaultChannelGroup", "inListFilter": {"values": ["Organic Social", "Paid Social"]}}}
-    od = {}
-    for r in ga_daily(s, weeks_v[0][0].isoformat(), ga_last.isoformat(), ["date", "sessionSource"], soc):
-        if not re.match(f.LINKEDIN_SOURCES, r["sessionSource"]):
-            add(od, r["date"], other=r["sessions"])
-    social_weeks = [{"from": a.isoformat(), "to": b.isoformat(), "other": sum(v["other"] for d, v in od.items() if a.isoformat() <= d <= b.isoformat())} for a, b in weeks_v]
+    sd = {}
+    for r in f.ga_report(s, ga_last.isoformat(), ["date", "sessionSource", "sessionMedium", "sessionCampaignName", "sessionManualAdContent"],
+                         ["sessions"], start=weeks_v[0][0].isoformat(), flt=soc):
+        who = (f.linkedin_group(r["sessionSource"], r["sessionCampaignName"], r["sessionMedium"], r["sessionManualAdContent"])
+               if re.match(f.LINKEDIN_SOURCES, r["sessionSource"]) else "other")
+        add(sd, r["date"], **{who: r["sessions"], "total": r["sessions"]})
+    GROUPS = ("kumar", "company", "people", "untagged", "ads", "other")
+    social_weeks = [{"from": a.isoformat(), "to": b.isoformat(), **{k: sum(v.get(k, 0) for d, v in sd.items() if a.isoformat() <= d <= b.isoformat()) for k in GROUPS + ("total",)}}
+                    for a, b in weeks_v]
+    for w in social_weeks:
+        if sum(w[k] for k in GROUPS) != w["total"]:
+            f.stop(f"social visits by source don't add up to the total for {w['from']} to {w['to']}.")
+    print(f"Social visits, week {social_weeks[-1]['from']} to {social_weeks[-1]['to']}: {social_weeks[-1]['total']:,} "
+          + ", ".join(f"{k} {social_weeks[-1][k]}" for k in GROUPS))
     print(f"Brand clicks, week {brand_weeks[-1]['from']} to {brand_weeks[-1]['to']}: {brand_weeks[-1]['clicks']:,}")
     print(f"Google search visits, week {google_weeks[-1]['from']} to {google_weeks[-1]['to']}: {google_weeks[-1]['all']:,} (US {google_weeks[-1]['us']:,})")
     print(f"Google search visits, best month since Jan 2025: {google_peak['month']} {google_peak['visits']:,}")
