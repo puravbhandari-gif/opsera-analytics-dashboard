@@ -169,11 +169,16 @@ function draw(c) {
     base.interaction = { mode: "nearest", axis: "y", intersect: false };
     base.scales = { x: { ...base.scales.y, reverse: false }, y: { grid: { display: false }, border: { color: t.axis }, ticks: { color: t.ink } } };
   }
+  if (cfg.y2) {   // a second scale on the right, for a line that counts something much bigger (Awareness, 14 Dec 2026)
+    base.scales.y2 = { position: "right", beginAtZero: true, grid: { display: false }, border: { display: false },
+      ticks: { color: t.muted, callback: (v) => nf.format(v) }, title: { display: true, text: cfg.y2, color: t.muted } };
+  }
+  if (cfg.events) base.plugins.events = { items: cfg.events, color: t.muted, ink: t.ink };
   if (cfg.dates) {   // [start, end] for each label, so calendar markers can find their spot
     base.plugins.gtm = { dates: cfg.dates, color: css("--accent"), line: t.muted };
     base.layout = { padding: { bottom: 16 } };
   }
-  c.instance = new Chart($(c.id), { type: cfg.type, data: cfg.data, options: base, plugins: [gtmMarkers] });
+  c.instance = new Chart($(c.id), { type: cfg.type, data: cfg.data, options: base, plugins: [gtmMarkers, eventLines] });
 }
 
 const line = (label, data, color) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25 });
@@ -275,6 +280,29 @@ const gtmMarkers = {
     const top = box.top + hit.y - h - 12;
     gtmTip.style.left = `${left + scrollX}px`;
     gtmTip.style.top = `${(top < 8 ? box.top + hit.y + 14 : top) + scrollY}px`;
+  },
+};
+// Fixed dates as dashed lines on a monthly chart, placed by the day inside their month (Awareness, 14 Dec 2026).
+// items: [{ date, label, index }], index being the month's spot on the chart.
+const eventLines = {
+  id: "events",
+  afterDraw(chart) {
+    const o = chart.options.plugins.events;
+    if (!o || !o.items?.length) return;
+    const x = chart.scales.x, area = chart.chartArea, ctx = chart.ctx;
+    const band = x.ticks.length > 1 ? x.getPixelForValue(1) - x.getPixelForValue(0) : area.right - area.left;
+    ctx.save();
+    ctx.font = '500 10px "DM Sans", sans-serif'; ctx.textBaseline = "top";
+    o.items.forEach((e, n) => {
+      const d = toDate(e.date), days = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+      const px = x.getPixelForValue(e.index) + ((d.getUTCDate() - 0.5) / days - 0.5) * band;
+      ctx.strokeStyle = o.color; ctx.setLineDash([4, 3]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px, area.top); ctx.lineTo(px, area.bottom); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = o.ink;
+      const text = `${e.label}, ${day(e.date)}`, w = ctx.measureText(text).width;
+      ctx.fillText(text, px + 4 + w > area.right ? px - w - 4 : px + 4, area.top + 2 + n * 12);
+    });
+    ctx.restore();
   },
 };
 function redrawDated() { charts.forEach((c) => { if (c.instance?.options.plugins.gtm) c.instance.update("none"); }); }
@@ -3407,6 +3435,7 @@ function showTab(name) {
   if (name === "search") openRankings();
   if (name === "campaigns") openCampaigns();
   if (name === "email") openEmail();
+  if (name === "awareness") openAwareness();
   // the exec view and the footer views aren't in the list, so start them at the top of the page
   if (!listed) window.scrollTo(0, 0);
 }
@@ -3856,3 +3885,68 @@ const emailNumbersNote = (hub) => {
   return `Email numbers pulled ${dayYear(e.email_pull)}, the same as the Email tab: delivered, and unique opens and clicks without bots.` +
     (e.unmatched ? ` ${num(e.unmatched)} email${e.unmatched === 1 ? "" : "s"} newer than that pull show sent instead of delivered, from the weekly update of ${dayYear(hub.pulled_at.slice(0, 10))}.` : "");
 };
+
+// ---------- Awareness: brand searches and organic plus direct visits by region, by month from Jan 2026 (Purav, 14 Dec 2026) ----------
+
+let awarenessLoad = null;
+function openAwareness() {
+  if (!awarenessLoad) awarenessLoad = load("awareness.json").then(renderAwareness)
+    .catch((err) => { $("awareness-status").textContent = `Couldn't load the awareness numbers: ${err.message}`; });
+}
+function renderAwareness(d) {
+  $("awareness-status").textContent = "";
+  const partial = (r) => r.to < monthEnd(`${r.month}-01`);
+  const label = (r, long) => (partial(r) ? `${long ? month(r.month) : MONTHS[+r.month.slice(5) - 1]}, 1 to ${toDate(r.to).getUTCDate()}` : long ? month(r.month) : MONTHS[+r.month.slice(5) - 1]);
+  // Change on the month before; a month still running is compared with the same days of the month before
+  const mom = (cur, prev) => {
+    if (prev == null || !prev) return `<span class="mom">No month before</span>`;
+    const c = ((cur - prev) / prev) * 100;
+    if (Math.abs(c) < 0.05) return `<span class="mom">No change</span>`;
+    return `<span class="mom ${c > 0 ? "good" : "bad"}">${c > 0 ? "+" : ""}${c.toFixed(1)}%</span>`;
+  };
+  const prevOf = (rows, i, get) => (partial(rows[i]) ? get(rows[i].before) : i ? get(rows[i - 1]) : null);
+  const events = (rows) => d.markers.map((m) => ({ ...m, index: rows.findIndex((r) => r.month === m.date.slice(0, 7)) })).filter((m) => m.index >= 0);
+  const tableHtml = (rows, cols) => `<div class="table-wrap"><table class="aw-table"><thead><tr><th scope="col">Month</th>${cols.map((c) => `<th scope="col" class="num">${c.label}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map((r, i) => `<tr><td>${label(r, true)}</td>${cols.map((c) => `<td class="num">${num(c.get(r))}${c.mom === false ? "" : mom(c.get(r), prevOf(rows, i, c.get))}${c.sub ? `<span class="mom">${c.sub(r)}</span>` : ""}</td>`).join("")}</tr>`).reverse().join("")}</tbody></table></div>`;
+
+  // 1. Brand searches
+  const b = d.brand;
+  chart("awareness-brand", (th) => ({
+    type: "bar", y2: "Times shown", ytitle: "Clicks", events: events(b),
+    data: { labels: b.map((r) => label(r)), datasets: [
+      bar("Clicks", b.map((r) => r.clicks), th.s[0]),
+      { ...line("Times shown", b.map((r) => r.times_shown), th.s[1]), type: "line", yAxisID: "y2" },
+    ] },
+  }));
+  $("awareness-brand-table").innerHTML = tableHtml(b, [
+    { label: "Clicks", get: (r) => r.clicks },
+    { label: "Times shown", get: (r) => r.times_shown },
+  ]);
+  const sp = d.misspellings.filter((w) => d.spellings[w]).map((w) => `${w} (${num(d.spellings[w].clicks)} clicks)`).join("; ");
+  $("awareness-brand-source").textContent = `Source: ${d.source_search}, 1 Jan to ${dayYear(d.search_last_day)}. Searches with "opsera" in them, plus these misspellings: ${sp}. ` +
+    `The change is on the month before. ${label(b[b.length - 1], true)} is compared with ${range(b[b.length - 1].before.from, b[b.length - 1].before.to)}.`;
+  $("awareness-brand-note").textContent = "Google keeps rare searches private and leaves them out, so these counts read a little low. " +
+    "Left out as other companies or words: opsora and opsara (Opsora Global Services); opsers; opserva; opsarc; osera; ossra (a report by Black Duck). " +
+    "Times shown in May to July include one search with no clicks, \"give me customer stories for opsera.ai\": 10,602 in June and 7,423 in July. It looks like an AI tool searching, not a person.";
+
+  // 2. Organic search plus direct visits by region
+  const v = d.visits, reg = (r, k) => r.organic[k] + r.direct[k], all = (r) => reg(r, "us") + reg(r, "india") + reg(r, "rest");
+  const split = (k) => (r) => `organic ${num(r.organic[k])}, direct ${num(r.direct[k])}`;
+  chart("awareness-visits", (th) => ({
+    type: "bar", stacked: true, ytitle: "Visits", events: events(v),
+    data: { labels: v.map((r) => label(r)), datasets: [
+      bar("United States", v.map((r) => reg(r, "us")), th.s[0]),
+      bar("India", v.map((r) => reg(r, "india")), th.s[1]),
+      bar("Rest of the world", v.map((r) => reg(r, "rest")), th.s[2]),
+    ] },
+    tooltip: { footer: (items) => `All 3: ${num(all(v[items[0].dataIndex]))}` },
+  }));
+  $("awareness-visits-table").innerHTML = tableHtml(v, [
+    { label: "United States", get: (r) => reg(r, "us"), sub: split("us") },
+    { label: "India", get: (r) => reg(r, "india"), sub: split("india") },
+    { label: "Rest of the world", get: (r) => reg(r, "rest"), sub: split("rest") },
+    { label: "All 3", get: all },
+  ]);
+  $("awareness-visits-source").textContent = `Source: ${d.source_visits}, Organic Search and Direct channels, 1 Jan to ${dayYear(d.visits_last_day)}. ` +
+    `The change is on the month before. ${label(v[v.length - 1], true)} is compared with ${range(v[v.length - 1].before.from, v[v.length - 1].before.to)}.`;
+}

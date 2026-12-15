@@ -479,3 +479,8 @@ body.exec-mode .top-controls, body.exec-mode .tabs-row, body.exec-mode footer { 
 /* Content tab: month picker in Month view (30 Nov 2026) */
 .pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 12px 0; }
 .pick-row input[type="checkbox"] { accent-color: var(--accent, currentColor); }
+
+/* Awareness tab: month-on-month change under each number (14 Dec 2026) */
+.aw-table td .mom { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+.aw-table td .mom.good { color: var(--good); }
+.aw-table td .mom.bad { color: var(--bad); }

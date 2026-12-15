@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=58">
 <script>
   document.documentElement.classList.add("js");
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -172,6 +172,7 @@
         <div class="tab-group-buttons" role="presentation">
           <button role="tab" type="button" data-tab="visits">Website visits</button>
           <button role="tab" type="button" data-tab="search">Google search</button>
+          <button role="tab" type="button" data-tab="awareness">Awareness</button>
           <button role="tab" type="button" data-tab="aeo">AEO</button>
         </div>
       </div>
@@ -317,6 +318,29 @@
       <div class="cards compact" id="leads-hubspot-events"></div>
       <p class="source" id="leads-hubspot-events-source"></p>
       <p class="note-inline">Each list stands alone. We never add a list to another or to the event page form fills.</p>
+    </div>
+  </section>
+
+  <!-- Awareness: brand searches and organic plus direct visits by region, by month from Jan 2026 (Purav, 14 Dec 2026) -->
+  <section id="tab-awareness" class="tab" role="tabpanel" hidden>
+    <h2>Awareness</h2>
+    <p class="lead">How many people look for Opsera by name, and how many come to the website on their own, month by month since January 2026. Our own data only.</p>
+    <p class="muted" id="awareness-status">Loading...</p>
+    <p class="note-inline">By month from January 2026, whatever period is picked above. The dashed lines mark the relaunch (30 Sep) and the start of GrowthSpree's work (7 Dec).</p>
+    <div class="panel">
+      <h3>Brand searches on Google</h3>
+      <div class="chart-box"><canvas id="awareness-brand" aria-label="Google clicks and times shown for Opsera searches by month"></canvas></div>
+      <div id="awareness-brand-table"></div>
+      <p class="source" id="awareness-brand-source"></p>
+      <p class="note" id="awareness-brand-note"></p>
+    </div>
+    <div class="panel">
+      <h3>Organic search and direct visits, by region</h3>
+      <div class="chart-box"><canvas id="awareness-visits" aria-label="Organic search and direct visits by region by month"></canvas></div>
+      <div id="awareness-visits-table"></div>
+      <p class="source" id="awareness-visits-source"></p>
+      <p class="note">Direct means Google Analytics couldn't tell where the visit came from: typed addresses, bookmarks and links in apps or documents without a source. It can include robots, which Google Analytics doesn't filter out.</p>
+      <p class="note">Direct visits from Singapore jumped from October: 2,671 in October and 1,745 in November against 581 in September. About 1 in 10 of the rest of the world's direct visits in those months were engaged, against 3 in 10 in September, so most of the jump looks like robots (checked 14 Dec 2026).</p>
     </div>
   </section>
 
@@ -1392,6 +1416,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=183"></script>
+<script src="app.js?v=184"></script>
 </body>
 </html>
