@@ -3933,16 +3933,19 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   let gNotes = [];
   const stat = {};
   const tile = ({ label, what, value, dates, prev, prevDates, vals, range = null, rangeUnit = "a week", fmt = num, sub = "", prevText = null,
-    unproven = false, tooFew = false, noRange = "", note = "", per = "last week" }) => {
+    unproven = false, tooFew = false, noRange = "", note = "", per = "last week", sameDays = "" }) => {
     const r = range || (vals ? awNormal(vals) : null), dir = value > prev ? "▲" : value < prev ? "▼" : "▬";
     let status = "normal", cls = "flat";
-    if (tooFew || !r) status = "too few to compare";
-    else if (value > r.max) { status = "above normal"; cls = unproven ? "flat" : "good"; }
-    else if (value < r.min) { status = "below normal"; cls = unproven ? "flat" : "bad"; }
+    // "too few" when the counts are small (PR under 5); "too new" when there aren't 12 weeks yet for a range (Purav, 15 Dec 2026).
+    // An unproven cause no longer greys the arrow: it's said in Details only.
+    if (tooFew) status = "too few to compare";
+    else if (!r) status = "too new to compare";
+    else if (value > r.max) { status = "above normal"; cls = "good"; }
+    else if (value < r.min) { status = "below normal"; cls = "bad"; }
     stat[label] = { status, value, prev };
-    const change = dir === "▬" ? `same as ${per}` : `from ${prevText ?? fmt(prev)} ${per}`;
+    const change = sameDays ? `${dir === "▬" ? "" : "from "}${prevText ?? fmt(prev)}, ${sameDays}` : dir === "▬" ? `same as ${per}` : `from ${prevText ?? fmt(prev)} ${per}`;
     gNotes.push(`<li><strong>${esc(label)}</strong>, ${dates}${prevDates ? ` (compared with ${prevDates})` : ""}: ${what}${r ? ` Normal range: ${fmt(r.min)} to ${fmt(r.max)} ${rangeUnit}.` : noRange ? ` ${noRange}` : ""}${unproven ? " Cause unproven: we don't know why it moved." : ""}${note ? ` ${note}` : ""}</li>`);
-    return `<div class="aw-tile"><div class="aw-tile-label">${esc(label)}</div>
+    return `<div class="aw-tile"><div class="aw-tile-label">${esc(label)} · ${dates}</div>
       <div class="aw-tile-num value">${fmt(value)}${sub ? `<span class="aw-tile-sub">${sub}</span>` : ""}</div>
       <div class="aw-tile-vs"><span class="aw-arrow ${cls}" aria-hidden="true">${dir}</span> ${change}</div>
       <div class="aw-tile-status ${cls}">${status}</div></div>`;
@@ -3961,7 +3964,7 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
   };
   // One sentence, 20 words at most; "We don't know why yet." whenever something moved outside its normal range
   const isOff = (...labels) => labels.some((l) => /above|below/.test(stat[l]?.status || ""));
-  const was = (l) => ({ normal: "normal", "above normal": "above normal", "below normal": "below normal", "too few to compare": "too few to compare" }[stat[l].status]);
+  const was = (l) => stat[l].status;
   const mDays = (r) => toDate(monthEnd(`${r.month}-01`)).getUTCDate();
   const monthVs = (r, v) => `${mName(r)} (${mDays(r)} days): ${v}`;
   // "What it means" lines are written from the numbers on every load, so they always describe the latest week or month
@@ -4122,7 +4125,7 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
     short: "<strong>Short-term goal:</strong> to be agreed.",
     tiles: [tile({ label: "PR coverage", what: "Articles, bylines and press releases about Opsera in the media; a press release counts once, however many sites ran it.",
       value: prCur, dates: spanLabel(prNow), prev: prPrev, prevDates: spanLabel(prevM), range: { min: sMin, max: sMax }, rangeUnit: `in the same days of each month since ${monthName(prMonths[0])}`,
-      tooFew, per: "last month", noRange: "Too few to compare: a change means little when either count is under 5.",
+      tooFew, sameDays: `same days in ${monthName(prevM).slice(0, 3)}`, noRange: "Too few to compare: a change means little when either count is under 5.",
       note: partialNow ? `${monthName(prNow)} isn't over, so both months count the same days.${tooFew ? " Too few to compare: a change means little when either count is under 5." : ""}` : "" })],
     meaning: `${num(prCur)} ${prCur === 1 ? "piece" : "pieces"} so far this month, against ${num(prPrev)} by the same day last month${tooFew ? "; too few to compare" : ""}.`,
     rows: [
