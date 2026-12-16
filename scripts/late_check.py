@@ -1,6 +1,6 @@
 """Late-post check (Purav, 16 Dec 2026): if a scheduled post or the Monday update hasn't gone out within 2 hours of when
 it's due, send Purav one Slack DM saying which one and why. Runs every hour, started by the outside timer (cron-job.org).
-It replaces the Monday update check (update-watchdog.yml).
+It replaces the Monday update check, removed 16 Dec 2026.
 
 - The Monday update: due Mon 07:47 India time. Done when main has its "Update numbers <date>" commit.
 - The weekly numbers post: due Tue 10:47 India time, from 22 Dec 2026. Done when data/posts_log.json has the week.
