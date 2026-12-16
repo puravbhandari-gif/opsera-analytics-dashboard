@@ -608,7 +608,9 @@ def linkedin_visits(s, end):
         row = landing_daily.setdefault((r["date"], page, g), {"date": r["date"], "page": page, "group": g, "visits": 0, "engaged": 0})
         row["visits"] += r["sessions"]
         row["engaged"] += r["engagedSessions"]
-    tags = [{**{k: r[k] for k in tag_dims if k != "sessionManualAdContent"}, "content": r["sessionManualAdContent"], "group": grp(r),
+    # A tag naming a customer (a post about their award, say) shows as "customer-post": names stay off the public page (16 Dec 2026)
+    tags = [{**{k: r[k] for k in tag_dims if k != "sessionManualAdContent"},
+             "content": "customer-post" if CUSTOMER.search(r["sessionManualAdContent"]) else r["sessionManualAdContent"], "group": grp(r),
              "visits": r["sessions"], "engaged": r["engagedSessions"]}
             for r in ga_report(s, end, tag_dims, ["sessions", "engagedSessions"], flt=li)]
     forms = {}
