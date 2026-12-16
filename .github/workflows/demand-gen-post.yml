@@ -6,8 +6,8 @@ name: Tuesday demo requests post
 # goes ahead only if it is the right one for today's clock. A late run still knows which schedule started it, so
 # the post never goes out twice. scripts/post_demand_gen.py posts nothing unless Monday's update has saved
 # numbers up to the Sunday just gone and they add up.
-# On time (16 Dec 2026): the outside timer (cron-job.org) starts this at 8am Pacific with the "Run workflow" button's API.
-# GitHub's own schedules stay as a backup; the "already posted" record (data/posts_log.json) stops a second post.
+# Outside timer (cron-job.org) parked 16 Dec 2026: no jobs set up, so GitHub's own schedules start this.
+# It can still be started with the "Run workflow" button's API; the "already posted" record (data/posts_log.json) stops a second post.
 on:
   schedule:
     - cron: "0 16 * * 2"   # 8am PST, November to March

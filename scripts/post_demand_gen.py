@@ -17,7 +17,7 @@ DG-Demo Requests file:
   the run log, which is public.
 - Needs HUBSPOT_TOKEN (the HubSpot key the Monday update uses). If HubSpot doesn't answer, nothing is posted.
 - The "already posted" record (data/posts_log.json, 16 Dec 2026): a week that has gone out is never posted again, so a
-  late backup run after the outside timer's run stops. Test posts to Purav's DM are not recorded.
+  later scheduled run stops. Test posts to Purav's DM are not recorded.
 """
 import datetime as dt
 import os

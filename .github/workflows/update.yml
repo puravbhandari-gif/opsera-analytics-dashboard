@@ -21,7 +21,7 @@ on:
         type: boolean
         default: false
       timer:
-        description: "Started by the outside timer (cron-job.org): stops if today's update already ran, like a scheduled run"
+        description: "For an outside timer (parked 16 Dec 2026): stops if today's update already ran, like a scheduled run"
         type: boolean
         default: false
   push:

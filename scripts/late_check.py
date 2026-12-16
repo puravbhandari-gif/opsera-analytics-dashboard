@@ -1,5 +1,5 @@
 """Late-post check (Purav, 16 Dec 2026): if a scheduled post or the Monday update hasn't gone out within 2 hours of when
-it's due, send Purav one Slack DM saying which one and why. Runs every hour, started by the outside timer (cron-job.org).
+it's due, send Purav one Slack DM saying which one and why. Runs on GitHub's hourly schedule (outside timer parked 16 Dec 2026).
 It replaces the Monday update check, removed 16 Dec 2026.
 
 - The Monday update: due Mon 07:47 India time. Done when main has its "Update numbers <date>" commit.
