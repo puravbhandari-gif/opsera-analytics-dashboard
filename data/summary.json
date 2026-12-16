@@ -31,12 +31,12 @@
      "main": {
       "key": "demo_requests",
       "label": "Demo requests",
-      "value": "1",
-      "cur": 1,
-      "prev": 2,
-      "before": "2",
-      "change_pct": -50.0,
-      "good": false,
+      "value": "2",
+      "cur": 2,
+      "prev": 1,
+      "before": "1",
+      "change_pct": 100.0,
+      "good": true,
       "min_change_pct": 15
      },
      "why": null,
@@ -48,23 +48,23 @@
       },
       {
        "week": "9 to 15 Nov 2026",
-       "value": 4
+       "value": 0
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 2
+       "value": 0
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 2
+       "value": 5
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 2
+       "value": 1
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -459,11 +459,9 @@
     "well": [
      "Times Kumar's posts were seen up 313.5%",
      "Meetings held with marketing contacts up 150%",
-     "Visits from tagged campaigns up 76.4%"
+     "Demo requests up 100%"
     ],
-    "attention": [
-     "Demo requests down 50%"
-    ],
+    "attention": [],
     "do": []
    }
   },
@@ -532,11 +530,11 @@
      "main": {
       "key": "demo_requests",
       "label": "Demo requests",
-      "value": "9",
-      "cur": 9,
-      "prev": 20,
-      "before": "20",
-      "change_pct": -55.0,
+      "value": "6",
+      "cur": 6,
+      "prev": 16,
+      "before": "16",
+      "change_pct": -62.5,
       "good": false,
       "min_change_pct": 15
      },
@@ -549,23 +547,23 @@
       },
       {
        "week": "9 to 15 Nov 2026",
-       "value": 4
+       "value": 0
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 2
+       "value": 0
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 2
+       "value": 5
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 2
+       "value": 1
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -1000,7 +998,7 @@
     "attention": [
      "Times the company page's posts were seen down 72.7%",
      "Marketing sourced deals down 66.7%",
-     "Demo requests down 55%"
+     "Demo requests down 62.5%"
     ],
     "do": []
    }
@@ -1070,11 +1068,11 @@
      "main": {
       "key": "demo_requests",
       "label": "Demo requests",
-      "value": "33",
-      "cur": 33,
-      "prev": 25,
-      "before": "25",
-      "change_pct": 32.0,
+      "value": "28",
+      "cur": 28,
+      "prev": 19,
+      "before": "19",
+      "change_pct": 47.4,
       "good": true,
       "min_change_pct": 15
      },
@@ -1087,23 +1085,23 @@
       },
       {
        "week": "9 to 15 Nov 2026",
-       "value": 4
+       "value": 0
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 2
+       "value": 0
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 2
+       "value": 5
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 2
+       "value": 1
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -1546,11 +1544,11 @@
      "main": {
       "key": "demo_requests",
       "label": "Demo requests",
-      "value": "38",
-      "cur": 38,
-      "prev": 21,
-      "before": "21",
-      "change_pct": 81.0,
+      "value": "31",
+      "cur": 31,
+      "prev": 18,
+      "before": "18",
+      "change_pct": 72.2,
       "good": true,
       "min_change_pct": 15
      },
@@ -1563,23 +1561,23 @@
       },
       {
        "week": "9 to 15 Nov 2026",
-       "value": 4
+       "value": 0
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 2
+       "value": 0
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 2
+       "value": 5
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 2
+       "value": 1
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -1644,15 +1642,15 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "36,977",
-      "cur": 36977,
+      "value": "36,996",
+      "cur": 36996,
       "prev": 22819,
       "before": "22,819",
-      "change_pct": 62.0,
+      "change_pct": 62.1,
       "good": true,
       "min_change_pct": 10
      },
-     "why": "Unlabelled visits jumped to 9,260, likely robots.",
+     "why": "Unlabelled visits jumped to 9,261, likely robots.",
      "do": null,
      "trend": [
       {
@@ -1791,8 +1789,8 @@
      "main": {
       "key": "campaign_visits",
       "label": "Visits from tagged campaigns",
-      "value": "1,139",
-      "cur": 1139,
+      "value": "1,140",
+      "cur": 1140,
       "prev": 2929,
       "before": "2,929",
       "change_pct": -61.1,
@@ -1863,11 +1861,11 @@
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "13,231",
-      "cur": 13231,
+      "value": "13,235",
+      "cur": 13235,
       "prev": 6282,
       "before": "6,282",
-      "change_pct": 110.6,
+      "change_pct": 110.7,
       "good": true,
       "min_change_pct": 15
      },
@@ -1981,7 +1979,7 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Content page visits up 110.6%",
+     "Content page visits up 110.7%",
      "Meetings held with marketing contacts up 107.7%",
      "Long video views up 95.5%"
     ],

@@ -31,16 +31,16 @@
         "2026-09": 8179
        },
        "data_from": "2026-04-01",
-       "so_far": 8639,
+       "so_far": 8659,
        "out_of": null,
        "so_far_start": "2026-12-01",
        "so_far_end": "2026-12-15",
        "days_counted": 15,
        "goal": 15000,
-       "goal_share_pct": 57.6,
+       "goal_share_pct": 57.7,
        "without_email_robots": {
         "baseline": 7391.7,
-        "so_far": 7303
+        "so_far": 7322
        }
       },
       {
@@ -55,7 +55,7 @@
         "2026-09": 3709
        },
        "data_from": "2026-04-01",
-       "so_far": 2536,
+       "so_far": 2544,
        "out_of": null,
        "so_far_start": "2026-12-01",
        "so_far_end": "2026-12-15",
@@ -86,13 +86,13 @@
       {
        "metric": "demo_requests",
        "label": "Demo requests",
-       "source": "Google Analytics",
+       "source": "HubSpot, DG-Demo Requests campaign",
        "note": "",
-       "baseline": 7.3,
+       "baseline": 6.7,
        "baseline_by_month": {
-        "2026-07": 9,
-        "2026-08": 8,
-        "2026-09": 5
+        "2026-07": 8,
+        "2026-08": 6,
+        "2026-09": 6
        },
        "data_from": "2026-04-01",
        "so_far": 5,
@@ -140,7 +140,7 @@
         "2026-09": 260
        },
        "data_from": "2026-04-01",
-       "so_far": 295,
+       "so_far": 296,
        "out_of": null,
        "so_far_start": "2026-12-01",
        "so_far_end": "2026-12-15",
@@ -185,13 +185,13 @@
       {
        "metric": "demo_requests",
        "label": "Demo requests",
-       "source": "Google Analytics",
+       "source": "HubSpot, DG-Demo Requests campaign",
        "note": "",
-       "baseline": 7.3,
+       "baseline": 6.7,
        "baseline_by_month": {
-        "2026-07": 9,
-        "2026-08": 8,
-        "2026-09": 5
+        "2026-07": 8,
+        "2026-08": 6,
+        "2026-09": 6
        },
        "data_from": "2026-04-01",
        "so_far": 5,
@@ -204,7 +204,7 @@
       },
       {
        "metric": "demo_requests_google",
-       "label": "Demo requests from Google search",
+       "label": "Demo form sends from Google search",
        "source": "Google Analytics",
        "note": "Google search visits only, not paid ads",
        "baseline": 3.3,
@@ -224,7 +224,7 @@
       },
       {
        "metric": "demo_requests_forge",
-       "label": "Demo requests, Forge",
+       "label": "Demo form sends, Forge",
        "source": "Google Analytics",
        "note": "From the page the person was on before /demo",
        "baseline": 0.3,
@@ -244,7 +244,7 @@
       },
       {
        "metric": "demo_requests_insights",
-       "label": "Demo requests, Insights",
+       "label": "Demo form sends, Insights",
        "source": "Google Analytics",
        "note": "From the page the person was on before /demo",
        "baseline": 0.3,
@@ -340,13 +340,13 @@
       {
        "metric": "demo_requests",
        "label": "Demo requests",
-       "source": "Google Analytics",
+       "source": "HubSpot, DG-Demo Requests campaign",
        "note": "Demo form fills",
-       "baseline": 7.3,
+       "baseline": 6.7,
        "baseline_by_month": {
-        "2026-07": 9,
-        "2026-08": 8,
-        "2026-09": 5
+        "2026-07": 8,
+        "2026-08": 6,
+        "2026-09": 6
        },
        "data_from": "2026-04-01",
        "so_far": 5,

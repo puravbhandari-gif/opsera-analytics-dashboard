@@ -1,18 +1,18 @@
 {
  "start_date": "2026-04-01",
  "end_date": "2026-12-15",
- "pulled_at": "2026-12-16T14:11+05:30",
+ "pulled_at": "2026-12-16T15:29+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286)",
  "time_zone": "America/Los_Angeles",
  "totals": {
   "sessions": 93189,
-  "totalUsers": 71826,
+  "totalUsers": 71833,
   "engagedSessions": 33599,
-  "userEngagementDuration": 1730557
+  "userEngagementDuration": 1731232
  },
  "split_sums": {
-  "daily": 91679,
-  "channels": 92250
+  "daily": 91699,
+  "channels": 92259
  },
  "daily": [
   {
@@ -1823,10 +1823,10 @@
   },
   {
    "date": "2026-12-15",
-   "sessions": 513,
-   "totalUsers": 450,
-   "engagedSessions": 152,
-   "userEngagementDuration": 12407
+   "sessions": 533,
+   "totalUsers": 464,
+   "engagedSessions": 158,
+   "userEngagementDuration": 13082
   }
  ],
  "channels": [
@@ -1834,22 +1834,22 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 34582,
    "totalUsers": 31001,
-   "engagedSessions": 9885,
-   "averageSessionDuration": 61.18457564730207
+   "engagedSessions": 9890,
+   "averageSessionDuration": 61.25554931643631
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 28963,
-   "totalUsers": 18100,
+   "sessions": 28968,
+   "totalUsers": 18107,
    "engagedSessions": 14625,
-   "averageSessionDuration": 170.20810089476225
+   "averageSessionDuration": 170.1871612637738
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 10704,
-   "totalUsers": 9819,
+   "sessions": 10707,
+   "totalUsers": 9821,
    "engagedSessions": 1369,
-   "averageSessionDuration": 30.928751043628555
+   "averageSessionDuration": 30.920085100495008
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -1860,10 +1860,10 @@
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessions": 4197,
+   "sessions": 4198,
    "totalUsers": 2742,
-   "engagedSessions": 2174,
-   "averageSessionDuration": 170.0566240088158
+   "engagedSessions": 2175,
+   "averageSessionDuration": 170.13447896236303
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
@@ -2158,6 +2158,12 @@
    "engagedSessions": 42
   },
   {
+   "date": "2026-12-15",
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 256,
+   "engagedSessions": 46
+  },
+  {
    "date": "2026-10-15",
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 255,
@@ -2186,12 +2192,6 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 248,
    "engagedSessions": 65
-  },
-  {
-   "date": "2026-12-15",
-   "sessionDefaultChannelGroup": "Direct",
-   "sessions": 248,
-   "engagedSessions": 43
   },
   {
    "date": "2026-10-01",
@@ -2332,6 +2332,12 @@
    "engagedSessions": 23
   },
   {
+   "date": "2026-12-15",
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 208,
+   "engagedSessions": 85
+  },
+  {
    "date": "2026-12-03",
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 207,
@@ -2372,12 +2378,6 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 200,
    "engagedSessions": 44
-  },
-  {
-   "date": "2026-12-15",
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 200,
-   "engagedSessions": 83
   },
   {
    "date": "2026-11-23",
@@ -5386,6 +5386,12 @@
    "engagedSessions": 22
   },
   {
+   "date": "2026-12-15",
+   "sessionDefaultChannelGroup": "Organic Social",
+   "sessions": 33,
+   "engagedSessions": 11
+  },
+  {
    "date": "2026-04-22",
    "sessionDefaultChannelGroup": "Referral",
    "sessions": 32,
@@ -5402,12 +5408,6 @@
    "sessionDefaultChannelGroup": "Paid Search",
    "sessions": 32,
    "engagedSessions": 13
-  },
-  {
-   "date": "2026-12-15",
-   "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 32,
-   "engagedSessions": 11
   },
   {
    "date": "2026-04-19",
@@ -5950,6 +5950,12 @@
    "engagedSessions": 10
   },
   {
+   "date": "2026-12-15",
+   "sessionDefaultChannelGroup": "Referral",
+   "sessions": 24,
+   "engagedSessions": 13
+  },
+  {
    "date": "2026-04-08",
    "sessionDefaultChannelGroup": "Referral",
    "sessions": 23,
@@ -6162,12 +6168,6 @@
   {
    "date": "2026-12-09",
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 22,
-   "engagedSessions": 12
-  },
-  {
-   "date": "2026-12-15",
-   "sessionDefaultChannelGroup": "Referral",
    "sessions": 22,
    "engagedSessions": 12
   },
@@ -10258,6 +10258,12 @@
    "engagedSessions": 2
   },
   {
+   "date": "2026-12-15",
+   "sessionDefaultChannelGroup": "Unassigned",
+   "sessions": 4,
+   "engagedSessions": 1
+  },
+  {
    "date": "2026-04-05",
    "sessionDefaultChannelGroup": "Email",
    "sessions": 3,
@@ -10934,12 +10940,6 @@
    "sessionDefaultChannelGroup": "Unassigned",
    "sessions": 3,
    "engagedSessions": 0
-  },
-  {
-   "date": "2026-12-15",
-   "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 3,
-   "engagedSessions": 1
   },
   {
    "date": "2026-04-05",
@@ -12875,17 +12875,17 @@
    "sessionMedium": "(none)",
    "sessions": 34582,
    "totalUsers": 31001,
-   "engagedSessions": 9885,
-   "averageSessionDuration": 61.18457564730207
+   "engagedSessions": 9890,
+   "averageSessionDuration": 61.255549316436294
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "google",
    "sessionMedium": "organic",
-   "sessions": 27403,
-   "totalUsers": 17208,
+   "sessions": 27407,
+   "totalUsers": 17213,
    "engagedSessions": 13798,
-   "averageSessionDuration": 170.2500031470642
+   "averageSessionDuration": 170.2340751455103
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -12912,7 +12912,7 @@
    "sessions": 3335,
    "totalUsers": 2146,
    "engagedSessions": 2029,
-   "averageSessionDuration": 149.1081069202399
+   "averageSessionDuration": 149.10810692023986
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
@@ -13176,6 +13176,15 @@
    "averageSessionDuration": 61.5792431884058
   },
   {
+   "sessionDefaultChannelGroup": "Referral",
+   "sessionSource": "puravbhandari-gif.github.io",
+   "sessionMedium": "referral",
+   "sessions": 55,
+   "totalUsers": 5,
+   "engagedSessions": 42,
+   "averageSessionDuration": 838.0943372727272
+  },
+  {
    "sessionDefaultChannelGroup": "Unassigned",
    "sessionSource": "Kumar LinkedIn",
    "sessionMedium": "(not set)",
@@ -13183,15 +13192,6 @@
    "totalUsers": 6,
    "engagedSessions": 35,
    "averageSessionDuration": 449.1351080181819
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "puravbhandari-gif.github.io",
-   "sessionMedium": "referral",
-   "sessions": 54,
-   "totalUsers": 5,
-   "engagedSessions": 42,
-   "averageSessionDuration": 853.6146027777779
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
@@ -13248,6 +13248,15 @@
    "averageSessionDuration": 176.47770229545455
   },
   {
+   "sessionDefaultChannelGroup": "Referral",
+   "sessionSource": "7462438.hs-sites.com",
+   "sessionMedium": "referral",
+   "sessions": 44,
+   "totalUsers": 10,
+   "engagedSessions": 26,
+   "averageSessionDuration": 607.7688676818182
+  },
+  {
    "sessionDefaultChannelGroup": "Unassigned",
    "sessionSource": "dreamforce QR code",
    "sessionMedium": "(not set)",
@@ -13255,15 +13264,6 @@
    "totalUsers": 32,
    "engagedSessions": 11,
    "averageSessionDuration": 49.4211003409091
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "7462438.hs-sites.com",
-   "sessionMedium": "referral",
-   "sessions": 43,
-   "totalUsers": 10,
-   "engagedSessions": 25,
-   "averageSessionDuration": 610.3474060232559
   },
   {
    "sessionDefaultChannelGroup": "Referral",
@@ -18217,6 +18217,15 @@
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
+   "sessionSource": "ELC Modernization webinar",
+   "sessionMedium": "",
+   "sessions": 1,
+   "totalUsers": 1,
+   "engagedSessions": 0,
+   "averageSessionDuration": 0
+  },
+  {
+   "sessionDefaultChannelGroup": "Unassigned",
    "sessionSource": "Felicis Ventures job board",
    "sessionMedium": "getro.com",
    "sessions": 1,
@@ -18408,8 +18417,8 @@
  "pages": [
   {
    "page": "/",
-   "views": 27887,
-   "engagement_seconds": 383202
+   "views": 27895,
+   "engagement_seconds": 383325
   },
   {
    "page": "/careers",
@@ -18418,18 +18427,18 @@
   },
   {
    "page": "/about",
-   "views": 3828,
-   "engagement_seconds": 95756
+   "views": 3834,
+   "engagement_seconds": 96042
   },
   {
    "page": "/forge",
-   "views": 3265,
-   "engagement_seconds": 44585
+   "views": 3268,
+   "engagement_seconds": 44672
   },
   {
    "page": "/demo",
-   "views": 3211,
-   "engagement_seconds": 20065
+   "views": 3213,
+   "engagement_seconds": 20078
   },
   {
    "page": "/job-application",
@@ -18478,7 +18487,7 @@
   },
   {
    "page": "/resources/report/ai-coding-impact-2026-benchmark-report",
-   "views": 1240,
+   "views": 1241,
    "engagement_seconds": 12103
   },
   {
@@ -18488,8 +18497,8 @@
   },
   {
    "page": "/customer-stories",
-   "views": 1038,
-   "engagement_seconds": 17312
+   "views": 1039,
+   "engagement_seconds": 17324
   },
   {
    "page": "/solutions",
@@ -18553,7 +18562,7 @@
   },
   {
    "page": "/brickforge",
-   "views": 716,
+   "views": 717,
    "engagement_seconds": 17011
   },
   {
@@ -18613,8 +18622,8 @@
   },
   {
    "page": "/partners",
-   "views": 576,
-   "engagement_seconds": 15854
+   "views": 578,
+   "engagement_seconds": 15893
   },
   {
    "page": "/forge/modernization",
@@ -18628,7 +18637,7 @@
   },
   {
    "page": "/blog/software-factory-benefits",
-   "views": 535,
+   "views": 536,
    "engagement_seconds": 2293
   },
   {
@@ -18683,8 +18692,8 @@
   },
   {
    "page": "/software-factory",
-   "views": 443,
-   "engagement_seconds": 12024
+   "views": 448,
+   "engagement_seconds": 12126
   },
   {
    "page": "/events/roundtable-webinar",
@@ -18728,7 +18737,7 @@
   },
   {
    "page": "/blog/harness-engineering",
-   "views": 362,
+   "views": 363,
    "engagement_seconds": 3947
   },
   {
@@ -18758,8 +18767,8 @@
   },
   {
    "page": "/events",
-   "views": 312,
-   "engagement_seconds": 3218
+   "views": 313,
+   "engagement_seconds": 3222
   },
   {
    "page": "/platform/hummingbird-ai",
@@ -19697,6 +19706,11 @@
    "engagement_seconds": 637
   },
   {
+   "page": "/blog/automate-to-empower-how-toolchain-automation-can-empower-and-elevate-your-teams",
+   "views": 42,
+   "engagement_seconds": 101
+  },
+  {
    "page": "/knowledge-base/core-reliability-metrics/mean-time-to-detect-mttd-what-it-is-why-it-matters-and-how-teams-use-it",
    "views": 42,
    "engagement_seconds": 519
@@ -19710,11 +19724,6 @@
    "page": "/blog/taking-control-of-github-security-how-opseras-advanced-security-dashboard-helps-you-manage-risk-at-scale",
    "views": 41,
    "engagement_seconds": 544
-  },
-  {
-   "page": "/blog/automate-to-empower-how-toolchain-automation-can-empower-and-elevate-your-teams",
-   "views": 41,
-   "engagement_seconds": 92
   },
   {
    "page": "/resources/webinars/operationalized-productivity-scaling-and-governing-the-ai-dlc-with-amazon-q-and-opsera",
@@ -22337,6 +22346,11 @@
    "engagement_seconds": 0
   },
   {
+   "page": "/newsletter",
+   "views": 5,
+   "engagement_seconds": 14
+  },
+  {
    "page": "/newsroom/aithority-opsera-raises-15-million-series-a-funding",
    "views": 5,
    "engagement_seconds": 6
@@ -22565,11 +22579,6 @@
    "page": "/new-ebook/the-new-dora-report-2023",
    "views": 4,
    "engagement_seconds": 0
-  },
-  {
-   "page": "/newsletter",
-   "views": 4,
-   "engagement_seconds": 14
   },
   {
    "page": "/page/2",
@@ -28729,7 +28738,7 @@
    {
     "date": "2026-12-15",
     "group": "untagged",
-    "visits": 7,
+    "visits": 8,
     "engaged": 2
    }
   ],
@@ -28737,7 +28746,7 @@
    {
     "page": "/",
     "group": "untagged",
-    "visits": 639,
+    "visits": 640,
     "engaged": 388
    },
    {
@@ -39789,7 +39798,7 @@
     "date": "2026-12-15",
     "page": "/",
     "group": "untagged",
-    "visits": 4,
+    "visits": 5,
     "engaged": 2
    },
    {
@@ -42278,7 +42287,7 @@
    {
     "date": "2026-12-15",
     "group": "untagged",
-    "landed_home": 4,
+    "landed_home": 5,
     "home_then_demo": 0,
     "home_demo_form": 0,
     "any_demo": 0,
@@ -42539,20 +42548,20 @@
     "engaged": 4
    },
    {
-    "sessionSource": "linkedin",
-    "sessionMedium": "social",
-    "sessionCampaignName": "kumar",
-    "content": "ai-harness-engineering",
-    "group": "kumar",
-    "visits": 6,
-    "engaged": 2
-   },
-   {
     "sessionSource": "linkedin.com",
     "sessionMedium": "referral",
     "sessionCampaignName": "(referral)",
     "content": "",
     "group": "untagged",
+    "visits": 7,
+    "engaged": 2
+   },
+   {
+    "sessionSource": "linkedin",
+    "sessionMedium": "social",
+    "sessionCampaignName": "kumar",
+    "content": "ai-harness-engineering",
+    "group": "kumar",
     "visits": 6,
     "engaged": 2
    },
@@ -55672,15 +55681,15 @@
   {
    "date": "2026-12-15",
    "channel": "all",
-   "visits": 514,
-   "demo_page": 15,
+   "visits": 534,
+   "demo_page": 17,
    "demo_form": 3
   },
   {
    "date": "2026-12-15",
    "channel": "direct",
-   "visits": 248,
-   "demo_page": 7,
+   "visits": 256,
+   "demo_page": 8,
    "demo_form": 1
   },
   {
@@ -55693,21 +55702,21 @@
   {
    "date": "2026-12-15",
    "channel": "events",
-   "visits": 2,
-   "demo_page": 0,
+   "visits": 3,
+   "demo_page": 1,
    "demo_form": 0
   },
   {
    "date": "2026-12-15",
    "channel": "linkedin",
-   "visits": 32,
+   "visits": 33,
    "demo_page": 1,
    "demo_form": 0
   },
   {
    "date": "2026-12-15",
    "channel": "search",
-   "visits": 193,
+   "visits": 201,
    "demo_page": 2,
    "demo_form": 0
   },
@@ -85817,7 +85826,9 @@
      "visits": 1
     }
    ],
-   "plain_total_gaps": []
+   "plain_total_gaps": [
+    "2026-12-15"
+   ]
   },
   "sources": [
    {
@@ -85897,12 +85908,12 @@
  "google_search_visits": [
   {
    "kind": "new",
-   "visits": 16711,
+   "visits": 16717,
    "engaged": 9906
   },
   {
    "kind": "returning",
-   "visits": 7414,
+   "visits": 7417,
    "engaged": 3962
   },
   {
@@ -85912,7 +85923,7 @@
   },
   {
    "kind": "",
-   "visits": 50,
+   "visits": 52,
    "engaged": 0
   }
  ],
@@ -87787,9 +87798,9 @@
   },
   {
    "date": "2026-12-15",
-   "visits": 11,
+   "visits": 12,
    "engaged": 4,
-   "robots": 7
+   "robots": 8
   }
  ],
  "google_ads_daily": [
@@ -94724,6 +94735,13 @@
    "date": "2026-12-15",
    "kind": "demo",
    "page": "/blog/future-of-the-ai-sdlc-flutter-2026-keynote",
+   "button": "Book a demo",
+   "clicks": 1
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "demo",
+   "page": "/software-factory",
    "button": "Book a demo",
    "clicks": 1
   },
