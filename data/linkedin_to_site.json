@@ -1,8 +1,8 @@
 {
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
- "start_date": "2026-08-15",
- "end_date": "2026-12-13",
- "pulled_at": "2026-12-14T08:27Z",
+ "start_date": "2026-08-17",
+ "end_date": "2026-12-15",
+ "pulled_at": "2026-12-16T08:47Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -17,74 +17,10 @@
  "product_pages": "(?i)^/(software-factory|forge|unified-insights|agents|agentic-devops|salesforce-devops|brickforge)(/.*)?/?$",
  "demo_page": "/demo",
  "linkedin_ends": {
-  "brand": "2026-12-05",
-  "kumar": "2026-12-07"
+  "brand": "2026-12-12",
+  "kumar": "2026-12-14"
  },
  "landed": [
-  [
-   "2026-08-15",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1,
-   0
-  ],
-  [
-   "2026-08-15",
-   "unknown",
-   "",
-   "/careers/pre-sales-solution-engineer",
-   1,
-   1
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/",
-   1,
-   1
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/careers/pre-sales-solution-engineer",
-   1,
-   1
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/careers/salesforce-devops-sales-engineer",
-   15,
-   11
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/for/zuora",
-   1,
-   1
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/interactive-demo",
-   1,
-   0
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/job-application",
-   1,
-   1
-  ],
   [
    "2026-08-17",
    "unknown",
@@ -4911,6 +4847,14 @@
   ],
   [
    "2026-12-13",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/newsroom",
+   1,
+   0
+  ],
+  [
+   "2026-12-13",
    "kumar",
    "kumar / profile-button",
    "/",
@@ -4932,100 +4876,177 @@
    "/blog/closing-the-security-gap-in-ai-modernization",
    1,
    1
-  ]
- ],
- "opened": [
-  [
-   "2026-08-15",
-   "unknown",
-   "",
-   "/about",
-   1
   ],
   [
-   "2026-08-15",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1
-  ],
-  [
-   "2026-08-15",
-   "unknown",
-   "",
-   "/careers/pre-sales-solution-engineer",
-   1
-  ],
-  [
-   "2026-08-15",
-   "unknown",
-   "",
-   "/job-application",
-   1
-  ],
-  [
-   "2026-08-16",
-   "unknown",
-   "",
+   "2026-12-14",
+   "brand",
+   "brand-page / profile-button",
    "/",
+   2,
    2
   ],
   [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/careers",
+   "2026-12-14",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/blog/opsera-rebrand-story-hummingbird-to-origami",
+   1,
    1
   ],
   [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/careers/pre-sales-solution-engineer",
+   "2026-12-14",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/newsroom",
+   3,
+   2
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/",
+   1,
    1
   ],
   [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/careers/salesforce-devops-sales-engineer",
-   16
+   "2026-12-14",
+   "kumar",
+   "kumar / customer-post",
+   "/customer-stories/belcorp-legacy-modernization-with-forge",
+   17,
+   8
   ],
   [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/developers",
+   "2026-12-14",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   1,
    1
   ],
   [
-   "2026-08-16",
+   "2026-12-14",
    "unknown",
    "",
-   "/for/coupang",
+   "(not set)",
+   1,
+   0
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/",
+   4,
+   3
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/blog/harness-engineering",
+   1,
+   0
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/blog/software-factory-vs-dark-factory",
+   1,
    1
   ],
   [
-   "2026-08-16",
+   "2026-12-14",
    "unknown",
    "",
-   "/for/zuora",
+   "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
+   2,
+   0
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/",
+   2,
    1
   ],
   [
-   "2026-08-16",
-   "unknown",
-   "",
-   "/interactive-demo",
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/events/flutter-2026-recap",
+   3,
+   2
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/",
+   1,
+   0
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/blog/introducing-vibeshift-from-prototype-to-production-grade-app-in-one-command",
+   1,
    1
   ],
   [
-   "2026-08-16",
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/customer-stories/belcorp-legacy-modernization-with-forge",
+   16,
+   4
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   2,
+   1
+  ],
+  [
+   "2026-12-15",
    "unknown",
    "",
-   "/job-application",
-   9
+   "/",
+   4,
+   2
   ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/events/flutter-2026-recap",
+   1,
+   0
+  ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/huddle/episode-17-top-5-salesforce-devops-challenges",
+   1,
+   0
+  ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
+   1,
+   0
+  ]
+ ],
+ "opened": [
   [
    "2026-08-17",
    "unknown",
@@ -13435,6 +13456,13 @@
   ],
   [
    "2026-12-13",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/newsroom",
+   1
+  ],
+  [
+   "2026-12-13",
    "kumar",
    "kumar / profile-button",
    "/",
@@ -13473,6 +13501,286 @@
    "unknown",
    "",
    "/forge/modernization",
+   1
+  ],
+  [
+   "2026-12-14",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   2
+  ],
+  [
+   "2026-12-14",
+   "brand",
+   "brand-page / profile-button",
+   "/about",
+   1
+  ],
+  [
+   "2026-12-14",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/blog/opsera-rebrand-story-hummingbird-to-origami",
+   1
+  ],
+  [
+   "2026-12-14",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/events/flutter-2026-recap",
+   1
+  ],
+  [
+   "2026-12-14",
+   "brand",
+   "brand-page / tokenomics-white-paper",
+   "/newsroom",
+   3
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/demo",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   "/forge/modernization",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "kumar / customer-post",
+   "/",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "kumar / customer-post",
+   "/customer-stories/belcorp-legacy-modernization-with-forge",
+   17
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "kumar / profile-button",
+   "/about",
+   1
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "kumar / profile-button",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/",
+   5
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/about",
+   2
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/blog/harness-engineering",
+   2
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/blog/software-factory-vs-dark-factory",
+   1
+  ],
+  [
+   "2026-12-14",
+   "unknown",
+   "",
+   "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
+   2
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/",
+   1
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/blog/modernization-never-ends-flutter-2026-panel",
+   1
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/blog/opsera-rebrand-story-hummingbird-to-origami",
+   1
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/blog/six-steps-ai-pilot-to-production-pauline-brunet-flutter-2026",
+   1
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/demo",
+   1
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/events/flutter-2026-recap",
+   4
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/forge/new-apps/healthcare-application-modernization",
+   1
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/partners",
+   1
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/",
+   3
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/blog/introducing-vibeshift-from-prototype-to-production-grade-app-in-one-command",
+   1
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/customer-stories",
+   1
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/customer-stories/belcorp-legacy-modernization-with-forge",
+   18
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   "/forge/database-migration",
+   1
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   2
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / profile-button",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / profile-button",
+   "/partners",
+   1
+  ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/",
+   4
+  ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/events/flutter-2026-recap",
+   1
+  ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/huddle/episode-17-top-5-salesforce-devops-challenges",
+   1
+  ],
+  [
+   "2026-12-15",
+   "unknown",
+   "",
+   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
    1
   ]
  ],
@@ -14164,16 +14472,73 @@
    1,
    0,
    0
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "ai-harness-engineering / kumar",
+   1,
+   1,
+   0
+  ],
+  [
+   "2026-12-14",
+   "kumar",
+   "kumar / profile-button",
+   1,
+   0,
+   0
+  ],
+  [
+   "2026-12-15",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   1,
+   1,
+   0
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / customer-post",
+   1,
+   0,
+   0
+  ],
+  [
+   "2026-12-15",
+   "kumar",
+   "kumar / profile-button",
+   1,
+   0,
+   0
   ]
  ],
  "posts": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-14",
    "account": "kumar",
-   "title": "Flutter2026 cio securesoftware",
-   "post": "https://www.linkedin.com/posts/kumar-chivukula_flutter2026-cio-securesoftwarefactory-activity-7536809902649032707-PhIB",
+   "title": "Venkat gopalan chief digital t",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_venkat-gopalan-chief-digital-technology-activity-7538271603797762048-qPgm",
    "seen": null,
    "clicks": null,
+   "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
+   "links": [
+    {
+     "page": "/customer-stories/belcorp-legacy-modernization-with-forge",
+     "tag": "kumar / customer-post",
+     "tagged": true
+    }
+   ],
+   "scraped": true
+  },
+  {
+   "date": "2026-12-10",
+   "account": "kumar",
+   "title": "It is a privilege to welcome Sheila Jordan to the Opsera Board of Directors. Sheila Jordan is one of...",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_flutter2026-cio-securesoftwarefactory-activity-7536809902649032707-PhIB",
+   "seen": 7933,
+   "clicks": 10,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [
     {
@@ -14185,23 +14550,53 @@
    "scraped": true
   },
   {
+   "date": "2026-12-10",
+   "account": "brand",
+   "title": "Sheila Jordan has joined the Opsera Board of Directors. As the former SVP and Chief Digital Technolo...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7536837167940050945",
+   "seen": 8076,
+   "clicks": 412,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [],
+   "scraped": true
+  },
+  {
    "date": "2026-12-09",
    "account": "kumar",
-   "title": "The hidden security risks bene",
+   "title": "“The Hidden Security Risks Beneath Enterprise Software” is now out on Forbes Technology Council. AI ...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_the-hidden-security-risks-beneath-enterprise-activity-7536459919105986560-0u4R",
-   "seen": null,
+   "seen": 264,
    "clicks": null,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [],
    "scraped": true
   },
   {
+   "date": "2026-12-09",
+   "account": "brand",
+   "title": "Tokens now count as part of what it costs to ship software. Consumption keeps rising, agentic tasks ...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7536474811867406336",
+   "seen": 375,
+   "clicks": 10,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [
+    {
+     "page": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
+     "tag": "brand-page / tokenomics-white-paper",
+     "tagged": true
+    }
+   ],
+   "scraped": true
+  },
+  {
    "date": "2026-12-08",
    "account": "kumar",
-   "title": "What is ai harness engineering",
+   "title": "A small team at OpenAI merged about 1,500 pull requests without writing code by hand. Their engineer...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_what-is-ai-harness-engineering-enterprise-activity-7536097350331809792-sNt_",
-   "seen": null,
-   "clicks": null,
+   "seen": 1677,
+   "clicks": 3,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [
     {
@@ -14215,6 +14610,18 @@
      "tagged": false
     }
    ],
+   "scraped": true
+  },
+  {
+   "date": "2026-12-07",
+   "account": "brand",
+   "title": "Vasanthavishnu Vasudevan and Sudeepa Prakash are joining ELC tomorrow for a roundtable on \"Continuou...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7535750037109182465",
+   "seen": 946,
+   "clicks": 41,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [],
    "scraped": true
   },
   {
@@ -14233,8 +14640,8 @@
    "account": "brand",
    "title": "\"We were not quite impressed. We were intrigued. Is this the best we could do?\" Shailaja K. Shankar ...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7534647835556941824",
-   "seen": 78,
-   "clicks": 4,
+   "seen": 111,
+   "clicks": 7,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
    "links": [],
@@ -14256,7 +14663,7 @@
    "account": "brand",
    "title": "A coordinated attack? No, the Director of National Intelligence told Congress. The outages at Micros...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7533923532565614592",
-   "seen": 444,
+   "seen": 521,
    "clicks": 5,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
@@ -14274,7 +14681,7 @@
    "account": "brand",
    "title": "A dark factory is a software factory without the human review gate, so code ships on machine checks ...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7533213631929458688",
-   "seen": 537,
+   "seen": 561,
    "clicks": 18,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,

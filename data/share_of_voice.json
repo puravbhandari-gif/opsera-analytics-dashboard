@@ -1,12 +1,12 @@
 {
  "source": "Google News search feed, US English, headlines naming each company",
  "start_date": "2026-07-01",
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "quarters": [
   {
    "quarter": "FY27 Q2",
    "counts": {
-    "Harness": 4,
+    "Harness": 3,
     "Opsera": 0,
     "CloudBees": 0,
     "Copado": 0,
@@ -18,7 +18,7 @@
    "quarter": "FY27 Q3",
    "counts": {
     "Opsera": 1,
-    "Harness": 18,
+    "Harness": 20,
     "CloudBees": 2,
     "Copado": 5,
     "Gearset": 1,
@@ -28,10 +28,10 @@
   {
    "quarter": "FY27 Q4",
    "counts": {
-    "Opsera": 2,
-    "Harness": 9,
-    "CloudBees": 2,
-    "Copado": 5,
+    "Opsera": 3,
+    "Harness": 7,
+    "CloudBees": 3,
+    "Copado": 4,
     "LinearB": 4,
     "Gearset": 0
    }
@@ -47,7 +47,7 @@
   {
    "date": "2026-07-22",
    "counts": {
-    "Harness": 2
+    "Harness": 1
    }
   },
   {
@@ -64,6 +64,12 @@
   },
   {
    "date": "2026-08-19",
+   "counts": {
+    "Harness": 2
+   }
+  },
+  {
+   "date": "2026-08-20",
    "counts": {
     "Harness": 2
    }
@@ -180,19 +186,13 @@
    "date": "2026-11-04",
    "counts": {
     "Harness": 1,
-    "Copado": 4
+    "Copado": 3
    }
   },
   {
    "date": "2026-11-09",
    "counts": {
     "Harness": 1
-   }
-  },
-  {
-   "date": "2026-11-12",
-   "counts": {
-    "CloudBees": 1
    }
   },
   {
@@ -214,9 +214,9 @@
    }
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-11-19",
    "counts": {
-    "Harness": 1
+    "CloudBees": 1
    }
   },
   {
@@ -229,7 +229,7 @@
    "date": "2026-12-10",
    "counts": {
     "Opsera": 2,
-    "Harness": 3
+    "Harness": 1
    }
   },
   {
@@ -241,6 +241,19 @@
   {
    "date": "2026-12-12",
    "counts": {
+    "CloudBees": 1
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "counts": {
+    "Harness": 1
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "counts": {
+    "Opsera": 1,
     "CloudBees": 1
    }
   }

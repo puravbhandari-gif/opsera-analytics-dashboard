@@ -1,21 +1,21 @@
 {
  "start_date": "2026-04-01",
- "end_date": "2026-12-13",
- "pulled_at": "2026-12-14T14:51+05:30",
+ "end_date": "2026-12-15",
+ "pulled_at": "2026-12-16T14:11+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286), form event hs_form_submission",
  "time_zone": "America/Los_Angeles",
  "event": "hs_form_submission",
  "lines": {
   "demo": {
    "label": "Demo requests",
-   "count": 77,
+   "count": 79,
    "pages": [
     {
      "page": "/demo",
-     "count": 77
+     "count": 79
     }
    ],
-   "fills": 90,
+   "fills": 93,
    "counts": "people"
   },
   "contact": {
@@ -94,7 +94,7 @@
   },
   "other": {
    "label": "Other forms",
-   "count": 341,
+   "count": 352,
    "pages": [
     {
      "page": "/resources/report/ai-coding-impact-2026-benchmark-report",
@@ -102,7 +102,7 @@
     },
     {
      "page": "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
-     "count": 60
+     "count": 62
     },
     {
      "page": "/resources/white-papers/from-velocity-to-durable-value",
@@ -125,15 +125,15 @@
      "count": 7
     },
     {
+     "page": "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
+     "count": 7
+    },
+    {
      "page": "/resources/white-papers/measuring-the-true-business-impact-of-ai-coding-assistants-beyond-developer-metrics-to-enterprise-value",
      "count": 6
     },
     {
      "page": "/php2shell",
-     "count": 5
-    },
-    {
-     "page": "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
      "count": 5
     },
     {
@@ -147,6 +147,10 @@
     {
      "page": "/partners",
      "count": 4
+    },
+    {
+     "page": "/newsletter",
+     "count": 3
     },
     {
      "page": "/resources/white-papers/how-engineering-leaders-use-data-to-drive-productivity",
@@ -174,6 +178,10 @@
     },
     {
      "page": "/resources/webinars/unlock-devops-performance-success-with-dora-metrics",
+     "count": 2
+    },
+    {
+     "page": "/resources/ebooks/software-factory-guide-early-access",
      "count": 2
     },
     {
@@ -310,6 +318,14 @@
     },
     {
      "page": "/resources/ebooks/the-ultimate-devops-platform-buyers-guide",
+     "count": 1
+    },
+    {
+     "page": "/blog",
+     "count": 1
+    },
+    {
+     "page": "/resources/ebooks/build-vs-buy-the-salesforce-devops-handbook",
      "count": 1
     }
    ]
@@ -2070,6 +2086,24 @@
    "events": 0,
    "other": 1,
    "demo_fills": 0
+  },
+  {
+   "date": "2026-12-14",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 8,
+   "demo_fills": 0
+  },
+  {
+   "date": "2026-12-15",
+   "demo": 2,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 3,
+   "demo_fills": 3
   }
  ],
  "removed_form_pages": [
@@ -2588,6 +2622,14 @@
    "home": 0,
    "other": 1,
    "none": 0
+  },
+  {
+   "date": "2026-12-15",
+   "forge": 0,
+   "insights": 0,
+   "home": 0,
+   "other": 0,
+   "none": 2
   }
  ]
 }

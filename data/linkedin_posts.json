@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-12-14T08:27+00:00",
+ "pulled_at": "2026-12-16T08:47+00:00",
  "posts": [
   {
    "account": "company",
@@ -783,6 +783,42 @@
    "posted_utc": "2026-12-10T17:00:08.500Z",
    "date_pacific": "2026-12-10",
    "opsera_pages": []
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_venkat-gopalan-chief-digital-technology-activity-7538271603797762048-qPgm",
+   "posted_utc": "2026-12-14T16:00:04.659Z",
+   "date_pacific": "2026-12-14",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/gqKF94UG",
+     "lands_on": "/customer-stories/belcorp-legacy-modernization-with-forge",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "kumar",
+      "utm_content": "customer-post"
+     }
+    }
+   ]
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_opsera-flutter-2026-the-ai-sdlc-summit-recap-activity-7538649132303851521-MERe",
+   "posted_utc": "2026-12-15T17:00:14.469Z",
+   "date_pacific": "2026-12-15",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/dc5jVqGG",
+     "lands_on": "/events/flutter-2026-recap",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "brand-page",
+      "utm_content": "flutter-2026-recap"
+     }
+    }
+   ]
   }
  ]
 }

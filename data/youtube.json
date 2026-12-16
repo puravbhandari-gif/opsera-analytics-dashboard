@@ -1,12 +1,12 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-12-13",
- "last_day_with_data": "2026-12-11",
- "pulled_at": "2026-12-14T14:21+05:30",
+ "end_date": "2026-12-15",
+ "last_day_with_data": "2026-12-13",
+ "pulled_at": "2026-12-16T14:14+05:30",
  "channel": {
-  "views": 4065,
-  "minutes": 5313,
+  "views": 4134,
+  "minutes": 5547,
   "subs_gained": 42,
   "subs_lost": 27,
   "subs_daily": [
@@ -1284,6 +1284,16 @@
     "date": "2026-12-11",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-12-12",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-12-13",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1303,7 +1313,19 @@
     "views": 5
    },
    {
+    "term": "ai software factory",
+    "views": 4
+   },
+   {
+    "term": "ai product management",
+    "views": 2
+   },
+   {
     "term": "flutter",
+    "views": 2
+   },
+   {
+    "term": "software factory",
     "views": 2
    },
    {
@@ -1373,26 +1395,14 @@
    {
     "term": "lineaje",
     "views": 1
-   },
-   {
-    "term": "new relic tutorial",
-    "views": 1
-   },
-   {
-    "term": "opsora global services",
-    "views": 1
-   },
-   {
-    "term": "php",
-    "views": 1
    }
   ],
   "search_terms_left_out": 1,
-  "search_views": 1652,
+  "search_views": 1681,
   "other_sites": [
    {
     "site": "iframely.net",
-    "views": 57
+    "views": 58
    },
    {
     "site": "azurewebsites.net",
@@ -1669,14 +1679,26 @@
     "id": "i4_xVVWsXIY",
     "title": "AI-SDLC Summit 2026 Recap: Flutter by Opsera",
     "type": "long"
+   },
+   {
+    "date": "2026-12-15",
+    "id": "QgCaPaxP_yI",
+    "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
+    "type": "unknown"
+   },
+   {
+    "date": "2026-12-15",
+    "id": "TTAKoLTxqIQ",
+    "title": "Opsera's New Brand Identity: The Hummingbird and Origami | Susmitha Vakkalanka, Opsera",
+    "type": "unknown"
    }
   ]
  },
  "types": {
   "long": {
-   "views": 4049,
-   "minutes": 5311,
-   "avg_seconds": 100,
+   "views": 4117,
+   "minutes": 5545,
+   "avg_seconds": 103,
    "daily": [
     {
      "date": "2026-04-01",
@@ -3187,7 +3209,7 @@
     {
      "date": "2026-12-08",
      "type": "long",
-     "views": 31,
+     "views": 30,
      "minutes": 141
     },
     {
@@ -3207,6 +3229,18 @@
      "type": "long",
      "views": 75,
      "minutes": 126
+    },
+    {
+     "date": "2026-12-12",
+     "type": "long",
+     "views": 44,
+     "minutes": 151
+    },
+    {
+     "date": "2026-12-13",
+     "type": "long",
+     "views": 25,
+     "minutes": 81
     }
    ],
    "videos": [
@@ -3234,9 +3268,9 @@
     {
      "id": "4-YefGRDsQ0",
      "title": "No Code CI/CD for Kubernetes: Docker Build, ECR Push and Argo CD Deploy to EKS in Opsera",
-     "views": 120,
-     "minutes": 245,
-     "avg_seconds": 170
+     "views": 121,
+     "minutes": 246,
+     "avg_seconds": 169
     },
     {
      "id": "M-qSGpJnakw",
@@ -3253,18 +3287,18 @@
      "avg_seconds": 37
     },
     {
-     "id": "-_fAqWiecSY",
-     "title": "What is Opsera? DevOps Platform Overview and GitHub Copilot Metrics",
-     "views": 90,
-     "minutes": 119,
-     "avg_seconds": 79
-    },
-    {
      "id": "MHJH12_8jtQ",
      "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
-     "views": 86,
+     "views": 92,
      "minutes": 131,
-     "avg_seconds": 199
+     "avg_seconds": 189
+    },
+    {
+     "id": "-_fAqWiecSY",
+     "title": "What is Opsera? DevOps Platform Overview and GitHub Copilot Metrics",
+     "views": 91,
+     "minutes": 120,
+     "avg_seconds": 79
     },
     {
      "id": "5jR33YlF_r8",
@@ -3283,7 +3317,7 @@
     {
      "id": "AyzfYJfCwTY",
      "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
-     "views": 80,
+     "views": 81,
      "minutes": 31,
      "avg_seconds": 33
     },
@@ -3304,8 +3338,8 @@
     {
      "id": "MCKVWEAn_os",
      "title": "Claude Code Usage and Cost Dashboard: Adoption, Tool Usage and AI Spend | Opsera",
-     "views": 66,
-     "minutes": 29,
+     "views": 67,
+     "minutes": 30,
      "avg_seconds": 28
     },
     {
@@ -3321,6 +3355,13 @@
      "views": 64,
      "minutes": 208,
      "avg_seconds": 227
+    },
+    {
+     "id": "OO8Nj_Z0g4A",
+     "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
+     "views": 56,
+     "minutes": 20,
+     "avg_seconds": 102
     },
     {
      "id": "ca4GQ7AFtjQ",
@@ -3353,9 +3394,9 @@
     {
      "id": "4cSX0l4pHUM",
      "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
-     "views": 48,
+     "views": 49,
      "minutes": 31,
-     "avg_seconds": 63
+     "avg_seconds": 61
     },
     {
      "id": "XN1BKlrM4fE",
@@ -3370,13 +3411,6 @@
      "views": 45,
      "minutes": 101,
      "avg_seconds": 400
-    },
-    {
-     "id": "OO8Nj_Z0g4A",
-     "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
-     "views": 43,
-     "minutes": 7,
-     "avg_seconds": 52
     },
     {
      "id": "_7K0TxJZHHs",
@@ -3400,6 +3434,13 @@
      "avg_seconds": 35
     },
     {
+     "id": "QR_Qjja2AO4",
+     "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery | Jim Mercer, IDC | Flutter 2026",
+     "views": 40,
+     "minutes": 163,
+     "avg_seconds": 411
+    },
+    {
      "id": "nuwn2pvC4tA",
      "title": "Opsera Internal Developer Platform (IDP): Unified DevOps Made Easy | Beta",
      "views": 39,
@@ -3412,6 +3453,13 @@
      "views": 39,
      "minutes": 21,
      "avg_seconds": 40
+    },
+    {
+     "id": "2hODmiViPio",
+     "title": "Monolith to Modern: Unlocking Legacy Treasure with the AI Factory | Legacy Modernization Panel",
+     "views": 37,
+     "minutes": 139,
+     "avg_seconds": 552
     },
     {
      "id": "4bSKSpQdiIQ",
@@ -3484,11 +3532,11 @@
      "avg_seconds": 74
     },
     {
-     "id": "QR_Qjja2AO4",
-     "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery | Jim Mercer, IDC | Flutter 2026",
-     "views": 30,
-     "minutes": 105,
-     "avg_seconds": 341
+     "id": "0LSpsaSBtPk",
+     "title": "The Autonomous Enterprise Playbook | Enterprise AI Adoption Panel | Flutter 2026",
+     "views": 31,
+     "minutes": 80,
+     "avg_seconds": 344
     },
     {
      "id": "USRtZV60n9E",
@@ -3503,13 +3551,6 @@
      "views": 29,
      "minutes": 5,
      "avg_seconds": 22
-    },
-    {
-     "id": "2hODmiViPio",
-     "title": "Monolith to Modern: Unlocking Legacy Treasure with the AI Factory | Legacy Modernization Panel",
-     "views": 28,
-     "minutes": 76,
-     "avg_seconds": 377
     },
     {
      "id": "j3JMqo1vvHs",
@@ -3533,6 +3574,13 @@
      "avg_seconds": 88
     },
     {
+     "id": "gciH6a745rw",
+     "title": "AI Deployments at Scale: Real-World Lessons, Challenges and Triumphs | Pauline Brunet, SpaceXAI",
+     "views": 26,
+     "minutes": 37,
+     "avg_seconds": 281
+    },
+    {
      "id": "ujuwkQf1ibo",
      "title": "GitHub Copilot Business Analytics: Track Developer Adoption and ROI",
      "views": 26,
@@ -3547,11 +3595,11 @@
      "avg_seconds": 37
     },
     {
-     "id": "0LSpsaSBtPk",
-     "title": "The Autonomous Enterprise Playbook | Enterprise AI Adoption Panel | Flutter 2026",
-     "views": 25,
-     "minutes": 59,
-     "avg_seconds": 293
+     "id": "zcIowgLUiYE",
+     "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
+     "views": 26,
+     "minutes": 5,
+     "avg_seconds": 21
     },
     {
      "id": "WwgAawsutYs",
@@ -3573,13 +3621,6 @@
      "views": 25,
      "minutes": 16,
      "avg_seconds": 48
-    },
-    {
-     "id": "zcIowgLUiYE",
-     "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
-     "views": 25,
-     "minutes": 5,
-     "avg_seconds": 22
     },
     {
      "id": "1TY7EJtT9pw",
@@ -3636,13 +3677,6 @@
      "views": 21,
      "minutes": 18,
      "avg_seconds": 52
-    },
-    {
-     "id": "gciH6a745rw",
-     "title": "AI Deployments at Scale: Real-World Lessons, Challenges and Triumphs | Pauline Brunet, SpaceXAI",
-     "views": 20,
-     "minutes": 5,
-     "avg_seconds": 58
     },
     {
      "id": "1SyD6NV1R9M",
@@ -3771,6 +3805,13 @@
      "avg_seconds": 137
     },
     {
+     "id": "4_ncYIcTwsA",
+     "title": "State of DevOps Reports: A Decade of DORA Measuring Software Delivery",
+     "views": 13,
+     "minutes": 5,
+     "avg_seconds": 33
+    },
+    {
      "id": "MHuU8V0RYKU",
      "title": "AI Assisted DevOps: Opsera AI Assist for Pipeline Failures and Releases",
      "views": 13,
@@ -3813,6 +3854,13 @@
      "avg_seconds": 85
     },
     {
+     "id": "foQTNsS47LA",
+     "title": "Opsera Flutter 2026 Customer Awards for AI SDLC and Software Delivery",
+     "views": 12,
+     "minutes": 5,
+     "avg_seconds": 42
+    },
+    {
      "id": "vR9TAKuFrlA",
      "title": "Pipeline Editor in Opsera: Horizontal and Vertical Workflow Views",
      "views": 12,
@@ -3834,18 +3882,18 @@
      "avg_seconds": 40
     },
     {
-     "id": "4_ncYIcTwsA",
-     "title": "State of DevOps Reports: A Decade of DORA Measuring Software Delivery",
-     "views": 11,
-     "minutes": 3,
-     "avg_seconds": 27
-    },
-    {
      "id": "7HAKuKhJ5e4",
      "title": "Webinar | DevSecOps at Workday: Shift Left Security Across Hundreds of Pipelines",
      "views": 11,
      "minutes": 5,
      "avg_seconds": 52
+    },
+    {
+     "id": "CJoohCawbus",
+     "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
+     "views": 11,
+     "minutes": 51,
+     "avg_seconds": 518
     },
     {
      "id": "FNb6LtkBVes",
@@ -3897,13 +3945,6 @@
      "avg_seconds": 28
     },
     {
-     "id": "foQTNsS47LA",
-     "title": "Opsera Flutter 2026 Customer Awards for AI SDLC and Software Delivery",
-     "views": 10,
-     "minutes": 5,
-     "avg_seconds": 48
-    },
-    {
      "id": "GDEaYbDoD7Q",
      "title": "Developer Investment Dashboard in Opsera: Cost, Utilization and Capitalization",
      "views": 9,
@@ -3946,13 +3987,6 @@
      "avg_seconds": 15
     },
     {
-     "id": "CJoohCawbus",
-     "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
-     "views": 8,
-     "minutes": 13,
-     "avg_seconds": 277
-    },
-    {
      "id": "KA7HulwRFfQ",
      "title": "DevOps Huddle EP1: Security and Quality Gates in CI/CD Pipelines | Opsera",
      "views": 8,
@@ -3974,11 +4008,25 @@
      "avg_seconds": 458
     },
     {
+     "id": "q2g9Kg0RCoc",
+     "title": "Salesforce CPQ Data Migration: Move Price Rules Between Orgs | Opsera",
+     "views": 8,
+     "minutes": 15,
+     "avg_seconds": 179
+    },
+    {
      "id": "r24WTid_D5w",
      "title": "Zero-Day Vulnerability Detection: Find Log4j Across Your Apps with AI Remediation",
      "views": 8,
      "minutes": 5,
      "avg_seconds": 38
+    },
+    {
+     "id": "yRa3knNww-Y",
+     "title": "Android CI/CD: Automated Build, Signing and Google Play Publishing with Opsera",
+     "views": 8,
+     "minutes": 7,
+     "avg_seconds": 115
     },
     {
      "id": "22oM_naSnEo",
@@ -4051,13 +4099,6 @@
      "avg_seconds": 62
     },
     {
-     "id": "q2g9Kg0RCoc",
-     "title": "Salesforce CPQ Data Migration: Move Price Rules Between Orgs | Opsera",
-     "views": 7,
-     "minutes": 14,
-     "avg_seconds": 179
-    },
-    {
      "id": "0g61Q3-Srzw",
      "title": "Webinar | Salesforce DevOps: Integrate Existing Tools and Speed Up App Releases | Opsera",
      "views": 6,
@@ -4114,6 +4155,13 @@
      "avg_seconds": 55
     },
     {
+     "id": "nYjyHOqyeyo",
+     "title": "Webinar | CIO Roundtable: Learnings and Trends for 2024 | Opsera",
+     "views": 6,
+     "minutes": 3,
+     "avg_seconds": 54
+    },
+    {
      "id": "oq_lSBFnemk",
      "title": "909Exec Episode 43: From Adobe to AI: Kumar Chivukula's Journey in DevSecOps",
      "views": 6,
@@ -4126,13 +4174,6 @@
      "views": 6,
      "minutes": 7,
      "avg_seconds": 90
-    },
-    {
-     "id": "yRa3knNww-Y",
-     "title": "Android CI/CD: Automated Build, Signing and Google Play Publishing with Opsera",
-     "views": 6,
-     "minutes": 7,
-     "avg_seconds": 115
     },
     {
      "id": "-bf7qzEeRfU",
@@ -4233,13 +4274,6 @@
      "avg_seconds": 60
     },
     {
-     "id": "nYjyHOqyeyo",
-     "title": "Webinar | CIO Roundtable: Learnings and Trends for 2024 | Opsera",
-     "views": 5,
-     "minutes": 3,
-     "avg_seconds": 54
-    },
-    {
      "id": "6BqQyWlMATQ",
      "title": "Honeywell Digital Transformation: Standardizing Software Development Across Business Units",
      "views": 4,
@@ -4322,6 +4356,13 @@
      "views": 4,
      "minutes": 1,
      "avg_seconds": 17
+    },
+    {
+     "id": "tIJeNLlbKsc",
+     "title": "Unused Software Licenses: How Opsera Tracks License Usage Trends",
+     "views": 4,
+     "minutes": 2,
+     "avg_seconds": 31
     },
     {
      "id": "ul9vMHXvIRQ",
@@ -4436,6 +4477,13 @@
      "avg_seconds": 28
     },
     {
+     "id": "j3pIaqi9pFw",
+     "title": "DORA 2024 Uncovered: Trends in DevOps and AI-Enhanced Software Engineering Performance",
+     "views": 3,
+     "minutes": 0,
+     "avg_seconds": 13
+    },
+    {
      "id": "jInfIMrEPzU",
      "title": "Webinar - Secure Coding Best Practices: Secret Scanning Across Your SDLC | Opsera",
      "views": 3,
@@ -4462,13 +4510,6 @@
      "views": 3,
      "minutes": 2,
      "avg_seconds": 74
-    },
-    {
-     "id": "tIJeNLlbKsc",
-     "title": "Unused Software Licenses: How Opsera Tracks License Usage Trends",
-     "views": 3,
-     "minutes": 0,
-     "avg_seconds": 18
     },
     {
      "id": "tPsOcmAxhm8",
@@ -4567,35 +4608,28 @@
      "views": 2,
      "minutes": 0,
      "avg_seconds": 26
-    },
-    {
-     "id": "L_7_5i_aUtw",
-     "title": "DevOps Huddle EP4: Toolchain Automation and Standardization | Opsera",
-     "views": 2,
-     "minutes": 33,
-     "avg_seconds": 1000
     }
    ],
    "videos_listed": {
-    "views": 3976,
-    "minutes": 5153
+    "views": 4045,
+    "minutes": 5353
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1639
+     "views": 1668
     },
     {
      "source": "Direct or unknown",
-     "views": 452
+     "views": 458
     },
     {
      "source": "Google",
-     "views": 449
+     "views": 450
     },
     {
      "source": "Subscribers' home feeds",
-     "views": 376
+     "views": 403
     },
     {
      "source": "Our channel page",
@@ -4603,11 +4637,11 @@
     },
     {
      "source": "Other websites",
-     "views": 271
+     "views": 273
     },
     {
      "source": "Suggested videos",
-     "views": 231
+     "views": 234
     },
     {
      "source": "Playlists",
@@ -4615,7 +4649,7 @@
     },
     {
      "source": "Other YouTube pages",
-     "views": 90
+     "views": 91
     },
     {
      "source": "Notifications",
@@ -4626,7 +4660,7 @@
      "views": 1
     }
    ],
-   "source_gap": -1
+   "source_gap": 0
   },
   "shorts": {
    "views": 17,

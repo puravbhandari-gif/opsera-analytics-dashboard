@@ -2,11 +2,59 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-12-14",
- "youtube_pulled_at": "2026-12-08T15:39+05:30",
- "pages_checked": 83,
+ "checked": "2026-12-16",
+ "youtube_pulled_at": "2026-12-16T14:14+05:30",
+ "pages_checked": 85,
  "pages_without_date": 5,
  "items": [
+  {
+   "date": "2026-12-16",
+   "type": "Blog",
+   "title": "The Best Flosum Alternatives for Salesforce DevOps",
+   "link": "https://opsera.ai/blog/flosum-alternatives"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "Blog",
+   "title": "Moving From Salesforce Lifecycle Center to a Paid DevOps Platform: What Changes",
+   "link": "https://opsera.ai/blog/moving-from-salesforce-lifecycle-center-to-a-paid-devops-platform"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "eBook",
+   "title": "Software factory guide: early access",
+   "link": "https://opsera.ai/resources/ebooks/software-factory-guide-early-access"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "Blog",
+   "title": "Six Steps from AI Pilot to Production: Pauline Brunet at Opsera Flutter 2026",
+   "link": "https://opsera.ai/blog/six-steps-ai-pilot-to-production-pauline-brunet-flutter-2026"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "YouTube video",
+   "title": "Opsera's New Brand Identity: The Hummingbird and Origami | Susmitha Vakkalanka, Opsera",
+   "link": "https://www.youtube.com/watch?v=TTAKoLTxqIQ"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "YouTube video",
+   "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
+   "link": "https://www.youtube.com/watch?v=QgCaPaxP_yI"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "Blog",
+   "title": "The Top 5 Enterprise Salesforce DevOps Solutions",
+   "link": "https://opsera.ai/blog/top-enterprise-salesforce-devops-solutions"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "Blog",
+   "title": "DIY Salesforce DevOps vs. Opsera: Build or Buy?",
+   "link": "https://opsera.ai/blog/diy-salesforce-devops-vs-opsera"
+  },
   {
    "date": "2026-12-11",
    "type": "Blog",
@@ -45,9 +93,21 @@
   },
   {
    "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
+   "link": "https://www.youtube.com/watch?v=OO8Nj_Z0g4A"
+  },
+  {
+   "date": "2026-12-09",
    "type": "Blog",
    "title": "The Best Copado Alternatives in 2027",
-   "link": "https://opsera.ai/blog/copado-vs-opsera-which-is-the-best-platform-for-salesforce-devops-and-beyond"
+   "link": "https://opsera.ai/blog/best-copado-alternatives-2027"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "The Autonomous Enterprise Playbook | Enterprise AI Adoption Panel | Flutter 2026",
+   "link": "https://www.youtube.com/watch?v=0LSpsaSBtPk"
   },
   {
    "date": "2026-12-09",
@@ -57,9 +117,39 @@
   },
   {
    "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "Opsera POV: The Future of the AI-SDLC | Kumar Chivukula, Opsera | Flutter 2026",
+   "link": "https://www.youtube.com/watch?v=5kyNO9zliNg"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "Opsera Flutter 2026 Customer Awards for AI SDLC and Software Delivery",
+   "link": "https://www.youtube.com/watch?v=foQTNsS47LA"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "Monolith to Modern: Unlocking Legacy Treasure with the AI Factory | Legacy Modernization Panel",
+   "link": "https://www.youtube.com/watch?v=2hODmiViPio"
+  },
+  {
+   "date": "2026-12-09",
    "type": "Blog",
    "title": "Modernization Never Ends: What Four Enterprise Leaders Said at Opsera Flutter 2026",
    "link": "https://opsera.ai/blog/modernization-never-ends-flutter-2026-panel"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
+   "link": "https://www.youtube.com/watch?v=CJoohCawbus"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery | Jim Mercer, IDC | Flutter 2026",
+   "link": "https://www.youtube.com/watch?v=QR_Qjja2AO4"
   },
   {
    "date": "2026-12-09",
@@ -69,9 +159,27 @@
   },
   {
    "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "AI-SDLC Summit 2026 Recap: Flutter by Opsera",
+   "link": "https://www.youtube.com/watch?v=i4_xVVWsXIY"
+  },
+  {
+   "date": "2026-12-09",
    "type": "Blog",
    "title": "AI is an Enterprise Operating System, Not a Tool: What Sheila Jordan Told Opsera Flutter 2026",
    "link": "https://opsera.ai/blog/ai-enterprise-operating-system-sheila-jordan-flutter-2026"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "YouTube video",
+   "title": "AI Deployments at Scale: Real-World Lessons, Challenges and Triumphs | Pauline Brunet, SpaceXAI",
+   "link": "https://www.youtube.com/watch?v=gciH6a745rw"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "Webinar",
+   "title": "Continuous Modernization in the Age of AI | Webinar",
+   "link": "https://opsera.ai/resources/webinars/continuous-modernization-in-the-age-of-ai"
   },
   {
    "date": "2026-12-04",

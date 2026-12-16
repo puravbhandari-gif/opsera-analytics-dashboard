@@ -1,7 +1,7 @@
 {
  "source": "Google Analytics, opsera.ai 2026, matched to LinkedIn posts found through Apify",
  "window_days": 3,
- "posts_pulled_at": "2026-12-14T08:27+00:00",
+ "posts_pulled_at": "2026-12-16T08:47+00:00",
  "daily": [
   {
    "date": "2026-09-01",
@@ -746,6 +746,24 @@
    "group": "estimated_kumar",
    "visits": 1,
    "engaged": 0
+  },
+  {
+   "date": "2026-12-14",
+   "group": "cant_tell",
+   "visits": 9,
+   "engaged": 4
+  },
+  {
+   "date": "2026-12-15",
+   "group": "cant_tell",
+   "visits": 6,
+   "engaged": 2
+  },
+  {
+   "date": "2026-12-15",
+   "group": "estimated_company",
+   "visits": 1,
+   "engaged": 0
   }
  ],
  "matches": [
@@ -979,6 +997,18 @@
    "dates": [
     "2026-12-03"
    ]
+  },
+  {
+   "page": "/events/flutter-2026-recap",
+   "group": "estimated_company",
+   "visits": 1,
+   "engaged": 0,
+   "accounts": [
+    "company"
+   ],
+   "dates": [
+    "2026-12-15"
+   ]
   }
  ],
  "linked_posts": [
@@ -1179,10 +1209,22 @@
    "date": "2026-12-10",
    "page": "/",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_flutter2026-cio-securesoftwarefactory-activity-7536809902649032707-PhIB"
+  },
+  {
+   "account": "kumar",
+   "date": "2026-12-14",
+   "page": "/customer-stories/belcorp-legacy-modernization-with-forge",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_venkat-gopalan-chief-digital-technology-activity-7538271603797762048-qPgm"
+  },
+  {
+   "account": "company",
+   "date": "2026-12-15",
+   "page": "/events/flutter-2026-recap",
+   "post": "https://www.linkedin.com/posts/opsera_opsera-flutter-2026-the-ai-sdlc-summit-recap-activity-7538649132303851521-MERe"
   }
  ],
- "untagged_total": 764,
+ "untagged_total": 780,
  "start_date": "2026-09-01",
- "end_date": "2026-12-13",
- "pulled_at": "2026-12-14T13:51+05:30"
+ "end_date": "2026-12-15",
+ "pulled_at": "2026-12-16T14:11+05:30"
 }
