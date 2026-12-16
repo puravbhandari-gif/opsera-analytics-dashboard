@@ -297,4 +297,5 @@ jobs:
       # The "already posted" record (Purav, 16 Dec 2026): a late backup run sees it and posts nothing. [skip ci]: no republish.
       - name: Save the posted record
         if: inputs.slack_week != '' && !inputs.test && steps.newest.outputs.publish == 'true'
-        run: bash scripts/save_posts_log.sh "Posted: weekly numbers for the week ending ${{ inputs.slack_week }}"
+        run: |
+          bash scripts/save_posts_log.sh "Posted: weekly numbers for the week ending ${{ inputs.slack_week }}"

@@ -63,4 +63,5 @@ jobs:
           python scripts/post_demand_gen.py
       - name: Save the posted record
         if: steps.clock.outputs.go == 'true' && !inputs.test
-        run: bash scripts/save_posts_log.sh "Posted: demo requests for the week just gone"
+        run: |
+          bash scripts/save_posts_log.sh "Posted: demo requests for the week just gone"

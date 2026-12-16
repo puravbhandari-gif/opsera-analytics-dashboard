@@ -42,4 +42,5 @@ jobs:
           python scripts/late_check.py ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Save which misses were reported
         if: ${{ !inputs.dry_run }}
-        run: bash scripts/save_posts_log.sh "Late-post check: reported a late post"
+        run: |
+          bash scripts/save_posts_log.sh "Late-post check: reported a late post"
