@@ -1,22 +1,44 @@
-name: One-off Slack catch-up post
+name: Post an approved week from saved numbers
 
-# Purav asked on 3 Nov 2026 for the 26 Oct to 1 Nov post, sent on 4 Nov once Search Console covers 1 Nov.
-# Starts the normal update with slack_week set, so the numbers are refreshed first. If they don't add up, or
-# Search Console still stops before 1 Nov, nothing is posted. Only runs on 4 Nov 2026; remove afterwards.
+# Posts the weekly numbers for one week to #core-marketing-team from the numbers already saved on main, without
+# refreshing them, so the post is word for word the DM preview Purav approved (16 Dec 2026). Run only on his go.
+# The "already posted" record (data/posts_log.json) stops a second post of the same week.
+# (Replaces the one-off 4 Nov 2026 catch-up, which ran once and was due to be removed.)
 on:
-  schedule:
-    - cron: "30 5 4 11 *"   # 4 Nov, 11:00 India time
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "The week's Sunday, e.g. 2026-12-13"
+        required: true
+      test:
+        description: "Test: send the Slack post to Purav's DM instead of the real channel"
+        type: boolean
+        default: false
 
 permissions:
-  actions: write
+  contents: write   # to save the "already posted" record
 
 jobs:
-  start:
+  post:
     runs-on: ubuntu-latest
     steps:
-      - name: Start the update with the Slack post for 26 Oct to 1 Nov 2026
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Post the week from the saved numbers
         env:
-          GH_TOKEN: ${{ github.token }}
+          # test: Purav's DM instead of #core-marketing-team. "TEST " keeps a missing test webhook from falling back to the channel.
+          SLACK_WEBHOOK_URL: ${{ inputs.test && format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) || secrets.SLACK_WEBHOOK_URL }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_TEST: ${{ inputs.test }}
+          WEEK_ENDING: ${{ inputs.week }}
         run: |
-          if [ "$(date -u +%Y-%m-%d)" != "2026-11-04" ]; then echo "Only for 4 Nov 2026."; exit 0; fi
-          gh workflow run update.yml -R "${{ github.repository }}" --ref main -f slack_week=2026-11-01
+          python -m pip install -q -r requirements.txt
+          python scripts/post_slack.py
+      - name: Save the posted record
+        if: ${{ !inputs.test }}
+        run: |
+          bash scripts/save_posts_log.sh "Posted: weekly numbers for the week ending ${{ inputs.week }}"
