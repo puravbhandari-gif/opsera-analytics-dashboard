@@ -215,9 +215,12 @@ def leads(mode):
     if not cur:
         return None
     t = lambda k, p: total(l["daily"], k, *p) if p else None
+    # Demo requests, one source everywhere (Purav, 16 Dec 2026): people added to the DG-Demo Requests campaign in HubSpot
+    dc = load("demo_campaign.json")
+    td = lambda p: total(dc["daily"], "requests", *p) if p and dc and p[1] <= dc["end_date"] else None
     ev, evp = t("events", cur), t("events", prev)
     details = [("events_form_fills", f"Event sign-ups: {n(ev)}, {'up' if ev > evp else 'down'} from {n(evp)}.")] if prev and notable(ev, evp, 5) else []
-    return area(cur, prev, before, {}, [("demo_requests", "Demo requests", t("demo", cur), t("demo", prev), 5)] +
+    return area(cur, prev, before, {}, [("demo_requests", "Demo requests", td(cur), td(prev), 5)] +
                 [(f"{k}_form_fills", l["lines"][k]["label"], t(k, cur), t(k, prev), 5) for k in ("events", "contact", "gartner_offer")],
                 details, lead_with="demo_requests")
 

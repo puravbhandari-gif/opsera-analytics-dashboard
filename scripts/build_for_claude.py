@@ -26,7 +26,7 @@ OUT = ROOT / "for-claude"
 SITE = "https://puravbhandari-gif.github.io/opsera-analytics-dashboard"
 MAX_BYTES = 45_000   # each file stays small enough for an AI assistant to read in one go (about 15,000 tokens)
 ASSET_PAGES = ("/resources/report/", "/resources/white-papers/", "/resources/ebooks/", "/resources/comparison-guides/")
-LEAD_LINES = [("demo", "demo_requests"), ("contact", "contact_forms"), ("gartner_offer", "gartner_offer_forms"),
+LEAD_LINES = [("demo", "demo_form_sends_ga"), ("contact", "contact_forms"), ("gartner_offer", "gartner_offer_forms"),
               ("events", "event_signups"), ("other", "other_forms")]
 CHANNELS = [("all", "All channels"), ("search", "Google search"), ("linkedin", "LinkedIn"), ("email", "Email"),
             ("events", "Events"), ("paid", "Paid ads"), ("ai", "AI tools"), ("youtube", "YouTube"), ("direct", "Direct")]
@@ -170,6 +170,7 @@ def main():
     for old in OUT.glob("*.csv"):
         old.unlink()   # files are rebuilt from scratch each time, so a renamed or split file never lingers
     ga, leads, gsc, hub = load("analytics.json"), load("leads.json"), load("search_console.json"), load("hubspot.json")
+    dc = load("demo_campaign.json") if (DATA / "demo_campaign.json").exists() else {"daily": []}   # demo requests, one source everywhere (16 Dec 2026)
     li, kp, yt, est, look = load("linkedin.json"), load("kumar_posts.json"), load("youtube.json"), load("linkedin_estimate.json"), load("lookup.json")
     ga_last = last_full_day_pacific(ga["end_date"], ga["pulled_at"])
     gsc_last = gsc["last_day_with_data"]
@@ -200,10 +201,11 @@ def main():
         L0 = day(look["start_date"])
         look_forms = [{"date": iso(L0 + dt.timedelta(days=r[0])), "page": look["pages"][r[1]], "n": r[3]} for r in look["forms"]]
         is_asset = lambda page: (page + "/").startswith(ASSET_PAGES)
-        write(f"leads_by_{kind}", PERIOD_HEAD + [c for _, c in LEAD_LINES] + ["of_which_asset_downloads"],
-              [period_cols(p) + [total(leads["daily"], k, p["start"], p["end"]) for k, _ in LEAD_LINES]
+        write(f"leads_by_{kind}", PERIOD_HEAD + ["demo_requests"] + [c for _, c in LEAD_LINES] + ["of_which_asset_downloads"],
+              [period_cols(p) + [total(dc["daily"], "requests", p["start"], p["end"])] + [total(leads["daily"], k, p["start"], p["end"]) for k, _ in LEAD_LINES]
                + [total(look_forms, "n", p["start"], p["end"], lambda r: is_asset(r["page"]))] for p in ps],
-              f"Leads tab: form fills by kind of form, by {kind}. Source: Google Analytics (HubSpot form event)")
+              f"Leads tab, by {kind}. demo_requests: people added to the DG-Demo Requests campaign in HubSpot (the dashboard's demo request count). "
+              f"The other columns are form fills by kind of form from Google Analytics (HubSpot form event); demo_form_sends_ga is not the demo request count")
 
         # Customer journey: top numbers, then the funnel for each channel (the same steps as the page)
         booked = [r for r in hub["meetings_daily"] if r["kind"] == "booked"]
@@ -211,11 +213,11 @@ def main():
         def deals_for(p, keep):
             rs = [r for r in drows if r["start"] == p["start"] and keep(r)]
             return {k: sum(r.get(k, 0) for r in rs) for k in ("open_count", "open_amount", "won_count", "won_amount", "lost_count", "lost_amount")}
-        write(f"customer_journey_summary_by_{kind}", PERIOD_HEAD + ["demo_requests", "meetings_held", "open_pipeline_usd", "won_usd", "lost_usd"],
+        write(f"customer_journey_summary_by_{kind}", PERIOD_HEAD + ["demo_form_sends_ga", "meetings_held", "open_pipeline_usd", "won_usd", "lost_usd"],
               [period_cols(p) + [total(leads["daily"], "demo", p["start"], p["end"]), total(booked, "count", p["start"], p["end"]),
                                  round(deals_for(p, lambda r: True)["open_amount"]), round(deals_for(p, lambda r: True)["won_amount"]),
                                  round(deals_for(p, lambda r: True)["lost_amount"])] for p in ps],
-              f"Customer journey tab, top numbers, by {kind}. Sources: Google Analytics (demo requests), HubSpot (meetings and deals)")
+              f"Customer journey tab, top numbers, by {kind}. Sources: Google Analytics (demo form sends, not the demo request count), HubSpot (meetings and deals)")
         funnel = []
         for p in ps:
             for ch, name in CHANNELS:
@@ -665,7 +667,7 @@ def extra_tabs():
     dp = load("leads.json").get("demo_by_product") or []
     if dp:
         write("leads_demo_by_product", ["date", "forge", "insights", "homepage", "other", "not_chosen"], [[r["date"], r["forge"], r["insights"], r["home"], r["other"], r["none"]] for r in dp],
-              "Leads tab: demo requests by the product chosen on the form, by day. Source: Google Analytics (HubSpot form event)")
+              "Leads tab, More detail: demo form sends by the page before /demo, by day. Source: Google Analytics (HubSpot form event). Not the demo request count")
     # Pipeline tab panels
     sp = load("salesforce_pipeline.json")
     ob = sp.get("open_by_stage") or {}

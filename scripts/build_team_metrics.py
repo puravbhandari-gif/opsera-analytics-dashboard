@@ -39,6 +39,7 @@ def last_full_day_pacific(end, pulled_at):
 def metrics():
     """Every metric a person can track: label, source, first day, last full day and its daily rows (date, value)."""
     ga, leads, li, look = load("analytics.json"), load("leads.json"), load("linkedin.json"), load("lookup.json")
+    dc = load("demo_campaign.json") if (DATA / "demo_campaign.json").exists() else {"start_date": leads["start_date"], "end_date": leads["start_date"], "daily": []}
     hub, terms, ans = load("hubspot.json"), load("search_terms.json"), load("ai_answers.json")
     def answers(named, count):
         """Checks a day for one half of the questions: count "1" for answers naming Opsera, "01" for every check that ran."""
@@ -68,8 +69,9 @@ def metrics():
                                  + [(r["date"], r["visits"]) for r in ga["ai"]["daily"]]),
         "asset_downloads": ("Asset downloads (reports, white papers, ebooks, comparison guides)", "Google Analytics", look["start_date"], ga_last,
                             [((start + dt.timedelta(days=r[0])).isoformat(), r[3]) for r in look["forms"] if asset(look["pages"][r[1]])]),
-        "demo_requests": ("Demo requests", "Google Analytics", leads["start_date"], ga_last,
-                          [(r["date"], r["demo"]) for r in leads["daily"]]),
+        # one source everywhere (Purav, 16 Dec 2026): people added to the DG-Demo Requests campaign in HubSpot
+        "demo_requests": ("Demo requests", "HubSpot, DG-Demo Requests campaign", dc["start_date"], dc["end_date"],
+                          [(r["date"], r["requests"]) for r in dc["daily"]]),
         "linkedin_unpaid_impressions": ("Impressions, unpaid", "LinkedIn exports", co["start_date"], co["end_date"],
                                         [(r["date"], r["seen_unpaid"]) for r in co["daily"]]),
         "linkedin_visits": ("Visits to opsera.ai from LinkedIn", "Google Analytics", ga["start_date"], ga_last,
@@ -77,11 +79,11 @@ def metrics():
         "linkedin_asset_downloads": ("Asset downloads from LinkedIn visits", "Google Analytics", ga["start_date"], ga_last,
                                      [(r["date"], r["count"]) for r in ga["linkedin"]["forms"] if r.get("asset")]),
         # Added 2 Dec 2026 for Yusra, David, Aarushi and Anand, from numbers already on the dashboard
-        "demo_requests_google": ("Demo requests from Google search", "Google Analytics", ga["start_date"], ga_last,
+        "demo_requests_google": ("Demo form sends from Google search", "Google Analytics", ga["start_date"], ga_last,
                                  [(r["date"], r["demo_form"]) for r in ga["journey"] if r["channel"] == "search"]),
-        "demo_requests_forge": ("Demo requests, Forge", "Google Analytics", leads["start_date"], ga_last,
+        "demo_requests_forge": ("Demo form sends, Forge", "Google Analytics", leads["start_date"], ga_last,
                                 [(r["date"], r["forge"]) for r in leads["demo_by_product"]]),
-        "demo_requests_insights": ("Demo requests, Insights", "Google Analytics", leads["start_date"], ga_last,
+        "demo_requests_insights": ("Demo form sends, Insights", "Google Analytics", leads["start_date"], ga_last,
                                    [(r["date"], r["insights"]) for r in leads["demo_by_product"]]),
         "ai_visits": ("AI tool visits", "Google Analytics", ga["start_date"], ga_last, ai_tool(None)),
         "ai_visits_chatgpt": ("AI tool visits, ChatGPT", "Google Analytics", ga["start_date"], ga_last, ai_tool("chatgpt")),

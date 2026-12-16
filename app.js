@@ -748,19 +748,28 @@ function renderVisits(d) {
 
 const LEAD_ORDER = ["demo", "contact", "events", "gartner_offer", "other"];
 const LEAD_NOTES = {
-  demo: "People who sent the form on /demo, each once a day",
+  demo: "People who sent the form on /demo, each once a day. Not the demo request count, which comes from HubSpot",
   contact: "Form on /contact",
   events: "Event pages on the website",
   gartner_offer: "Form on /gartner-symposium/free-modernization",
   other: "Reports, webinars and other forms",
 };
 
-function renderLeads(d) {
-  // Demo requests count people, each once a day, not form fills (Purav, 14 Dec 2026); the other lines are form fills
-  const src = "Sources: Google Analytics and HubSpot form fills; demo requests count people, each once a day";
+// Demo requests, one source everywhere (Purav, 16 Dec 2026): people added to the DG-Demo Requests campaign in HubSpot
+// (data/demo_campaign.json), the same as the weekly post and the #demand-gen-team post. Google Analytics demo form sends
+// show only under More detail, named "Demo form sends". No campaign file: the cards say there's no data, never a Google number.
+const demoRequests = (dc) => (a, b) => (!dc || b < dc.start_date || a > dc.end_date ? null : rangeSum(dc.daily, "requests")(a, b));
+const demoSource = (dc) => (dc ? `HubSpot, people added to the DG-Demo Requests campaign (synced from Salesforce), pulled ${dayYear(dc.pulled_at.slice(0, 10))}`
+  : "HubSpot's DG-Demo Requests campaign, not pulled yet");
+const DEMO_SENDS = "Demo form sends (Google Analytics)";
+
+function renderLeads(d, dc) {
+  // In More detail, the demo line counts people who sent the demo form, each once a day (14 Dec 2026); the other lines are form fills
+  const src = "Sources: Google Analytics and HubSpot form fills; demo form sends count people, each once a day";
   const when = `${range(d.start_date, d.end_date)} (Pacific time)`;
+  const lineLabel = (k) => (k === "demo" ? DEMO_SENDS : d.lines[k].label);
   $("leads-source").textContent = `${src}, ${when}.`;
-  const leadCard = (k) => card(d.lines[k].label, num(d.lines[k].count), LEAD_NOTES[k]);
+  const leadCard = (k) => card(lineLabel(k), num(d.lines[k].count), LEAD_NOTES[k]);
   $("leads-cards").innerHTML = ["demo", "events", "gartner_offer", "contact"].map(leadCard).join("");
   const jobs = (d.left_out || []).reduce((t, r) => t + r.count, 0);
   $("leads-more-cards").innerHTML = leadCard("other") + card("Job application form fills", num(jobs), "Not counted as leads");
@@ -772,7 +781,7 @@ function renderLeads(d) {
   const core = [
     ...d.removed_form_pages.map((p) => ({ name: names[p] || p, page: p, status: removed })),
     { name: "Contact", page: "/contact", status: `${num(d.lines.contact.count)} form fill${d.lines.contact.count === 1 ? "" : "s"}, now sent to Book a demo` },
-    { name: "Book a demo", page: "/demo", status: `${num(d.lines.demo.count)} demo requests` },
+    { name: "Book a demo", page: "/demo", status: `${num(d.lines.demo.count)} demo form sends` },
   ];
   table($("leads-core"), { rows: core, columns: [
     { key: "name", label: "Page", sort: false },
@@ -795,11 +804,11 @@ function renderLeads(d) {
   $("leads-weekly-source").textContent = `${src}, ${when}.`;
   chart("leads-weekly", (th) => ({
     type: "bar", dates: starts.map((s) => [s, addDays(s, 6)]),
-    data: { labels: starts.map(label), datasets: LEAD_ORDER.map((k, i) => bar(d.lines[k].label, starts.map((s) => weeks[s][k]), th.s[i])) },
+    data: { labels: starts.map(label), datasets: LEAD_ORDER.map((k, i) => bar(lineLabel(k), starts.map((s) => weeks[s][k]), th.s[i])) },
   }));
 
   $("leads-pages-source").textContent = `${src}, ${when}.`;
-  const rows = LEAD_ORDER.flatMap((k) => d.lines[k].pages.map((p) => ({ line: d.lines[k].label, page: p.page, count: p.count })));
+  const rows = LEAD_ORDER.flatMap((k) => d.lines[k].pages.map((p) => ({ line: lineLabel(k), page: p.page, count: p.count })));
   table($("leads-pages"), { rows, search: "pages", sortKey: "count", columns: [
     { key: "line", label: "Kind of form", search: true },
     { key: "page", label: "Page", search: true, fmt: opseraLink },
@@ -807,12 +816,13 @@ function renderLeads(d) {
   ] });
 
   compare({ id: "leads", start: d.start_date, last: lastFullDayPacific(d.end_date, d.pulled_at),
-    source: (a, b) => `${src}, ${range(a, b)} (Pacific time).`,
-    metrics: ["demo", "events", "gartner_offer", "contact"].map((k) => ({ label: d.lines[k].label, value: rangeSum(d.daily, k), fmt: num })) });
+    source: (a, b) => `Sources: demo requests from ${demoSource(dc)}; the other forms from Google Analytics and HubSpot form fills, ${range(a, b)} (Pacific time).`,
+    metrics: [{ label: "Demo requests", value: demoRequests(dc), fmt: num, sub: "People added to the DG-Demo Requests campaign" },
+      ...["events", "gartner_offer", "contact"].map((k) => ({ label: d.lines[k].label, value: rangeSum(d.daily, k), fmt: num }))] });
 
   // Demo requests by product, from the page before /demo (agreed 10 Nov 2026). The 5 groups add up to the demo requests.
   if (d.demo_by_product) compare({ id: "leads-demo-product", start: d.start_date, last: lastFullDayPacific(d.end_date, d.pulled_at),
-    source: (a, b) => `Source: Google Analytics, people who sent the form on /demo, by the page before it, ${range(a, b)} (Pacific time). The 5 groups add up to the demo requests.`,
+    source: (a, b) => `Source: Google Analytics, people who sent the form on /demo, by the page before it, ${range(a, b)} (Pacific time). The 5 groups add up to the demo form sends, not to the demo requests.`,
     metrics: DEMO_PRODUCTS.map(([k, label, sub]) => ({ label, value: rangeSum(d.demo_by_product, k), fmt: num, sub })) });
 }
 const DEMO_PRODUCTS = [["forge", "Modernization (Forge)", "From a Forge page"], ["insights", "Insights", "From an Insights page"],
@@ -824,17 +834,15 @@ function renderDemoOutcomes(sf, leads) {
   const last = [sf.end_date, lastFullDayPacific(leads.end_date, leads.pulled_at)].sort()[0];
   const groups = [["qualified", "Qualified"], ["open", "Not reviewed yet"], ["contact", "Already a contact"], ["not_now", "Not now (nurture)"], ["disqualified", "Disqualified"]];
   const all = rangeSum(sf.daily, (r) => groups.reduce((t, [k]) => t + r[k], 0));
-  const dq = rangeSum(sf.daily, "disqualified"), ga = rangeSum(leads.daily, "demo");
+  const dq = rangeSum(sf.daily, "disqualified");
   compare({ id: "leads-demo", start: sf.start_date, last, fullPeriods: true,
-    source: (a, b) => `Sources: Salesforce campaign DG-Demo Requests, exported ${dayYear(sf.exported)}, and Google Analytics, ${range(a, b)}.`,
+    source: (a, b) => `Source: Salesforce campaign DG-Demo Requests, exported ${dayYear(sf.exported)}, ${range(a, b)}.`,
     metrics: [
       { label: "Demo requests in Salesforce", value: all, fmt: num },
       { label: "Not disqualified", value: (a, b) => all(a, b) - dq(a, b), fmt: num, noDelta: true, sub: "Every group below except Disqualified" },
       // no better or worse here: newer requests are often still open
       ...groups.map(([k, label]) => ({ label, value: rangeSum(sf.daily, k), fmt: num, noDelta: true })),
       { label: "Share disqualified", value: (a, b) => (all(a, b) ? (dq(a, b) / all(a, b)) * 100 : null), fmt: (v) => pct(v, 1), noDelta: true },
-      { label: "Demo requests in Google Analytics", value: ga, fmt: num,
-        sub: "People who sent the demo form, each once a day. Salesforce lists each person once, so someone asking on 2 days, or a request that never reached Salesforce, differs" },
     ] });
   // X-Factor on its own (from the 5 Nov 2026 export). Every demo request gets X1 automatically, so X1 isn't a quality signal.
   $("leads-demo-x").hidden = !sf.has_x_factor;
@@ -850,9 +858,8 @@ function renderDemoOutcomes(sf, leads) {
     compare({ id: "leads-funnel", start: sf.start_date, last, fullPeriods: true,
       source: (a, b) => `Sources: Salesforce campaign DG-Demo Requests (${dayYear(sf.exported)}), meetings exports (${fx.meetings.map(dayYear).join(", ")}), ` +
         `campaign touches (${dayYear(fx.campaign_touches)}) and opportunities (${dayYear(fx.opportunities)}), requests made ${range(a, b)}. Each person counts once. ` +
-        // the exec page's Demo requests card counts Google Analytics form fills, a different source (Purav, 19 Nov 2026)
-        `The ${num(all(a, b))} demo ${all(a, b) === 1 ? "request" : "requests"} here come from Salesforce. The exec page's Demo requests card counts ` +
-        `${num(ga(a, b))} website form ${ga(a, b) === 1 ? "fill" : "fills"} from Google Analytics, so the two differ.`,
+        // one source everywhere (16 Dec 2026): the exec card and the weekly post count the same campaign, pulled from HubSpot each Monday
+        `The exec page's Demo requests card counts the same campaign, pulled from HubSpot each Monday, so the newest week can differ until this panel's next pull.`,
       metrics: [
         { label: "Demo requests", value: all, fmt: num, noDelta: true },
         { label: "Meeting set", value: met, fmt: num, noDelta: true, sub: "A meeting set on or after the request" },
@@ -1338,7 +1345,7 @@ function renderJourney(ga, leads, hub, gsc) {
   compare({ id: "journey", start, last: gaLast,
     source: (a, b) => `Sources: Google Analytics for demo requests and HubSpot for meetings and deals, ${range(a, b)} (Pacific time).`,
     metrics: [
-      { label: "Demo requests", value: rangeSum(leads.daily, "demo"), fmt: num, sub: "Website demo form" },
+      { label: "Demo form sends", value: rangeSum(leads.daily, "demo"), fmt: num, sub: "Website demo form, Google Analytics" },
       { label: "Meetings held", value: rangeSum(booked, "count"), fmt: num, sub: "With marketing contacts" },
       { label: "Pipeline created", value: (a, b) => { const d = dealsIn(hub, periodMode, a, undefined, b); return d ? dealSum(d, "amount") : null; }, fmt: money, sub: "Open, won and lost. HubSpot only sees deals with a marketing contact linked, so see Pipeline tab for the full number." },
       { label: "Won", value: (a, b) => dealsIn(hub, periodMode, a, undefined, b)?.won_amount ?? null, fmt: money },
@@ -1419,7 +1426,7 @@ function renderJourney(ga, leads, hub, gsc) {
     const t = (k) => rows.reduce((s2, r) => s2 + r[k], 0);
     const demos = t("demo_requests");
     return card("Spend", money(t("spend"))) + card("Ad clicks", num(t("ad_clicks")), "Counted by Google Ads") +
-      card("Visits from Google Ads", num(t("visits")), "Counted by Google Analytics") + card("Demo requests", num(demos)) +
+      card("Visits from Google Ads", num(t("visits")), "Counted by Google Analytics") + card("Demo form sends", num(demos)) +
       card("Cost per demo request", demos ? money(t("spend") / demos) : "-", demos ? "" : "No demo requests from ads");
   };
   function drawAds(cur) {
@@ -1437,7 +1444,7 @@ function renderJourney(ga, leads, hub, gsc) {
         { key: "spend", label: "Spend", num: true, fmt: money },
         { key: "ad_clicks", label: "Ad clicks", num: true, fmt: num },
         { key: "visits", label: "Visits", num: true, fmt: num },
-        { key: "demo_requests", label: "Demo requests", num: true, fmt: num },
+        { key: "demo_requests", label: "Demo form sends", num: true, fmt: num },
         { key: "per_demo", label: "Cost per demo request", num: true, fmt: (v) => (v == null ? "No demo requests" : money(v)) },
       ] });
       countUp($("journey-ads-cards"));
@@ -1720,7 +1727,7 @@ function renderAeo(ga, hub) {
     metrics: [
       { label: "Visits from AI tools", value: (a, b) => rangeSum(pick(ai.daily), "visits")(a, b), fmt: num },
       { label: "Engaged visits", value: (a, b) => rangeSum(pick(ai.daily), "engaged")(a, b), fmt: num },
-      { label: "Demo requests", value: (a, b) => rangeSum(pick(ai.daily), "demo_form")(a, b), fmt: num, sub: "Website demo form" },
+      { label: "Demo form sends", value: (a, b) => rangeSum(pick(ai.daily), "demo_form")(a, b), fmt: num, sub: "Website demo form, Google Analytics" },
     ] };
   compare(spec);
   const drawFunnel = () => {
@@ -2867,7 +2874,7 @@ function renderPrMedia(d, ga, ah, sov) {
   ];
   const facts = (r) => [
     ["Topic", esc(r.topic || "-")], ["Outlet tier", esc(r.tier || "-")], ["Placed by", esc(r.placed_by || "-")],
-    ["Visits to opsera.ai", n0(r.ga?.visits)], ["Engaged visits", n0(r.ga?.engaged)], ["Demo requests", n0(r.ga?.demos)],
+    ["Visits to opsera.ai", n0(r.ga?.visits)], ["Engaged visits", n0(r.ga?.engaged)], ["Demo form sends", n0(r.ga?.demos)],
     ["Google visits a month (Ahrefs estimate)", n0(r.ah?.org_traffic)],
     ["Top searches (Ahrefs estimate)", r.ah?.top_keywords?.length ? esc(r.ah.top_keywords.slice(0, 3).join(", ")) : "-"],
     [`Domain Rating (Ahrefs estimate${r.dr_checked ? `, last read ${dayYear(r.dr_checked)}` : ""})`, n0(r.dr)],
@@ -3487,7 +3494,8 @@ $("theme-toggle").textContent = `Theme: ${(document.documentElement.dataset.them
 
 let execLoad = null;
 function openExec() {
-  if (!execLoad) execLoad = Promise.all(["analytics.json", "leads.json", "hubspot.json", "salesforce_pipeline.json", "published.json", "pr_media.json"].map(load))
+  if (!execLoad) execLoad = Promise.all([...["analytics.json", "leads.json", "hubspot.json", "salesforce_pipeline.json", "published.json", "pr_media.json"].map(load),
+    load("demo_campaign.json").catch(() => null)])
     .then((files) => { renderExec(...files); load("reviews.json").then(renderExecReviews).catch(() => { $("exec-reviews").closest(".exec-reviews-wrap").hidden = true; }); })
     .catch((err) => { $("exec-period").textContent = `Couldn't load the numbers: ${err.message}`; });
 }
@@ -3495,7 +3503,7 @@ const moneyShort = (v) => (v == null ? "-" : v >= 1e6 ? `$${(v / 1e6).toFixed(2)
 // What's still estimated in sourced and influenced: one wording, under the pipeline cards on the exec view and the Pipeline tab (25 Nov 2026)
 const pipeEstimateNote = () => "Sourced and influenced come from Salesforce campaign data. Some deals are missing a contact or campaign date, so marketing's share is likely undercounted.";   // the full detail is in the for-claude files
 
-function renderExec(ga, leads, hub, sf, pub, pr) {
+function renderExec(ga, leads, hub, sf, pub, pr, dc) {
   const gaLast = lastFullDayPacific(ga.end_date, ga.pulled_at);
   const booked = hub.meetings_daily.filter((r) => r.kind === "booked");
   const robots = rangeSum(ga.email_robots_daily || [], "robots"), sessions = rangeSum(ga.daily, "sessions");
@@ -3511,20 +3519,12 @@ function renderExec(ga, leads, hub, sf, pub, pr) {
       none: "No deals yet", noneLine: (a, b) => `No marketing sourced or influenced deals created ${range(a, b)} so far.` +
         (b > sf.exports.campaign_touches ? (sf.deals_source === "HubSpot" ? ` Campaign touches come from David's last Salesforce export (${dayYear(sf.exports.campaign_touches)}), so newer deals show only the campaigns on the deal itself.` : ` The campaign export stops at ${dayYear(sf.exports.campaign_touches)}, so this may change when the next export arrives.`) : ""),
       src: sf.deals_source === "HubSpot" ? `Salesforce deals as synced to HubSpot (open, won and lost), pulled ${dayYear(sf.exports.opportunities)}` : `Salesforce opportunities (open, won and lost), exported ${dayYear(sf.exports.opportunities)}` },
-    { label: "Demo requests", start: leads.start_date, last: lastFullDayPacific(leads.end_date, leads.pulled_at), fmt: num, value: rangeSum(leads.daily, "demo"),
-      line: () => "Demo form fills on opsera.ai",
-      // by the demo form's product field in HubSpot (agreed 18 Nov 2026), named as HubSpot's so it's never read as part of the Google count;
-      // before the field existed (end of June 2026), by the page before /demo (agreed 10 Nov 2026)
-      note: (a, b) => {
-        if (hub.demo_use_case_daily && a >= "2026-07-01") {
-          const rows = hub.demo_use_case_daily, g = (v) => demoUseCase(rows, v)(a, b), all = rangeSum(rows, "count")(a, b);
-          return `HubSpot's product field, ${num(all)} people: Forge ${num(g(["Forge", "Brickforge"]))} / Insights ${num(g(["Unified Insights"]))} / Other ${num(all - g(["Forge", "Brickforge"]) - g(["Unified Insights"]))}`;
-        }
-        if (!leads.demo_by_product) return "";
-        const g = (k) => rangeSum(leads.demo_by_product, k)(a, b);
-        return `Forge ${num(g("forge"))} / Insights ${num(g("insights"))} / Other ${num(g("home") + g("other") + g("none"))}`;
-      },
-      src: "Google Analytics" },
+    // one source everywhere (Purav, 16 Dec 2026): people added to the DG-Demo Requests campaign in HubSpot, as in the weekly post
+    { label: "Demo requests", start: dc ? dc.start_date : leads.start_date, last: dc ? dc.end_date : lastFullDayPacific(leads.end_date, leads.pulled_at), fmt: num, value: demoRequests(dc),
+      line: () => "People added to the DG-Demo Requests campaign",
+      // No product split here (16 Dec 2026): HubSpot's product field counts demo form answers, a different measure, so a
+      // split could be bigger than the campaign count. The Leads tab shows the form answers on their own.
+      src: demoSource(dc) },
     { label: "Meetings with marketing contacts", start: hub.start_date, last: hub.end_date, fmt: num, value: rangeSum(booked, "count"),
       line: () => "Held with people from marketing", src: `HubSpot, updated ${dayYear(hub.pulled_at.slice(0, 10))}` },
     { label: "Website visitors", start: ga.start_date, last: gaLast, fmt: num, value: (a, b) => sessions(a, b) - robots(a, b),
@@ -3797,7 +3797,7 @@ function renderExecReviews(d) {
     $("pulled").textContent = `Google numbers updated ${dayYear(gsc.pulled_at.slice(0, 10))} at ${gsc.pulled_at.slice(11, 16)} IST.`;
     renderSearch(gsc);
     renderVisits(ga);
-    renderLeads(leads);
+    load("demo_campaign.json").catch(() => null).then((dc) => renderLeads(leads, dc));
     load("demo_requests.json").then((sf) => renderDemoOutcomes(sf, leads)).catch(() => { $("leads-demo-panel").hidden = true; });
     renderLinkedIn(li);
     renderKumarPosts(kp);

@@ -20,6 +20,10 @@ on:
         description: "Test: send the Slack post to Purav's DM instead of the real channel"
         type: boolean
         default: false
+      timer:
+        description: "Started by the outside timer (cron-job.org): stops if today's update already ran, like a scheduled run"
+        type: boolean
+        default: false
   push:
     branches: [main]       # Any change on main republishes the page
 
@@ -45,7 +49,7 @@ jobs:
       - id: done
         run: |
           today=$(date -u +%Y-%m-%d)
-          if [ "${{ github.event_name }}" = "schedule" ] && git log --since="${today}T00:00:00Z" --format=%s | grep -qx "Update numbers ${today}"; then
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.timer }}" = "true" ]; } && git log --since="${today}T00:00:00Z" --format=%s | grep -qx "Update numbers ${today}"; then
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Today's update already ran, so this backup run stops here."
           else
@@ -94,6 +98,16 @@ jobs:
         env:
           HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
         run: python scripts/fetch_hubspot.py
+
+      # Demo requests, one source everywhere (Purav, 16 Dec 2026): people added to the DG-Demo Requests campaign in HubSpot,
+      # for the weekly post, the Leads tab and the exec card. If this fails, the last file stays and the weekly post stops
+      # when it doesn't reach the week's Sunday.
+      - name: Pull demo requests from the DG-Demo Requests campaign in HubSpot (optional)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+        run: python scripts/fetch_demo_campaign.py
 
       # Optional: if NOTION_TOKEN is missing or Notion fails, last week's calendar markers stay.
       # The GTM calendar from Notion is frozen at 28 Oct 2026 (Purav, 23 Nov 2026), so the Monday run no longer pulls it.
@@ -233,7 +247,7 @@ jobs:
           latest=$(git ls-remote origin refs/heads/main | cut -f1)
           git fetch -q origin main
           # The daily Clarity pull (clarity.yml) only changes data/clarity.json; a newer commit like that doesn't stop a publish
-          newer=$(git diff --name-only HEAD "$latest" | grep -v '^data/clarity.json$' || true)
+          newer=$(git diff --name-only HEAD "$latest" | grep -v '^data/clarity.json$' | grep -v '^data/posts_log.json$' || true)
           if [ "$(git rev-parse HEAD)" = "$latest" ] || { git merge-base --is-ancestor HEAD "$latest" && [ -z "$newer" ]; }; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
           else
@@ -279,3 +293,8 @@ jobs:
           WEEK_ENDING: ${{ inputs.slack_week }}
           SLACK_NOTE: ${{ inputs.slack_note }}
         run: python scripts/post_slack.py
+
+      # The "already posted" record (Purav, 16 Dec 2026): a late backup run sees it and posts nothing. [skip ci]: no republish.
+      - name: Save the posted record
+        if: inputs.slack_week != '' && !inputs.test && steps.newest.outputs.publish == 'true'
+        run: bash scripts/save_posts_log.sh "Posted: weekly numbers for the week ending ${{ inputs.slack_week }}"

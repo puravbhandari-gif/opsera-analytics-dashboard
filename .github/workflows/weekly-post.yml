@@ -5,17 +5,22 @@ name: Weekly numbers post
 # numbers stop 2 days back: on Monday the post always stopped. 10:47 India time (05:17 UTC); GitHub often starts it hours later.
 # If Search Console still doesn't reach Sunday, or a number doesn't add up, nothing is posted and the update run fails
 # (GitHub's failure email). Starts on 22 Dec 2026: the 7 to 13 Dec post goes to Purav's DM first, by hand.
+# On time (16 Dec 2026): the outside timer (cron-job.org) starts this at 10:47 India time with the "Run workflow" button's
+# API. GitHub's own schedule stays as a backup; the "already posted" record (data/posts_log.json) stops a second post.
 on:
   schedule:
     - cron: "17 5 * * 2"
+  workflow_dispatch:
 
 permissions:
   actions: write
+  contents: read
 
 jobs:
   start:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Start the update with last week's post
         env:
           GH_TOKEN: ${{ github.token }}
@@ -23,5 +28,8 @@ jobs:
           today=$(date -u +%Y-%m-%d)
           if [ "$today" \< "2026-12-22" ]; then echo "Starts on 22 Dec 2026."; exit 0; fi
           sunday=$(date -u -d "last sunday" +%Y-%m-%d)
+          if python3 -c "import json,sys; sys.exit(0 if 'weekly:$sunday' in json.load(open('data/posts_log.json')) else 1)" 2>/dev/null; then
+            echo "Already posted: the week ending $sunday went out. Nothing to do."; exit 0
+          fi
           echo "Posting the week ending $sunday."
           gh workflow run update.yml -R "${{ github.repository }}" --ref main -f slack_week="$sunday"

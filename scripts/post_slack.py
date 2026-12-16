@@ -6,6 +6,10 @@ Agreed with Purav on 28 Oct 2026:
 - The numbers are the last full Monday-to-Sunday week against the week before, the same as the dashboard's cards.
 - Each line names its source. Sources are never added together. No emojis.
 - If a number doesn't add up, or this week's Google numbers are missing, nothing is posted and the run says why.
+- Demo requests, one source everywhere (Purav, 16 Dec 2026): people added to the DG-Demo Requests campaign in HubSpot
+  (data/demo_campaign.json), the same as the Tuesday #demand-gen-team post. Google Analytics form sends are not used here.
+- The "already posted" record (data/posts_log.json, 16 Dec 2026): a week that has gone out is never posted again. Test
+  posts to Purav's DM are not recorded.
 """
 import datetime as dt
 import json
@@ -18,6 +22,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_for_claude import last_full_day_pacific, periods, total  # noqa: E402  (the dashboard's own week rules)
+import posts_log  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 DASHBOARD = "https://puravbhandari-gif.github.io/opsera-analytics-dashboard/"
@@ -48,7 +53,9 @@ def line(label, cur, prev, source):
 
 def message():
     ga = json.loads((DATA / "analytics.json").read_text())
-    leads = json.loads((DATA / "leads.json").read_text())
+    if not (DATA / "demo_campaign.json").exists():
+        stop("HubSpot's demo requests haven't been pulled yet.")
+    demo = json.loads((DATA / "demo_campaign.json").read_text())
     gsc = json.loads((DATA / "search_console.json").read_text())
     hub = json.loads((DATA / "hubspot.json").read_text())
 
@@ -64,7 +71,9 @@ def message():
             stop(f"{ending} isn't the Sunday of a full week with a week before it in the data.")
         cur, prev = full[i], full[i - 1]
     if gsc["last_day_with_data"] < cur["end"]:
-        stop(f"Search Console only goes to {gsc['last_day_with_data']}, before the week ends on {cur['end']}.")
+        stop(f"Search Console only goes to {day_name(gsc['last_day_with_data'])}, before the week ends on {day_name(cur['end'])}.")
+    if demo["end_date"] < cur["end"]:
+        stop(f"HubSpot's demo requests only go to {day_name(demo['end_date'])}, before the week ends on {day_name(cur['end'])}.")
 
     def both(rows, key, keep=lambda r: True):
         return [round(total(rows, key, w["start"], w["end"], keep)) for w in (cur, prev)]
@@ -76,7 +85,7 @@ def message():
         stop("engaged visits are higher than all visits, which can't be right.")
     if min(without) < 0:
         stop("there are more email robot visits than visits, which can't be right.")
-    demos = both(leads["daily"], "demo")
+    demos = both(demo["daily"], "requests")
     clicks = both(gsc["daily"], "clicks")
     meetings = both(hub["meetings_daily"], "count", lambda r: r["kind"] == "booked")
 
@@ -84,14 +93,14 @@ def message():
     early_note = ([f"Search Console: {' and '.join(dt.date.fromisoformat(d).strftime('%A') + ' ' + day_name(d) for d in early)} "
                    f"is Google's early figure and may change."] if early else [])
     hub_day = hub["pulled_at"][:10]
-    return "\n".join([
+    return cur["end"], "\n".join([
         f"Opsera marketing numbers, week of {week_name(cur['start'], cur['end'])}",
         "",
         # No "Website visits" line with robots (Purav, 24 Nov 2026): the newsletter goes every 2 weeks and its link checkers
         # inflate it each time. SLACK_NOTE, for one post, adds a line under the numbers (moved there 2 Dec 2026).
         line("Website visits without email robots", *without, "Google Analytics"),
         line("Engaged visits", *engaged, "Google Analytics"),
-        line("Demo requests", *demos, "Google Analytics, people who sent the demo form"),
+        line("Demo requests", *demos, "HubSpot, people added to the DG-Demo Requests campaign"),
         line("Clicks from Google search", *clicks, "Search Console"),
         line("Meetings held with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
         *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),
@@ -104,13 +113,21 @@ def message():
 
 
 def main():
-    text = message()
+    from slack_send import is_test
+    sunday, text = message()
     if "--dry-run" in sys.argv:
         print(text)
+        return
+    key = f"weekly:{sunday}"
+    done = posts_log.posted(key)
+    if done and not is_test():
+        print(f"Already posted: the weekly numbers for the week ending {sunday} went out at {done['at']}. Nothing to do.")
         return
     # The bot token (deletable, no link previews), the webhook as a backup: scripts/slack_send.py (14 Dec 2026)
     from slack_send import send
     send(text, "core", "SLACK_WEBHOOK_URL")
+    if not is_test():
+        posts_log.record(key, channel="core-marketing-team")
     print("Posted to Slack:\n" + text)
 
 

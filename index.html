@@ -650,22 +650,15 @@
     </div>
 
     <div class="panel" id="leads-demo-usecase-panel">
-      <h3>Demo requests by product, from the form</h3>
-      <p class="muted">The demo form asks each person for their primary use case. These are the answers, from HubSpot.</p>
+      <h3>Demo form answers by product</h3>
+      <p class="muted">The demo form asks each person for their primary use case. These are the answers, from HubSpot's form field. They count people who filled in the form, so the total can differ from the demo requests above.</p>
       <div class="cards compact" id="leads-demo-usecase-cmp-cards"></div>
       <p class="source" id="leads-demo-usecase-cmp-source"></p>
     </div>
 
-    <div class="panel" id="leads-demo-product-panel">
-      <h3>Demo requests by product</h3>
-      <p class="muted">Each request from the form on /demo, by the page the person was on just before it. Forge pages count as modernization. The product rules are the same as the SEO and AEO view.</p>
-      <div class="cards compact" id="leads-demo-product-cmp-cards"></div>
-      <p class="source" id="leads-demo-product-cmp-source"></p>
-    </div>
-
     <div class="panel" id="leads-demo-panel">
       <h3>What happened to demo requests</h3>
-      <p class="muted">Each request from the form on /demo, by its Lead Status in Salesforce.</p>
+      <p class="muted">Each person added to the DG-Demo Requests campaign, by their Lead Status in Salesforce.</p>
       <div class="cards compact" id="leads-demo-cmp-cards"></div>
       <p class="source" id="leads-demo-cmp-source"></p>
       <div id="leads-demo-x">
@@ -694,6 +687,12 @@
       <p class="source" id="leads-more-source"></p>
       <p class="note">Sign-ups from Luma will show here once someone connects it to HubSpot.</p>
       <p class="note">Before October, the old site sent some homepage and contact form fills only to Google, so earlier months look low.</p>
+      <div class="panel" id="leads-demo-product-panel">
+        <h3>Demo form sends by product (Google Analytics)</h3>
+        <p class="muted">Each send of the form on /demo, by the page the person was on just before it. Forge pages count as modernization. The product rules are the same as the SEO and AEO view. These are Google Analytics form sends, not the demo requests above.</p>
+        <div class="cards compact" id="leads-demo-product-cmp-cards"></div>
+        <p class="source" id="leads-demo-product-cmp-source"></p>
+      </div>
       <div class="panel">
         <h3>Main site forms</h3>
         <div id="leads-core"></div>
@@ -1404,6 +1403,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=193"></script>
+<script src="app.js?v=194"></script>
 </body>
 </html>

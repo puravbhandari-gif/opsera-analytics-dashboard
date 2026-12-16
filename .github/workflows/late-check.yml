@@ -1,0 +1,45 @@
+name: Late-post check
+
+# Every hour (Purav, 16 Dec 2026): if a scheduled post or the Monday update hasn't gone out within 2 hours of when it's
+# due, Purav gets one Slack DM saying which one and why (scripts/late_check.py). It never posts to a channel.
+# Started by the outside timer (cron-job.org) with the "Run workflow" button's API, because GitHub's own schedule
+# starts runs hours late here. It replaces the Monday update check.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the DMs it would send"
+        type: boolean
+        default: false
+
+permissions:
+  actions: read     # to read the runs and their logs
+  contents: write   # to save which misses were already reported
+
+concurrency:
+  group: late-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: DM Purav about any late post
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          # Always Purav's DM: the test switch, and "TEST " keeps a missing test webhook from falling back to a channel
+          SLACK_TEST: "true"
+          SLACK_WEBHOOK_LATE: ${{ format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) }}
+        run: |
+          pip install -q requests
+          python scripts/late_check.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Save which misses were reported
+        if: ${{ !inputs.dry_run }}
+        run: bash scripts/save_posts_log.sh "Late-post check: reported a late post"

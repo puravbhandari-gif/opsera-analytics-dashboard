@@ -16,6 +16,8 @@ DG-Demo Requests file:
 - Plain counts, no percentages, 3 short lines with the Leads tab link. No names, emails or companies, also not in
   the run log, which is public.
 - Needs HUBSPOT_TOKEN (the HubSpot key the Monday update uses). If HubSpot doesn't answer, nothing is posted.
+- The "already posted" record (data/posts_log.json, 16 Dec 2026): a week that has gone out is never posted again, so a
+  late backup run after the outside timer's run stops. Test posts to Purav's DM are not recorded.
 """
 import datetime as dt
 import os
@@ -142,17 +144,29 @@ def message(today=None):
     for i in range(0, len(emails), 100):
         for c in search(s, "contacts", [{"propertyName": "email", "operator": "IN", "values": emails[i:i + 100]}], CONTACT_PROPS):
             contacts[(c.get("email") or "").lower()] = c
-    return build(members, contacts, sunday)
+    return sunday, build(members, contacts, sunday)
 
 
 def main():
-    text = message()
+    import posts_log
+    from slack_send import is_test
+    today = dt.datetime.now(PACIFIC).date()
+    sunday = today - dt.timedelta(days=(today.weekday() + 1) % 7 or 7)
+    if os.environ.get("WEEK_ENDING"):
+        sunday = dt.date.fromisoformat(os.environ["WEEK_ENDING"])
+    done = posts_log.posted(f"demo:{sunday}")
+    if done and not is_test() and "--dry-run" not in sys.argv:
+        print(f"Already posted: the demo requests for the week ending {sunday} went out at {done['at']}. Nothing to do.")
+        return
+    sunday, text = message()
     if "--dry-run" in sys.argv:
         print(text)
         return
     # The bot token (deletable, no link previews), the webhook as a backup: scripts/slack_send.py (14 Dec 2026)
     from slack_send import send
     send(text, "demand", "SLACK_WEBHOOK_DEMAND_GEN")
+    if not is_test():
+        posts_log.record(f"demo:{sunday}", channel="demand-gen-team")
     print("Posted to Slack:\n" + text)
 
 
