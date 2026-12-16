@@ -106,6 +106,7 @@ jobs:
         continue-on-error: true
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}   # a post tag naming a customer is kept as "customer-post"
         run: python scripts/fetch_linkedin_posts.py
 
       # Optional: the LinkedIn to website tab (24 Nov 2026). If this fails, the tab keeps last week's numbers.
@@ -114,6 +115,7 @@ jobs:
         continue-on-error: true
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}   # the same, for visit tags
         run: python scripts/build_linkedin_to_site.py
 
       # Optional: if this fails, the LinkedIn exec tab keeps last week's post counts and their date.
