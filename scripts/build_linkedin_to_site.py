@@ -37,6 +37,9 @@ def group(src, med, camp, content):
 
 
 def tag(camp, content, g):
+    # a tag naming a customer shows as "customer-post", the same as in linkedin_posts.json (16 Dec 2026)
+    content = "customer-post" if f.CUSTOMER.search(content) else content
+    camp = "customer-post" if f.CUSTOMER.search(camp) else camp
     return f"{camp} / {content}" if g in ("brand", "kumar", "vishnu") else ""
 
 

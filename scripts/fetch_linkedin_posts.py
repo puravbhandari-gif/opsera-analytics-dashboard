@@ -23,6 +23,10 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from privacy import customer_pattern
+
+CUSTOMER = customer_pattern()
+
 START_DATE = "2026-09-01"
 ACCOUNTS = [
     ("company", "harvestapi~linkedin-company-posts", "https://www.linkedin.com/company/opsera"),
@@ -86,7 +90,8 @@ def utm_of(url):
     """The UTM tags on the address people end up on, so a post's visits can be matched in Google Analytics (24 Nov 2026)."""
     from urllib.parse import parse_qs
     q = parse_qs(urlparse(url).query)
-    return {k: v[0] for k, v in q.items() if k.startswith("utm_")}
+    # A tag naming a customer (a post about their award, say) is kept as "customer-post": names stay off the page (16 Dec 2026)
+    return {k: "customer-post" if CUSTOMER.search(v[0]) else v[0] for k, v in q.items() if k.startswith("utm_")}
 
 
 def opsera_path(url):
