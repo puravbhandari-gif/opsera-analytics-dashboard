@@ -225,6 +225,9 @@ def main():
         print(f"The daily late-post DM for {day_month(anchor.date())} already went out.")
         return
     lines = checks(now)
+    if dry:   # shows the no-posting content check works, for when an alert never ran
+        new = alert_has_new()
+        print("Content alert checked without posting: " + {True: "new pieces are waiting.", False: "nothing new.", None: "couldn't be checked."}[new])
     if not lines:
         print(f"Daily late-post check for {india(anchor)}: nothing late or skipped, so no DM.")
         return
