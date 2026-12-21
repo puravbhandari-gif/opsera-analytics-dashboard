@@ -53,7 +53,7 @@ EXPORTS = Path.home() / "Desktop" / "Data" / "salesforce-exports" / "hubspot" / 
 OUT = Path(__file__).resolve().parent.parent / "data" / "email_sends.json"
 PACIFIC = ZoneInfo("America/Los_Angeles")   # same days as Google Analytics
 MIN_DELIVERED = 50
-SOURCES = ["hs_email", "dg_newsletter"]
+SOURCES = ["hs_email", "dg_newsletter", "hubspot", "newsletter"]   # hubspot and newsletter: 16 Dec 2026 holiday newsletter
 # Towns that are data centres rather than readers (cloud and mail-security servers), and the email robot cities
 DATA_CENTRES = {"Ashburn", "Boardman", "Council Bluffs", "Des Moines", "Moses Lake", "Quincy", "The Dalles", "Prineville",
                 "Lenoir", "Santa Clara"} | set(f.ROBOT_CITIES)
@@ -64,6 +64,9 @@ EMAIL_TAGS = {
     ("hs_email", "450312398"): 608190994506,     # 19 Nov newsletter, HubSpot's own tag: 268 visits on 19 Nov
     ("dg_newsletter", "(not set)"): 608190994506,  # 19 Nov newsletter, its hand-made tag: 5,721 visits on 19 Nov
     ("hs_email", "451107725"): 609585957645,     # 24 Nov Gartner review email: tagged with its campaign
+    ("hs_email", "454800268"): 612136192156,     # 16 Dec holiday newsletter: 7,929 visits on 16 Dec, first in the send's hour
+    ("hubspot", "(not set)"): 612136192156,      # 16 Dec holiday newsletter, a second tag: 925 visits on 16 Dec
+    ("newsletter", "(not set)"): 612136192156,   # 16 Dec holiday newsletter, a third tag: 855 visits on 16 Dec
 }
 # Topic from words in the internal email name, first match wins (Purav picked these, 11 Dec 2026)
 TOPICS = [("Newsletter", r"newsletter"), ("NBA suite invites", r"hawks|lakers|pacers|rockets|magic"),

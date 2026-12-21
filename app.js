@@ -3296,7 +3296,7 @@ function renderContent(d, hub, pub) {
     ] });
     const left = rows.length - shown.length;
     $("content-status").textContent = left ? `Not showing ${num(left)} piece${left === 1 ? "" : "s"} with no visits, form fills, Google clicks or deals in this period.` : "";
-    $("content-source").textContent = `Source: Google Analytics for visits, where they came from and form fills, ${range(cur.start, cur.end)} (Pacific time). Visits leave out newsletter link checkers (dg_newsletter visits with no engagement).`;
+    $("content-source").textContent = `Source: Google Analytics for visits, where they came from and form fills, ${range(cur.start, cur.end)} (Pacific time). Visits leave out email link checkers (visits with no engagement tagged dg_newsletter, hs_email, hubspot or newsletter).`;
     $("content-gsc-source").textContent = `Google clicks: Search Console, ${range(gcur.start, gcur.end)}.`;
     $("content-deals-source").textContent = `Deals: HubSpot marketing deals created in ${[...months].map((m) => month(m)).join(", ")}, updated ${dayYear(hub.pulled_at.slice(0, 10))}. ${num(deals.length)} deal${deals.length === 1 ? "" : "s"} in those months, ${num(shown.reduce((t2, r) => t2 + r.deals, 0))} of them traced to a piece here. Since ${dayYear(hub.start_date)}: ${num((hub.deal_lines || []).length)} deals, ${num(shown.reduce((t2, r) => t2 + r.dealsAll, 0))} traced to a piece.`;
   };

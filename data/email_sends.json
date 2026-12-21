@@ -1,21 +1,34 @@
 {
- "hubspot_pulled": "2026-12-11",
+ "hubspot_pulled": "2026-12-21",
  "ga_from": "2026-10-01",
- "ga_to": "2026-12-13",
+ "ga_to": "2026-12-20",
  "min_delivered": 50,
  "left_out": {
   "workflow": 6,
   "target_accounts": 0,
   "small": 23,
-  "product": 12
+  "product": 15
  },
  "groups": [
+  {
+   "topic": "Newsletter",
+   "sender_type": "Opsera brand",
+   "sends": 4,
+   "delivered": 95828,
+   "opens": 2934,
+   "clicks": 218,
+   "unsubscribes": 157,
+   "ga_people": 52,
+   "ga_demo_people": 4,
+   "open_rate_pct": 3.1,
+   "click_rate_pct": 0.2
+  },
   {
    "topic": "PHP2Shell",
    "sender_type": "Opsera brand",
    "sends": 4,
    "delivered": 61098,
-   "opens": 2282,
+   "opens": 2283,
    "clicks": 217,
    "unsubscribes": 46,
    "ga_people": null,
@@ -27,34 +40,21 @@
    "topic": "PHP2Shell",
    "sender_type": "AE alias",
    "sends": 1,
-   "delivered": 15173,
-   "opens": 174,
+   "delivered": 15186,
+   "opens": 186,
    "clicks": 13,
-   "unsubscribes": 5,
+   "unsubscribes": 7,
    "ga_people": null,
    "ga_demo_people": null,
-   "open_rate_pct": 1.1,
+   "open_rate_pct": 1.2,
    "click_rate_pct": 0.1
-  },
-  {
-   "topic": "Newsletter",
-   "sender_type": "Opsera brand",
-   "sends": 2,
-   "delivered": 60764,
-   "opens": 1748,
-   "clicks": 123,
-   "unsubscribes": 99,
-   "ga_people": 25,
-   "ga_demo_people": 4,
-   "open_rate_pct": 2.9,
-   "click_rate_pct": 0.2
   },
   {
    "topic": "Gartner Symposium and roundtable",
    "sender_type": "Opsera brand",
    "sends": 13,
    "delivered": 47663,
-   "opens": 1193,
+   "opens": 1195,
    "clicks": 138,
    "unsubscribes": 33,
    "ga_people": null,
@@ -119,7 +119,7 @@
    "sender_type": "AE alias",
    "sends": 2,
    "delivered": 9082,
-   "opens": 569,
+   "opens": 571,
    "clicks": 43,
    "unsubscribes": 33,
    "ga_people": null,
@@ -145,7 +145,7 @@
    "sender_type": "Opsera brand",
    "sends": 1,
    "delivered": 2806,
-   "opens": 69,
+   "opens": 70,
    "clicks": 10,
    "unsubscribes": 3,
    "ga_people": 0,
@@ -197,13 +197,13 @@
    "sender_type": "Opsera brand",
    "sends": 2,
    "delivered": 195,
-   "opens": 4,
-   "clicks": 1,
+   "opens": 5,
+   "clicks": 2,
    "unsubscribes": 0,
    "ga_people": null,
    "ga_demo_people": null,
-   "open_rate_pct": 2.1,
-   "click_rate_pct": 0.5
+   "open_rate_pct": 2.6,
+   "click_rate_pct": 1.0
   },
   {
    "topic": "Flutter",
@@ -219,20 +219,48 @@
    "click_rate_pct": 1.1
   }
  ],
- "unmatched_engaged": 63,
- "unmatched_tags": 10,
+ "unmatched_engaged": 69,
+ "unmatched_tags": 11,
  "rows": [
+  {
+   "sent_on": "2026-12-18",
+   "topic": "Newsletter",
+   "sender_type": "Opsera brand",
+   "subject": "Opsera's 2026: built with our customers",
+   "delivered": 80,
+   "opens": 39,
+   "open_rate_pct": 48.8,
+   "clicks": 2,
+   "click_rate_pct": 2.5,
+   "unsubscribes": 0,
+   "ga_people": null,
+   "ga_demo_people": null
+  },
+  {
+   "sent_on": "2026-12-16",
+   "topic": "Newsletter",
+   "sender_type": "Opsera brand",
+   "subject": "Opsera's 2026: built with our customers",
+   "delivered": 34984,
+   "opens": 1121,
+   "open_rate_pct": 3.2,
+   "clicks": 93,
+   "click_rate_pct": 0.3,
+   "unsubscribes": 53,
+   "ga_people": 27,
+   "ga_demo_people": 0
+  },
   {
    "sent_on": "2026-12-10",
    "topic": "PHP2Shell",
    "sender_type": "AE alias",
    "subject": "[first name] When the fix becomes the failure.",
-   "delivered": 15173,
-   "opens": 174,
-   "open_rate_pct": 1.1,
+   "delivered": 15186,
+   "opens": 186,
+   "open_rate_pct": 1.2,
    "clicks": 13,
    "click_rate_pct": 0.1,
-   "unsubscribes": 5,
+   "unsubscribes": 7,
    "ga_people": null,
    "ga_demo_people": null
   },
@@ -242,10 +270,10 @@
    "sender_type": "Opsera brand",
    "subject": "Your Bose headphones are waiting",
    "delivered": 119,
-   "opens": 3,
-   "open_rate_pct": 2.5,
-   "clicks": 1,
-   "click_rate_pct": 0.8,
+   "opens": 4,
+   "open_rate_pct": 3.4,
+   "clicks": 2,
+   "click_rate_pct": 1.7,
    "unsubscribes": 0,
    "ga_people": null,
    "ga_demo_people": null
@@ -270,11 +298,11 @@
    "sender_type": "Opsera brand",
    "subject": "When the fix becomes the failure",
    "delivered": 30789,
-   "opens": 900,
-   "open_rate_pct": 2.9,
+   "opens": 923,
+   "open_rate_pct": 3.0,
    "clicks": 64,
    "click_rate_pct": 0.2,
-   "unsubscribes": 58,
+   "unsubscribes": 61,
    "ga_people": 20,
    "ga_demo_people": 2
   },
@@ -298,7 +326,7 @@
    "sender_type": "Opsera brand",
    "subject": "Your Black Friday gift card is one Gartner review away",
    "delivered": 2806,
-   "opens": 69,
+   "opens": 70,
    "open_rate_pct": 2.5,
    "clicks": 10,
    "click_rate_pct": 0.4,
@@ -312,11 +340,11 @@
    "sender_type": "Opsera brand",
    "subject": "Opsera Newsletter: Outages are having a month",
    "delivered": 29975,
-   "opens": 848,
+   "opens": 851,
    "open_rate_pct": 2.8,
    "clicks": 59,
    "click_rate_pct": 0.2,
-   "unsubscribes": 41,
+   "unsubscribes": 43,
    "ga_people": 5,
    "ga_demo_people": 2
   },
@@ -494,7 +522,7 @@
    "sender_type": "Opsera brand",
    "subject": "[first name] Patch PHP2Shell today.",
    "delivered": 21073,
-   "opens": 1055,
+   "opens": 1056,
    "open_rate_pct": 5.0,
    "clicks": 140,
    "click_rate_pct": 0.7,
@@ -956,7 +984,7 @@
    "sender_type": "Opsera brand",
    "subject": "[first name] - Ready to modernize legacy code?",
    "delivered": 2725,
-   "opens": 16,
+   "opens": 17,
    "open_rate_pct": 0.6,
    "clicks": 0,
    "click_rate_pct": 0.0,
@@ -1054,7 +1082,7 @@
    "sender_type": "Opsera brand",
    "subject": "[first name] - Modernize 50k lines of code at no-cost.",
    "delivered": 2690,
-   "opens": 16,
+   "opens": 17,
    "open_rate_pct": 0.6,
    "clicks": 0,
    "click_rate_pct": 0.0,
@@ -1138,7 +1166,7 @@
    "sender_type": "AE alias",
    "subject": "[first name] - [personalised]",
    "delivered": 3595,
-   "opens": 85,
+   "opens": 87,
    "open_rate_pct": 2.4,
    "clicks": 2,
    "click_rate_pct": 0.1,
@@ -1275,10 +1303,10 @@
   {
    "day": "2026-04-15",
    "subject": "AI Coding Is Fast. Can Your Pipelines Handle It?",
-   "scheduled": 652,
-   "delivered": 642,
-   "opens": 115,
-   "clicks": 31,
+   "scheduled": 812,
+   "delivered": 801,
+   "opens": 129,
+   "clicks": 35,
    "unsubscribes": 2
   },
   {
@@ -1293,8 +1321,8 @@
   {
    "day": "2026-04-15",
    "subject": "Success with AI Requires Much More than Adoption",
-   "scheduled": 775,
-   "delivered": 774,
+   "scheduled": 776,
+   "delivered": 775,
    "opens": 146,
    "clicks": 33,
    "unsubscribes": 1
@@ -1698,10 +1726,10 @@
   {
    "day": "2026-06-07",
    "subject": "An invitation just for {{ contact.firstname }}",
-   "scheduled": 1997,
-   "delivered": 1964,
-   "opens": 554,
-   "clicks": 450,
+   "scheduled": 2054,
+   "delivered": 2018,
+   "opens": 559,
+   "clicks": 452,
    "unsubscribes": 12
   },
   {
@@ -2159,7 +2187,7 @@
    "subject": "{{ contact.firstname }} - AI speed doesn't have to incur more tech debt.",
    "scheduled": 1665,
    "delivered": 1651,
-   "opens": 48,
+   "opens": 49,
    "clicks": 31,
    "unsubscribes": 1
   },
@@ -2402,7 +2430,7 @@
    "subject": "[Invite Only] Opsera Flutter 2026: The AI-SDLC Summit",
    "scheduled": 30154,
    "delivered": 28955,
-   "opens": 864,
+   "opens": 866,
    "clicks": 186,
    "unsubscribes": 50
   },
@@ -2548,7 +2576,7 @@
    "delivered": 52058,
    "opens": 856,
    "clicks": 72,
-   "unsubscribes": 59
+   "unsubscribes": 60
   },
   {
    "day": "2026-09-09",
@@ -2825,7 +2853,7 @@
    "subject": "{{ contact.firstname }} - {{ personalization_token('contact.buying_trigger_subject', 'Message from Opsera') }}",
    "scheduled": 3657,
    "delivered": 3595,
-   "opens": 85,
+   "opens": 87,
    "clicks": 2,
    "unsubscribes": 3
   },
@@ -2888,7 +2916,7 @@
    "subject": "{{ contact.firstname }} - Modernize 50k lines of code at no-cost.",
    "scheduled": 2694,
    "delivered": 2690,
-   "opens": 16,
+   "opens": 17,
    "clicks": 0,
    "unsubscribes": 2
   },
@@ -2948,15 +2976,6 @@
   },
   {
    "day": "2026-10-15",
-   "subject": "Thanks for signing up to see Opsera in action!",
-   "scheduled": 96,
-   "delivered": 89,
-   "opens": 20,
-   "clicks": 8,
-   "unsubscribes": 0
-  },
-  {
-   "day": "2026-10-15",
    "subject": "Your request to Opsera.",
    "scheduled": 1,
    "delivered": 1,
@@ -2987,7 +3006,7 @@
    "subject": "{{ contact.firstname }} - Ready to modernize legacy code?",
    "scheduled": 2728,
    "delivered": 2725,
-   "opens": 16,
+   "opens": 17,
    "clicks": 0,
    "unsubscribes": 0
   },
@@ -3399,9 +3418,9 @@
   {
    "day": "2026-11-02",
    "subject": "{{ contact.firstname }} How's it going with Forge?",
-   "scheduled": 134,
-   "delivered": 131,
-   "opens": 7,
+   "scheduled": 191,
+   "delivered": 188,
+   "opens": 16,
    "clicks": 0,
    "unsubscribes": 0
   },
@@ -3428,7 +3447,7 @@
    "subject": "{{ contact.firstname }} Patch PHP2Shell today.",
    "scheduled": 21204,
    "delivered": 21073,
-   "opens": 1055,
+   "opens": 1056,
    "clicks": 140,
    "unsubscribes": 24
   },
@@ -3590,16 +3609,16 @@
    "subject": "Opsera Newsletter: Outages are having a month",
    "scheduled": 30418,
    "delivered": 29975,
-   "opens": 848,
+   "opens": 851,
    "clicks": 59,
-   "unsubscribes": 41
+   "unsubscribes": 43
   },
   {
    "day": "2026-11-24",
    "subject": "Your Black Friday gift card is one Gartner review away",
    "scheduled": 2862,
    "delivered": 2806,
-   "opens": 69,
+   "opens": 70,
    "clicks": 10,
    "unsubscribes": 3
   },
@@ -3662,9 +3681,9 @@
    "subject": "When the fix becomes the failure",
    "scheduled": 31093,
    "delivered": 30789,
-   "opens": 900,
+   "opens": 923,
    "clicks": 64,
-   "unsubscribes": 58
+   "unsubscribes": 61
   },
   {
    "day": "2026-12-07",
@@ -3689,26 +3708,26 @@
    "subject": "Opsera Release Notes | Opsera has a new look. Here's what you'll see when you log in",
    "scheduled": 1540,
    "delivered": 1536,
-   "opens": 19,
+   "opens": 22,
    "clicks": 0,
-   "unsubscribes": 0
+   "unsubscribes": 2
   },
   {
    "day": "2026-12-10",
    "subject": "{{ contact.firstname }} When the fix becomes the failure.",
-   "scheduled": 15280,
-   "delivered": 15173,
-   "opens": 174,
+   "scheduled": 15275,
+   "delivered": 15186,
+   "opens": 186,
    "clicks": 13,
-   "unsubscribes": 5
+   "unsubscribes": 7
   },
   {
    "day": "2026-12-10",
    "subject": "Your Bose headphones are waiting",
    "scheduled": 120,
    "delivered": 119,
-   "opens": 3,
-   "clicks": 1,
+   "opens": 4,
+   "clicks": 2,
    "unsubscribes": 0
   },
   {
@@ -3718,6 +3737,60 @@
    "delivered": 1,
    "opens": 1,
    "clicks": 0,
+   "unsubscribes": 0
+  },
+  {
+   "day": "2026-12-14",
+   "subject": "Release Notes: Salesforce Admin Widgets, New Metadata Types & API Updates",
+   "scheduled": 134,
+   "delivered": 134,
+   "opens": 5,
+   "clicks": 0,
+   "unsubscribes": 0
+  },
+  {
+   "day": "2026-12-14",
+   "subject": "Did you know? You can build modernization into your own journey",
+   "scheduled": 1461,
+   "delivered": 1461,
+   "opens": 12,
+   "clicks": 0,
+   "unsubscribes": 0
+  },
+  {
+   "day": "2026-12-14",
+   "subject": "Release Notes: Tool Registry API Checks & Consistent Git Checkouts",
+   "scheduled": 1328,
+   "delivered": 1328,
+   "opens": 30,
+   "clicks": 1,
+   "unsubscribes": 0
+  },
+  {
+   "day": "2026-12-14",
+   "subject": "Thanks for signing up to see Opsera in action!",
+   "scheduled": 104,
+   "delivered": 97,
+   "opens": 23,
+   "clicks": 9,
+   "unsubscribes": 0
+  },
+  {
+   "day": "2026-12-16",
+   "subject": "Opsera's 2026: built with our customers",
+   "scheduled": 35591,
+   "delivered": 34984,
+   "opens": 1121,
+   "clicks": 93,
+   "unsubscribes": 53
+  },
+  {
+   "day": "2026-12-18",
+   "subject": "Opsera's 2026: built with our customers",
+   "scheduled": 80,
+   "delivered": 80,
+   "opens": 39,
+   "clicks": 2,
    "unsubscribes": 0
   }
  ]
