@@ -1,5 +1,5 @@
 {
- "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot: people added to the campaign, each once, by the day they were added; split and meetings from each person's HubSpot contact",
+ "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot: people added to the campaign, each once, by the day they were added; split and meetings from each person's HubSpot contact; internal tests left out",
  "pulled_at": "2026-12-21T09:38:12+00:00",
  "start_date": "2026-04-01",
  "end_date": "2026-12-20",
@@ -643,13 +643,13 @@
   },
   {
    "date": "2026-12-15",
-   "requests": 2,
+   "requests": 1,
    "sales_ready": 1,
    "hot": 0,
    "mid_quality": 0,
    "qualified": 0,
    "open": 0,
-   "not_now": 1,
+   "not_now": 0,
    "disqualified": 0,
    "no_contact": 0,
    "meetings": 0

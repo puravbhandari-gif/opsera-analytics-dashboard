@@ -30,6 +30,9 @@ import sys
 from html import unescape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import post_demand_gen as pdg   # noqa: E402  (the shared internal-test rule)
+
 EXPORTS = Path(os.path.expanduser("~/Desktop/Data/salesforce-exports"))
 OUT = Path(__file__).resolve().parent.parent / "data" / "demo_requests.json"
 HUBSPOT_MEMBERS = EXPORTS / "hubspot" / "members_demo_and_meetings.json"   # pulled through the HubSpot connection; private
@@ -131,6 +134,11 @@ def main():
             head = list(rows[0])
             exported, source = snap["pulled"], ("Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status from each HubSpot contact"
                                                 if contact_status else "Salesforce campaign DG-Demo Requests as synced to HubSpot, Lead Status")
+    # Internal tests never count as demo requests, anywhere (Purav, 21 Dec 2026): an opsera.io or opsera.ai email, or a
+    # HubSpot contact with lead status "Internal employees & Testing" (the export has no HubSpot status, so the email decides here).
+    internal = [r for r in rows if pdg.internal(r.get("Email"))]
+    rows = [r for r in rows if not pdg.internal(r.get("Email"))]
+    print(f"Internal tests left out: {len(internal)}.")
     status = lambda r: "Contact" if r["Member Type"] == "Contact" else r["Lead/Contact Status"]
     unknown = {status(r) for r in rows} - set(GROUPS)
     if unknown:   # a new Lead Status needs a group before the page can show it

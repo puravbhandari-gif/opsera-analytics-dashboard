@@ -36,7 +36,22 @@ LEADS_LINK = "https://puravbhandari-gif.github.io/opsera-analytics-dashboard/#le
 PACIFIC = ZoneInfo("America/Los_Angeles")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 ORDER = ["sales-ready", "hot", "mid-quality", "qualified", "open", "not now", "disqualified"]
-CONTACT_PROPS = ["email", "x_factor", "leadstatus", "leadmeeting_set_date", "contactmeeting_set_date", "engagements_last_meeting_booked"]
+CONTACT_PROPS = ["email", "x_factor", "leadstatus", "hs_lead_status", "leadmeeting_set_date", "contactmeeting_set_date",
+                 "engagements_last_meeting_booked"]
+# Internal tests never count as demo requests, anywhere (Purav, 21 Dec 2026, after a 15 Dec test form from an Opsera
+# address): an opsera.io or opsera.ai email, or a HubSpot contact whose lead status is "Internal employees & Testing".
+INTERNAL_DOMAINS = ("opsera.io", "opsera.ai")
+INTERNAL_STATUS = "Internal employees & Testing"
+
+
+def internal(email, contact=None):
+    domain = (email or "").strip().lower().rsplit("@", 1)[-1]
+    return domain in INTERNAL_DOMAINS or (contact or {}).get("hs_lead_status") == INTERNAL_STATUS
+
+
+def drop_internal(first, contacts):
+    """`first` (email -> day) without internal tests."""
+    return {e: d for e, d in first.items() if not internal(e, contacts.get(e))}
 
 
 def stop(msg):
@@ -105,8 +120,8 @@ def span(a, b):
 def build(members, contacts, sunday):
     """The 3 lines, from the campaign members since the Monday before last and their HubSpot contacts (by email)."""
     monday, prev_monday = sunday - dt.timedelta(days=6), sunday - dt.timedelta(days=13)
-    now = requests_in(members, monday.isoformat(), sunday.isoformat())
-    before = requests_in(members, prev_monday.isoformat(), (monday - dt.timedelta(days=1)).isoformat())
+    now = drop_internal(requests_in(members, monday.isoformat(), sunday.isoformat()), contacts)
+    before = drop_internal(requests_in(members, prev_monday.isoformat(), (monday - dt.timedelta(days=1)).isoformat()), contacts)
     missing = [e for e in now if e not in contacts]
     if missing:
         stop(f"{len(missing)} of last week's demo requesters have no HubSpot contact.")

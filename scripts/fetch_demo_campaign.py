@@ -46,6 +46,9 @@ def main():
     for i in range(0, len(emails), 100):
         for c in p.search(s, "contacts", [{"propertyName": "email", "operator": "IN", "values": emails[i:i + 100]}], p.CONTACT_PROPS):
             contacts[(c.get("email") or "").lower()] = c
+    left_out = len(first)
+    first = p.drop_internal(first, contacts)   # internal tests never count (Purav, 21 Dec 2026)
+    left_out -= len(first)
     days = collections.defaultdict(lambda: collections.Counter())
     for e, day in first.items():
         c = contacts.get(e)
@@ -64,9 +67,10 @@ def main():
         stop("the days don't add up to the people.")
     OUT.write_text(json.dumps({
         "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot: people added to the campaign, each once, "
-                  "by the day they were added; split and meetings from each person's HubSpot contact",
+                  "by the day they were added; split and meetings from each person's HubSpot contact; internal tests left out",
         "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "start_date": daily[0]["date"], "end_date": end, "daily": daily}, indent=1) + "\n")
+    print(f"Internal tests left out: {left_out}.")
     print(f"Demo requests: {total} people from {daily[0]['date']} to {end}, {sum(1 for e in first if e not in contacts)} without a HubSpot contact.")
 
 
