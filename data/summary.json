@@ -127,14 +127,14 @@
      "period_before": "7 to 13 Dec 2026",
      "notable": true,
      "main": {
-      "key": "engaged_visits",
-      "label": "Engaged visits",
-      "value": "2,091",
-      "cur": 2091,
-      "prev": 1099,
-      "before": "1,099",
-      "change_pct": 90.3,
-      "good": true,
+      "key": "visits_without_email_robots",
+      "label": "Visits without email robots",
+      "value": "2,831",
+      "cur": 2831,
+      "prev": 3725,
+      "before": "3,725",
+      "change_pct": -24.0,
+      "good": false,
       "min_change_pct": 10
      },
      "why": null,
@@ -142,27 +142,27 @@
      "trend": [
       {
        "week": "9 to 15 Nov 2026",
-       "value": 696
+       "value": 2688
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 1428
+       "value": 3457
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 674
+       "value": 2258
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 1008
+       "value": 2932
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1099
+       "value": 3725
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 2091
+       "value": 2831
       }
      ]
     },
@@ -241,15 +241,15 @@
      "main": {
       "key": "campaign_visits",
       "label": "Visits from tagged campaigns",
-      "value": "1,190",
-      "cur": 1190,
+      "value": "190",
+      "cur": 190,
       "prev": 156,
       "before": "156",
-      "change_pct": 662.8,
+      "change_pct": 21.8,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "DG-FY26-Q4-Holiday-Newsletter brought the most: 1,056 visits, 1,056 of them engaged.",
+     "why": "kumar brought the most: 67 visits, 23 of them engaged.",
      "do": null,
      "trend": [
       {
@@ -274,7 +274,7 @@
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 1190
+       "value": 190
       }
      ]
     },
@@ -304,12 +304,12 @@
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "1,857",
-      "cur": 1857,
-      "prev": 1515,
-      "before": "1,515",
-      "change_pct": 22.6,
-      "good": true,
+      "value": "1,118",
+      "cur": 1118,
+      "prev": 1513,
+      "before": "1,513",
+      "change_pct": -26.1,
+      "good": false,
       "min_change_pct": 15
      },
      "why": null,
@@ -321,23 +321,23 @@
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 1411
+       "value": 1160
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 930
+       "value": 926
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 1463
+       "value": 1379
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1515
+       "value": 1513
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 1857
+       "value": 1118
       }
      ]
     },
@@ -492,12 +492,14 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Visits from tagged campaigns up 662.8%",
      "Times the company page's posts were seen up 421.7%",
-     "Engaged visits up 90.3%"
+     "Times Kumar's posts were seen up 65.2%",
+     "Long video views up 64.5%"
     ],
     "attention": [
-     "Meetings held with marketing contacts down 80%"
+     "Meetings held with marketing contacts down 80%",
+     "Content page visits down 26.1%",
+     "Visits without email robots down 24%"
     ],
     "do": []
    }
@@ -626,46 +628,11 @@
      "note": null,
      "period": "1 to 20 Dec 2026",
      "period_before": "1 to 20 Nov 2026",
-     "notable": true,
-     "main": {
-      "key": "engaged_visits",
-      "label": "Engaged visits",
-      "value": "4,053",
-      "cur": 4053,
-      "prev": 2931,
-      "before": "2,931",
-      "change_pct": 38.3,
-      "good": true,
-      "min_change_pct": 10
-     },
+     "notable": false,
+     "main": null,
      "why": null,
      "do": null,
-     "trend": [
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 696
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 1428
-      },
-      {
-       "week": "23 to 29 Nov 2026",
-       "value": 674
-      },
-      {
-       "week": "30 Nov to 6 Dec 2026",
-       "value": 1008
-      },
-      {
-       "week": "7 to 13 Dec 2026",
-       "value": 1099
-      },
-      {
-       "week": "14 to 20 Dec 2026",
-       "value": 2091
-      }
-     ]
+     "trend": []
     },
     {
      "key": "search",
@@ -742,15 +709,15 @@
      "main": {
       "key": "campaign_visits",
       "label": "Visits from tagged campaigns",
-      "value": "1,414",
-      "cur": 1414,
+      "value": "414",
+      "cur": 414,
       "prev": 182,
       "before": "182",
-      "change_pct": 676.9,
+      "change_pct": 127.5,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "DG-FY26-Q4-Holiday-Newsletter brought the most: 1,056 visits, 1,056 of them engaged.",
+     "why": "kumar brought the most: 88 visits, 29 of them engaged.",
      "do": null,
      "trend": [
       {
@@ -775,7 +742,7 @@
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 1190
+       "value": 190
       }
      ]
     },
@@ -801,46 +768,11 @@
      "note": null,
      "period": "1 to 20 Dec 2026",
      "period_before": "1 to 20 Nov 2026",
-     "notable": true,
-     "main": {
-      "key": "content_visits",
-      "label": "Content page visits",
-      "value": "4,618",
-      "cur": 4618,
-      "prev": 3599,
-      "before": "3,599",
-      "change_pct": 28.3,
-      "good": true,
-      "min_change_pct": 15
-     },
+     "notable": false,
+     "main": null,
      "why": null,
      "do": null,
-     "trend": [
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 1153
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 1411
-      },
-      {
-       "week": "23 to 29 Nov 2026",
-       "value": 930
-      },
-      {
-       "week": "30 Nov to 6 Dec 2026",
-       "value": 1463
-      },
-      {
-       "week": "7 to 13 Dec 2026",
-       "value": 1515
-      },
-      {
-       "week": "14 to 20 Dec 2026",
-       "value": 1857
-      }
-     ]
+     "trend": []
     },
     {
      "key": "linkedin",
@@ -993,9 +925,9 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Visits from tagged campaigns up 676.9%",
      "Demo requests up 400%",
-     "Times Kumar's posts were seen up 330.8%"
+     "Times Kumar's posts were seen up 330.8%",
+     "New marketing contacts up 222.2%"
     ],
     "attention": [],
     "do": []
@@ -1164,11 +1096,11 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "23,027",
-      "cur": 23027,
-      "prev": 12071,
-      "before": "12,071",
-      "change_pct": 90.8,
+      "value": "21,315",
+      "cur": 21315,
+      "prev": 11979,
+      "before": "11,979",
+      "change_pct": 77.9,
       "good": true,
       "min_change_pct": 10
      },
@@ -1181,23 +1113,23 @@
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 3882
+       "value": 3457
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 2265
+       "value": 2258
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 3054
+       "value": 2932
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 3728
+       "value": 3725
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 3980
+       "value": 2831
       }
      ]
     },
@@ -1307,46 +1239,11 @@
      "note": null,
      "period": "1 Nov to 20 Dec 2026",
      "period_before": "1 Aug to 19 Sep 2026",
-     "notable": true,
-     "main": {
-      "key": "campaign_visits",
-      "label": "Visits from tagged campaigns",
-      "value": "1,661",
-      "cur": 1661,
-      "prev": 729,
-      "before": "729",
-      "change_pct": 127.8,
-      "good": true,
-      "min_change_pct": 15
-     },
-     "why": "DG-FY26-Q4-Holiday-Newsletter brought the most: 1,056 visits, 1,056 of them engaged.",
+     "notable": false,
+     "main": null,
+     "why": "kumar brought the most: 104 visits, 41 of them engaged.",
      "do": null,
-     "trend": [
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 71
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 74
-      },
-      {
-       "week": "23 to 29 Nov 2026",
-       "value": 39
-      },
-      {
-       "week": "30 Nov to 6 Dec 2026",
-       "value": 85
-      },
-      {
-       "week": "7 to 13 Dec 2026",
-       "value": 156
-      },
-      {
-       "week": "14 to 20 Dec 2026",
-       "value": 1190
-      }
-     ]
+     "trend": []
     },
     {
      "key": "events",
@@ -1374,11 +1271,11 @@
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "9,552",
-      "cur": 9552,
+      "value": "8,472",
+      "cur": 8472,
       "prev": 3475,
       "before": "3,475",
-      "change_pct": 174.9,
+      "change_pct": 143.8,
       "good": true,
       "min_change_pct": 15
      },
@@ -1391,23 +1288,23 @@
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 1411
+       "value": 1160
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 930
+       "value": 926
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 1463
+       "value": 1379
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1515
+       "value": 1513
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 1857
+       "value": 1118
       }
      ]
     },
@@ -1563,8 +1460,8 @@
    "boxes": {
     "well": [
      "Long video views up 197.3%",
-     "Content page visits up 174.9%",
-     "Visits from AI tools up 147.4%"
+     "Visits from AI tools up 147.4%",
+     "Content page visits up 143.8%"
     ],
     "attention": [
      "Times the company page's posts were seen down 62%",
@@ -1737,11 +1634,11 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "38,710",
-      "cur": 38710,
-      "prev": 22497,
-      "before": "22,497",
-      "change_pct": 72.1,
+      "value": "36,987",
+      "cur": 36987,
+      "prev": 22402,
+      "before": "22,402",
+      "change_pct": 65.1,
       "good": true,
       "min_change_pct": 10
      },
@@ -1754,23 +1651,23 @@
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 3882
+       "value": 3457
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 2265
+       "value": 2258
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 3054
+       "value": 2932
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 3728
+       "value": 3725
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 3980
+       "value": 2831
       }
      ]
     },
@@ -1880,46 +1777,11 @@
      "note": null,
      "period": "21 Sep to 20 Dec 2026",
      "period_before": "22 Jun to 20 Sep 2026",
-     "notable": true,
-     "main": {
-      "key": "campaign_visits",
-      "label": "Visits from tagged campaigns",
-      "value": "2,158",
-      "cur": 2158,
-      "prev": 1225,
-      "before": "1,225",
-      "change_pct": 76.2,
-      "good": true,
-      "min_change_pct": 15
-     },
-     "why": "DG-FY26-Q4-Holiday-Newsletter brought the most: 1,057 visits, 1,057 of them engaged.",
+     "notable": false,
+     "main": null,
+     "why": "kumar brought the most: 105 visits, 42 of them engaged.",
      "do": null,
-     "trend": [
-      {
-       "week": "9 to 15 Nov 2026",
-       "value": 71
-      },
-      {
-       "week": "16 to 22 Nov 2026",
-       "value": 74
-      },
-      {
-       "week": "23 to 29 Nov 2026",
-       "value": 39
-      },
-      {
-       "week": "30 Nov to 6 Dec 2026",
-       "value": 85
-      },
-      {
-       "week": "7 to 13 Dec 2026",
-       "value": 156
-      },
-      {
-       "week": "14 to 20 Dec 2026",
-       "value": 1190
-      }
-     ]
+     "trend": []
     },
     {
      "key": "events",
@@ -1956,11 +1818,11 @@
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "14,243",
-      "cur": 14243,
+      "value": "13,163",
+      "cur": 13163,
       "prev": 6309,
       "before": "6,309",
-      "change_pct": 125.8,
+      "change_pct": 108.6,
       "good": true,
       "min_change_pct": 15
      },
@@ -1973,23 +1835,23 @@
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 1411
+       "value": 1160
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 930
+       "value": 926
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 1463
+       "value": 1379
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 1515
+       "value": 1513
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 1857
+       "value": 1118
       }
      ]
     },
@@ -2074,8 +1936,8 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Content page visits up 125.8%",
      "Long video views up 112.5%",
+     "Content page visits up 108.6%",
      "Meetings held with marketing contacts up 107.7%"
     ],
     "attention": [

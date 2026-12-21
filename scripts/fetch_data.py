@@ -367,6 +367,15 @@ ROBOT_CITIES = ["Cupertino", "Palo Alto", "Garner", "Sunnyvale"]
 # 16 Dec 2026 holiday newsletter (Purav, 21 Dec 2026): it also used the tags "hubspot" and "newsletter". That day's email
 # visits were 9,793, 1,222 engaged, most from data-centre cities in under a second, so those tags count the same way.
 NEWSLETTER_SOURCES = ["dg_newsletter", "hs_email", "hubspot", "newsletter"]
+# Engaged email-link visits can be link checkers too (Purav, 21 Dec 2026): from data-centre towns, 4 New Jersey
+# mail-security towns (about 300 engaged visits of about 40 seconds on the 16 Dec holiday newsletter) or no known city.
+# These count as robots even when engaged, everywhere the email robot rule is used.
+DATA_CENTRES = ["Ashburn", "Boardman", "Council Bluffs", "Des Moines", "Moses Lake", "Quincy", "The Dalles", "Prineville",
+                "Lenoir", "Santa Clara"]
+EMAIL_ROBOT_TOWNS = DATA_CENTRES + ROBOT_CITIES + ["Piscataway", "Secaucus", "Clifton", "North Bergen", "(not set)"]
+EMAIL_ROBOT_ENGAGED = {"andGroup": {"expressions": [
+    {"filter": {"fieldName": "sessionSource", "inListFilter": {"values": NEWSLETTER_SOURCES}}},
+    {"filter": {"fieldName": "city", "inListFilter": {"values": EMAIL_ROBOT_TOWNS}}}]}}
 
 
 def email_robots(s, end):
@@ -379,7 +388,10 @@ def email_robots(s, end):
         {"filter": {"fieldName": "sessionSource", "inListFilter": {"values": NEWSLETTER_SOURCES}}},
     ]}}
     rows = ga_report(s, end, ["date"], ["sessions", "engagedSessions"], flt=signs)
-    return [{"date": r["date"], "visits": r["sessions"], "engaged": r["engagedSessions"], "robots": r["sessions"] - r["engagedSessions"]}
+    # plus engaged email-link visits from link-checker towns (21 Dec 2026): robots even though engaged
+    extra = {r["date"]: r["engagedSessions"] for r in ga_report(s, end, ["date"], ["engagedSessions"], flt=EMAIL_ROBOT_ENGAGED)}
+    return [{"date": r["date"], "visits": r["sessions"], "engaged": r["engagedSessions"], "engaged_robots": extra.get(r["date"], 0),
+             "robots": r["sessions"] - r["engagedSessions"] + extra.get(r["date"], 0)}
             for r in sorted(rows, key=lambda r: r["date"])]
 
 
@@ -928,6 +940,9 @@ def lookup(s, end, gsc_site):
     for r in ga_report(s, end, ["date", "landingPage", "sessionDefaultChannelGroup"], ["sessions", "engagedSessions"], flt=news):
         k = (day(r["date"]), index(pages, page_of(r["landingPage"])), index(channels, r["sessionDefaultChannelGroup"]))
         newsletter_robots[k] = newsletter_robots.get(k, 0) + r["sessions"] - r["engagedSessions"]
+    for r in ga_report(s, end, ["date", "landingPage", "sessionDefaultChannelGroup"], ["engagedSessions"], flt=EMAIL_ROBOT_ENGAGED):
+        k = (day(r["date"]), index(pages, page_of(r["landingPage"])), index(channels, r["sessionDefaultChannelGroup"]))
+        newsletter_robots[k] = newsletter_robots.get(k, 0) + r["engagedSessions"]   # engaged link checkers (21 Dec 2026)
     # Engagement time on each content page by day: seconds in front of people and times viewed, for the Content tab (25 Nov 2026)
     page_time = {}
     for r in ga_report(s, end, ["date", "pagePath"], ["screenPageViews", "userEngagementDuration"]):
@@ -945,6 +960,14 @@ def lookup(s, end, gsc_site):
         k = (day(r["date"]), index(campaigns, name), index(sources, f"{r['sessionSource']} / {r['sessionMedium']}"))
         v = camp_visits.setdefault(k, [0, 0])
         v[0] += r["sessions"]; v[1] += r["engagedSessions"]
+    # engaged email-link visits from link-checker towns, by day, campaign and source (21 Dec 2026): the Campaigns tab
+    # and the Summary take them off visits and engaged visits
+    camp_robots = {}
+    for r in ga_report(s, end, ["date", "sessionCampaignName", "sessionSource", "sessionMedium"], ["engagedSessions"], flt=EMAIL_ROBOT_ENGAGED):
+        if not_campaign(r["sessionCampaignName"]) or not r["engagedSessions"]:
+            continue
+        k = (day(r["date"]), index(campaigns, r["sessionCampaignName"]), index(sources, f"{r['sessionSource']} / {r['sessionMedium']}"))
+        camp_robots[k] = camp_robots.get(k, 0) + r["engagedSessions"]
     # visits that landed on a page from a campaign, so "All matches" can count each visit once
     both = {}
     for r in ga_report(s, end, ["date", "landingPage", "sessionCampaignName"], ["sessions", "engagedSessions"]):
@@ -980,6 +1003,7 @@ def lookup(s, end, gsc_site):
         "asset_pages": list(ASSET_PAGES),
         "visits": [[*k, *v] for k, v in sorted(visits.items())],
         "campaign_visits": [[*k, *v] for k, v in sorted(camp_visits.items())],
+        "campaign_engaged_robots": [[*k, v] for k, v in sorted(camp_robots.items())],
         "newsletter_robots": [[*k, v] for k, v in sorted(newsletter_robots.items()) if v],
         "page_time": [[*k, round(v[0]), v[1]] for k, v in sorted(page_time.items()) if v[1]],
         "page_campaign_visits": [[*k, *v] for k, v in sorted(both.items())],

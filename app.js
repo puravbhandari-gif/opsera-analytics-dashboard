@@ -738,14 +738,16 @@ function renderVisits(d) {
   const emailEngagedByDay = Object.fromEntries(d.channel_daily.filter((r) => r.sessionDefaultChannelGroup === "Email").map((r) => [r.date, r.engagedSessions]));
   const emailRows = d.daily.map((r) => ({ date: r.date, visits: emailByDay[r.date] || 0, engaged: emailEngagedByDay[r.date] || 0 }));
   const clean = (a, b) => all(a, b) - robots(a, b);   // visits without email robots: what the arrows follow (21 Dec 2026)
+  const engagedClean = (a, b) => engaged(a, b) - rangeSum(d.email_robots_daily || [], "engaged_robots")(a, b);   // engaged link checkers out
   compare({ id: "visits", start: d.start_date, last: lastFullDayPacific(d.end_date, d.pulled_at),
     source: (a, b) => `${src}, ${range(a, b)} (Pacific time).`, metrics: [
       { label: "All visits", value: all, fmt: num, sub: "Includes robots", deltaBy: clean, deltaLabel: "Without email robots" },
-      { label: "Engaged visits", value: engaged, fmt: num, sub: "Stayed 10+ seconds, saw 2+ pages, or filled a form" },
+      { label: "Engaged visits", value: engaged, fmt: num, sub: "Stayed 10+ seconds, saw 2+ pages, or filled a form. Includes email link checkers that look engaged",
+        deltaBy: engagedClean, deltaLabel: "Without email robots" },
       { label: "Visits from email", value: rangeSum(emailRows, "visits"), fmt: num, sub: "Includes email link checkers",
-        deltaBy: rangeSum(emailRows, "engaged"), deltaLabel: "Engaged visits from email" },
+        deltaBy: (a, b) => rangeSum(emailRows, "engaged")(a, b) - rangeSum(d.email_robots_daily || [], "engaged_robots")(a, b), deltaLabel: "Email visits without link checkers" },
       { label: "Share who engaged", value: (a, b) => (all(a, b) ? (engaged(a, b) / all(a, b)) * 100 : null), fmt: (v) => pct(v, 1), whole: false, yfmt: (v) => `${v}%`,
-        sub: "Out of all visits", deltaBy: (a, b) => (clean(a, b) ? (engaged(a, b) / clean(a, b)) * 100 : null), deltaLabel: "Out of visits without email robots" },
+        sub: "Out of all visits", deltaBy: (a, b) => (clean(a, b) ? (engagedClean(a, b) / clean(a, b)) * 100 : null), deltaLabel: "Without email robots" },
       ...(d.daily.some((r) => r.userEngagementDuration != null) ? [{ label: "Average engagement time per visit",
         value: (a, b) => (all(a, b) ? rangeSum(d.daily, "userEngagementDuration")(a, b) / all(a, b) : null), fmt: dur, whole: false, yfmt: (v) => dur(v),
         sub: "Time the page was in front of people, over all visits, as Google Analytics counts it",
@@ -3057,6 +3059,11 @@ function renderCampaigns(d, hub) {
       const r = row(d.campaigns[c]); r.visits += robot ? e : v; r.engaged += e;
       if (robot) robotsOut += v - e;
     }
+    // engaged email-link visits from link-checker towns (data centres, 4 New Jersey towns, no city) are robots too (21 Dec 2026)
+    for (const [day, c, , n] of (d.campaign_engaged_robots || [])) {
+      if (!inRange(dayOf(day)) || leftOutCampaign(campaignKey(d.campaigns[c]))) continue;
+      const r = row(d.campaigns[c]); r.visits -= n; r.engaged -= n; robotsOut += n;
+    }
     for (const [day, , c, n] of d.forms) {
       if (c < 0 || !inRange(dayOf(day)) || leftOutCampaign(campaignKey(d.campaigns[c]))) continue;
       row(d.campaigns[c]).forms += n;
@@ -3085,7 +3092,7 @@ function renderCampaigns(d, hub) {
       { key: "amount", label: "Deal amount", num: true, fmt: money },
     ] });
     $("campaigns-source").textContent = `Visits, engaged visits and form fills: Google Analytics, ${range(cur.start, cur.end)} (Pacific time). Form fills leave out job applications. ` +
-      `Visits leave out email link checkers: visits from email links (tagged hs_email, dg_newsletter, hubspot or newsletter) with no engagement${robotsOut ? `, ${num(robotsOut)} in this period` : ""}, the same as Website visits.`;
+      `Visits leave out email link checkers: visits from email links (tagged hs_email, dg_newsletter, hubspot or newsletter) with no engagement, and engaged ones from data-centre towns, 4 New Jersey mail-security towns or no known city${robotsOut ? `, ${num(robotsOut)} in this period` : ""}, the same as Website visits.`;
     drawAdsFor(cur);
     $("campaigns-hub-source").textContent = `Emails and deals: HubSpot. ${emailNumbersNote(hub)} Deals updated ${dayYear(hub.pulled_at.slice(0, 10))}. Emails by the day they were sent; deals by the day they were created, open, won or lost.`;
   };

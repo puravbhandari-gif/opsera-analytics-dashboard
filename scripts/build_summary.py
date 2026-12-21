@@ -262,6 +262,8 @@ def visits(mode):
                 ch[GA_CHANNELS.get(r["sessionDefaultChannelGroup"], r["sessionDefaultChannelGroup"])][i] += r["sessions"]
     robots = ga.get("email_robots_daily", [])
     clean = lambda p: t("sessions", p) - (t("robots", p, robots) or 0) if p else None   # the dashboard's "Without email robots" rule
+    # engaged email link checkers (data-centre towns, 4 New Jersey towns, no city) are robots too (21 Dec 2026)
+    eclean = lambda p: t("engagedSessions", p) - (t("engaged_robots", p, robots) or 0) if p else None
     un = ch.get("Unlabelled", [0, 0])
     jump = bool(prev) and notable(un[0], un[1], 100) and un[0] > un[1]   # a jump in unlabelled visits is likely robots, not growth
     movers = sorted(((k, x) for k, x in ch.items() if notable(x[0], x[1], 100) and k != "Unlabelled"), key=lambda kv: -abs(kv[1][0] - kv[1][1]))
@@ -270,7 +272,7 @@ def visits(mode):
                                     "unlabelled_visits": un[0], "unlabelled_visits_before": un[1], "unlabelled_jump_is_likely_robots": jump,
                                     "visits_by_channel": {k: x[0] for k, x in sorted(ch.items(), key=lambda kv: -kv[1][0])[:6]},
                                     "visits_by_channel_before": {k: x[1] for k, x in sorted(ch.items(), key=lambda kv: -kv[1][0])[:6]}},
-                [("visits_without_email_robots", "Visits without email robots", clean(cur), clean(prev), 200), ("engaged_visits", "Engaged visits", t("engagedSessions", cur), t("engagedSessions", prev), 100)],
+                [("visits_without_email_robots", "Visits without email robots", clean(cur), clean(prev), 200), ("engaged_visits", "Engaged visits without email robots", eclean(cur), eclean(prev), 100)],
                 details + ([("robots", f"In visits by source, which include robots, unlabelled visits jumped to {n(un[0])}, up from {n(un[1])}. "
                                         "These are likely robots, not real growth.")] if jump else []),
                 rel=0.10)   # website visits move less, so 10% counts (agreed 3 Nov 2026)
@@ -340,6 +342,16 @@ def campaigns(mode):
             by[k][0] += v; by[k][1] += e
         elif prev and prev[0] <= date <= prev[1]:
             by[k][2] += v
+    # engaged email-link visits from link-checker towns are robots too (21 Dec 2026)
+    for day, c, _, n_ in lk.get("campaign_engaged_robots", []):
+        k = campaign_key(lk["campaigns"][c])
+        if LEFT_OUT_CAMPAIGN.search(k):
+            continue
+        date = add_days(lk["start_date"], day)
+        if cur[0] <= date <= cur[1]:
+            by[k][0] -= n_; by[k][1] -= n_
+        elif prev and prev[0] <= date <= prev[1]:
+            by[k][2] -= n_
     top = sorted(((k, x) for k, x in by.items() if x[0]), key=lambda kv: -kv[1][0])[:3]
     details = [("top", f"{k} brought the most: {n(x[0])} visits" + (f", {n(x[1])} of them engaged." if x[1] else "."))
                for k, x in top[:1] if x[0] >= 20]

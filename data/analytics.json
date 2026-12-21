@@ -1,18 +1,18 @@
 {
  "start_date": "2026-04-01",
  "end_date": "2026-12-20",
- "pulled_at": "2026-12-21T15:03+05:30",
+ "pulled_at": "2026-12-21T16:49+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286)",
  "time_zone": "America/Los_Angeles",
  "totals": {
-  "sessions": 105165,
-  "totalUsers": 83202,
+  "sessions": 105180,
+  "totalUsers": 83212,
   "engagedSessions": 35626,
-  "userEngagementDuration": 1801025
+  "userEngagementDuration": 1801814
  },
  "split_sums": {
-  "daily": 103635,
-  "channels": 104324
+  "daily": 103670,
+  "channels": 104370
  },
  "daily": [
   {
@@ -1858,26 +1858,26 @@
   },
   {
    "date": "2026-12-20",
-   "sessions": 238,
-   "totalUsers": 228,
-   "engagedSessions": 54,
-   "userEngagementDuration": 3383
+   "sessions": 273,
+   "totalUsers": 258,
+   "engagedSessions": 63,
+   "userEngagementDuration": 4172
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 35675,
-   "totalUsers": 31941,
-   "engagedSessions": 10090,
-   "averageSessionDuration": 60.008694488185014
+   "sessions": 35695,
+   "totalUsers": 31953,
+   "engagedSessions": 10097,
+   "averageSessionDuration": 59.993910178904606
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 29636,
-   "totalUsers": 18471,
-   "engagedSessions": 14949,
-   "averageSessionDuration": 168.5769956780267
+   "sessions": 29654,
+   "totalUsers": 18476,
+   "engagedSessions": 14951,
+   "averageSessionDuration": 168.6668825268429
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -1895,17 +1895,17 @@
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessions": 4279,
+   "sessions": 4282,
    "totalUsers": 2765,
-   "engagedSessions": 2200,
-   "averageSessionDuration": 169.21545312152372
+   "engagedSessions": 2201,
+   "averageSessionDuration": 169.13764399719759
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 4233,
+   "sessions": 4234,
    "totalUsers": 2562,
    "engagedSessions": 2437,
-   "averageSessionDuration": 166.06687414599577
+   "averageSessionDuration": 166.02765192725556
   },
   {
    "sessionDefaultChannelGroup": "Paid Search",
@@ -1923,10 +1923,10 @@
   },
   {
    "sessionDefaultChannelGroup": "Organic Video",
-   "sessions": 387,
-   "totalUsers": 380,
-   "engagedSessions": 152,
-   "averageSessionDuration": 15.442284602067184
+   "sessions": 391,
+   "totalUsers": 384,
+   "engagedSessions": 154,
+   "averageSessionDuration": 15.37806912787724
   },
   {
    "sessionDefaultChannelGroup": "Paid Social",
@@ -3063,6 +3063,12 @@
    "engagedSessions": 21
   },
   {
+   "date": "2026-12-20",
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 143,
+   "engagedSessions": 26
+  },
+  {
    "date": "2026-06-15",
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 142,
@@ -3253,12 +3259,6 @@
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 132,
    "engagedSessions": 74
-  },
-  {
-   "date": "2026-12-20",
-   "sessionDefaultChannelGroup": "Direct",
-   "sessions": 132,
-   "engagedSessions": 23
   },
   {
    "date": "2026-04-20",
@@ -4365,6 +4365,12 @@
    "engagedSessions": 41
   },
   {
+   "date": "2026-12-20",
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 73,
+   "engagedSessions": 28
+  },
+  {
    "date": "2026-04-21",
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 72,
@@ -4771,12 +4777,6 @@
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 56,
    "engagedSessions": 29
-  },
-  {
-   "date": "2026-12-20",
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 56,
-   "engagedSessions": 25
   },
   {
    "date": "2026-05-04",
@@ -5415,6 +5415,12 @@
    "engagedSessions": 5
   },
   {
+   "date": "2026-12-20",
+   "sessionDefaultChannelGroup": "Email",
+   "sessions": 35,
+   "engagedSessions": 0
+  },
+  {
    "date": "2026-04-12",
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 34,
@@ -5485,12 +5491,6 @@
    "sessionDefaultChannelGroup": "Unassigned",
    "sessions": 34,
    "engagedSessions": 14
-  },
-  {
-   "date": "2026-12-20",
-   "sessionDefaultChannelGroup": "Email",
-   "sessions": 34,
-   "engagedSessions": 0
   },
   {
    "date": "2026-07-23",
@@ -9555,6 +9555,12 @@
    "engagedSessions": 2
   },
   {
+   "date": "2026-12-20",
+   "sessionDefaultChannelGroup": "Referral",
+   "sessions": 6,
+   "engagedSessions": 2
+  },
+  {
    "date": "2026-04-05",
    "sessionDefaultChannelGroup": "Unassigned",
    "sessions": 5,
@@ -9925,12 +9931,6 @@
    "sessionDefaultChannelGroup": "Organic Social",
    "sessions": 5,
    "engagedSessions": 3
-  },
-  {
-   "date": "2026-12-20",
-   "sessionDefaultChannelGroup": "Referral",
-   "sessions": 5,
-   "engagedSessions": 1
   },
   {
    "date": "2026-04-01",
@@ -10477,6 +10477,18 @@
    "sessionDefaultChannelGroup": "AI Assistant",
    "sessions": 4,
    "engagedSessions": 1
+  },
+  {
+   "date": "2026-12-20",
+   "sessionDefaultChannelGroup": "Organic Social",
+   "sessions": 4,
+   "engagedSessions": 2
+  },
+  {
+   "date": "2026-12-20",
+   "sessionDefaultChannelGroup": "Organic Video",
+   "sessions": 4,
+   "engagedSessions": 2
   },
   {
    "date": "2026-04-05",
@@ -11161,12 +11173,6 @@
    "sessionDefaultChannelGroup": "AI Assistant",
    "sessions": 3,
    "engagedSessions": 1
-  },
-  {
-   "date": "2026-12-20",
-   "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 3,
-   "engagedSessions": 2
   },
   {
    "date": "2026-04-05",
@@ -13136,19 +13142,19 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "sessionMedium": "(none)",
-   "sessions": 35675,
-   "totalUsers": 31941,
-   "engagedSessions": 10090,
-   "averageSessionDuration": 60.008694488185
+   "sessions": 35695,
+   "totalUsers": 31953,
+   "engagedSessions": 10097,
+   "averageSessionDuration": 59.99391017890462
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "google",
    "sessionMedium": "organic",
-   "sessions": 28074,
-   "totalUsers": 17584,
-   "engagedSessions": 14125,
-   "averageSessionDuration": 168.49495864084204
+   "sessions": 28090,
+   "totalUsers": 17589,
+   "engagedSessions": 14127,
+   "averageSessionDuration": 168.60189958775365
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -13175,7 +13181,7 @@
    "sessions": 3376,
    "totalUsers": 2173,
    "engagedSessions": 2048,
-   "averageSessionDuration": 148.17197336107822
+   "averageSessionDuration": 148.1719733610782
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
@@ -13244,19 +13250,19 @@
    "sessionDefaultChannelGroup": "Organic Social",
    "sessionSource": "linkedin",
    "sessionMedium": "social",
-   "sessions": 561,
+   "sessions": 562,
    "totalUsers": 229,
    "engagedSessions": 283,
-   "averageSessionDuration": 310.11342440819965
+   "averageSessionDuration": 309.5616211619217
   },
   {
    "sessionDefaultChannelGroup": "Organic Video",
    "sessionSource": "youtube",
    "sessionMedium": "video",
-   "sessions": 365,
-   "totalUsers": 364,
-   "engagedSessions": 144,
-   "averageSessionDuration": 7.147129010958905
+   "sessions": 369,
+   "totalUsers": 368,
+   "engagedSessions": 146,
+   "averageSessionDuration": 7.169005357723578
   },
   {
    "sessionDefaultChannelGroup": "Referral",
@@ -13565,6 +13571,15 @@
    "averageSessionDuration": 78.344188
   },
   {
+   "sessionDefaultChannelGroup": "Referral",
+   "sessionSource": "tagassistant.google.com",
+   "sessionMedium": "referral",
+   "sessions": 40,
+   "totalUsers": 3,
+   "engagedSessions": 23,
+   "averageSessionDuration": 344.35166085
+  },
+  {
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "cn.bing.com",
    "sessionMedium": "referral",
@@ -13572,15 +13587,6 @@
    "totalUsers": 32,
    "engagedSessions": 18,
    "averageSessionDuration": 53.74261774358974
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "tagassistant.google.com",
-   "sessionMedium": "referral",
-   "sessions": 39,
-   "totalUsers": 3,
-   "engagedSessions": 22,
-   "averageSessionDuration": 348.70766012820513
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
@@ -18725,17 +18731,17 @@
  "pages": [
   {
    "page": "/",
-   "views": 29531,
-   "engagement_seconds": 393816
+   "views": 29542,
+   "engagement_seconds": 394023
   },
   {
    "page": "/forge",
-   "views": 4476,
-   "engagement_seconds": 51110
+   "views": 4478,
+   "engagement_seconds": 51112
   },
   {
    "page": "/careers",
-   "views": 4050,
+   "views": 4051,
    "engagement_seconds": 63018
   },
   {
@@ -18745,7 +18751,7 @@
   },
   {
    "page": "/demo",
-   "views": 3806,
+   "views": 3809,
    "engagement_seconds": 21749
   },
   {
@@ -18765,7 +18771,7 @@
   },
   {
    "page": "/blog/software-factory-vs-dark-factory",
-   "views": 2090,
+   "views": 2091,
    "engagement_seconds": 17173
   },
   {
@@ -18785,13 +18791,13 @@
   },
   {
    "page": "/resources/ebooks/software-factory-guide-early-access",
-   "views": 1526,
+   "views": 1527,
    "engagement_seconds": 4661
   },
   {
    "page": "/blog",
-   "views": 1511,
-   "engagement_seconds": 22319
+   "views": 1516,
+   "engagement_seconds": 22482
   },
   {
    "page": "/blog/build-vs-buy-software-factory",
@@ -18821,7 +18827,7 @@
   {
    "page": "/events/flutter-2026-recap",
    "views": 1222,
-   "engagement_seconds": 7846
+   "engagement_seconds": 8007
   },
   {
    "page": "/partners",
@@ -18830,7 +18836,7 @@
   },
   {
    "page": "/blog/cars-got-faster-2026-redesign-roads-2027",
-   "views": 1100,
+   "views": 1103,
    "engagement_seconds": 4195
   },
   {
@@ -18895,7 +18901,7 @@
   },
   {
    "page": "/unified-insights",
-   "views": 758,
+   "views": 759,
    "engagement_seconds": 13226
   },
   {
@@ -18984,6 +18990,11 @@
    "engagement_seconds": 5855
   },
   {
+   "page": "/blog/ai-sdlc",
+   "views": 519,
+   "engagement_seconds": 12391
+  },
+  {
    "page": "/blog/smart-model-selection",
    "views": 518,
    "engagement_seconds": 1705
@@ -18992,11 +19003,6 @@
    "page": "/resource-hub",
    "views": 518,
    "engagement_seconds": 4315
-  },
-  {
-   "page": "/blog/ai-sdlc",
-   "views": 518,
-   "engagement_seconds": 12391
   },
   {
    "page": "/blog/why-we-built-forge-the-software-factory-the-ai-era-actually-needs",
@@ -19010,7 +19016,7 @@
   },
   {
    "page": "/software-factory",
-   "views": 485,
+   "views": 487,
    "engagement_seconds": 12973
   },
   {
@@ -19040,7 +19046,7 @@
   },
   {
    "page": "/blog/software-factory-model",
-   "views": 382,
+   "views": 383,
    "engagement_seconds": 6491
   },
   {
@@ -19095,7 +19101,7 @@
   },
   {
    "page": "/events",
-   "views": 318,
+   "views": 319,
    "engagement_seconds": 3280
   },
   {
@@ -19115,8 +19121,8 @@
   },
   {
    "page": "/salesforce-devops",
-   "views": 306,
-   "engagement_seconds": 6158
+   "views": 309,
+   "engagement_seconds": 6251
   },
   {
    "page": "/blog/sast-tools",
@@ -19199,14 +19205,14 @@
    "engagement_seconds": 2200
   },
   {
+   "page": "/blog/8090-ai-alternatives",
+   "views": 215,
+   "engagement_seconds": 4381
+  },
+  {
    "page": "/platform/devsecops-devops-governance",
    "views": 214,
    "engagement_seconds": 4619
-  },
-  {
-   "page": "/blog/8090-ai-alternatives",
-   "views": 214,
-   "engagement_seconds": 4381
   },
   {
    "page": "/privacy",
@@ -19254,14 +19260,14 @@
    "engagement_seconds": 5584
   },
   {
+   "page": "/knowledge-base/tool-specific-analysis/cursor-ai-explained",
+   "views": 181,
+   "engagement_seconds": 3059
+  },
+  {
    "page": "/customer-stories/accelerating-ai-maturity-with-ltm",
    "views": 181,
    "engagement_seconds": 4537
-  },
-  {
-   "page": "/knowledge-base/tool-specific-analysis/cursor-ai-explained",
-   "views": 180,
-   "engagement_seconds": 3053
   },
   {
    "page": "/knowledge-base/incident-analysis/repeat-incident-rate",
@@ -19269,14 +19275,14 @@
    "engagement_seconds": 2175
   },
   {
+   "page": "/customer-stories/belcorp-legacy-modernization-with-forge",
+   "views": 165,
+   "engagement_seconds": 2624
+  },
+  {
    "page": "/knowledge-base/ai-code-assistant-analytics/github-copilot-vs-amazon-q-developer",
    "views": 165,
    "engagement_seconds": 6593
-  },
-  {
-   "page": "/customer-stories/belcorp-legacy-modernization-with-forge",
-   "views": 163,
-   "engagement_seconds": 2624
   },
   {
    "page": "/blog/enterprise-benchmark",
@@ -19410,8 +19416,8 @@
   },
   {
    "page": "/blog/software-factory-as-a-service",
-   "views": 108,
-   "engagement_seconds": 2699
+   "views": 109,
+   "engagement_seconds": 2823
   },
   {
    "page": "/events/ai-budget-burning-how-to-convert-ai-panic-into-tangible-business-results",
@@ -20024,6 +20030,11 @@
    "engagement_seconds": 631
   },
   {
+   "page": "/resources/comparison-guides",
+   "views": 43,
+   "engagement_seconds": 925
+  },
+  {
    "page": "/knowledge-base/category/ai-code-assistant-analytics",
    "views": 43,
    "engagement_seconds": 896
@@ -20047,11 +20058,6 @@
    "page": "/forge/modernization/fortran-to-python",
    "views": 42,
    "engagement_seconds": 1055
-  },
-  {
-   "page": "/resources/comparison-guides",
-   "views": 42,
-   "engagement_seconds": 923
   },
   {
    "page": "/blog/taking-control-of-github-security-how-opseras-advanced-security-dashboard-helps-you-manage-risk-at-scale",
@@ -21044,6 +21050,11 @@
    "engagement_seconds": 42
   },
   {
+   "page": "/blog/opsera-2021-recap",
+   "views": 18,
+   "engagement_seconds": 141
+  },
+  {
    "page": "/blog/opsera-io-blog-what-is-security-posture",
    "views": 18,
    "engagement_seconds": 203
@@ -21134,14 +21145,14 @@
    "engagement_seconds": 79
   },
   {
+   "page": "/newsroom/opsera-achieves-soc-2-type-ii-compliance",
+   "views": 17,
+   "engagement_seconds": 53
+  },
+  {
    "page": "/resources/devops-huddles/episode-18-measuring-github-copilot",
    "views": 17,
    "engagement_seconds": 57
-  },
-  {
-   "page": "/blog/opsera-2021-recap",
-   "views": 17,
-   "engagement_seconds": 141
   },
   {
    "page": "/resources/webinars/cio-roundtable-learnings-and-trends-for-2024",
@@ -21204,6 +21215,11 @@
    "engagement_seconds": 14
   },
   {
+   "page": "/resources/comparison-guides/claude",
+   "views": 16,
+   "engagement_seconds": 113
+  },
+  {
    "page": "/blog/what-is-deployment-frequency",
    "views": 16,
    "engagement_seconds": 19
@@ -21222,11 +21238,6 @@
    "page": "/blog/dreamforce-2024-preview-new-and-exciting-salesforce-features-from-opsera",
    "views": 16,
    "engagement_seconds": 72
-  },
-  {
-   "page": "/newsroom/opsera-achieves-soc-2-type-ii-compliance",
-   "views": 16,
-   "engagement_seconds": 49
   },
   {
    "page": "/newsroom/opsera-launches-novel-approach-to-devops-with-continuous-orchestration-5",
@@ -21327,11 +21338,6 @@
    "page": "/opsera-github",
    "views": 15,
    "engagement_seconds": 0
-  },
-  {
-   "page": "/resources/comparison-guides/claude",
-   "views": 15,
-   "engagement_seconds": 113
   },
   {
    "page": "/resources/comparison-guides/devin-ai",
@@ -22039,6 +22045,11 @@
    "engagement_seconds": 11
   },
   {
+   "page": "/blog/flosum-alternatives",
+   "views": 9,
+   "engagement_seconds": 55
+  },
+  {
    "page": "/blog/opsera-tenarai-modernize-at-ai-speed-with-human-control",
    "views": 9,
    "engagement_seconds": 279
@@ -22062,6 +22073,11 @@
    "page": "/headless-devops-for-agentic-salesforce-orgs",
    "views": 9,
    "engagement_seconds": 141
+  },
+  {
+   "page": "/newsroom/workflow-six-predictions-for-ai-and-enterprise-software-development-in-2027",
+   "views": 9,
+   "engagement_seconds": 34
   },
   {
    "page": "/platform/devops-platform",
@@ -22219,11 +22235,6 @@
    "engagement_seconds": 18
   },
   {
-   "page": "/newsroom/workflow-six-predictions-for-ai-and-enterprise-software-development-in-2027",
-   "views": 8,
-   "engagement_seconds": 34
-  },
-  {
    "page": "/sitemap-index.xml",
    "views": 8,
    "engagement_seconds": 0
@@ -22317,11 +22328,6 @@
    "page": "/about-us",
    "views": 7,
    "engagement_seconds": 36
-  },
-  {
-   "page": "/blog/flosum-alternatives",
-   "views": 7,
-   "engagement_seconds": 39
   },
   {
    "page": "/company-information",
@@ -22809,9 +22815,19 @@
    "engagement_seconds": 11
   },
   {
+   "page": "/blog/reduce-salesforce-deployment-failures",
+   "views": 4,
+   "engagement_seconds": 5
+  },
+  {
    "page": "/blog/release-roundup---may",
    "views": 4,
    "engagement_seconds": 0
+  },
+  {
+   "page": "/blog/salesforce-metadata-drift-detection",
+   "views": 4,
+   "engagement_seconds": 7
   },
   {
    "page": "/blog/shadow-ai-software-developments",
@@ -23084,16 +23100,6 @@
    "engagement_seconds": 0
   },
   {
-   "page": "/blog/reduce-salesforce-deployment-failures",
-   "views": 3,
-   "engagement_seconds": 5
-  },
-  {
-   "page": "/blog/salesforce-metadata-drift-detection",
-   "views": 3,
-   "engagement_seconds": 6
-  },
-  {
    "page": "/brickforge2",
    "views": 3,
    "engagement_seconds": 22
@@ -23282,6 +23288,11 @@
    "page": "/resources/knowledge-hub",
    "views": 3,
    "engagement_seconds": 0
+  },
+  {
+   "page": "/resources/webinars/continuous-modernization-in-the-age-of-ai",
+   "views": 3,
+   "engagement_seconds": 10
   },
   {
    "page": "/search/{search_term_string}",
@@ -23749,6 +23760,11 @@
    "engagement_seconds": 0
   },
   {
+   "page": "/newsroom/cybersecurity-insiders-security-risks-hiding-inside-ai-driven-modernization",
+   "views": 2,
+   "engagement_seconds": 10
+  },
+  {
    "page": "/newsroom/devops-com-opsera-raises-15-million-series-a-funding",
    "views": 2,
    "engagement_seconds": 0
@@ -23812,11 +23828,6 @@
    "page": "/resources/webinars",
    "views": 2,
    "engagement_seconds": 4
-  },
-  {
-   "page": "/resources/webinars/continuous-modernization-in-the-age-of-ai",
-   "views": 2,
-   "engagement_seconds": 10
   },
   {
    "page": "/robots.tx",
@@ -24975,11 +24986,6 @@
   },
   {
    "page": "/newsroom/b3bzzxjhlw",
-   "views": 1,
-   "engagement_seconds": 0
-  },
-  {
-   "page": "/newsroom/cybersecurity-insiders-security-risks-hiding-inside-ai-driven-modernization",
    "views": 1,
    "engagement_seconds": 0
   },
@@ -29208,7 +29214,7 @@
    {
     "date": "2026-12-20",
     "group": "company",
-    "visits": 1,
+    "visits": 2,
     "engaged": 1
    },
    {
@@ -29300,7 +29306,7 @@
    {
     "page": "/",
     "group": "company",
-    "visits": 50,
+    "visits": 51,
     "engaged": 38
    },
    {
@@ -40648,7 +40654,7 @@
     "date": "2026-12-20",
     "page": "/",
     "group": "company",
-    "visits": 1,
+    "visits": 2,
     "engaged": 1
    },
    {
@@ -43199,7 +43205,7 @@
    {
     "date": "2026-12-20",
     "group": "company",
-    "landed_home": 1,
+    "landed_home": 2,
     "home_then_demo": 0,
     "home_demo_form": 0,
     "any_demo": 0,
@@ -43393,7 +43399,7 @@
     "sessionCampaignName": "brand-page",
     "content": "flutter-2026-recap",
     "group": "company",
-    "visits": 13,
+    "visits": 14,
     "engaged": 10
    },
    {
@@ -56893,21 +56899,21 @@
   {
    "date": "2026-12-20",
    "channel": "all",
-   "visits": 239,
-   "demo_page": 2,
+   "visits": 274,
+   "demo_page": 5,
    "demo_form": 0
   },
   {
    "date": "2026-12-20",
    "channel": "direct",
-   "visits": 132,
-   "demo_page": 2,
+   "visits": 143,
+   "demo_page": 3,
    "demo_form": 0
   },
   {
    "date": "2026-12-20",
    "channel": "email",
-   "visits": 34,
+   "visits": 35,
    "demo_page": 0,
    "demo_form": 0
   },
@@ -56921,15 +56927,22 @@
   {
    "date": "2026-12-20",
    "channel": "linkedin",
-   "visits": 3,
+   "visits": 4,
    "demo_page": 0,
    "demo_form": 0
   },
   {
    "date": "2026-12-20",
    "channel": "search",
-   "visits": 55,
+   "visits": 72,
    "demo_page": 0,
+   "demo_form": 0
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "youtube",
+   "visits": 4,
+   "demo_page": 2,
    "demo_form": 0
   }
  ],
@@ -63012,7 +63025,7 @@
     {
      "date": "2026-11-12",
      "bot": "meta-externalagent",
-     "visits": 1682
+     "visits": 1683
     },
     {
      "date": "2026-11-13",
@@ -63057,7 +63070,7 @@
     {
      "date": "2026-11-13",
      "bot": "meta-externalagent",
-     "visits": 1475
+     "visits": 1476
     },
     {
      "date": "2026-11-14",
@@ -63107,7 +63120,7 @@
     {
      "date": "2026-11-14",
      "bot": "meta-externalagent",
-     "visits": 1675
+     "visits": 1676
     },
     {
      "date": "2026-11-15",
@@ -63252,7 +63265,7 @@
     {
      "date": "2026-11-17",
      "bot": "meta-externalagent",
-     "visits": 1610
+     "visits": 1611
     },
     {
      "date": "2026-11-18",
@@ -63382,7 +63395,7 @@
     {
      "date": "2026-11-20",
      "bot": "meta-externalagent",
-     "visits": 1599
+     "visits": 1600
     },
     {
      "date": "2026-11-21",
@@ -63482,7 +63495,7 @@
     {
      "date": "2026-11-22",
      "bot": "meta-externalagent",
-     "visits": 1666
+     "visits": 1667
     },
     {
      "date": "2026-11-23",
@@ -63532,7 +63545,7 @@
     {
      "date": "2026-11-23",
      "bot": "meta-externalagent",
-     "visits": 1610
+     "visits": 1611
     },
     {
      "date": "2026-11-24",
@@ -63582,7 +63595,7 @@
     {
      "date": "2026-11-24",
      "bot": "meta-externalagent",
-     "visits": 1669
+     "visits": 1670
     },
     {
      "date": "2026-11-25",
@@ -63627,7 +63640,7 @@
     {
      "date": "2026-11-25",
      "bot": "meta-externalagent",
-     "visits": 2734
+     "visits": 2735
     },
     {
      "date": "2026-11-26",
@@ -63762,7 +63775,7 @@
     {
      "date": "2026-11-28",
      "bot": "meta-externalagent",
-     "visits": 1693
+     "visits": 1694
     },
     {
      "date": "2026-11-29",
@@ -63947,7 +63960,7 @@
     {
      "date": "2026-12-02",
      "bot": "meta-externalagent",
-     "visits": 2083
+     "visits": 2084
     },
     {
      "date": "2026-12-03",
@@ -63997,7 +64010,7 @@
     {
      "date": "2026-12-03",
      "bot": "meta-externalagent",
-     "visits": 2134
+     "visits": 2135
     },
     {
      "date": "2026-12-04",
@@ -64042,7 +64055,7 @@
     {
      "date": "2026-12-04",
      "bot": "meta-externalagent",
-     "visits": 2427
+     "visits": 2428
     },
     {
      "date": "2026-12-05",
@@ -64087,7 +64100,7 @@
     {
      "date": "2026-12-05",
      "bot": "meta-externalagent",
-     "visits": 2152
+     "visits": 2153
     },
     {
      "date": "2026-12-06",
@@ -64132,7 +64145,7 @@
     {
      "date": "2026-12-06",
      "bot": "meta-externalagent",
-     "visits": 2417
+     "visits": 2418
     },
     {
      "date": "2026-12-07",
@@ -64372,7 +64385,7 @@
     {
      "date": "2026-12-11",
      "bot": "meta-externalagent",
-     "visits": 2051
+     "visits": 2052
     },
     {
      "date": "2026-12-12",
@@ -64412,7 +64425,7 @@
     {
      "date": "2026-12-12",
      "bot": "meta-externalagent",
-     "visits": 1865
+     "visits": 1866
     },
     {
      "date": "2026-12-13",
@@ -64587,7 +64600,7 @@
     {
      "date": "2026-12-16",
      "bot": "meta-externalagent",
-     "visits": 1490
+     "visits": 1491
     },
     {
      "date": "2026-12-17",
@@ -64722,7 +64735,7 @@
     {
      "date": "2026-12-19",
      "bot": "meta-externalagent",
-     "visits": 1721
+     "visits": 1722
     },
     {
      "date": "2026-12-20",
@@ -64732,17 +64745,17 @@
     {
      "date": "2026-12-20",
      "bot": "Bytespider",
-     "visits": 146
+     "visits": 144
     },
     {
      "date": "2026-12-20",
      "bot": "ChatGPT-User",
-     "visits": 36
+     "visits": 35
     },
     {
      "date": "2026-12-20",
      "bot": "Claude-User",
-     "visits": 29
+     "visits": 27
     },
     {
      "date": "2026-12-20",
@@ -64752,7 +64765,7 @@
     {
      "date": "2026-12-20",
      "bot": "GPTBot",
-     "visits": 3
+     "visits": 2
     },
     {
      "date": "2026-12-20",
@@ -64767,12 +64780,12 @@
     {
      "date": "2026-12-20",
      "bot": "PerplexityBot",
-     "visits": 152
+     "visits": 149
     },
     {
      "date": "2026-12-20",
      "bot": "meta-externalagent",
-     "visits": 615
+     "visits": 546
     }
    ],
    "pages": [
@@ -65152,6 +65165,11 @@
      "visits": 76
     },
     {
+     "page": "/resources/comparison-guides/opsera-vs-dx-atlassian",
+     "bot": "meta-externalagent",
+     "visits": 75
+    },
+    {
      "page": "/software-factory",
      "bot": "Bytespider",
      "visits": 75
@@ -65159,11 +65177,6 @@
     {
      "page": "/pricing",
      "bot": "Claude-User",
-     "visits": 74
-    },
-    {
-     "page": "/resources/comparison-guides/opsera-vs-dx-atlassian",
-     "bot": "meta-externalagent",
      "visits": 74
     },
     {
@@ -65227,9 +65240,19 @@
      "visits": 65
     },
     {
+     "page": "/knowledge-base/core-flow-metrics/deployment-frequency-a-clear-window-into-your-software-delivery-en",
+     "bot": "meta-externalagent",
+     "visits": 65
+    },
+    {
      "page": "/newsroom/opsera-and-cursor-partner-to-embed-autonomous-ai-agents-directly-into-ai-sdlc-workflows-fo",
      "bot": "meta-externalagent",
      "visits": 65
+    },
+    {
+     "page": "/blog/back-to-back-g2-users-name-opsera-a-high-performer-again-in-summer-2026",
+     "bot": "meta-externalagent",
+     "visits": 64
     },
     {
      "page": "/blog/beyond-the-hype-5-key-takeaways-from-the-microsoft-ai-tour-nyc",
@@ -65237,12 +65260,12 @@
      "visits": 64
     },
     {
-     "page": "/blog/from-ai-adoption-to-ai-driven-business-outcomes-4-important-findings-to-drive-success",
+     "page": "/blog/blitzy-alternatives",
      "bot": "meta-externalagent",
      "visits": 64
     },
     {
-     "page": "/knowledge-base/core-flow-metrics/deployment-frequency-a-clear-window-into-your-software-delivery-en",
+     "page": "/blog/from-ai-adoption-to-ai-driven-business-outcomes-4-important-findings-to-drive-success",
      "bot": "meta-externalagent",
      "visits": 64
     },
@@ -65259,16 +65282,6 @@
     {
      "page": "/blog",
      "bot": "Claude-User",
-     "visits": 63
-    },
-    {
-     "page": "/blog/back-to-back-g2-users-name-opsera-a-high-performer-again-in-summer-2026",
-     "bot": "meta-externalagent",
-     "visits": 63
-    },
-    {
-     "page": "/blog/blitzy-alternatives",
-     "bot": "meta-externalagent",
      "visits": 63
     },
     {
@@ -65417,6 +65430,11 @@
      "visits": 61
     },
     {
+     "page": "/blog/technical-depth-in-ai-sdlc",
+     "bot": "meta-externalagent",
+     "visits": 61
+    },
+    {
      "page": "/blog/the-high-speed-lane-cursor-opsera-agentic-devops",
      "bot": "meta-externalagent",
      "visits": 61
@@ -65447,17 +65465,27 @@
      "visits": 61
     },
     {
+     "page": "/resources/comparison-guides/opsera-vs-swarmia",
+     "bot": "meta-externalagent",
+     "visits": 61
+    },
+    {
+     "page": "/resources/webinars/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive",
+     "bot": "meta-externalagent",
+     "visits": 61
+    },
+    {
      "page": "/blog/software-factory-compliance-tools",
      "bot": "meta-externalagent",
      "visits": 60
     },
     {
-     "page": "/blog/technical-depth-in-ai-sdlc",
+     "page": "/blog/the-anchor-problem-modernizing-legacy-systems-in-the-ai-era",
      "bot": "meta-externalagent",
      "visits": 60
     },
     {
-     "page": "/blog/the-anchor-problem-modernizing-legacy-systems-in-the-ai-era",
+     "page": "/blog/the-company-that-invented-modern-devops-just-learned-a-hard-lesson-about-ai-generated-code",
      "bot": "meta-externalagent",
      "visits": 60
     },
@@ -65507,17 +65535,7 @@
      "visits": 60
     },
     {
-     "page": "/resources/comparison-guides/opsera-vs-swarmia",
-     "bot": "meta-externalagent",
-     "visits": 60
-    },
-    {
      "page": "/resources/webinars/ai-budget-burning-how-to-convert-ai-spend-into-tangible-business-results",
-     "bot": "meta-externalagent",
-     "visits": 60
-    },
-    {
-     "page": "/resources/webinars/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive",
      "bot": "meta-externalagent",
      "visits": 60
     },
@@ -65552,7 +65570,12 @@
      "visits": 59
     },
     {
-     "page": "/blog/the-company-that-invented-modern-devops-just-learned-a-hard-lesson-about-ai-generated-code",
+     "page": "/blog/the-sql-migration-audit-we-scanned-the-tools-you-trust",
+     "bot": "meta-externalagent",
+     "visits": 59
+    },
+    {
+     "page": "/blog/what-agentic-devops-really-means-for-engineering-teams-in-2026",
      "bot": "meta-externalagent",
      "visits": 59
     },
@@ -65597,16 +65620,6 @@
      "visits": 58
     },
     {
-     "page": "/blog/the-sql-migration-audit-we-scanned-the-tools-you-trust",
-     "bot": "meta-externalagent",
-     "visits": 58
-    },
-    {
-     "page": "/blog/what-agentic-devops-really-means-for-engineering-teams-in-2026",
-     "bot": "meta-externalagent",
-     "visits": 58
-    },
-    {
      "page": "/customer-stories/a-leading-biotechnology-innovator-opsera-unlocking-the-real-value-of-github-copilo",
      "bot": "meta-externalagent",
      "visits": 58
@@ -65632,6 +65645,11 @@
      "visits": 57
     },
     {
+     "page": "/blog/mcp-security",
+     "bot": "meta-externalagent",
+     "visits": 57
+    },
+    {
      "page": "/blog/software-factory-model",
      "bot": "meta-externalagent",
      "visits": 57
@@ -65643,6 +65661,11 @@
     },
     {
      "page": "/customer-stories/a-leading-network-provider-driving-productivity-with-github-copilot-and-opsera-ins",
+     "bot": "meta-externalagent",
+     "visits": 57
+    },
+    {
+     "page": "/knowledge-base/core-devex-metrics/what-is-developer-experience-devex-a-friendly-guide-for-engineers",
      "bot": "meta-externalagent",
      "visits": 57
     },
@@ -65677,11 +65700,6 @@
      "visits": 56
     },
     {
-     "page": "/blog/mcp-security",
-     "bot": "meta-externalagent",
-     "visits": 56
-    },
-    {
      "page": "/blog/operationalizing-ai-productivity-scaling-and-governing-the-ai-driven-lifecycle",
      "bot": "meta-externalagent",
      "visits": 56
@@ -65697,14 +65715,19 @@
      "visits": 56
     },
     {
-     "page": "/knowledge-base/core-devex-metrics/what-is-developer-experience-devex-a-friendly-guide-for-engineers",
+     "page": "/knowledge-base/delivery-flow-performance/flow-efficiency-metrics",
      "bot": "meta-externalagent",
      "visits": 56
     },
     {
-     "page": "/knowledge-base/delivery-flow-performance/flow-efficiency-metrics",
+     "page": "/newsroom/opsera-extends-no-code-devops-orchestration-platform-to-salesforce-release-automation",
      "bot": "meta-externalagent",
      "visits": 56
+    },
+    {
+     "page": "/blog/ai-made-your-developers-faster-it-also-made-your-pipeline-slower",
+     "bot": "meta-externalagent",
+     "visits": 55
     },
     {
      "page": "/blog/cloud-security-posture-management",
@@ -65732,19 +65755,9 @@
      "visits": 55
     },
     {
-     "page": "/newsroom/opsera-extends-no-code-devops-orchestration-platform-to-salesforce-release-automation",
-     "bot": "meta-externalagent",
-     "visits": 55
-    },
-    {
      "page": "/unified-insights",
      "bot": "ChatGPT-User",
      "visits": 55
-    },
-    {
-     "page": "/blog/ai-made-your-developers-faster-it-also-made-your-pipeline-slower",
-     "bot": "meta-externalagent",
-     "visits": 54
     },
     {
      "page": "/blog/cursor-alternatives",
@@ -65763,6 +65776,11 @@
     },
     {
      "page": "/blog/why-we-built-forge-the-software-factory-the-ai-era-actually-needs",
+     "bot": "meta-externalagent",
+     "visits": 54
+    },
+    {
+     "page": "/knowledge-base/tool-specific-analysis/cursor-ai-explained",
      "bot": "meta-externalagent",
      "visits": 54
     },
@@ -65803,11 +65821,6 @@
     },
     {
      "page": "/knowledge-base/delivery-flow-performance/flow-distribution",
-     "bot": "meta-externalagent",
-     "visits": 53
-    },
-    {
-     "page": "/knowledge-base/tool-specific-analysis/cursor-ai-explained",
      "bot": "meta-externalagent",
      "visits": 53
     },
@@ -66222,6 +66235,11 @@
      "visits": 39
     },
     {
+     "page": "/events/operationalized-productivity-scaling-and-governing-the-ai-dlc-with-amazon-q-and-opsera",
+     "bot": "meta-externalagent",
+     "visits": 38
+    },
+    {
      "page": "/events/tokenomics-the-currency-of-enterprise-ai",
      "bot": "meta-externalagent",
      "visits": 38
@@ -66264,11 +66282,6 @@
     {
      "page": "/blog/technical-depth-in-ai-sdlc",
      "bot": "PerplexityBot",
-     "visits": 37
-    },
-    {
-     "page": "/events/operationalized-productivity-scaling-and-governing-the-ai-dlc-with-amazon-q-and-opsera",
-     "bot": "meta-externalagent",
      "visits": 37
     },
     {
@@ -66552,6 +66565,11 @@
      "visits": 33
     },
     {
+     "page": "/knowledge-base/category/value-stream-management",
+     "bot": "meta-externalagent",
+     "visits": 33
+    },
+    {
      "page": "/knowledge-base/security-and-devsecops-metrics/time-to-detect-vulnerability-ttdv",
      "bot": "meta-externalagent",
      "visits": 33
@@ -66807,11 +66825,6 @@
      "visits": 32
     },
     {
-     "page": "/knowledge-base/category/value-stream-management",
-     "bot": "meta-externalagent",
-     "visits": 32
-    },
-    {
      "page": "/knowledge-base/core-devex-metrics/pull-request-cycle-time-mastering-the-metric-that-defines-enginee",
      "bot": "PerplexityBot",
      "visits": 32
@@ -66948,6 +66961,11 @@
     },
     {
      "page": "/blog/devops-at-the-core-container-orchestration-kubernetes-and-the-ci-cd-pipeline",
+     "bot": "meta-externalagent",
+     "visits": 31
+    },
+    {
+     "page": "/blog/devops-for-data-ops-how-opsera-brings-order-to-databricks-software-delivery",
      "bot": "meta-externalagent",
      "visits": 31
     },
@@ -67162,6 +67180,11 @@
      "visits": 31
     },
     {
+     "page": "/resources/comparison-guides/opsera-vs-copado",
+     "bot": "meta-externalagent",
+     "visits": 31
+    },
+    {
      "page": "/resources/devops-huddles/devops-automation-for-iac",
      "bot": "meta-externalagent",
      "visits": 31
@@ -67297,11 +67320,6 @@
      "visits": 30
     },
     {
-     "page": "/blog/devops-for-data-ops-how-opsera-brings-order-to-databricks-software-delivery",
-     "bot": "meta-externalagent",
-     "visits": 30
-    },
-    {
      "page": "/blog/devops-observability-measuring-kpis",
      "bot": "meta-externalagent",
      "visits": 30
@@ -67328,6 +67346,11 @@
     },
     {
      "page": "/blog/how-devops-accelerates-digitization-for-covid-era-success",
+     "bot": "meta-externalagent",
+     "visits": 30
+    },
+    {
+     "page": "/blog/how-the-collaboration-between-ciso-and-engineering-is-disrupting-the-software-industry",
      "bot": "meta-externalagent",
      "visits": 30
     },
@@ -67587,12 +67610,17 @@
      "visits": 30
     },
     {
-     "page": "/resources/comparison-guides/opsera-vs-copado",
+     "page": "/newsroom/opseras-new-advanced-security-dashboard-improves-github-security-management",
      "bot": "meta-externalagent",
      "visits": 30
     },
     {
      "page": "/resources/comparison-guides/opsera-vs-gearset",
+     "bot": "meta-externalagent",
+     "visits": 30
+    },
+    {
+     "page": "/resources/devops-huddles/episode-19-measuring-downstream-impact-with-dora",
      "bot": "meta-externalagent",
      "visits": 30
     },
@@ -67634,6 +67662,11 @@
     {
      "page": "/blog/9-ways-you-can-improve-security-posture",
      "bot": "PerplexityBot",
+     "visits": 29
+    },
+    {
+     "page": "/blog/a-journey-towards-devops-at-scale",
+     "bot": "meta-externalagent",
      "visits": 29
     },
     {
@@ -67692,11 +67725,6 @@
      "visits": 29
     },
     {
-     "page": "/blog/how-the-collaboration-between-ciso-and-engineering-is-disrupting-the-software-industry",
-     "bot": "meta-externalagent",
-     "visits": 29
-    },
-    {
      "page": "/blog/how-to-measure-code-churn",
      "bot": "meta-externalagent",
      "visits": 29
@@ -67742,6 +67770,11 @@
      "visits": 29
     },
     {
+     "page": "/blog/software-factory-benefits",
+     "bot": "meta-externalagent",
+     "visits": 29
+    },
+    {
      "page": "/blog/the-role-of-ai-in-modern-software-development",
      "bot": "meta-externalagent",
      "visits": 29
@@ -67763,6 +67796,11 @@
     },
     {
      "page": "/blog/why-we-need-tool-sprawl-a-developers-story",
+     "bot": "meta-externalagent",
+     "visits": 29
+    },
+    {
+     "page": "/forge/modernization/coldfusion-to-java",
      "bot": "meta-externalagent",
      "visits": 29
     },
@@ -67837,11 +67875,6 @@
      "visits": 29
     },
     {
-     "page": "/newsroom/opseras-new-advanced-security-dashboard-improves-github-security-management",
-     "bot": "meta-externalagent",
-     "visits": 29
-    },
-    {
      "page": "/resources/comparison-guides/factory-ai",
      "bot": "meta-externalagent",
      "visits": 29
@@ -67863,11 +67896,6 @@
     },
     {
      "page": "/resources/devops-huddles/episode-18-measuring-github-copilot",
-     "bot": "meta-externalagent",
-     "visits": 29
-    },
-    {
-     "page": "/resources/devops-huddles/episode-19-measuring-downstream-impact-with-dora",
      "bot": "meta-externalagent",
      "visits": 29
     },
@@ -67923,11 +67951,6 @@
     },
     {
      "page": "/blog/5-ways-to-improve-developer-productivity",
-     "bot": "meta-externalagent",
-     "visits": 28
-    },
-    {
-     "page": "/blog/a-journey-towards-devops-at-scale",
      "bot": "meta-externalagent",
      "visits": 28
     },
@@ -67997,11 +68020,6 @@
      "visits": 28
     },
     {
-     "page": "/blog/software-factory-benefits",
-     "bot": "meta-externalagent",
-     "visits": 28
-    },
-    {
      "page": "/blog/solving-merge-conflicts-in-salesforce",
      "bot": "PerplexityBot",
      "visits": 28
@@ -68018,6 +68036,11 @@
     },
     {
      "page": "/blog/top-10-devops-books",
+     "bot": "meta-externalagent",
+     "visits": 28
+    },
+    {
+     "page": "/blog/top-devsecops-tools-and-how-to-orchestrate-them-with-opsera",
      "bot": "meta-externalagent",
      "visits": 28
     },
@@ -68068,11 +68091,6 @@
     },
     {
      "page": "/forge/modernization/cobol-to-csharp",
-     "bot": "meta-externalagent",
-     "visits": 28
-    },
-    {
-     "page": "/forge/modernization/coldfusion-to-java",
      "bot": "meta-externalagent",
      "visits": 28
     },
@@ -68167,6 +68185,11 @@
      "visits": 28
     },
     {
+     "page": "/resources/devops-huddles/episode-17-top-5-salesforce-devops-challenges",
+     "bot": "meta-externalagent",
+     "visits": 28
+    },
+    {
      "page": "/resources/devops-huddles/speed-up-your-salesforce-app-releases-with-devops-automation",
      "bot": "meta-externalagent",
      "visits": 28
@@ -68183,6 +68206,11 @@
     },
     {
      "page": "/resources/webinars/unleash-the-power-of-your-software",
+     "bot": "meta-externalagent",
+     "visits": 28
+    },
+    {
+     "page": "/resources/white-papers/devops-for-dataops-accelerating-scalable-secure-software-delivery-in-databri",
      "bot": "meta-externalagent",
      "visits": 28
     },
@@ -68272,11 +68300,6 @@
      "visits": 27
     },
     {
-     "page": "/blog/top-devsecops-tools-and-how-to-orchestrate-them-with-opsera",
-     "bot": "meta-externalagent",
-     "visits": 27
-    },
-    {
      "page": "/customer-stories",
      "bot": "Bytespider",
      "visits": 27
@@ -68338,16 +68361,6 @@
     },
     {
      "page": "/resources/comparison-guides/devin-ai",
-     "bot": "meta-externalagent",
-     "visits": 27
-    },
-    {
-     "page": "/resources/devops-huddles/episode-17-top-5-salesforce-devops-challenges",
-     "bot": "meta-externalagent",
-     "visits": 27
-    },
-    {
-     "page": "/resources/white-papers/devops-for-dataops-accelerating-scalable-secure-software-delivery-in-databri",
      "bot": "meta-externalagent",
      "visits": 27
     },
@@ -68467,6 +68480,11 @@
      "visits": 25
     },
     {
+     "page": "/blog/opsera-announces-series-a-plus-round-to-power-new-generative-ai-initiatives",
+     "bot": "meta-externalagent",
+     "visits": 25
+    },
+    {
      "page": "/blog/using-data-to-encourage-copilot-adoption-in-your-organization",
      "bot": "PerplexityBot",
      "visits": 25
@@ -68574,11 +68592,6 @@
     {
      "page": "/blog/mcp-security",
      "bot": "PerplexityBot",
-     "visits": 24
-    },
-    {
-     "page": "/blog/opsera-announces-series-a-plus-round-to-power-new-generative-ai-initiatives",
-     "bot": "meta-externalagent",
      "visits": 24
     },
     {
@@ -68997,6 +69010,11 @@
      "visits": 19
     },
     {
+     "page": "/blog/llms-are-probabilistic-ai-harness-makes-outcome-deterministic",
+     "bot": "meta-externalagent",
+     "visits": 19
+    },
+    {
      "page": "/blog/release-roundup-may",
      "bot": "PerplexityBot",
      "visits": 19
@@ -69109,11 +69127,6 @@
     {
      "page": "/blog/get-to-github-get-working-and-get-insights-all-with-opsera-githubs-better-together-partnership",
      "bot": "PerplexityBot",
-     "visits": 18
-    },
-    {
-     "page": "/blog/llms-are-probabilistic-ai-harness-makes-outcome-deterministic",
-     "bot": "meta-externalagent",
      "visits": 18
     },
     {
@@ -69337,6 +69350,11 @@
      "visits": 16
     },
     {
+     "page": "/blog/software-factory-pattern",
+     "bot": "meta-externalagent",
+     "visits": 16
+    },
+    {
      "page": "/customer-stories/belcorp-legacy-modernization-with-forge",
      "bot": "ChatGPT-User",
      "visits": 16
@@ -69454,11 +69472,6 @@
     {
      "page": "/blog/seamless-secrets-how-opsera-is-making-customer-data-more-secure-than-ever",
      "bot": "PerplexityBot",
-     "visits": 15
-    },
-    {
-     "page": "/blog/software-factory-pattern",
-     "bot": "meta-externalagent",
      "visits": 15
     },
     {
@@ -75232,6 +75245,11 @@
      "visits": 2
     },
     {
+     "page": "/blog/best-copado-alternatives-2027",
+     "bot": "meta-externalagent",
+     "visits": 2
+    },
+    {
      "page": "/blog/better-context-beats-smarter-model-flutter-2026-panel",
      "bot": "ChatGPT-User",
      "visits": 2
@@ -79259,11 +79277,6 @@
     {
      "page": "/blog/best-copado-alternatives-2027",
      "bot": "ClaudeBot",
-     "visits": 1
-    },
-    {
-     "page": "/blog/best-copado-alternatives-2027",
-     "bot": "meta-externalagent",
      "visits": 1
     },
     {
@@ -89688,25 +89701,7 @@
     }
    ],
    "plain_total_gaps": [
-    "2026-11-12",
-    "2026-11-13",
-    "2026-11-14",
-    "2026-11-17",
-    "2026-11-20",
-    "2026-11-22",
-    "2026-11-23",
-    "2026-11-24",
-    "2026-11-25",
-    "2026-11-28",
-    "2026-12-02",
-    "2026-12-03",
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-11",
-    "2026-12-12",
-    "2026-12-16",
-    "2026-12-19"
+    "2026-12-20"
    ]
   },
   "sources": [
@@ -89787,13 +89782,13 @@
  "google_search_visits": [
   {
    "kind": "new",
-   "visits": 17060,
-   "engaged": 10089
+   "visits": 17067,
+   "engaged": 10090
   },
   {
    "kind": "returning",
-   "visits": 7532,
-   "engaged": 4010
+   "visits": 7536,
+   "engaged": 4013
   },
   {
    "kind": "(not set)",
@@ -89802,7 +89797,7 @@
   },
   {
    "kind": "",
-   "visits": 16,
+   "visits": 23,
    "engaged": 0
   }
  ],
@@ -90191,1573 +90186,1835 @@
    "date": "2026-04-01",
    "visits": 93,
    "engaged": 17,
-   "robots": 76
+   "engaged_robots": 10,
+   "robots": 86
   },
   {
    "date": "2026-04-02",
    "visits": 38,
    "engaged": 13,
-   "robots": 25
+   "engaged_robots": 2,
+   "robots": 27
   },
   {
    "date": "2026-04-03",
    "visits": 11,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-04-04",
    "visits": 6,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-04-05",
    "visits": 6,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-04-06",
    "visits": 21,
    "engaged": 9,
-   "robots": 12
+   "engaged_robots": 1,
+   "robots": 13
   },
   {
    "date": "2026-04-07",
    "visits": 32,
    "engaged": 21,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-04-08",
    "visits": 16,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-04-09",
    "visits": 16,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-04-10",
    "visits": 5,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-04-11",
    "visits": 9,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-04-12",
    "visits": 12,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-04-13",
    "visits": 17,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-04-14",
    "visits": 18,
    "engaged": 9,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-04-15",
    "visits": 10,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-04-16",
    "visits": 15,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-04-17",
    "visits": 12,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-04-18",
    "visits": 5,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-04-19",
    "visits": 3,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-04-20",
    "visits": 13,
    "engaged": 9,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-04-21",
    "visits": 64,
    "engaged": 42,
-   "robots": 22
+   "engaged_robots": 9,
+   "robots": 31
   },
   {
    "date": "2026-04-22",
    "visits": 28,
    "engaged": 18,
-   "robots": 10
+   "engaged_robots": 4,
+   "robots": 14
   },
   {
    "date": "2026-04-23",
    "visits": 21,
    "engaged": 13,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-04-24",
    "visits": 12,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-04-25",
    "visits": 5,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-04-26",
    "visits": 3,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-04-27",
    "visits": 9,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-04-28",
    "visits": 92,
    "engaged": 48,
-   "robots": 44
+   "engaged_robots": 16,
+   "robots": 60
   },
   {
    "date": "2026-04-29",
    "visits": 31,
    "engaged": 15,
-   "robots": 16
+   "engaged_robots": 2,
+   "robots": 18
   },
   {
    "date": "2026-04-30",
    "visits": 14,
    "engaged": 9,
-   "robots": 5
+   "engaged_robots": 1,
+   "robots": 6
   },
   {
    "date": "2026-05-01",
    "visits": 16,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-05-02",
    "visits": 3,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-05-03",
    "visits": 5,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-05-04",
    "visits": 15,
    "engaged": 6,
-   "robots": 9
+   "engaged_robots": 1,
+   "robots": 10
   },
   {
    "date": "2026-05-05",
    "visits": 1296,
    "engaged": 13,
-   "robots": 1283
+   "engaged_robots": 2,
+   "robots": 1285
   },
   {
    "date": "2026-05-06",
    "visits": 12,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-05-07",
    "visits": 14,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-05-08",
    "visits": 13,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-05-09",
    "visits": 3,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-05-10",
    "visits": 7,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-05-11",
    "visits": 11,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-05-12",
    "visits": 10,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-05-13",
    "visits": 19,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 14
   },
   {
    "date": "2026-05-14",
    "visits": 9,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-05-15",
    "visits": 9,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-05-16",
    "visits": 7,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-05-17",
    "visits": 8,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-05-18",
    "visits": 12,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-05-19",
    "visits": 16,
    "engaged": 11,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-05-20",
    "visits": 5,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 0
   },
   {
    "date": "2026-05-21",
    "visits": 14,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-05-22",
    "visits": 9,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-05-23",
    "visits": 6,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-05-24",
    "visits": 6,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-05-25",
    "visits": 4,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-05-26",
    "visits": 14,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-05-27",
    "visits": 23,
    "engaged": 12,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-05-28",
    "visits": 12,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-05-29",
    "visits": 9,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-05-30",
    "visits": 3,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-05-31",
    "visits": 9,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-06-01",
    "visits": 14,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-06-02",
    "visits": 922,
    "engaged": 31,
-   "robots": 891
+   "engaged_robots": 7,
+   "robots": 898
   },
   {
    "date": "2026-06-03",
    "visits": 24,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 17
   },
   {
    "date": "2026-06-04",
    "visits": 13,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-06-05",
    "visits": 13,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-06-06",
    "visits": 3,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-06-07",
    "visits": 3,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-06-08",
    "visits": 23,
    "engaged": 16,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-06-09",
    "visits": 13,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-06-10",
    "visits": 11,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-06-11",
    "visits": 13,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-06-12",
    "visits": 7,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-06-13",
    "visits": 1,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 0
   },
   {
    "date": "2026-06-14",
    "visits": 5,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-06-15",
    "visits": 7,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-06-16",
    "visits": 12,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-06-17",
    "visits": 7,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-06-18",
    "visits": 10,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-06-19",
    "visits": 10,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-06-20",
    "visits": 2,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-06-21",
    "visits": 5,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-06-22",
    "visits": 31,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 25
   },
   {
    "date": "2026-06-23",
    "visits": 7,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-06-24",
    "visits": 15,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 10
   },
   {
    "date": "2026-06-25",
    "visits": 103,
    "engaged": 15,
-   "robots": 88
+   "engaged_robots": 3,
+   "robots": 91
   },
   {
    "date": "2026-06-26",
    "visits": 7,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-06-27",
    "visits": 5,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-06-28",
    "visits": 1,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-06-29",
    "visits": 24,
    "engaged": 11,
+   "engaged_robots": 0,
    "robots": 13
   },
   {
    "date": "2026-06-30",
    "visits": 22,
    "engaged": 12,
+   "engaged_robots": 0,
    "robots": 10
   },
   {
    "date": "2026-07-01",
    "visits": 10,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-07-02",
    "visits": 14,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 10
   },
   {
    "date": "2026-07-03",
    "visits": 4,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-04",
    "visits": 2,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-07-05",
    "visits": 5,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-06",
    "visits": 11,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-07",
    "visits": 15,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-07-08",
    "visits": 15,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 12
   },
   {
    "date": "2026-07-09",
    "visits": 17,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-07-10",
    "visits": 4,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-07-11",
    "visits": 2,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-07-12",
    "visits": 1,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 0
   },
   {
    "date": "2026-07-13",
    "visits": 8,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-14",
    "visits": 15,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-07-15",
    "visits": 10,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-16",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-07-17",
    "visits": 8,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-07-18",
    "visits": 2,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-07-19",
    "visits": 4,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-07-20",
    "visits": 13,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-07-21",
    "visits": 12,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-07-22",
    "visits": 13,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-07-23",
    "visits": 15,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-07-24",
    "visits": 10,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-07-25",
    "visits": 1,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 0
   },
   {
    "date": "2026-07-26",
    "visits": 5,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-27",
    "visits": 11,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-07-28",
    "visits": 23,
    "engaged": 12,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-07-29",
    "visits": 10,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-07-30",
    "visits": 13,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 10
   },
   {
    "date": "2026-07-31",
    "visits": 6,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-08-01",
    "visits": 7,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-08-02",
    "visits": 6,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-08-03",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-08-04",
    "visits": 15,
    "engaged": 9,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-08-05",
    "visits": 13,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-08-06",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-08-07",
    "visits": 24,
    "engaged": 5,
-   "robots": 19
+   "engaged_robots": 1,
+   "robots": 20
   },
   {
    "date": "2026-08-09",
    "visits": 14,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-08-10",
    "visits": 11,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-08-11",
    "visits": 7,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-08-12",
    "visits": 8,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-08-13",
    "visits": 4,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-08-14",
    "visits": 12,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-08-15",
    "visits": 2,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-08-16",
    "visits": 7,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-08-17",
    "visits": 12,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-08-18",
    "visits": 20,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 14
   },
   {
    "date": "2026-08-19",
    "visits": 18,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-08-20",
    "visits": 21,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 17
   },
   {
    "date": "2026-08-21",
    "visits": 20,
    "engaged": 11,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-08-22",
    "visits": 3,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-08-23",
    "visits": 7,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-08-24",
    "visits": 9,
    "engaged": 6,
-   "robots": 3
+   "engaged_robots": 1,
+   "robots": 4
   },
   {
    "date": "2026-08-25",
    "visits": 22,
    "engaged": 7,
-   "robots": 15
+   "engaged_robots": 1,
+   "robots": 16
   },
   {
    "date": "2026-08-26",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-08-27",
    "visits": 26,
    "engaged": 14,
-   "robots": 12
+   "engaged_robots": 1,
+   "robots": 13
   },
   {
    "date": "2026-08-28",
    "visits": 814,
    "engaged": 59,
-   "robots": 755
+   "engaged_robots": 43,
+   "robots": 798
   },
   {
    "date": "2026-08-29",
    "visits": 114,
    "engaged": 4,
-   "robots": 110
+   "engaged_robots": 1,
+   "robots": 111
   },
   {
    "date": "2026-08-30",
    "visits": 105,
    "engaged": 14,
-   "robots": 91
+   "engaged_robots": 2,
+   "robots": 93
   },
   {
    "date": "2026-08-31",
    "visits": 11,
    "engaged": 9,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-09-01",
    "visits": 65,
    "engaged": 45,
-   "robots": 20
+   "engaged_robots": 17,
+   "robots": 37
   },
   {
    "date": "2026-09-02",
    "visits": 25,
    "engaged": 13,
-   "robots": 12
+   "engaged_robots": 4,
+   "robots": 16
   },
   {
    "date": "2026-09-03",
    "visits": 21,
    "engaged": 11,
-   "robots": 10
+   "engaged_robots": 2,
+   "robots": 12
   },
   {
    "date": "2026-09-04",
    "visits": 31,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 21
   },
   {
    "date": "2026-09-05",
    "visits": 9,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-09-06",
    "visits": 3,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-09-07",
    "visits": 21,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-09-08",
    "visits": 610,
    "engaged": 32,
-   "robots": 578
+   "engaged_robots": 10,
+   "robots": 588
   },
   {
    "date": "2026-09-09",
    "visits": 40,
    "engaged": 22,
-   "robots": 18
+   "engaged_robots": 4,
+   "robots": 22
   },
   {
    "date": "2026-09-10",
    "visits": 27,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 20
   },
   {
    "date": "2026-09-11",
    "visits": 18,
    "engaged": 8,
-   "robots": 10
+   "engaged_robots": 1,
+   "robots": 11
   },
   {
    "date": "2026-09-12",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-09-13",
    "visits": 2,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-09-14",
    "visits": 16,
    "engaged": 10,
-   "robots": 6
+   "engaged_robots": 1,
+   "robots": 7
   },
   {
    "date": "2026-09-15",
    "visits": 35,
    "engaged": 9,
+   "engaged_robots": 0,
    "robots": 26
   },
   {
    "date": "2026-09-16",
    "visits": 17,
    "engaged": 8,
-   "robots": 9
+   "engaged_robots": 2,
+   "robots": 11
   },
   {
    "date": "2026-09-17",
    "visits": 32,
    "engaged": 14,
-   "robots": 18
+   "engaged_robots": 1,
+   "robots": 19
   },
   {
    "date": "2026-09-18",
    "visits": 19,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 15
   },
   {
    "date": "2026-09-19",
    "visits": 10,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-09-20",
    "visits": 1,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-09-21",
    "visits": 20,
    "engaged": 12,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-09-22",
    "visits": 13,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-09-23",
    "visits": 13,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-09-24",
    "visits": 12,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-09-25",
    "visits": 7,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-09-26",
    "visits": 2,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-09-27",
    "visits": 10,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-09-28",
    "visits": 22,
    "engaged": 11,
-   "robots": 11
+   "engaged_robots": 3,
+   "robots": 14
   },
   {
    "date": "2026-09-29",
    "visits": 31,
    "engaged": 15,
+   "engaged_robots": 0,
    "robots": 16
   },
   {
    "date": "2026-09-30",
    "visits": 23,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 17
   },
   {
    "date": "2026-10-01",
    "visits": 46,
    "engaged": 14,
-   "robots": 32
+   "engaged_robots": 1,
+   "robots": 33
   },
   {
    "date": "2026-10-02",
    "visits": 19,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-10-03",
    "visits": 10,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-10-04",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-10-05",
    "visits": 19,
    "engaged": 11,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-10-06",
    "visits": 13,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-10-07",
    "visits": 14,
    "engaged": 9,
-   "robots": 5
+   "engaged_robots": 1,
+   "robots": 6
   },
   {
    "date": "2026-10-08",
    "visits": 427,
    "engaged": 15,
+   "engaged_robots": 0,
    "robots": 412
   },
   {
    "date": "2026-10-09",
    "visits": 13,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-10-10",
    "visits": 8,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-10-11",
    "visits": 7,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-10-12",
    "visits": 15,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 10
   },
   {
    "date": "2026-10-13",
    "visits": 25,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 21
   },
   {
    "date": "2026-10-14",
    "visits": 27,
    "engaged": 11,
-   "robots": 16
+   "engaged_robots": 2,
+   "robots": 18
   },
   {
    "date": "2026-10-15",
    "visits": 23,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 16
   },
   {
    "date": "2026-10-16",
    "visits": 22,
    "engaged": 13,
-   "robots": 9
+   "engaged_robots": 1,
+   "robots": 10
   },
   {
    "date": "2026-10-17",
    "visits": 3,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-10-18",
    "visits": 5,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-10-19",
    "visits": 20,
    "engaged": 11,
-   "robots": 9
+   "engaged_robots": 1,
+   "robots": 10
   },
   {
    "date": "2026-10-20",
    "visits": 15,
    "engaged": 9,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-10-21",
    "visits": 15,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 10
   },
   {
    "date": "2026-10-22",
    "visits": 14,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-10-23",
    "visits": 12,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-10-24",
    "visits": 6,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-10-25",
    "visits": 3,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-10-26",
    "visits": 267,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 261
   },
   {
    "date": "2026-10-27",
    "visits": 23,
    "engaged": 12,
-   "robots": 11
+   "engaged_robots": 2,
+   "robots": 13
   },
   {
    "date": "2026-10-28",
    "visits": 709,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 702
   },
   {
    "date": "2026-10-29",
    "visits": 11,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-10-30",
    "visits": 10,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-10-31",
    "visits": 3,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-11-01",
    "visits": 10,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-11-02",
    "visits": 28,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 21
   },
   {
    "date": "2026-11-03",
    "visits": 75,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 68
   },
   {
    "date": "2026-11-04",
    "visits": 231,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 221
   },
   {
    "date": "2026-11-05",
    "visits": 26,
    "engaged": 11,
-   "robots": 15
+   "engaged_robots": 6,
+   "robots": 21
   },
   {
    "date": "2026-11-06",
    "visits": 6,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-11-08",
    "visits": 4,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-11-09",
    "visits": 30,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 27
   },
   {
    "date": "2026-11-10",
    "visits": 66,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 62
   },
   {
    "date": "2026-11-11",
    "visits": 71,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 66
   },
   {
    "date": "2026-11-12",
    "visits": 17,
    "engaged": 6,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-11-13",
    "visits": 14,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 11
   },
   {
    "date": "2026-11-14",
    "visits": 4,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-11-15",
    "visits": 7,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 6
   },
   {
    "date": "2026-11-16",
    "visits": 15,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 12
   },
   {
    "date": "2026-11-17",
    "visits": 12,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-11-18",
    "visits": 58,
    "engaged": 7,
+   "engaged_robots": 0,
    "robots": 51
   },
   {
    "date": "2026-11-19",
    "visits": 6009,
    "engaged": 430,
-   "robots": 5579
+   "engaged_robots": 413,
+   "robots": 5992
   },
   {
    "date": "2026-11-20",
    "visits": 181,
    "engaged": 10,
-   "robots": 171
+   "engaged_robots": 4,
+   "robots": 175
   },
   {
    "date": "2026-11-21",
    "visits": 1,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 0
   },
   {
    "date": "2026-11-22",
    "visits": 120,
    "engaged": 10,
-   "robots": 110
+   "engaged_robots": 8,
+   "robots": 118
   },
   {
    "date": "2026-11-23",
    "visits": 73,
    "engaged": 13,
-   "robots": 60
+   "engaged_robots": 7,
+   "robots": 67
   },
   {
    "date": "2026-11-24",
    "visits": 22,
    "engaged": 10,
+   "engaged_robots": 0,
    "robots": 12
   },
   {
    "date": "2026-11-25",
    "visits": 6,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-11-26",
    "visits": 11,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 8
   },
   {
    "date": "2026-11-27",
    "visits": 6,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-11-28",
    "visits": 1,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 1
   },
   {
    "date": "2026-11-29",
    "visits": 2,
    "engaged": 0,
+   "engaged_robots": 0,
    "robots": 2
   },
   {
    "date": "2026-11-30",
    "visits": 11,
    "engaged": 4,
+   "engaged_robots": 0,
    "robots": 7
   },
   {
    "date": "2026-12-01",
    "visits": 30,
    "engaged": 8,
-   "robots": 22
+   "engaged_robots": 2,
+   "robots": 24
   },
   {
    "date": "2026-12-02",
    "visits": 20,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 12
   },
   {
    "date": "2026-12-03",
    "visits": 1170,
    "engaged": 145,
-   "robots": 1025
+   "engaged_robots": 115,
+   "robots": 1140
   },
   {
    "date": "2026-12-04",
    "visits": 78,
    "engaged": 25,
-   "robots": 53
+   "engaged_robots": 5,
+   "robots": 58
   },
   {
    "date": "2026-12-05",
    "visits": 4,
    "engaged": 1,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-12-06",
    "visits": 5,
    "engaged": 2,
+   "engaged_robots": 0,
    "robots": 3
   },
   {
    "date": "2026-12-07",
    "visits": 56,
    "engaged": 16,
-   "robots": 40
+   "engaged_robots": 3,
+   "robots": 43
   },
   {
    "date": "2026-12-08",
    "visits": 24,
    "engaged": 11,
+   "engaged_robots": 0,
    "robots": 13
   },
   {
    "date": "2026-12-09",
    "visits": 17,
    "engaged": 8,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-12-10",
    "visits": 137,
    "engaged": 15,
+   "engaged_robots": 0,
    "robots": 122
   },
   {
    "date": "2026-12-11",
    "visits": 14,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-12-12",
    "visits": 8,
    "engaged": 3,
+   "engaged_robots": 0,
    "robots": 5
   },
   {
    "date": "2026-12-13",
    "visits": 9,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 4
   },
   {
    "date": "2026-12-14",
    "visits": 18,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 13
   },
   {
    "date": "2026-12-15",
    "visits": 14,
    "engaged": 5,
+   "engaged_robots": 0,
    "robots": 9
   },
   {
    "date": "2026-12-16",
    "visits": 9619,
    "engaged": 1202,
-   "robots": 8417
+   "engaged_robots": 1156,
+   "robots": 9573
   },
   {
    "date": "2026-12-17",
    "visits": 512,
    "engaged": 44,
-   "robots": 468
+   "engaged_robots": 25,
+   "robots": 493
   },
   {
    "date": "2026-12-18",
    "visits": 84,
    "engaged": 12,
-   "robots": 72
+   "engaged_robots": 1,
+   "robots": 73
   },
   {
    "date": "2026-12-19",
    "visits": 11,
    "engaged": 4,
-   "robots": 7
+   "engaged_robots": 1,
+   "robots": 8
   },
   {
    "date": "2026-12-20",
-   "visits": 34,
+   "visits": 35,
    "engaged": 0,
-   "robots": 34
+   "engaged_robots": 0,
+   "robots": 35
   }
  ],
  "google_ads_daily": [

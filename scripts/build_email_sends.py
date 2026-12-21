@@ -55,8 +55,7 @@ PACIFIC = ZoneInfo("America/Los_Angeles")   # same days as Google Analytics
 MIN_DELIVERED = 50
 SOURCES = ["hs_email", "dg_newsletter", "hubspot", "newsletter"]   # hubspot and newsletter: 16 Dec 2026 holiday newsletter
 # Towns that are data centres rather than readers (cloud and mail-security servers), and the email robot cities
-DATA_CENTRES = {"Ashburn", "Boardman", "Council Bluffs", "Des Moines", "Moses Lake", "Quincy", "The Dalles", "Prineville",
-                "Lenoir", "Santa Clara"} | set(f.ROBOT_CITIES)
+DATA_CENTRES = set(f.DATA_CENTRES) | set(f.ROBOT_CITIES)   # the list lives in fetch_data.py (21 Dec 2026)
 BURST = 5   # people on one day from one town on one browser and system: a link checker, not readers
 # Google Analytics tag -> HubSpot email record. Matched by the day visits started and the send's size (11 Dec 2026).
 EMAIL_TAGS = {
