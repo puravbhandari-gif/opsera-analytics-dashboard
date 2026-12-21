@@ -39,7 +39,7 @@ The front page. Its cards take their numbers from the files below: marketing pip
 
 The Going well, Needs attention and Do this week boxes, and one card per area. Claude Code writes the lines each Monday from the numbers; every line is checked against them.
 
-- [takeaways_boxes.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_boxes.csv): Takeaways tab: the Going well, Needs attention and Do this week lines for each view, written 2026-12-21. Sources: as each card says. 18 rows.
+- [takeaways_boxes.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_boxes.csv): Takeaways tab: the Going well, Needs attention and Do this week lines for each view, written 2026-12-21. Sources: as each card says. 17 rows.
 - [takeaways_cards.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_cards.csv): Takeaways tab: one card per area with its main number, the period before, why it matters and what to do. Blank means nothing notable. 48 rows.
 
 ## Hub and spoke campaigns tab
@@ -97,7 +97,7 @@ Each webinar, roundtable and event since 1 Apr, and the HubSpot sign-up lists, e
 
 - [events_one_row_each.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/events_one_row_each.csv): Each webinar, roundtable and event since 1 Apr 2026. Sign-ups, attended and meetings come from HubSpot; event page form fills from Google Analytics. Never add the two together. Blank means no data. 8 rows.
 - [hubspot_event_lists.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/hubspot_event_lists.csv): Event sign-up lists in HubSpot, each on its own (never added together). Source: HubSpot. 4 rows.
-- [luma_flutter.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/luma_flutter.csv): Events tab: Flutter 2026 guests on Luma by source tag, exported 2026-11-09. Valentina reported 509 registered. Source: Luma. 14 rows.
+- [luma_flutter.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/luma_flutter.csv): Events tab: Flutter 2026 guests on Luma by source tag, exported 2026-11-09. The events team reported 509 registered. Source: Luma. 14 rows.
 
 ## Email tab
 
@@ -179,7 +179,7 @@ Paid means sponsored posts. LinkedIn's own sheets disagree on reposts, so we lea
 
 From a LinkedIn post to the demo form, by account. Visits are matched to posts by the UTM tags on the post's link: utm_content brand-post (or utm_campaign brand-page, the profile button) is the brand page, utm_content kumar (or utm_campaign kumar, or the source "Kumar LinkedIn" on HubSpot-tracked links) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". Tagged links started on 27 Oct 2026 for the brand page and 17 Nov 2026 for Kumar. Product pages are the site menu's: /software-factory, /forge, /unified-insights, /agents, /agentic-devops, /salesforce-devops and /brickforge. Times seen and clicks come from LinkedIn, visits and steps from Google Analytics: never add them together, and never add the brand page and Kumar together. Brand page clicks are every click on a post; Kumar's are visits to links, only for his 3 latest posts.
 
-- [linkedin_to_site_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_posts.csv): LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify). 82 rows.
+- [linkedin_to_site_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_posts.csv): LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify). 85 rows.
 - [linkedin_to_site_steps.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_steps.csv): LinkedIn to website tab: visits from LinkedIn that opened a product page, /demo and sent the demo form, by day, account and tag. Source: Google Analytics. 100 rows.
 - linkedin_to_site_visits, split to stay small: LinkedIn to website tab: visits from LinkedIn by day, account, tag (campaign / content) and landing page, 2026-08-22 to 2026-12-20. Source: Google Analytics. Parts: [2026-Q3](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits_2026-Q3.csv), [2026-Q4](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits_2026-Q4.csv).
 

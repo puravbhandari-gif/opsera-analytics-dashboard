@@ -1,5 +1,5 @@
 {
-  "note": "Review site ratings for Opsera. Gartner Peer Insights blocks automated reads (Cloudflare check, tested 8 Dec 2026), so Purav pastes its numbers. G2 comes from the G2 connector (product opsera). Individual G2 reviews aren't on our G2 plan, so only Gartner reviews are listed. No reviewer names.",
+  "note": "Review site ratings for Opsera. Gartner Peer Insights blocks automated reads (Cloudflare check, tested 8 Dec 2026), so we paste its numbers. G2 comes from the G2 connector (product opsera). Individual G2 reviews aren't on our G2 plan, so only Gartner reviews are listed. No reviewer names.",
   "sites": [
     {
       "key": "gartner",
@@ -10,7 +10,7 @@
           "date": "2026-12-08",
           "rating": 4.3,
           "reviews": 19,
-          "how": "Pasted by Purav",
+          "how": "Pasted by us",
           "markets": [
             {
               "market": "DevOps Platforms",
@@ -30,7 +30,7 @@
           ]
         }
       ],
-      "how": "Pasted by Purav from Claude in Chrome"
+      "how": "Pasted by us from Claude in Chrome"
     },
     {
       "key": "g2",
@@ -39,6 +39,12 @@
       "snapshots": [
         {
           "date": "2026-12-08",
+          "rating": 4.6,
+          "reviews": 107,
+          "how": "G2 connector"
+        },
+        {
+          "date": "2026-12-21",
           "rating": 4.6,
           "reviews": 107,
           "how": "G2 connector"
@@ -70,7 +76,7 @@
       "site": "gartner",
       "date": "2026-11-24",
       "stars": 3,
-      "title": "Una opción interesante, esperando que madure.",
+      "title": "Una opci\u00f3n interesante, esperando que madure.",
       "title_en": "An interesting option, waiting for it to mature",
       "role": "Group Product Manager",
       "industry": "Consumer Goods",

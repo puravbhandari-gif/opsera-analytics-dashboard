@@ -2,7 +2,7 @@
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
  "start_date": "2026-08-22",
  "end_date": "2026-12-20",
- "pulled_at": "2026-12-21T09:41Z",
+ "pulled_at": "2026-12-21T10:55Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -17,8 +17,8 @@
  "product_pages": "(?i)^/(software-factory|forge|unified-insights|agents|agentic-devops|salesforce-devops|brickforge)(/.*)?/?$",
  "demo_page": "/demo",
  "linkedin_ends": {
-  "brand": "2026-12-12",
-  "kumar": "2026-12-14"
+  "brand": "2026-12-19",
+  "kumar": "2026-12-21"
  },
  "landed": [
   [
@@ -5226,7 +5226,7 @@
    "brand",
    "brand-page / flutter-2026-recap",
    "/",
-   1,
+   2,
    1
   ],
   [
@@ -14282,7 +14282,7 @@
    "brand",
    "brand-page / flutter-2026-recap",
    "/unified-insights",
-   1
+   2
   ],
   [
    "2026-12-20",
@@ -15096,7 +15096,7 @@
    "2026-12-20",
    "brand",
    "brand-page / flutter-2026-recap",
-   1,
+   2,
    0,
    0
   ]
@@ -15107,7 +15107,7 @@
    "account": "kumar",
    "title": "Enterprise AI adoption reached an all-time high in 2026, yet most enterprises are still looking for ...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_enterprise-ai-adoption-reached-an-all-time-activity-7538988885243244544-89pa",
-   "seen": null,
+   "seen": 538,
    "clicks": null,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [],
@@ -15118,10 +15118,52 @@
    "account": "kumar",
    "title": "Excited to share our billboards near SFO airport. \"Your AI. Your context. Our secure software factor...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_softwarefactory-ai-sdlc-activity-7539102094344192000-fXBa",
-   "seen": null,
+   "seen": 3743,
    "clicks": null,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [],
+   "scraped": true
+  },
+  {
+   "date": "2026-12-16",
+   "account": "brand",
+   "title": "Excited to share our billboards near SFO airport. \"Your AI. Your context. Our secure software factor...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7539150334535888896",
+   "seen": 3743,
+   "clicks": 0,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [],
+   "scraped": false
+  },
+  {
+   "date": "2026-12-16",
+   "account": "brand",
+   "title": "We sat down with Kumar Chivukula, CEO & Founder of Opsera, to get his predictions for 2027. He’s spe...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7539106909182930944",
+   "seen": 388,
+   "clicks": 29,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [],
+   "scraped": true
+  },
+  {
+   "date": "2026-12-15",
+   "account": "brand",
+   "title": "Recap of Flutter 2026, our 1st AI-SDLC Summit, is now LIVE: https://lnkd.in/dc5jVqGG On 1st October,...",
+   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7538649132303851521",
+   "seen": 817,
+   "clicks": 51,
+   "clicks_note": "LinkedIn counts every click on the post",
+   "paid": false,
+   "links": [
+    {
+     "page": "/events/flutter-2026-recap",
+     "tag": "brand-page / flutter-2026-recap",
+     "tagged": true
+    }
+   ],
    "scraped": true
   },
   {
@@ -15129,8 +15171,8 @@
    "account": "kumar",
    "title": "Venkat Gopalan, Chief Digital, Technology and Data Officer at Belcorp, received our Unified Engineer...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_venkat-gopalan-chief-digital-technology-activity-7538271603797762048-qPgm",
-   "seen": null,
-   "clicks": null,
+   "seen": 11447,
+   "clicks": 36,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [
     {
@@ -15146,7 +15188,7 @@
    "account": "kumar",
    "title": "It is a privilege to welcome Sheila Jordan to the Opsera Board of Directors. Sheila Jordan is one of...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_flutter2026-cio-securesoftwarefactory-activity-7536809902649032707-PhIB",
-   "seen": 7933,
+   "seen": 8775,
    "clicks": 10,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [
@@ -15163,8 +15205,8 @@
    "account": "brand",
    "title": "Sheila Jordan has joined the Opsera Board of Directors. As the former SVP and Chief Digital Technolo...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7536837167940050945",
-   "seen": 8076,
-   "clicks": 412,
+   "seen": 13472,
+   "clicks": 617,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
    "links": [],
@@ -15175,7 +15217,7 @@
    "account": "kumar",
    "title": "“The Hidden Security Risks Beneath Enterprise Software” is now out on Forbes Technology Council. AI ...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_the-hidden-security-risks-beneath-enterprise-activity-7536459919105986560-0u4R",
-   "seen": 264,
+   "seen": 302,
    "clicks": null,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [],
@@ -15186,7 +15228,7 @@
    "account": "brand",
    "title": "Tokens now count as part of what it costs to ship software. Consumption keeps rising, agentic tasks ...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7536474811867406336",
-   "seen": 375,
+   "seen": 434,
    "clicks": 10,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
@@ -15204,7 +15246,7 @@
    "account": "kumar",
    "title": "A small team at OpenAI merged about 1,500 pull requests without writing code by hand. Their engineer...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_what-is-ai-harness-engineering-enterprise-activity-7536097350331809792-sNt_",
-   "seen": 1677,
+   "seen": 1773,
    "clicks": 3,
    "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
    "links": [
@@ -15226,7 +15268,7 @@
    "account": "brand",
    "title": "Vasanthavishnu Vasudevan and Sudeepa Prakash are joining ELC tomorrow for a roundtable on \"Continuou...",
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7535750037109182465",
-   "seen": 946,
+   "seen": 985,
    "clicks": 41,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,

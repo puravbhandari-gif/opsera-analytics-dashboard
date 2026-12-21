@@ -382,8 +382,9 @@ function periodsFor(mode, start, last) {
       prevName: `${quarterName(ps)}, ${prev ? range(prev.start, prev.end) : "same days"}`, none: `Comparison starts in ${quarterName(addDays(quarterEnd(qs), 1))}` };
   }
   if (mode === "quarter") {
-    const cur = quarterOf(last);
-    const prev = quarterOf(addDays(cur.start, -1));
+    // the same number of days before it (Purav, 21 Dec 2026): 3 calendar months back can be 91 days against 92
+    const cur = quarterOf(last), n = Math.round((toDate(cur.end) - toDate(cur.start)) / 864e5);
+    const prev = { start: addDays(cur.start, -(n + 1)), end: addDays(cur.start, -1) };
     return { cur: cur.start >= start ? cur : { start, end: last }, prev: prev.start >= start ? prev : null,
       prevName: "3 months before", none: "No earlier 3 months yet" };
   }
@@ -509,7 +510,10 @@ function fillCompare(spec) {
         const fullQ = lq >= spec.start && lq !== p.cur.start && m.value(lq, quarterEnd(lq)) ? ` ${quarterName(lq)}, the last full quarter: ${m.fmt(m.value(lq, quarterEnd(lq)))}${m.extra ? `, ${m.extra(lq, quarterEnd(lq))}` : ""}.` : "";
         return card(m.label, yet ? "None yet" : "None", `No ${m.none} created ${range(p.cur.start, p.cur.end)}${yet ? " so far" : ""}.${fullQ}${note ? ` ${note}.` : ""}`);
       }
-      return card(m.label, m.fmt(cur), [m.first ? m.first(p.cur.start, p.cur.end) : "", m.extra ? m.extra(p.cur.start, p.cur.end) : "", sub, note].filter(Boolean).join(". "), m.noDelta ? "" : cmpDelta(cur, prev, m.lowerIsBetter));
+      // `deltaBy` (21 Dec 2026, Purav): the arrow and its words follow another number, e.g. visits without robots, not the raw total
+      const dCur = m.deltaBy ? m.deltaBy(p.cur.start, p.cur.end) : cur, dPrev = m.deltaBy ? (p.prev ? m.deltaBy(p.prev.start, p.prev.end) : null) : prev;
+      const dNote = m.deltaBy ? `${m.deltaLabel}: ${m.fmt(dCur)}${p.prev ? ` (${p.prevName.toLowerCase()}: ${m.fmt(dPrev)})` : ""}; the arrow follows this` : "";
+      return card(m.label, m.fmt(cur), [m.first ? m.first(p.cur.start, p.cur.end) : "", m.extra ? m.extra(p.cur.start, p.cur.end) : "", sub, note, dNote].filter(Boolean).join(". "), m.noDelta ? "" : cmpDelta(dCur, dPrev, m.lowerIsBetter));
     }).join("");
     $(`${spec.id}-cmp-source`).textContent = (p.why ? `${p.why} ` : "") + spec.source(p.cur.start, p.cur.end) +
       (p.prev ? ` Compared with ${range(p.prev.start, p.prev.end)}.` : "");
@@ -731,16 +735,21 @@ function renderVisits(d) {
 
   const all = rangeSum(d.daily, "sessions"), engaged = rangeSum(d.daily, "engagedSessions");
   const robots = rangeSum(d.email_robots_daily || [], "robots");   // non-engaged visits with an email-robot sign (see fetch_data.py)
-  const emailRows = d.daily.map((r) => ({ date: r.date, visits: emailByDay[r.date] || 0 }));
+  const emailEngagedByDay = Object.fromEntries(d.channel_daily.filter((r) => r.sessionDefaultChannelGroup === "Email").map((r) => [r.date, r.engagedSessions]));
+  const emailRows = d.daily.map((r) => ({ date: r.date, visits: emailByDay[r.date] || 0, engaged: emailEngagedByDay[r.date] || 0 }));
+  const clean = (a, b) => all(a, b) - robots(a, b);   // visits without email robots: what the arrows follow (21 Dec 2026)
   compare({ id: "visits", start: d.start_date, last: lastFullDayPacific(d.end_date, d.pulled_at),
     source: (a, b) => `${src}, ${range(a, b)} (Pacific time).`, metrics: [
-      { label: "All visits", value: all, fmt: num, sub: (a, b) => `Includes robots. Without email robots: ${num(all(a, b) - robots(a, b))}` },
+      { label: "All visits", value: all, fmt: num, sub: "Includes robots", deltaBy: clean, deltaLabel: "Without email robots" },
       { label: "Engaged visits", value: engaged, fmt: num, sub: "Stayed 10+ seconds, saw 2+ pages, or filled a form" },
-      { label: "Visits from email", value: rangeSum(emailRows, "visits"), fmt: num },
-      { label: "Share who engaged", value: (a, b) => (all(a, b) ? (engaged(a, b) / all(a, b)) * 100 : null), fmt: (v) => pct(v, 1), whole: false, yfmt: (v) => `${v}%` },
+      { label: "Visits from email", value: rangeSum(emailRows, "visits"), fmt: num, sub: "Includes email link checkers",
+        deltaBy: rangeSum(emailRows, "engaged"), deltaLabel: "Engaged visits from email" },
+      { label: "Share who engaged", value: (a, b) => (all(a, b) ? (engaged(a, b) / all(a, b)) * 100 : null), fmt: (v) => pct(v, 1), whole: false, yfmt: (v) => `${v}%`,
+        sub: "Out of all visits", deltaBy: (a, b) => (clean(a, b) ? (engaged(a, b) / clean(a, b)) * 100 : null), deltaLabel: "Out of visits without email robots" },
       ...(d.daily.some((r) => r.userEngagementDuration != null) ? [{ label: "Average engagement time per visit",
         value: (a, b) => (all(a, b) ? rangeSum(d.daily, "userEngagementDuration")(a, b) / all(a, b) : null), fmt: dur, whole: false, yfmt: (v) => dur(v),
-        sub: (a, b) => `Time the page was in front of people, over all visits, as Google Analytics counts it. Without email robots: ${dur(rangeSum(d.daily, "userEngagementDuration")(a, b) / Math.max(1, all(a, b) - robots(a, b)))}` }] : []),
+        sub: "Time the page was in front of people, over all visits, as Google Analytics counts it",
+        deltaBy: (a, b) => (clean(a, b) ? rangeSum(d.daily, "userEngagementDuration")(a, b) / clean(a, b) : null), deltaLabel: "Without email robots" }] : []),
     ] });
 }
 
@@ -1310,8 +1319,8 @@ function dealsIn(hub, mode, a, keep = () => true, b = null) {
   let end = mode === "week" ? addDays(a, 6) : mode === "month" ? (monthEnd(a) < hub.end_date ? monthEnd(a) : hub.end_date) : hub.end_date;
   if (mode === "quarter") {
     // the stored 3 months end on the HubSpot pull day; a funnel that ends a day or two earlier uses the nearest one
-    const q = quarterOf(hub.end_date);
-    const p = quarterOf(addDays(q.start, -1));
+    const q = quarterOf(hub.end_date), n = Math.round((toDate(q.end) - toDate(q.start)) / 864e5);
+    const p = { start: addDays(q.start, -(n + 1)), end: addDays(q.start, -1) };   // the same number of days (21 Dec 2026)
     const near = [q, p].find((x) => Math.abs(toDate(x.start) - toDate(a)) <= 7 * 864e5);
     if (!near) return null;
     ({ start, end } = near);
@@ -3008,7 +3017,7 @@ function renderLuma(l) {
   $("events-luma-panel").hidden = false;
   // Luma's file is the number shown; Valentina reported a different total (Purav, 23 Nov 2026)
   $("events-luma-cards").innerHTML = card("Registered", num(l.registered), `${num(l.waitlist)} on the waitlist, ${num(l.declined)} declined` +
-    (l.reported_registered && l.reported_registered !== l.registered ? `. Valentina reported ${num(l.reported_registered)}` : "")) +
+    (l.reported_registered && l.reported_registered !== l.registered ? `. The events team reported ${num(l.reported_registered)}` : "")) +
     card("Confirmed", num(l.confirmed)) + card("Attended", num(l.attended), `${num(l.attended - l.attended_staff)} without Opsera staff`);
   $("events-luma-sources").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Where they registered from (UTM source)</th><th class="num" scope="col">Registered</th><th class="num" scope="col">Confirmed</th><th class="num" scope="col">Attended</th></tr></thead><tbody>${
     l.sources.map((s) => `<tr><td>${esc(s.source)}</td><td class="num">${num(s.registered)}</td><td class="num">${num(s.confirmed)}</td><td class="num">${num(s.attended)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -3026,6 +3035,9 @@ function openCampaigns() {
 // HubSpot puts its campaign number in front of the name in link tags ("50406442-DG-FY27-..."); one name per campaign
 const campaignKey = (n) => { const x = n.replace(/^\d+-/, "").trim(); return /\s/.test(x) ? x : x.replace(/\+/g, " "); };   // "Magic+Quadrant+2026" is a link tag with + for spaces
 const leftOutCampaign = (n) => /\b(abm|abx|microsite)\b/i.test(n) || /^ET-/.test(n) || /^[a-z0-9-]+\.[a-z]{2,}$/i.test(n);
+// Email sources whose unengaged visits are link checkers (NEWSLETTER_SOURCES in scripts/fetch_data.py, 21 Dec 2026)
+const EMAIL_ROBOT_SOURCES = new Set(["dg_newsletter", "hs_email", "hubspot", "newsletter"]);
+
 function renderCampaigns(d, hub) {
   const gaLast = lastFullDayPacific(d.end_date, d.pulled_at);
   const dayOf = (i) => addDays(d.start_date, i);
@@ -3036,9 +3048,14 @@ function renderCampaigns(d, hub) {
     const row = (name) => rows[campaignKey(name)] || (rows[campaignKey(name)] = { name: campaignKey(name), visits: 0, engaged: 0, forms: 0,
       emails: 0, sends: 0, opens: 0, clicks: 0, deals: 0, amount: 0 });
     const inRange = (date) => date >= cur.start && date <= cur.end;
-    for (const [day, c, , v, e] of d.campaign_visits) {
+    // Email link checkers (21 Dec 2026, Purav): visits from email links with no engagement are robots, the same rule as
+    // Website visits (EMAIL_ROBOT_SOURCES, NEWSLETTER_SOURCES in fetch_data.py), so only engaged email visits count here
+    let robotsOut = 0;
+    for (const [day, c, s, v, e] of d.campaign_visits) {
       if (!inRange(dayOf(day)) || leftOutCampaign(campaignKey(d.campaigns[c]))) continue;
-      const r = row(d.campaigns[c]); r.visits += v; r.engaged += e;
+      const robot = EMAIL_ROBOT_SOURCES.has(String(d.sources[s] || "").split(" / ")[0]);
+      const r = row(d.campaigns[c]); r.visits += robot ? e : v; r.engaged += e;
+      if (robot) robotsOut += v - e;
     }
     for (const [day, , c, n] of d.forms) {
       if (c < 0 || !inRange(dayOf(day)) || leftOutCampaign(campaignKey(d.campaigns[c]))) continue;
@@ -3067,7 +3084,8 @@ function renderCampaigns(d, hub) {
       { key: "deals", label: "Deals", num: true, fmt: num },
       { key: "amount", label: "Deal amount", num: true, fmt: money },
     ] });
-    $("campaigns-source").textContent = `Visits, engaged visits and form fills: Google Analytics, ${range(cur.start, cur.end)} (Pacific time). Form fills leave out job applications.`;
+    $("campaigns-source").textContent = `Visits, engaged visits and form fills: Google Analytics, ${range(cur.start, cur.end)} (Pacific time). Form fills leave out job applications. ` +
+      `Visits leave out email link checkers: visits from email links (tagged hs_email, dg_newsletter, hubspot or newsletter) with no engagement${robotsOut ? `, ${num(robotsOut)} in this period` : ""}, the same as Website visits.`;
     drawAdsFor(cur);
     $("campaigns-hub-source").textContent = `Emails and deals: HubSpot. ${emailNumbersNote(hub)} Deals updated ${dayYear(hub.pulled_at.slice(0, 10))}. Emails by the day they were sent; deals by the day they were created, open, won or lost.`;
   };

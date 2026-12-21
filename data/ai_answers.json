@@ -1,7 +1,7 @@
 {
  "how_to_update": "scripts/fetch_ai_answers.py fills this file on the Monday run once the AHREFS_API_KEY secret exists. Until then Claude Code fills it by hand from Ahrefs Brand Radar: ask \"refresh the AI answer checks\". Each check string has 1 character per day from first_check to last_check: 1 = the answer named Opsera, 0 = it didn't, - = no check ran.",
  "source": "Ahrefs Brand Radar",
- "pulled": "2026-12-15",
+ "pulled": "2026-12-21",
  "first_check": "2026-10-26",
  "last_check": "2026-12-13",
  "assistants": [
@@ -141,5 +141,5 @@
    "first_check": "2026-12-09"
   }
  ],
- "revised_note": "Ahrefs revised its past ChatGPT results: on 7 Dec it showed ChatGPT naming Opsera 5 times (31 Oct to 14 Nov) on questions without \"Opsera\"; on 15 Dec it shows none, and its saved answer for 13 Nov doesn't name Opsera. These counts follow Ahrefs as read on 15 Dec."
+ "revised_note": "Ahrefs revised its past ChatGPT results: on 7 Dec it showed ChatGPT naming Opsera 5 times (31 Oct to 14 Nov) on questions without \"Opsera\"; on 15 Dec it shows none, and its saved answer for 13 Nov doesn't name Opsera. These counts follow Ahrefs as read on 15 Dec. Checked again on 21 Dec: Ahrefs ran no new checks after 13 Dec. Its answers for 14 to 21 Dec are the 13 Dec answers carried forward, so they aren't counted as new checks."
 }

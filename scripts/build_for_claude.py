@@ -662,7 +662,7 @@ def extra_tabs():
     if lu.get("sources"):
         write("luma_flutter", ["source_tag", "registered", "confirmed", "attended"], [["All", lu["registered"], lu["confirmed"], lu["attended"]]]
               + [[x["source"], x["registered"], x["confirmed"], x["attended"]] for x in lu["sources"]],
-              f"Events tab: Flutter 2026 guests on Luma by source tag, exported {lu.get('exported')}. Valentina reported {lu.get('reported_registered')} registered. Source: Luma")
+              f"Events tab: Flutter 2026 guests on Luma by source tag, exported {lu.get('exported')}. The events team reported {lu.get('reported_registered')} registered. Source: Luma")
     # Leads tab: demo requests by product
     dp = load("leads.json").get("demo_by_product") or []
     if dp:

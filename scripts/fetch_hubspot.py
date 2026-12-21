@@ -34,7 +34,8 @@ PACIFIC = ZoneInfo("America/Los_Angeles")   # same days as Google Analytics
 LINKEDIN_UTM = {"linkedin", "kumar link", "opseralinkedin", "opserasocial"}
 EVENT_LISTS = [   # (key, line label, exact HubSpot list name, note)
     ("flutter_guests", "Flutter 2026: signed up (early Luma copy, 2 Sep)", "Opsera Flutter 2026_ The AI-SDLC Summit - Guests - 2026-09-02-20-27-29.csv", "An early copy of the Luma list. Luma's full list is above"),
-    ("flutter_attended", "Flutter 2026: attended", "Flutter 2026 Attendees", ""),
+    ("flutter_attended", "Flutter 2026: attended", "Flutter 2026 Attendees",
+     "The HubSpot list \"Flutter 2026 Attendees\", kept apart from Luma. Luma counts 119 checked in, 94 of them not Opsera staff"),   # 119 (Luma) against 86 explained, 21 Dec 2026
     ("tokenomics", "Tokenomics webinar", "DG-FY27-Q3-Tokenomics-Webinar", "May overlap with the website event form"),
     ("gartner_scans", "Gartner booth scans", "Gartner IT Symposium 2026 booth scans", "Booth scans, not sign-ups"),
 ]
@@ -499,12 +500,12 @@ def summarise_deals(deal_rows, end):
     while m <= end_d:
         nxt = add_months(m, 1)
         months.append((m, min(nxt - dt.timedelta(1), end_d))); m = nxt
-    q_end = end_d
-    for _ in range(2):   # the last 3 months, and the 3 months before
-        q_start = add_months(q_end, -3) + dt.timedelta(1)
-        if q_start >= start_d:
-            quarters.append((q_start, q_end))
-        q_end = q_start - dt.timedelta(1)
+    # the last 3 months, and the same number of days before them (Purav, 21 Dec 2026: equal days, not 3 calendar months)
+    q_start = add_months(end_d, -3) + dt.timedelta(1)
+    n = (end_d - q_start).days
+    for a, b in ((q_start, end_d), (q_start - dt.timedelta(n + 1), q_start - dt.timedelta(1))):
+        if a >= start_d:
+            quarters.append((a, b))
 
     def totals(periods):
         out = []

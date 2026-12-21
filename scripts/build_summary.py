@@ -17,6 +17,9 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+# Email sources whose unengaged visits are link checkers (NEWSLETTER_SOURCES in fetch_data.py, 21 Dec 2026)
+EMAIL_ROBOT_SOURCES = {"dg_newsletter", "hs_email", "hubspot", "newsletter"}
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 OUT = DATA / "summary.json"
 WRITTEN = DATA / "summary_takeaways.json"   # takeaways Claude Code writes when asked, checked here like the API's
@@ -108,7 +111,9 @@ def periods_for(mode, start, last, full_month=True):
         return cur, ((p, pe) if p >= start else None), f"in the same days of {quarter_name(p)}"
     if mode == "quarter":
         q = lambda e: (add_days(add_months(e, -3), 1), e)
-        cur, prev = q(last), q(add_days(q(last)[0], -1))
+        cur = q(last)   # the same number of days before it (Purav, 21 Dec 2026), not 3 calendar months
+        n = (d(cur[1]) - d(cur[0])).days
+        prev = (add_days(cur[0], -(n + 1)), add_days(cur[0], -1))
         return (cur if cur[0] >= start else (start, last)), (prev if prev[0] >= start else None), "the 3 months before"
     if mode == "week":
         end = last if d(last).weekday() == 6 else add_days(last, -(d(last).weekday() + 1))
@@ -260,17 +265,17 @@ def visits(mode):
     un = ch.get("Unlabelled", [0, 0])
     jump = bool(prev) and notable(un[0], un[1], 100) and un[0] > un[1]   # a jump in unlabelled visits is likely robots, not growth
     movers = sorted(((k, x) for k, x in ch.items() if notable(x[0], x[1], 100) and k != "Unlabelled"), key=lambda kv: -abs(kv[1][0] - kv[1][1]))
-    details = [("robots", f"Unlabelled visits jumped to {n(un[0])}, up from {n(un[1])}. These are likely robots, not real growth.")] if jump else []
-    details += [("channel", f"The biggest change was {k}: {n(x[0])} visits, {'up' if x[0] > x[1] else 'down'} from {n(x[1])}. Visits by source still include robots.") for k, x in movers[:1]]
+    details = [("channel", f"The biggest change was {k}: {n(x[0])} visits, {'up' if x[0] > x[1] else 'down'} from {n(x[1])}. Visits by source still include robots.") for k, x in movers[:1]]
     a = area(cur, prev, before, {"all_visits_including_robots": t("sessions", cur), "all_visits_including_robots_before": t("sessions", prev),
                                     "unlabelled_visits": un[0], "unlabelled_visits_before": un[1], "unlabelled_jump_is_likely_robots": jump,
                                     "visits_by_channel": {k: x[0] for k, x in sorted(ch.items(), key=lambda kv: -kv[1][0])[:6]},
                                     "visits_by_channel_before": {k: x[1] for k, x in sorted(ch.items(), key=lambda kv: -kv[1][0])[:6]}},
                 [("visits_without_email_robots", "Visits without email robots", clean(cur), clean(prev), 200), ("engaged_visits", "Engaged visits", t("engagedSessions", cur), t("engagedSessions", prev), 100)],
-                details, rel=0.10)   # website visits move less, so 10% counts (agreed 3 Nov 2026)
-    if jump:
-        a["lead"] = details[0]   # worth saying even when real visits barely moved
-        a["short"] = f"Unlabelled visits jumped to {n(un[0])}, likely robots."
+                details + ([("robots", f"In visits by source, which include robots, unlabelled visits jumped to {n(un[0])}, up from {n(un[1])}. "
+                                        "These are likely robots, not real growth.")] if jump else []),
+                rel=0.10)   # website visits move less, so 10% counts (agreed 3 Nov 2026)
+    # The unlabelled jump no longer leads (Purav, 21 Dec 2026): it sat under a headline that already leaves email robots out,
+    # so it now comes after the channel line and says it's about visits by source.
     return a
 
 
@@ -323,10 +328,13 @@ def campaigns(mode):
     if not cur:
         return None
     by = collections.defaultdict(lambda: [0, 0, 0])
-    for day, c, _, v, e in lk["campaign_visits"]:
+    for day, c, s, v, e in lk["campaign_visits"]:
         k = campaign_key(lk["campaigns"][c])
         if LEFT_OUT_CAMPAIGN.search(k):
             continue
+        # email link checkers (21 Dec 2026, Purav): unengaged visits from email links are robots, as on Website visits
+        if lk["sources"][s].split(" / ")[0] in EMAIL_ROBOT_SOURCES:
+            v = e
         date = add_days(lk["start_date"], day)
         if cur[0] <= date <= cur[1]:
             by[k][0] += v; by[k][1] += e
@@ -426,9 +434,8 @@ def linkedin_exec(mode):
     cur, prev, before = periods_for(mode, k["start_date"], k["end_date"])
     if not cur:
         return None
-    if mode == "month" and cur[1] != month_end(cur[0]):
-        NOTES.append(f"Kumar's export ends on {day_name(k['end_date'])}, so Month shows once it covers the whole month.")
-        return None
+    # Month: this month so far against the same days of the month before, like the company page (Purav, 21 Dec 2026:
+    # LinkedIn to 21 Dec for Kumar). Kumar's exports now carry a daily run, so the whole-month wait isn't needed.
     t = lambda key, p, rows=k["daily"]: total(rows, key, *p) if p else None
     return area(cur, prev, before, {},
                 [("times_seen", "Times Kumar's posts were seen", t("seen", cur), t("seen", prev), 1000),
@@ -450,12 +457,12 @@ def youtube(mode):
 
 
 AREAS = [("pipeline", "Pipeline", pipeline, "Salesforce deals as synced to HubSpot, marketing deals"),
-         ("leads", "Leads", leads, "Google Analytics, form fills"),
+         ("leads", "Leads", leads, "HubSpot DG-Demo Requests campaign"),
          ("journey", "Customer journey", journey, "HubSpot, marketing contacts and meetings"),
          ("visits", "Website visits", visits, "Google Analytics"),
          ("search", "Google search", search, "Search Console"),
          ("aeo", "AEO", aeo, "Google Analytics, visits from AI tools"),
-         ("campaigns", "Campaigns", campaigns, "Google Analytics, tagged campaign links"),
+         ("campaigns", "Campaigns", campaigns, "Google Analytics, tagged campaign links, without email link checkers"),
          ("events", "Events", events, "HubSpot and Salesforce event campaigns"),
          ("content", "Content", content, "Google Analytics, landing pages"),
          ("linkedin", "LinkedIn brand", linkedin_brand, "LinkedIn company page exports"),

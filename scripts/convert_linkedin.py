@@ -123,10 +123,12 @@ KUMAR_OCTOBER = [   # (key, label, start, end); each export is its own period, n
     # Exported 14 Dec 2026 (downloaded 4 times, all identical): carries the daily run on; 14 Dec was still being counted
     ("dec3_7d", "8 to 14 Dec", "2026-12-08", "2026-12-14"),
     # Exported 21 Dec 2026 (downloaded 3 times; the last copy kept, 21 Dec still being counted): carries the daily run on
-    # from 15 Dec only (Purav, 21 Dec 2026); 8 to 14 Dec stay as the 14 Dec export gave them
     ("dec4_14d", "8 to 21 Dec", "2026-12-08", "2026-12-21"),
 ]
-KUMAR_RUN_FROM = {"dec4_14d": "2026-12-15"}
+# Every day a new export covers is reloaded from it, not just the new days (Purav, 21 Dec 2026): LinkedIn keeps counting
+# for a few days, so the newest export wins on every day it has. (On 21 Dec 14 Dec had stayed at its early count, 241
+# seen, against 2,542 in the 21 Dec export.) Leave this empty.
+KUMAR_RUN_FROM = {}
 
 
 def stop(msg):
