@@ -1,22 +1,21 @@
 name: Late-post check
 
-# Every hour (Purav, 16 Dec 2026): if a scheduled post or the Monday update hasn't gone out within 2 hours of when it's
-# due, Purav gets one Slack DM saying which one and why (scripts/late_check.py). It never posts to a channel.
-# Runs on GitHub's own hourly schedule (Purav, 16 Dec 2026: the outside timer is parked). GitHub can start
-# these late or skip some, so a DM may come a few hours after the 2-hour mark. It replaces the Monday update check.
+# Once a day (Purav, 21 Dec 2026): at most one Slack DM to Purav listing every scheduled post that was late or skipped
+# in the 24 hours before 10am India time, with the reason for each (scripts/late_check.py). It never posts to a channel.
+# Paused until Purav approves the sample: started only with the "Run workflow" button for now. When approved, add
+#   schedule: - cron: "30 4 * * *"   (10:00 India time)
+# The hourly one-DM-per-miss version ran 16 to 21 Dec 2026 and sent too many DMs.
 on:
-  schedule:
-    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Only print the DMs it would send"
+        description: "Only print the DM it would send"
         type: boolean
         default: false
 
 permissions:
   actions: read     # to read the runs and their logs
-  contents: write   # to save which misses were already reported
+  contents: write   # to save that today's DM went out
 
 concurrency:
   group: late-check
@@ -32,17 +31,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: DM Purav about any late post
+      - name: DM Purav the late or skipped posts
         env:
           GH_TOKEN: ${{ github.token }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           # Always Purav's DM: the test switch, and "TEST " keeps a missing test webhook from falling back to a channel
           SLACK_TEST: "true"
           SLACK_WEBHOOK_LATE: ${{ format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) }}
+          # Only to check, without posting, whether a content alert that never ran had anything new
+          CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
-          pip install -q requests
+          pip install -q requests google-auth
           python scripts/late_check.py ${{ inputs.dry_run && '--dry-run' || '' }}
-      - name: Save which misses were reported
+      - name: Save that today's DM went out
         if: ${{ !inputs.dry_run }}
         run: |
-          bash scripts/save_posts_log.sh "Late-post check: reported a late post"
+          bash scripts/save_posts_log.sh "Late-post check: sent the daily DM"

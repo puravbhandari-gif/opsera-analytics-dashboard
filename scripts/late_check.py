@@ -1,16 +1,18 @@
-"""Late-post check (Purav, 16 Dec 2026): if a scheduled post or the Monday update hasn't gone out within 2 hours of when
-it's due, send Purav one Slack DM saying which one and why. Runs on GitHub's hourly schedule (outside timer parked 16 Dec 2026).
-It replaces the Monday update check, removed 16 Dec 2026.
+"""Daily late-post DM (Purav, 21 Dec 2026): at most one Slack DM a day, at 10am India time, listing every scheduled post
+that was late or skipped in the 24 hours before it, with the reason for each. Replaces the hourly one-DM-per-miss check
+(16 to 21 Dec 2026), which also replaced the old Monday update check.
 
+- The 24 hours: due times from 08:00 India time two days back to 08:00 today, so a post is at least 2 hours past due
+  when it's judged and no day is covered twice.
 - The Monday update: due Mon 07:47 India time. Done when main has its "Update numbers <date>" commit.
 - The weekly numbers post: due Tue 10:47 India time, from 22 Dec 2026. Done when data/posts_log.json has the week.
 - The Tuesday demo requests post: due Tue 8:00am Pacific. Done when data/posts_log.json has the week.
-- The daily content alert: due 09:37 India time. Done when that day's run passed (on a day with nothing new it posts
-  nothing, by design, so only a run that didn't happen or failed is reported).
-- Why: GitHub hasn't started the run, the run stopped on purpose (with its reason), or it failed (with its error line).
-  A run still going isn't reported yet.
-- Each miss is reported once ("warned:" keys in data/posts_log.json). Only misses due in the last 26 hours count.
-- Run with --dry-run to print the DMs instead of sending them. LATE_CHECK_NOW (an ISO time in UTC) pretends it's then.
+- The daily content alert: due 09:37 India time. Never listed on a day with nothing new: a run that printed
+  "Nothing new today." is skipped, and if no run happened the alert is checked without posting.
+- Late means it went out more than 2 hours after it was due. Why: when GitHub started the first run, or why that run
+  didn't post (its stop line or error line). Skipped means it still hasn't gone out.
+- One DM a day ("digest:<date>" in data/posts_log.json); nothing to list means no DM.
+- Run with --dry-run to print the DM instead of sending it. LATE_CHECK_NOW (an ISO time in UTC) pretends it's then.
 """
 import datetime as dt
 import json
@@ -28,7 +30,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "puravbhandari-gif/opsera-analytics-d
 INDIA, PACIFIC, UTC = ZoneInfo("Asia/Kolkata"), ZoneInfo("America/Los_Angeles"), dt.timezone.utc
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-GRACE, WINDOW = dt.timedelta(hours=2), dt.timedelta(hours=26)
+GRACE = dt.timedelta(hours=2)
 WEEKLY_FROM = dt.date(2026, 12, 22)
 
 
@@ -44,19 +46,6 @@ def week_name(sunday):
 def india(t):
     t = t.astimezone(INDIA)
     return f"{DAYS[t.weekday()]} {day_month(t)} at {t:%H:%M}"
-
-
-def last_due(now, weekday, hour, minute, zone):
-    """The latest due time on or before now - 2 hours: weekday 0 is Monday, None for every day, in the given time zone."""
-    t = (now - GRACE).astimezone(zone)
-    for back in range(8):
-        d = (t - dt.timedelta(days=back)).date()
-        if weekday is not None and d.weekday() != weekday:
-            continue
-        due = dt.datetime(d.year, d.month, d.day, hour, minute, tzinfo=zone)
-        if due <= now - GRACE:
-            return due.astimezone(UTC)
-    return None
 
 
 def gh(*args):
@@ -94,75 +83,160 @@ def reason(run):
     return "the run failed" if run.get("conclusion") == "failure" else "the run finished without posting"
 
 
-def why(workflows, due, event=None):
-    """(still running, reason, run link) from the newest run since the due time of the first workflow that has one."""
+def first_run(workflows, due, event=None):
+    """The first run of these workflows started at or after the due time, or None."""
+    rs = []
     for wf in workflows:
-        rs = runs_since(wf, due, event if wf == "update.yml" else None)
-        if not rs:
-            continue
-        if any(r["status"] != "completed" for r in rs):
-            return True, None, None
-        r = max(rs, key=lambda x: x["created_at"])
-        return False, reason(r), r["html_url"]
-    return False, "GitHub hasn't started the run yet", None
+        rs += runs_since(wf, due, event if wf == "update.yml" else None)
+    return min(rs, key=lambda r: r["created_at"]) if rs else None
+
+
+def started(run):
+    return dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+
+
+def hours(delta):
+    m = round(delta.total_seconds() / 60)
+    h, m = divmod(m, 60)
+    out = [f"{h} hour{'s' if h != 1 else ''}"] if h else []
+    return " ".join(out + ([f"{m} minute{'s' if m != 1 else ''}"] if m or not h else []))
+
+
+def late_why(workflows, due, event=None):
+    """Why something that went out late was late: GitHub started late, or the first run didn't post."""
+    r = first_run(workflows, due, event)
+    if r is None:
+        return "it went out without a scheduled run"
+    if started(r) - due > GRACE:
+        return "GitHub started the run late"
+    return f"the first run at {india(started(r))[-5:]} didn't post because {reason(r).removeprefix('the run ')}"
+
+
+def skip_why(workflows, due, event=None):
+    """(reason, link) for something that still hasn't gone out."""
+    rs = []
+    for wf in workflows:
+        rs += runs_since(wf, due, event if wf == "update.yml" else None)
+    if not rs:
+        return "GitHub hasn't started the run yet", None
+    if any(r["status"] != "completed" for r in rs):
+        return "a run is going now", None
+    r = max(rs, key=lambda x: x["created_at"])
+    return reason(r), r["html_url"]
+
+
+def run_log(run):
+    try:
+        return gh("run", "view", str(run["id"]), "-R", REPO, "--log")
+    except RuntimeError:
+        return ""
+
+
+def alert_has_new():
+    """Whether the content alert would post anything now, checked without posting. None if it can't be checked."""
+    r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "publish_alerts.py"), "--dry-run"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return None
+    return "Nothing new today." not in r.stdout
+
+
+def window(now):
+    """(anchor, start, end): the 10am India time this DM belongs to, and the due times it covers."""
+    t = now.astimezone(INDIA)
+    anchor = dt.datetime(t.year, t.month, t.day, 10, 0, tzinfo=INDIA)
+    if anchor > t:
+        anchor -= dt.timedelta(days=1)
+    end = anchor - GRACE
+    return anchor, end - dt.timedelta(days=1), end
+
+
+def dues(start, end, weekday, hour, minute, zone):
+    """Due times in [start, end): weekday 0 is Monday, None for every day."""
+    out = []
+    d = start.astimezone(zone).date() - dt.timedelta(days=1)
+    while d <= end.astimezone(zone).date():
+        due = dt.datetime(d.year, d.month, d.day, hour, minute, tzinfo=zone)
+        if (weekday is None or d.weekday() == weekday) and start <= due < end:
+            out.append(due.astimezone(UTC))
+        d += dt.timedelta(days=1)
+    return out
+
+
+def item(name, due, done_at, workflows, event=None, ran=False):
+    """One line, or None when it went out on time. ran: say "ran" instead of "went out" (the Monday update)."""
+    went, hasnt = ("ran", "hasn't run") if ran else ("went out", "hasn't gone out")
+    if done_at is not None:
+        if done_at - due <= GRACE:
+            return None
+        return (f"{name}: due {india(due)}, {went} {india(done_at)}, {hours(done_at - due)} late. "
+                f"Why: {late_why(workflows, due, event)}.")
+    because, link = skip_why(workflows, due, event)
+    return f"{name}: due {india(due)}, {hasnt}. Why: {because}." + (f" Run: {link}" if link else "")
 
 
 def checks(now):
-    out = []
-    # The Monday update: Mon 07:47 India time
-    due = last_due(now, 0, 7, 47, INDIA)
-    if due and now - due <= WINDOW:
-        day = due.date().isoformat()
-        subjects = subprocess.run(["git", "log", f"--since={due.isoformat()}", "--format=%s", "origin/main"],
-                                  capture_output=True, text=True).stdout.splitlines()
-        if f"Update numbers {day}" not in subjects:
-            out.append((f"update:{day}", f"Late update: the Monday dashboard update hasn't run. It was due {india(due)} India time.",
-                        ["update.yml"], due, None))
-    # The weekly numbers post: Tue 10:47 India time, from 22 Dec 2026
-    due = last_due(now, 1, 10, 47, INDIA)
-    if due and now - due <= WINDOW and due.date() >= WEEKLY_FROM:
+    _, start, end = window(now)
+    lines = []
+    commits = subprocess.run(["git", "log", f"--since={(start - dt.timedelta(days=1)).isoformat()}", "--format=%cI %s", "origin/main"],
+                             capture_output=True, text=True).stdout.splitlines()
+    for due in dues(start, end, 0, 7, 47, INDIA):
+        day = due.astimezone(INDIA).date().isoformat()
+        times = [dt.datetime.fromisoformat(c.split(" ", 1)[0]) for c in commits if c.split(" ", 1)[1:] == [f"Update numbers {day}"]]
+        lines.append((due, item("Monday dashboard update", due, min(times) if times else None, ["update.yml"], ran=True)))
+    for due in dues(start, end, 1, 10, 47, INDIA):
         sunday = due.astimezone(INDIA).date() - dt.timedelta(days=2)
-        if not posts_log.posted(f"weekly:{sunday}"):
-            out.append((f"weekly:{sunday}", f"Late post: the weekly numbers post for {week_name(sunday)} hasn't gone out. It was due {india(due)} India time.",
-                        ["update.yml", "weekly-post.yml"], due, "workflow_dispatch"))
-    # The Tuesday demo requests post: Tue 8:00am Pacific
-    due = last_due(now, 1, 8, 0, PACIFIC)
-    if due and now - due <= WINDOW:
+        if sunday + dt.timedelta(days=2) < WEEKLY_FROM:
+            continue
+        rec = posts_log.load().get(f"weekly:{sunday}")
+        at = dt.datetime.fromisoformat(rec["at"]) if rec else None
+        lines.append((due, item(f"Weekly numbers post for {week_name(sunday)}", due, at,
+                                ["update.yml", "weekly-post.yml"], "workflow_dispatch")))
+    for due in dues(start, end, 1, 8, 0, PACIFIC):
         sunday = due.astimezone(PACIFIC).date() - dt.timedelta(days=2)
-        if not posts_log.posted(f"demo:{sunday}"):
-            out.append((f"demo:{sunday}", f"Late post: the Tuesday demo requests post hasn't gone out. It was due {india(due)} India time.",
-                        ["demand-gen-post.yml"], due, None))
-    # The daily content alert: 09:37 India time
-    due = last_due(now, None, 9, 37, INDIA)
-    if due and now - due <= WINDOW:
-        rs = runs_since("publish-alerts.yml", due)
-        if not any(r["status"] == "completed" and r["conclusion"] == "success" for r in rs):
-            out.append((f"alert:{due.date()}", f"Late post: the daily content alert hasn't run today. It was due at {india(due)[-5:]} India time.",
-                        ["publish-alerts.yml"], due, None))
-    return out
+        rec = posts_log.load().get(f"demo:{sunday}")
+        at = dt.datetime.fromisoformat(rec["at"]) if rec else None
+        lines.append((due, item(f"Tuesday demo requests post for {week_name(sunday)}", due, at, ["demand-gen-post.yml"])))
+    for due in dues(start, end, None, 9, 37, INDIA):
+        runs = [r for r in runs_since("publish-alerts.yml", due) if r["status"] == "completed" and r["conclusion"] == "success"]
+        runs.sort(key=lambda r: r["created_at"])
+        if runs:
+            log = run_log(runs[0])
+            if "Nothing new today." in log or "Posted" not in log:
+                continue          # nothing new that day: never listed
+            lines.append((due, item("Daily content alert", due, started(runs[0]), ["publish-alerts.yml"])))
+        else:
+            new = alert_has_new()
+            if new is False:
+                continue          # nothing new to post: never listed
+            because, link = skip_why(["publish-alerts.yml"], due)
+            extra = " New pieces are waiting." if new else " It couldn't be checked for new pieces."
+            lines.append((due, f"Daily content alert: due {india(due)}, hasn't gone out. Why: {because}.{extra}"
+                               + (f" Run: {link}" if link else "")))
+    return [x for _, x in sorted(lines, key=lambda d: d[0]) if x]
 
 
 def main():
     dry = "--dry-run" in sys.argv
     now = dt.datetime.fromisoformat(os.environ["LATE_CHECK_NOW"]).replace(tzinfo=UTC) if os.environ.get("LATE_CHECK_NOW") else dt.datetime.now(UTC)
-    sent = 0
-    for key, first, workflows, due, event in checks(now):
-        if posts_log.posted(f"warned:{key}") and not dry:
-            continue
-        running, because, link = why(workflows, due, event)
-        if running:
-            print(f"{key}: a run is still going, so no DM yet.")
-            continue
-        text = f"{first} Why: {because}." + (f" Run: {link}" if link else "")
-        if dry:
-            print(text)
-            continue
-        from slack_send import send
-        send(text, "core", "SLACK_WEBHOOK_LATE")   # SLACK_TEST=true in the workflow: always Purav's DM, never a channel
-        posts_log.record(f"warned:{key}")
-        sent += 1
-        print(f"Sent: {text}")
-    print(f"Late-post check at {now:%Y-%m-%d %H:%M} UTC: {sent} DM{'s' if sent != 1 else ''} sent.")
+    anchor, _, _ = window(now)
+    key = f"digest:{anchor.date()}"
+    if posts_log.posted(key) and not dry:
+        print(f"The daily late-post DM for {day_month(anchor.date())} already went out.")
+        return
+    lines = checks(now)
+    if not lines:
+        print(f"Daily late-post check for {india(anchor)}: nothing late or skipped, so no DM.")
+        return
+    text = (f"Late or skipped posts, 24 hours to {india(anchor)} India time:\n"
+            + "\n".join(f"- {x}" for x in lines))
+    print(text)
+    if dry:
+        return
+    from slack_send import send
+    send(text, "core", "SLACK_WEBHOOK_LATE")   # SLACK_TEST=true in the workflow: always Purav's DM, never a channel
+    posts_log.record(key)
+    print("Sent.")
 
 
 if __name__ == "__main__":
