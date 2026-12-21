@@ -21,26 +21,26 @@
      "metrics": [
       {
        "metric": "website_visits",
-       "label": "Website visits, overall",
+       "label": "Website visits, without email robots",
        "source": "Google Analytics",
        "note": "",
-       "baseline": 8113.7,
+       "baseline": 7360.0,
        "baseline_by_month": {
-        "2026-07": 7730,
-        "2026-08": 8432,
-        "2026-09": 8179
+        "2026-07": 7577,
+        "2026-08": 7252,
+        "2026-09": 7251
        },
        "data_from": "2026-04-01",
-       "so_far": 20630,
+       "so_far": 8981,
        "out_of": null,
        "so_far_start": "2026-12-01",
        "so_far_end": "2026-12-20",
        "days_counted": 20,
        "goal": 15000,
-       "goal_share_pct": 137.5,
-       "without_email_robots": {
-        "baseline": 7360.0,
-        "so_far": 8981
+       "goal_share_pct": 59.9,
+       "all_visits": {
+        "baseline": 8113.7,
+        "so_far": 20630
        }
       },
       {

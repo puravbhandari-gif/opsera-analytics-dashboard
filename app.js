@@ -750,8 +750,10 @@ function renderVisits(d) {
         sub: "Out of all visits", deltaBy: (a, b) => (clean(a, b) ? (engagedClean(a, b) / clean(a, b)) * 100 : null), deltaLabel: "Without email robots" },
       ...(d.daily.some((r) => r.userEngagementDuration != null) ? [{ label: "Average engagement time per visit",
         value: (a, b) => (all(a, b) ? rangeSum(d.daily, "userEngagementDuration")(a, b) / all(a, b) : null), fmt: dur, whole: false, yfmt: (v) => dur(v),
-        sub: "Time the page was in front of people, over all visits, as Google Analytics counts it",
-        deltaBy: (a, b) => (clean(a, b) ? rangeSum(d.daily, "userEngagementDuration")(a, b) / clean(a, b) : null), deltaLabel: "Without email robots" }] : []),
+        // No arrow (Purav, 21 Dec 2026): Google Analytics can't split engagement time by engaged and not engaged visits, so the
+        // robots' time can't be taken out exactly, and dividing all the time by visits without robots overstated it (33s for 14 to 20 Dec)
+        noDelta: true,
+        sub: "Time the page was in front of people, over all visits, robots included, as Google Analytics counts it. No arrow: Google Analytics can't split engagement time between engaged and not engaged visits, so the robots' time can't be taken out" }] : []),
     ] });
 }
 
@@ -2430,8 +2432,8 @@ function renderTeam(t) {
       <div class="value">${m.so_far == null ? "-" : num(m.so_far)}${m.out_of != null ? ` <span class="of">of ${num(m.out_of)} checks</span>` : ""}</div>
       <div class="sub">${shownLabel}${m.days_counted && m.days_counted < t.month_days ? ` (${m.days_counted} of ${t.month_days} days in the data)` : ""}. ${m.baseline == null
         ? `No baseline: data starts ${dayYear(m.data_from)}` : `Baseline: ${num(m.baseline)} a month (${baseLabel})`}</div>${m.note ? `<div class="sub">${esc(m.note)}</div>` : ""}
-      <div class="sub">Goal: ${m.goal ? `${num(m.goal)} a month${m.without_email_robots ? ", counting all visits" : ""}` : "To set"}</div>${along}${m.without_email_robots
-        ? `<div class="sub">Without email robots: ${num(m.without_email_robots.so_far)}${t.full_month ? "" : " so far"}. Baseline: ${num(m.without_email_robots.baseline)} a month</div>` : ""}</div>`;
+      <div class="sub">Goal: ${m.goal ? `${num(m.goal)} a month${m.all_visits ? ", counting visits without email robots" : ""}` : "To set"}</div>${along}${m.all_visits
+        ? `<div class="sub">All visits, robots included: ${num(m.all_visits.so_far)}${t.full_month ? "" : " so far"}. Baseline: ${num(m.all_visits.baseline)} a month</div>` : ""}</div>`;
   };
   const sources = (metrics) => {
     const seen = new Map();

@@ -516,9 +516,9 @@ def main():
           [[p["name"], sec["title"], m["label"], m["baseline"], "" if m["so_far"] is None else m["so_far"], m["so_far_start"], m["so_far_end"] or "",
             m["goal"] if m["goal"] else "To set", "" if m["goal_share_pct"] is None else m["goal_share_pct"], m["source"]]
            for p in team["people"] for sec in p["sections"] for m in sec["metrics"]]
-          + [[p["name"], sec["title"], "Website visits, without email robots", m["without_email_robots"]["baseline"],
-              "" if m["without_email_robots"]["so_far"] is None else m["without_email_robots"]["so_far"], m["so_far_start"], m["so_far_end"] or "",
-              "", "", m["source"]] for p in team["people"] for sec in p["sections"] for m in sec["metrics"] if m.get("without_email_robots")]
+          + [[p["name"], sec["title"], "Website visits, all, robots included", m["all_visits"]["baseline"],
+              "" if m["all_visits"]["so_far"] is None else m["all_visits"]["so_far"], m["so_far_start"], m["so_far_end"] or "",
+              "", "", m["source"]] for p in team["people"] for sec in p["sections"] for m in sec["metrics"] if m.get("all_visits")]
           + [[p["name"], "", "Metrics coming", "", "", "", "", "", "", ""] for p in team["people"] if not p["sections"]],
           f"Team metrics tab: each person's metrics, with the baseline ({team['baseline']['label']}), this month so far and the goal")
     extra_tabs()   # Takeaways, Hub and spoke, PR, SEO and AEO, and panels inside tabs (agreed 24 Nov 2026)

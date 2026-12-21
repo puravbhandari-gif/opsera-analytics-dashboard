@@ -61,8 +61,9 @@ def metrics():
     asset = lambda page: (page + "/").startswith(ASSET_PAGES)
     co = li["company"]
     return {
-        "website_visits": ("Website visits, overall", "Google Analytics", ga["start_date"], ga_last,
-                           [(r["date"], r["sessions"]) for r in ga["daily"]]),
+        # The goal counts visits without email robots, the same as everywhere else (Purav, 21 Dec 2026; it counted all visits)
+        "website_visits": ("Website visits, without email robots", "Google Analytics", ga["start_date"], ga_last,
+                           [(r["date"], r["sessions"]) for r in ga["daily"]] + [(r["date"], -r["robots"]) for r in ga.get("email_robots_daily", [])]),
         # Search engines are Google Analytics' Organic Search group. AI tools are counted by source, as on the AEO tab.
         "search_and_ai_visits": ("Visits from search engines and AI tools", "Google Analytics", ga["start_date"], ga_last,
                                  [(r["date"], r["sessions"]) for r in ga["channel_daily"] if r["sessionDefaultChannelGroup"] == "Organic Search"]
@@ -146,13 +147,10 @@ def main():
                              "days_counted": int(end[8:]) if end >= month_start else 0,
                              "goal": goal, "goal_share_pct": round(so_far / goal * 100, 1) if goal and so_far is not None else None})
                 if item["metric"] == "website_visits":
-                    # the same visits without email robots: non-engaged visits with a robot sign (see fetch_data.py)
-                    robots = [(r["date"], r["robots"]) for r in ga.get("email_robots_daily", [])]
-                    if robots:
-                        free = lambda a, b: sum(v for d, v in daily if a <= d <= b) - sum(v for d, v in robots if a <= d <= b)
-                        rows[-1]["without_email_robots"] = {
-                            "baseline": round(free(base["start"], base["end"]) / len(months), 1),
-                            "so_far": free(month_start, min(last, month_end)) if last >= month_start else None}
+                    # all visits, robots included, shown as a second line (the goal itself counts visits without email robots)
+                    allv = lambda a, b: sum(r["sessions"] for r in ga["daily"] if a <= r["date"] <= b)
+                    rows[-1]["all_visits"] = {"baseline": round(allv(base["start"], base["end"]) / len(months), 1),
+                                              "so_far": allv(month_start, min(last, month_end)) if last >= month_start else None}
             sections.append({"title": sec["title"], "metrics": rows})
         out["people"].append({"name": person["name"], "sections": sections})
     (DATA / "team_metrics.json").write_text(json.dumps(out, indent=1))
