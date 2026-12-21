@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-12-16T10:07+00:00",
+ "pulled_at": "2026-12-21T09:11+00:00",
  "posts": [
   {
    "account": "company",
@@ -819,6 +819,27 @@
      }
     }
    ]
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_enterprise-ai-adoption-reached-an-all-time-activity-7538988885243244544-89pa",
+   "posted_utc": "2026-12-16T15:30:17.882Z",
+   "date_pacific": "2026-12-16",
+   "opsera_pages": []
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_softwarefactory-ai-sdlc-activity-7539102094344192000-fXBa",
+   "posted_utc": "2026-12-16T23:00:09.035Z",
+   "date_pacific": "2026-12-16",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_we-sat-down-with-kumar-c-ceo-founder-activity-7539106909182930944-_hWh",
+   "posted_utc": "2026-12-16T23:19:16.982Z",
+   "date_pacific": "2026-12-16",
+   "opsera_pages": []
   }
  ]
 }

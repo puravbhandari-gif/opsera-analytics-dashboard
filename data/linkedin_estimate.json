@@ -1,7 +1,7 @@
 {
  "source": "Google Analytics, opsera.ai 2026, matched to LinkedIn posts found through Apify",
  "window_days": 3,
- "posts_pulled_at": "2026-12-16T10:07+00:00",
+ "posts_pulled_at": "2026-12-21T09:11+00:00",
  "daily": [
   {
    "date": "2026-09-01",
@@ -756,7 +756,7 @@
   {
    "date": "2026-12-15",
    "group": "cant_tell",
-   "visits": 7,
+   "visits": 9,
    "engaged": 2
   },
   {
@@ -764,6 +764,42 @@
    "group": "estimated_company",
    "visits": 1,
    "engaged": 0
+  },
+  {
+   "date": "2026-12-16",
+   "group": "cant_tell",
+   "visits": 21,
+   "engaged": 8
+  },
+  {
+   "date": "2026-12-16",
+   "group": "estimated_company",
+   "visits": 3,
+   "engaged": 3
+  },
+  {
+   "date": "2026-12-17",
+   "group": "cant_tell",
+   "visits": 7,
+   "engaged": 4
+  },
+  {
+   "date": "2026-12-18",
+   "group": "cant_tell",
+   "visits": 3,
+   "engaged": 1
+  },
+  {
+   "date": "2026-12-19",
+   "group": "cant_tell",
+   "visits": 4,
+   "engaged": 3
+  },
+  {
+   "date": "2026-12-20",
+   "group": "cant_tell",
+   "visits": 2,
+   "engaged": 1
   }
  ],
  "matches": [
@@ -926,6 +962,19 @@
    ]
   },
   {
+   "page": "/events/flutter-2026-recap",
+   "group": "estimated_company",
+   "visits": 4,
+   "engaged": 3,
+   "accounts": [
+    "company"
+   ],
+   "dates": [
+    "2026-12-15",
+    "2026-12-16"
+   ]
+  },
+  {
    "page": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
    "group": "estimated_company",
    "visits": 2,
@@ -996,18 +1045,6 @@
    ],
    "dates": [
     "2026-12-03"
-   ]
-  },
-  {
-   "page": "/events/flutter-2026-recap",
-   "group": "estimated_company",
-   "visits": 1,
-   "engaged": 0,
-   "accounts": [
-    "company"
-   ],
-   "dates": [
-    "2026-12-15"
    ]
   }
  ],
@@ -1223,8 +1260,8 @@
    "post": "https://www.linkedin.com/posts/opsera_opsera-flutter-2026-the-ai-sdlc-summit-recap-activity-7538649132303851521-MERe"
   }
  ],
- "untagged_total": 781,
+ "untagged_total": 823,
  "start_date": "2026-09-01",
- "end_date": "2026-12-15",
- "pulled_at": "2026-12-16T15:29+05:30"
+ "end_date": "2026-12-20",
+ "pulled_at": "2026-12-21T14:35+05:30"
 }

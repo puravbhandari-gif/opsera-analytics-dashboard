@@ -2,11 +2,47 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-12-16",
- "youtube_pulled_at": "2026-12-16T15:32+05:30",
+ "checked": "2026-12-21",
+ "youtube_pulled_at": "2026-12-21T14:38+05:30",
  "pages_checked": 85,
  "pages_without_date": 5,
  "items": [
+  {
+   "date": "2026-12-21",
+   "type": "Blog",
+   "title": "How to Reduce Salesforce Deployment Failures: Causes, Fixes, and Tools",
+   "link": "https://opsera.ai/blog/reduce-salesforce-deployment-failures"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "Blog",
+   "title": "How to Detect Metadata Drift Between Salesforce Orgs",
+   "link": "https://opsera.ai/blog/salesforce-metadata-drift-detection"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "Blog",
+   "title": "Salesforce DevOps Pricing Compared: What Copado, Gearset, Flosum, and Opsera Cost",
+   "link": "https://opsera.ai/blog/salesforce-devops-pricing"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "Blog",
+   "title": "Salesforce DevOps Platforms to Consider Instead of Gearset",
+   "link": "https://opsera.ai/blog/gearset-alternatives"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "Blog",
+   "title": "Opsera and Tenarai: Modernize at AI Speed with Human Control",
+   "link": "https://opsera.ai/blog/opsera-tenarai-modernize-at-ai-speed-with-human-control"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "Blog",
+   "title": "The Cars Got Faster in 2026. In 2027, We Redesign the Roads.",
+   "link": "https://opsera.ai/blog/cars-got-faster-2026-redesign-roads-2027"
+  },
   {
    "date": "2026-12-16",
    "type": "Blog",
@@ -106,7 +142,7 @@
   {
    "date": "2026-12-09",
    "type": "YouTube video",
-   "title": "The Autonomous Enterprise Playbook | Enterprise AI Adoption Panel | Flutter 2026",
+   "title": "The Autonomous Enterprise Playbook: Software Factories and Enterprise AI | Flutter 2026",
    "link": "https://www.youtube.com/watch?v=0LSpsaSBtPk"
   },
   {
@@ -118,7 +154,7 @@
   {
    "date": "2026-12-09",
    "type": "YouTube video",
-   "title": "Opsera POV: The Future of the AI-SDLC | Kumar Chivukula, Opsera | Flutter 2026",
+   "title": "Opsera Forge: The Software Factory for the AI-SDLC | Kumar Chivukula, Opsera | Flutter 2026",
    "link": "https://www.youtube.com/watch?v=5kyNO9zliNg"
   },
   {
@@ -130,7 +166,7 @@
   {
    "date": "2026-12-09",
    "type": "YouTube video",
-   "title": "Monolith to Modern: Unlocking Legacy Treasure with the AI Factory | Legacy Modernization Panel",
+   "title": "Monolith to Modern: Unlocking Legacy Treasure with the Software Factory | Flutter 2026",
    "link": "https://www.youtube.com/watch?v=2hODmiViPio"
   },
   {

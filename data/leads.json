@@ -1,21 +1,21 @@
 {
  "start_date": "2026-04-01",
- "end_date": "2026-12-15",
- "pulled_at": "2026-12-16T15:29+05:30",
+ "end_date": "2026-12-20",
+ "pulled_at": "2026-12-21T14:35+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286), form event hs_form_submission",
  "time_zone": "America/Los_Angeles",
  "event": "hs_form_submission",
  "lines": {
   "demo": {
    "label": "Demo requests",
-   "count": 79,
+   "count": 81,
    "pages": [
     {
      "page": "/demo",
-     "count": 79
+     "count": 81
     }
    ],
-   "fills": 93,
+   "fills": 97,
    "counts": "people"
   },
   "contact": {
@@ -94,19 +94,19 @@
   },
   "other": {
    "label": "Other forms",
-   "count": 352,
+   "count": 358,
    "pages": [
     {
      "page": "/resources/report/ai-coding-impact-2026-benchmark-report",
-     "count": 111
+     "count": 112
     },
     {
      "page": "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
-     "count": 62
+     "count": 64
     },
     {
      "page": "/resources/white-papers/from-velocity-to-durable-value",
-     "count": 47
+     "count": 48
     },
     {
      "page": "/pricing",
@@ -129,15 +129,15 @@
      "count": 7
     },
     {
+     "page": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
+     "count": 7
+    },
+    {
      "page": "/resources/white-papers/measuring-the-true-business-impact-of-ai-coding-assistants-beyond-developer-metrics-to-enterprise-value",
      "count": 6
     },
     {
      "page": "/php2shell",
-     "count": 5
-    },
-    {
-     "page": "/resources/white-papers/tokenomics-the-currency-of-enterprise-ai",
      "count": 5
     },
     {
@@ -2098,12 +2098,48 @@
   },
   {
    "date": "2026-12-15",
-   "demo": 2,
+   "demo": 3,
    "contact": 0,
    "gartner_offer": 0,
    "events": 0,
    "other": 3,
-   "demo_fills": 3
+   "demo_fills": 5
+  },
+  {
+   "date": "2026-12-16",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 3,
+   "demo_fills": 0
+  },
+  {
+   "date": "2026-12-17",
+   "demo": 1,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 0,
+   "demo_fills": 2
+  },
+  {
+   "date": "2026-12-19",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 2,
+   "demo_fills": 0
+  },
+  {
+   "date": "2026-12-20",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 1,
+   "demo_fills": 0
   }
  ],
  "removed_form_pages": [
@@ -2628,8 +2664,16 @@
    "forge": 0,
    "insights": 0,
    "home": 0,
-   "other": 0,
+   "other": 1,
    "none": 2
+  },
+  {
+   "date": "2026-12-17",
+   "forge": 1,
+   "insights": 0,
+   "home": 0,
+   "other": 0,
+   "none": 0
   }
  ]
 }

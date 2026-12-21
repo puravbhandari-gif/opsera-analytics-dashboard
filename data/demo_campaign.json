@@ -1,8 +1,8 @@
 {
  "source": "Salesforce campaign DG-Demo Requests as synced to HubSpot: people added to the campaign, each once, by the day they were added; split and meetings from each person's HubSpot contact",
- "pulled_at": "2026-12-16T10:03:46+00:00",
+ "pulled_at": "2026-12-21T09:09:03+00:00",
  "start_date": "2026-04-01",
- "end_date": "2026-12-15",
+ "end_date": "2026-12-20",
  "daily": [
   {
    "date": "2026-04-01",
@@ -449,12 +449,12 @@
   {
    "date": "2026-10-01",
    "requests": 5,
-   "sales_ready": 1,
+   "sales_ready": 0,
    "hot": 0,
    "mid_quality": 0,
    "qualified": 0,
    "open": 0,
-   "not_now": 3,
+   "not_now": 4,
    "disqualified": 1,
    "no_contact": 0,
    "meetings": 1
@@ -554,11 +554,11 @@
    "date": "2026-10-29",
    "requests": 1,
    "sales_ready": 0,
-   "hot": 1,
+   "hot": 0,
    "mid_quality": 0,
    "qualified": 0,
    "open": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "no_contact": 0,
    "meetings": 0
@@ -650,6 +650,19 @@
    "qualified": 0,
    "open": 0,
    "not_now": 1,
+   "disqualified": 0,
+   "no_contact": 0,
+   "meetings": 0
+  },
+  {
+   "date": "2026-12-17",
+   "requests": 1,
+   "sales_ready": 1,
+   "hot": 0,
+   "mid_quality": 0,
+   "qualified": 0,
+   "open": 0,
+   "not_now": 0,
    "disqualified": 0,
    "no_contact": 0,
    "meetings": 0
