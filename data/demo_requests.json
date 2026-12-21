@@ -1,24 +1,23 @@
 {
  "source": "Salesforce campaign DG-Demo Requests, Lead Status",
- "exported": "2026-12-13",
+ "exported": "2026-12-20",
  "start_date": "2026-04-01",
- "end_date": "2026-12-12",
+ "end_date": "2026-12-19",
  "statuses": {
-  "Nurture": 39,
+  "Nurture": 42,
   "Assigned": 10,
+  "Open": 6,
   "Contact": 4,
-  "Open": 4,
-  "Disqualified": 3,
-  "Working": 2,
+  "Disqualified": 2,
   "Meeting Set": 1,
   "Engaging": 1
  },
  "has_x_factor": true,
  "x4_by_status": {
   "Nurture": 8,
-  "Disqualified": 2,
+  "Assigned": 2,
   "Open": 2,
-  "Assigned": 1
+  "Disqualified": 1
  },
  "funnel_exports": {
   "meetings": [
@@ -26,8 +25,8 @@
    "2026-11-09",
    "2026-11-17"
   ],
-  "campaign_touches": "2026-12-13",
-  "opportunities": "2026-12-13"
+  "campaign_touches": "2026-12-20",
+  "opportunities": "2026-12-20"
  },
  "daily": [
   {
@@ -498,9 +497,9 @@
   {
    "date": "2026-09-16",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 1,
    "x2": 0,
@@ -543,9 +542,9 @@
   {
    "date": "2026-10-01",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 3,
+   "not_now": 4,
    "disqualified": 1,
    "x1": 3,
    "x2": 1,
@@ -663,9 +662,9 @@
   {
    "date": "2026-10-29",
    "qualified": 0,
-   "open": 1,
+   "open": 0,
    "contact": 0,
-   "not_now": 0,
+   "not_now": 1,
    "disqualified": 0,
    "x1": 0,
    "x2": 1,
@@ -761,6 +760,36 @@
    "x2": 0,
    "x3": 0,
    "x4": 1,
+   "meeting": 0,
+   "deal": 0,
+   "deal_after_meeting": 0
+  },
+  {
+   "date": "2026-12-15",
+   "qualified": 0,
+   "open": 1,
+   "contact": 0,
+   "not_now": 0,
+   "disqualified": 0,
+   "x1": 1,
+   "x2": 0,
+   "x3": 0,
+   "x4": 0,
+   "meeting": 0,
+   "deal": 0,
+   "deal_after_meeting": 0
+  },
+  {
+   "date": "2026-12-17",
+   "qualified": 0,
+   "open": 1,
+   "contact": 0,
+   "not_now": 0,
+   "disqualified": 0,
+   "x1": 1,
+   "x2": 0,
+   "x3": 0,
+   "x4": 0,
    "meeting": 0,
    "deal": 0,
    "deal_after_meeting": 0
