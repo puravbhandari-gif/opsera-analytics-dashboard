@@ -2,7 +2,7 @@
 that was late or skipped in the 24 hours before it, with the reason for each. Replaces the hourly one-DM-per-miss check
 (16 to 21 Dec 2026), which also replaced the old Monday update check.
 
-- The 24 hours: due times from 08:00 India time two days back to 08:00 today, so a post is at least 2 hours past due
+- The 24 hours: due times from 08:00 India time yesterday to 08:00 today, so a post is at least 2 hours past due
   when it's judged and no day is covered twice.
 - The Monday update: due Mon 07:47 India time. Done when main has its "Update numbers <date>" commit.
 - The weekly numbers post: due Tue 10:47 India time, from 22 Dec 2026. Done when data/posts_log.json has the week.
