@@ -27,11 +27,22 @@
   {
    "week_from": "2026-12-08",
    "week_to": "2026-12-14",
-   "mentions": 601,
-   "clicks": 5,
+   "mentions": 851,
+   "clicks": 10,
+   "entered": "2026-12-21"
+  },
+  {
+   "week_from": "2026-12-15",
+   "week_to": "2026-12-21",
+   "mentions": 258,
+   "clicks": 7,
    "partial": true,
-   "data_through": "2026-12-12",
-   "entered": "2026-12-14"
+   "data_through": "2026-12-17",
+   "gap_days": [
+    "2026-12-16"
+   ],
+   "entered": "2026-12-21",
+   "note": "Mentions are 15 and 17 Dec only: the Hub shows a gap for 16 Dec."
   }
  ],
  "days": [
@@ -148,7 +159,44 @@
    "mentions": 105,
    "clicks": 0,
    "entered": "2026-12-14"
+  },
+  {
+   "date": "2026-12-13",
+   "mentions": 121,
+   "clicks": 3,
+   "entered": "2026-12-21"
+  },
+  {
+   "date": "2026-12-14",
+   "mentions": 129,
+   "clicks": 2,
+   "entered": "2026-12-21"
+  },
+  {
+   "date": "2026-12-15",
+   "mentions": 151,
+   "clicks": 3,
+   "entered": "2026-12-21"
+  },
+  {
+   "date": "2026-12-16",
+   "mentions": null,
+   "clicks": 0,
+   "entered": "2026-12-21",
+   "note": "The Hub shows a gap for mentions on this day, not a zero."
+  },
+  {
+   "date": "2026-12-17",
+   "mentions": 107,
+   "clicks": 4,
+   "entered": "2026-12-21"
   }
  ],
- "days_note": "Days are UTC, as the Hub gives them. Weeks run Tuesday to Monday, as the Hub gives them."
+ "days_note": "Days are UTC, as the Hub gives them. Weeks run Tuesday to Monday, as the Hub gives them.",
+ "revisions": [
+  {
+   "checked": "2026-12-21",
+   "text": "On 21 Dec the Hub's 11 to 17 Dec total read 740 mentions and 17 clicks, against our 736 and 15 from the days as first read. OpenAI revised 11 and 12 Dec slightly; we keep the first read."
+  }
+ ]
 }

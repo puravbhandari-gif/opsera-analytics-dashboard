@@ -93,8 +93,15 @@ COMPANY_DEC3 = {   # 28 Nov to 12 Dec 2026, exported 14 Dec (4 identical content
     "visitors": "opsera_visitors_1797238600192.xls",
 }
 COMPANY_DEC3_RANGE = ("2026-11-28", "2026-12-12")
+COMPANY_DEC4 = {   # 5 to 19 Dec 2026, exported 21 Dec (4 identical content files, the last one kept;
+                   # 2 visitor files with the same daily numbers but different breakdowns, the later one kept, as before)
+    "content": "opsera_content_1797845716145.xls",
+    "followers": "opsera_followers_1797845732523.xls",
+    "visitors": "opsera_visitors_1797845726514.xls",
+}
+COMPANY_DEC4_RANGE = ("2026-12-05", "2026-12-19")
 COMPANY_DELAY_DAYS = 2   # LinkedIn: "Data is delayed by up to 2 days"
-EXPORTED_ON = {"company": "2026-12-14"}
+EXPORTED_ON = {"company": "2026-12-21"}
 KUMAR = "AggregateAnalytics_Kumar Chivukula_2026-07-01_2026-09-30.xlsx"
 START, END = "2026-07-01", "2026-09-30"
 KUMAR_OCTOBER = [   # (key, label, start, end); each export is its own period, never added together
@@ -115,7 +122,11 @@ KUMAR_OCTOBER = [   # (key, label, start, end); each export is its own period, n
     ("dec2_7d", "1 to 7 Dec", "2026-12-01", "2026-12-07"),
     # Exported 14 Dec 2026 (downloaded 4 times, all identical): carries the daily run on; 14 Dec was still being counted
     ("dec3_7d", "8 to 14 Dec", "2026-12-08", "2026-12-14"),
+    # Exported 21 Dec 2026 (downloaded 3 times; the last copy kept, 21 Dec still being counted): carries the daily run on
+    # from 15 Dec only (Purav, 21 Dec 2026); 8 to 14 Dec stay as the 14 Dec export gave them
+    ("dec4_14d", "8 to 21 Dec", "2026-12-08", "2026-12-21"),
 ]
+KUMAR_RUN_FROM = {"dec4_14d": "2026-12-15"}
 
 
 def stop(msg):
@@ -312,7 +323,7 @@ def kumar(name=KUMAR, start=START, end=END):
 
 def main():
     oct_files = {key: f"AggregateAnalytics_Kumar Chivukula_{a}_{b}.xlsx" for key, _, a, b in KUMAR_OCTOBER}
-    missing = [n for n in [*COMPANY.values(), *COMPANY_OCTOBER.values(), *COMPANY_LATE.values(), *COMPANY_NOV.values(), *(v for k, v in COMPANY_NOV2.items() if k != "content_start"), *COMPANY_NOV3.values(), *COMPANY_NOV4.values(), *COMPANY_DEC.values(), *COMPANY_DEC2.values(), *COMPANY_DEC3.values(), KUMAR, *oct_files.values()]
+    missing = [n for n in [*COMPANY.values(), *COMPANY_OCTOBER.values(), *COMPANY_LATE.values(), *COMPANY_NOV.values(), *(v for k, v in COMPANY_NOV2.items() if k != "content_start"), *COMPANY_NOV3.values(), *COMPANY_NOV4.values(), *COMPANY_DEC.values(), *COMPANY_DEC2.values(), *COMPANY_DEC3.values(), *COMPANY_DEC4.values(), KUMAR, *oct_files.values()]
                if not (SRC / n).exists()]
     if missing:
         stop(f"Can't find these in {SRC}: {missing}")
@@ -328,7 +339,7 @@ def main():
     exports = [company(COMPANY_OCTOBER, *COMPANY_OCTOBER_RANGE), company(COMPANY_LATE, *COMPANY_LATE_RANGE), company(COMPANY_NOV, *COMPANY_NOV_RANGE),
                company(COMPANY_NOV2, *COMPANY_NOV2_RANGE), company(COMPANY_NOV3, *COMPANY_NOV3_RANGE),
                company(COMPANY_NOV4, *COMPANY_NOV4_RANGE), company(COMPANY_DEC, *COMPANY_DEC_RANGE),
-               company(COMPANY_DEC2, *COMPANY_DEC2_RANGE), company(COMPANY_DEC3, *COMPANY_DEC3_RANGE)]
+               company(COMPANY_DEC2, *COMPANY_DEC2_RANGE), company(COMPANY_DEC3, *COMPANY_DEC3_RANGE), company(COMPANY_DEC4, *COMPANY_DEC4_RANGE)]
     latest_co = exports[-1]
     co = {**q3, "end_date": latest_co["end_date"], "breakdowns": latest_co["breakdowns"], "breakdowns_as_of": EXPORTED_ON["company"]}
     for key in ("daily", "followers_daily", "visitors_daily"):
@@ -348,10 +359,13 @@ def main():
     # Kumar: July to September, then 1 to 22 Oct and 21 to 27 Oct joined into one run of days
     # then 22 Oct to 18 Nov (exported 18 Nov 2026) carries the run on, each newer export winning where they overlap
     by = {p["key"]: p for p in october}
-    latest = by["dec3_7d"]
+    latest = by["dec4_14d"]
     k = kumar()
     k_daily, k_followers = by["oct"]["daily"], by["oct"]["followers_daily"]
-    for older, newer in ((by["oct"], by["7d"]), (by["7d"], by["nov"]), (by["nov"], by["nov2_14d"]), (by["nov2_14d"], by["dec14d"]), (by["dec14d"], by["dec2_7d"]), (by["dec2_7d"], by["dec3_7d"])):
+    for older, newer in ((by["oct"], by["7d"]), (by["7d"], by["nov"]), (by["nov"], by["nov2_14d"]), (by["nov2_14d"], by["dec14d"]), (by["dec14d"], by["dec2_7d"]), (by["dec2_7d"], by["dec3_7d"]), (by["dec3_7d"], by["dec4_14d"])):
+        frm = KUMAR_RUN_FROM.get(newer["key"])
+        if frm:
+            newer = {**newer, "daily": [r for r in newer["daily"] if r["date"] >= frm], "followers_daily": [r for r in newer["followers_daily"] if r["date"] >= frm]}
         k_daily = join("Kumar's days", k_daily, newer["daily"], "date", set(older["still_counting"]))
         k_followers = join("Kumar's followers", k_followers, newer["followers_daily"], "date", set(older["still_counting"]))
     k_daily, k_followers = k["daily"] + k_daily, k["followers_daily"] + k_followers

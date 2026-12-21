@@ -1572,7 +1572,8 @@ function renderChatgptHub(h) {
   const shown = (v) => (v == null ? "Not shown" : num(v));   // the Hub doesn't show every week's clicks; never estimated
   // A week still running (partial, with data_through; Purav, 7 Dec 2026) shows in the table only, never in the cards or averages
   const label = (w) => (w.week_from ? range(w.week_from, w.week_to) : `week to ${dayYear(w.week_to)}`)
-    + (w.partial ? `, partial week, data through ${day(w.data_through)}` : "");
+    + (w.partial ? `, partial week, data through ${day(w.data_through)}` : "")
+    + ((w.gap_days || []).length ? `, no mentions shown for ${w.gap_days.map(day).join(" and ")}` : "");   // a gap in the Hub, not a zero (21 Dec 2026)
   const all = weeks;
   const full = weeks.filter((w) => !w.partial);
   if (!full.length) { $("hub-panel").hidden = true; return; }
@@ -1585,7 +1586,7 @@ function renderChatgptHub(h) {
   $("hub-weeks").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th class="num" scope="col">Mentions</th><th class="num" scope="col">Clicks</th></tr></thead><tbody>${
     weeks.slice().reverse().map((w) => `<tr><td>${label(w)}</td><td class="num">${num(w.mentions)}</td><td class="num">${shown(w.clicks)}</td></tr>`).join("")}</tbody></table></div>`;
   const latest = weeks.reduce((m, w) => (w.entered > m ? w.entered : m), "");
-  $("hub-source").textContent = `Source: ${h.source}, ${range(weeks[0].week_from || weeks[0].week_to, all[all.length - 1].data_through || all[all.length - 1].week_to)}, entered by hand (latest ${dayYear(latest)}). ${(h.days || []).length ? "Days run on UTC; weeks run Tuesday to Monday, as the Hub gives them. " : ""}${h.note ? h.note + " " : ""}Never added to Google Analytics visits.`;
+  $("hub-source").textContent = `Source: ${h.source}, ${range(weeks[0].week_from || weeks[0].week_to, all[all.length - 1].data_through || all[all.length - 1].week_to)}, entered by hand (latest ${dayYear(latest)}). ${(h.days || []).length ? "Days run on UTC; weeks run Tuesday to Monday, as the Hub gives them. " : ""}${h.note ? h.note + " " : ""}${(h.revisions || []).map((r) => r.text + " ").join("")}Never added to Google Analytics visits.`;
 }
 
 async function renderAiVisibility(ga) {
