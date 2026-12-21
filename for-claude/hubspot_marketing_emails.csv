@@ -7,9 +7,9 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-04-08,We value your feedback on AI.,56,3,1,5.4,1.8
 2026-04-09,Boost Your DevOps Workflow with Opsera's Latest Features 🚀,1,1,0,100.0,0.0
 2026-04-10,Your recording is ready: Meet the Opsera AppSec Agents workshop,21,7,1,33.3,4.8
-2026-04-15, Success with AI Requires Much More than Adoption,774,146,33,18.9,4.3
+2026-04-15, Success with AI Requires Much More than Adoption,775,146,33,18.8,4.3
 2026-04-15,Successful AI DevOps Transformation In 90 Days,825,140,25,17.0,3.0
-2026-04-15, AI Coding Is Fast. Can Your Pipelines Handle It?,642,115,31,17.9,4.8
+2026-04-15, AI Coding Is Fast. Can Your Pipelines Handle It?,801,129,35,16.1,4.4
 2026-04-15,Watch the Recording: Meet the Opsera AppSec Agents workshop,19388,669,146,3.5,0.8
 2026-04-20,A gift card for your feedback on Opsera.,270,12,2,4.4,0.7
 2026-04-20,"What's New in Unified Insights: New Dashboards, Enhanced AI & Smarter Analytics ",2603,80,3,3.1,0.1
@@ -55,7 +55,7 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-06-03,Thank you for your Forge demo request.,40,9,0,22.5,0.0
 2026-06-03,15 seats. Palo Alto. Token waste.,2061,40,1,1.9,0.0
 2026-06-05,See AI-Driven DevOps Live in Action,18,2,1,11.1,5.6
-2026-06-07,An invitation just for {{ contact.firstname }},1964,554,450,28.2,22.9
+2026-06-07,An invitation just for {{ contact.firstname }},2018,559,452,27.7,22.4
 2026-06-08,"Opsera Release Notes | Automated Variable Sharing, Salesforce CLI Upgrade & Data 360 Metadata Support",182,46,7,25.3,3.8
 2026-06-08,Invitation Only - Limited Seats - Token efficiency forum.,2334,39,2,1.7,0.1
 2026-06-15,{{ contact.firstname }} - Dinner's on me.,69,1,0,1.4,0.0
@@ -103,7 +103,7 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-07-20,{{ contact.firstname }} - Dinner next week on us.,1113,45,4,4.0,0.4
 2026-07-21,{{ contact.firstname }} - RSVP today.,2478,54,7,2.2,0.3
 2026-07-23,Hi {{ contact.firstname }} - join us for dinner?,29,0,0,0.0,0.0
-2026-07-23,{{ contact.firstname }} - AI speed doesn't have to incur more tech debt.,1651,48,31,2.9,1.9
+2026-07-23,{{ contact.firstname }} - AI speed doesn't have to incur more tech debt.,1651,49,31,3.0,1.9
 2026-07-23,What AI coding adoption actually looks like at companies your size,1,0,0,0.0,0.0
 2026-07-23,Where in your delivery lifecycle are you losing your AI gains?,1,0,0,0.0,0.0
 2026-07-23,Gartner named Opsera a Leader. Here's what we think it means.,1,0,0,0.0,0.0
@@ -133,7 +133,7 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-08-10,{{ contact.firstname }} - Dinner's on us on Thursday.,1273,27,0,2.1,0.0
 2026-08-12,Invitation only - {{ contact.firstname }} (Tomorrow),317,29,2,9.1,0.6
 2026-08-18,"Save the Date: Opsera Flutter 2026, The AI-SDLC Summit",5564,130,20,2.3,0.4
-2026-08-20,[Invite Only] Opsera Flutter 2026: The AI-SDLC Summit,28955,864,186,3.0,0.6
+2026-08-20,[Invite Only] Opsera Flutter 2026: The AI-SDLC Summit,28955,866,186,3.0,0.6
 2026-08-24,Did You Know | Your IDP Can Do More Than Show You Information — Meet IDP Agents,2421,73,2,3.0,0.1
 2026-08-24,"Opsera Release Notes | Multi-Command Maven Builds, Multi-Service Kubernetes Deployments & Targeted Monorepo Security Scans ",2255,110,6,4.9,0.3
 2026-08-24,"Opsera Release Notes | Jira-Driven OmniStudio Deployments, CSV Component Selection & Expanded OmniStudio Metadata ",167,15,0,9.0,0.0
@@ -181,11 +181,11 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-10-07,"{{ contact.firstname }} - {{ personalization_token('contact.buying_trigger_subject', 'Message from Opsera') }}",70,15,0,21.4,0.0
 2026-10-07,"From ""I need infrastructure"" to deployed — without a single ticket.",1472,42,1,2.9,0.1
 2026-10-08,"{{ contact.firstname }} - {{ personalization_token('contact.buying_trigger_subject', 'Message from Opsera') }}",5487,484,41,8.8,0.7
-2026-10-08,"{{ contact.firstname }} - {{ personalization_token('contact.buying_trigger_subject', 'Message from Opsera') }}",3595,85,2,2.4,0.1
+2026-10-08,"{{ contact.firstname }} - {{ personalization_token('contact.buying_trigger_subject', 'Message from Opsera') }}",3595,87,2,2.4,0.1
 2026-10-12,{{ contact.firstname }} - See you at Gartner IT Xpo?,862,33,0,3.8,0.0
 2026-10-13,"{{ contact.firstname }} - Join us in our NBA private suite, Hawks v. Lakers",24,1,0,4.2,0.0
 2026-10-13,{{ contact.firstname }} - Simplify legacy code modernization.,2672,22,3,0.8,0.1
-2026-10-14,{{ contact.firstname }} - Modernize 50k lines of code at no-cost.,2690,16,0,0.6,0.0
+2026-10-14,{{ contact.firstname }} - Modernize 50k lines of code at no-cost.,2690,17,0,0.6,0.0
 2026-10-14,"{{ contact.firstname }} - NBA private suite, Hawks v. Lakers",703,24,4,3.4,0.6
 2026-10-14,"{{ contact.firstname }} - Join us in our NBA private suite, Hawks v. Lakers",139,2,0,1.4,0.0
 2026-10-15,Your request to Opsera.,1,1,0,100.0,0.0
@@ -199,7 +199,7 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-10-16,"{{ contact.firstname }} - NBA private suite, Pacers v. Rockets",111,2,0,1.8,0.0
 2026-10-16,"{{ contact.firstname }} - NBA private suite, Pacers v. Rockets",106,8,0,7.5,0.0
 2026-10-16,"{{ contact.firstname }} - NBA private suite, Pacers v. Rockets",44,1,0,2.3,0.0
-2026-10-16,{{ contact.firstname }} - Ready to modernize legacy code?,2725,16,0,0.6,0.0
+2026-10-16,{{ contact.firstname }} - Ready to modernize legacy code?,2725,17,0,0.6,0.0
 2026-10-16,{{ contact.firstname }} - Atlanta Hawks v. LA Lakers in our private suite.,711,16,1,2.3,0.1
 2026-10-16,"{{ contact.firstname }} - NBA private suite, Hawks v. Lakers",152,3,0,2.0,0.0
 2026-10-18,Modernizing legacy code at Gartner IT Symposium/Xpo.,2790,59,6,2.1,0.2
@@ -238,14 +238,14 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-10-28,{{ contact.firstname }} - PHP2Shell vulnerabilities at GitHub Universe.,10390,443,20,4.3,0.2
 2026-10-29,Speaker invite for {{ contact.firstname }},130,15,0,11.5,0.0
 2026-10-29,NBA Basketball - private suite for Pacers/Rockets,62,0,0,0.0,0.0
-2026-11-02,{{ contact.firstname }} How's it going with Forge?,131,7,0,5.3,0.0
+2026-11-02,{{ contact.firstname }} How's it going with Forge?,188,16,0,8.5,0.0
 2026-11-02,{{ contact.firstname }} - Modernize legacy estates.,114,17,2,14.9,1.8
 2026-11-02,Opsera Release Notes | Step-Level Branch Control in Dynamic Settings & Smarter Pull Request Validation,1333,33,0,2.5,0.0
 2026-11-02,Opsera Release Notes | Expanded Salesforce Metadata Support for Revenue Cloud and Platform Events,135,4,0,3.0,0.0
 2026-11-02,{{ contact.firstname }} - In just two weeks: Pacers v. Rockets,224,2,0,0.9,0.0
 2026-11-02,{{ contact.firstname }} - Thanks for connecting at GitHub Universe.,126,18,1,14.3,0.8
 2026-11-03,Legacy estate modernization in the AI era.,13832,400,67,2.9,0.5
-2026-11-04,{{ contact.firstname }} Patch PHP2Shell today.,21073,1055,140,5.0,0.7
+2026-11-04,{{ contact.firstname }} Patch PHP2Shell today.,21073,1056,140,5.0,0.7
 2026-11-04,Did You Know Modernization Can Run at AI Speed?,1467,16,3,1.1,0.2
 2026-11-05,Indiana Pacers - was yesterday a turning point?,338,19,1,5.6,0.3
 2026-11-05,{{ contact.firstname }} - Monday is game day! Hawks v. Lakers,117,1,0,0.9,0.0
@@ -264,24 +264,24 @@ sent_on,subject,delivered,opens,clicks,open_rate_pct,click_rate_pct
 2026-11-16,Opsera Release Notes | Deploy to Multiple Environments from a Single Child Pipeline,1333,10,0,0.8,0.0
 2026-11-18,{{ contact.firstname }} PHP2Shell flaws exploited in attacks.,14770,285,8,1.9,0.1
 2026-11-18,{{ contact.firstname }} A couple of seats left for tonight's game.,454,10,0,2.2,0.0
-2026-11-19,Opsera Newsletter: Outages are having a month,29975,848,59,2.8,0.2
-2026-11-24,Your Black Friday gift card is one Gartner review away,2806,69,10,2.5,0.4
+2026-11-19,Opsera Newsletter: Outages are having a month,29975,851,59,2.8,0.2
+2026-11-24,Your Black Friday gift card is one Gartner review away,2806,70,10,2.5,0.4
 2026-11-30,"Opsera Release Notes | Child Pipeline Step Control, Accurate Salesforce User Identification, and Overlapping Package Warnings ",134,7,0,5.2,0.0
 2026-11-30,"Opsera Release Notes | Control Which Child Pipeline Steps Run for Predictable, Reusable Delivery ",1334,13,0,1.0,0.0
 2026-12-02,Glad to have you on our ELC webinar.,8,0,0,0.0,0.0
 2026-12-02,Glad to have you on our ELC webinar.,8,0,0,0.0,0.0
 2026-12-02,Glad to have you on our ELC webinar.,22,0,0,0.0,0.0
 2026-12-02,Glad to have you on our ELC webinar.,76,1,0,1.3,0.0
-2026-12-03,When the fix becomes the failure,30789,900,64,2.9,0.2
+2026-12-03,When the fix becomes the failure,30789,923,64,3.0,0.2
 2026-12-07,Thank you for registering for Flutter!,1,1,0,100.0,0.0
 2026-12-08,Try our new agentic Salesforce delivery platform for free.,341,2,0,0.6,0.0
-2026-12-10,Your Bose headphones are waiting,119,3,1,2.5,0.8
-2026-12-10,{{ contact.firstname }} When the fix becomes the failure.,15173,174,13,1.1,0.1
-2026-12-10,Opsera Release Notes | Opsera has a new look. Here's what you'll see when you log in,1536,19,0,1.2,0.0
+2026-12-10,Your Bose headphones are waiting,119,4,2,3.4,1.7
+2026-12-10,{{ contact.firstname }} When the fix becomes the failure.,15186,186,13,1.2,0.1
+2026-12-10,Opsera Release Notes | Opsera has a new look. Here's what you'll see when you log in,1536,22,0,1.4,0.0
 2026-12-11,Opsera Release Notes | Opsera has a new look. Here's what you'll see when you log in,1,1,0,100.0,0.0
-2026-12-14,Thanks for signing up to see Opsera in action!,322,96,41,32.7,13.9
+2026-12-14,Thanks for signing up to see Opsera in action!,97,23,9,23.7,9.3
 2026-12-14,Release Notes: Tool Registry API Checks & Consistent Git Checkouts,1328,30,1,2.3,0.1
 2026-12-14,Did you know? You can build modernization into your own journey ,1461,12,0,0.8,0.0
 2026-12-14,"Release Notes: Salesforce Admin Widgets, New Metadata Types & API Updates",134,5,0,3.7,0.0
-2026-12-16,Opsera's 2026: built with our customers,35591,1121,93,3.2,0.3
+2026-12-16,Opsera's 2026: built with our customers,34984,1121,93,3.2,0.3
 2026-12-18,Opsera's 2026: built with our customers,80,39,2,48.8,2.5
