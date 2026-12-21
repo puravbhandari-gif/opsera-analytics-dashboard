@@ -2,10 +2,11 @@ name: Late-post check
 
 # Once a day (Purav, 21 Dec 2026): at most one Slack DM to Purav listing every scheduled post that was late or skipped
 # in the 24 hours before 10am India time, with the reason for each (scripts/late_check.py). It never posts to a channel.
-# Paused until Purav approves the sample: started only with the "Run workflow" button for now. When approved, add
-#   schedule: - cron: "30 4 * * *"   (10:00 India time)
+# Switched on 21 Dec 2026 after Purav approved the sample. GitHub can start it late, but it sends once a day at most.
 # The hourly one-DM-per-miss version ran 16 to 21 Dec 2026 and sent too many DMs.
 on:
+  schedule:
+    - cron: "30 4 * * *"   # 10:00 India time
   workflow_dispatch:
     inputs:
       dry_run:
