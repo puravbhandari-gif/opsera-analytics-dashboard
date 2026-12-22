@@ -27,22 +27,6 @@ SOURCES = {"ORGANIC_SEARCH": "Search", "PAID_SEARCH": "Paid search", "DIRECT_TRA
            "SOCIAL_MEDIA": "Organic social", "PAID_SOCIAL": "Paid social", "EMAIL_MARKETING": "Email",
            "OTHER_CAMPAIGNS": "Other campaigns", "AI_REFERRALS": "AI assistants", "OFFLINE": "Offline", "": "Unknown"}
 NAMES = customer_pattern()
-COMPANY_PROPS = ["name", "domain", "warmlylastseenat", "warmlylastpagesviewed7d", "warmlytotalpagesviewed7d", "warmlytotalsessions",
-                 "warmlytotalsessions7d", "warmlytotalactivetime7d", "warmlyutmsources", "lifecyclestage", "hs_num_open_deals", "hs_object_id"]
-# The robot rule for Warmly (Purav, 22 Dec 2026), as close to Google Analytics' as HubSpot's Warmly fields allow: HubSpot gets
-# each company's 7-day totals, not each visit's source. A company counts only when its 7 days up to the last visit were engaged:
-# 10+ active seconds or 2+ pages. A company whose visits only came on email link tags needs 10+ active seconds (link checkers
-# open 1 or more pages for 0 seconds). Email tags as on the Website visits tab.
-EMAIL_TAGS = {"hs_email", "dg_newsletter", "hubspot", "newsletter"}
-
-
-def warmly_robot(c):
-    active = float(c.get("warmlytotalactivetime7d") or 0)
-    pages = int(float(c.get("warmlytotalpagesviewed7d") or 0))
-    sources = {x.strip().lower() for x in re.split(r"[;,]", c.get("warmlyutmsources") or "") if x.strip()}
-    if sources and sources <= EMAIL_TAGS:
-        return active < 10
-    return active < 10 and pages < 2
 # Gated asset forms, by the form name HubSpot records for each submission (checked against the form names on 22 Dec 2026)
 ASSET_FORM = re.compile(r"report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download|on-demand|recording", re.I)
 NOT_ASSET = re.compile(r"symposium|roundtable|book a meeting|happy hour|second form|demo|contact us|partners|subscriber", re.I)   # offers, events and other forms
@@ -147,22 +131,6 @@ def form_history(s, since_ms):
     return [[d, n, k, asset_title(n)] for (d, n), k in sorted(sends.items())], by_company, subs, people
 
 
-def companies(s, since_ms):
-    """Companies Warmly saw (as synced to HubSpot), counts only, for customers and prospects. The buying-signal counts and the
-    Monday names DM were removed (Purav, 22 Dec 2026)."""
-    rows = p.search(s, "companies", [{"propertyName": "warmlylastseenat", "operator": "GTE", "value": since_ms}], COMPANY_PROPS)
-    public = []
-    for c in rows:
-        d = pacific_day(c.get("warmlylastseenat"))
-        if not d or warmly_robot(c):
-            continue
-        name = c.get("name") or c.get("domain") or ""
-        customer = (c.get("lifecyclestage") or "") == "customer" or bool(NAMES and NAMES.search(name)) or bool(NAMES and NAMES.search(c.get("domain") or ""))
-        kind = "customer" if customer else ("open deal" if int(float(c.get("hs_num_open_deals") or 0)) else "prospect")
-        public.append({"date": d.isoformat(), "kind": kind})
-    return public
-
-
 def pacific_day(value):
     if not value:
         return None
@@ -217,25 +185,20 @@ def main():
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
     form_sends, assets_by_company, subs, people = form_history(s, since_ms)
     matched = match_results(s, subs, people)
-    seen = companies(s, since_ms)
     OUT.write_text(json.dumps({
         "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's "
                   "original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
         "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "start_date": SINCE, "end_date": end,
         "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())],
-        "companies_rule": "Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit "
-                          "must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). "
-                          "Customers are HubSpot customers and anyone on the customer list.",
         "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. "
                            "Asset downloads are the gated asset forms.",
         "asset_form_pattern": ASSET_FORM.pattern, "form_sends": form_sends,
         "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request "
                         "(DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a "
                         "logged sales contact after it. No names are kept.",
-        "matches": sorted(matched, key=lambda r: (r["date"], r["kind"], r["title"])),
-        "companies": sorted(seen, key=lambda r: r["date"])}, indent=1) + "\n")
+        "matches": sorted(matched, key=lambda r: (r["date"], r["kind"], r["title"]))}, indent=1) + "\n")
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
-          f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
+          f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, "
           f"{sum(r[2] for r in form_sends)} form sends "
           f"({sum(r[2] for r in form_sends if r[3])} on asset forms).")
     for k in ("asset", "offer"):

@@ -4485,17 +4485,11 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     $("vd-intent-note").textContent = "Views leave out email robots. People and Then sent a form come from Google's funnel report, which can't leave robots out. Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
     $("vd-intent-source").textContent = src("Google Analytics, opsera.ai");
 
-    // Customers and prospects (Warmly as synced to HubSpot). The buying-signal counts were removed (Purav, 22 Dec 2026).
-    if (hp?.companies) {
-      const co = (w, k) => hp.companies.filter((r) => inP(r.date, w) && k(r)).length;
-      const cust = (w) => (w ? hp.companies.filter((r) => inP(r.date, w) && r.kind === "customer").length : null);
-      const so = (w) => (w ? v.customers.filter((r) => inP(r.date, w)).reduce((t, r) => t + r.visits, 0) : null);
-      $("vd-cust-cards").innerHTML = card("Customer companies seen", num(cust(c)), pr ? `${pn}: ${num(cust(pr))} (no arrow: a company counts only in the period it was last seen)` : "") +
-        card("Prospect companies seen", num(co(c, (r) => r.kind === "prospect")), pr ? `${pn}: ${num(co(pr, (r) => r.kind === "prospect"))}` : "") +
-        card("Visits with a Sign in click", num(so(c)), pr ? `${pn}: ${num(so(pr))}` : "", cmpDelta(so(c), so(pr)));
-      $("vd-cust-note").textContent = "Customer logins happen on forge.opsera.ai, which this Google Analytics doesn't see, so Sign in clicks on opsera.ai stand in for customer visits. Customer and prospect come from each company's HubSpot lifecycle stage.";
-      $("vd-cust-source").textContent = `Source: Warmly in HubSpot; Google Analytics for Sign in clicks. ${cn}.`;
-    }
+    // Customer sign-ins (Google Analytics). The Warmly company counts were removed (Purav, 22 Dec 2026).
+    const so = (w) => (w ? v.customers.filter((r) => inP(r.date, w)).reduce((t, r) => t + r.visits, 0) : null);
+    $("vd-cust-cards").innerHTML = card("Visits with a Sign in click", num(so(c)), pr ? `${pn}: ${num(so(pr))}` : p.none, cmpDelta(so(c), so(pr)));
+    $("vd-cust-note").textContent = "Customer logins happen on forge.opsera.ai, which this Google Analytics doesn't see, so Sign in clicks on opsera.ai stand in for customer visits.";
+    $("vd-cust-source").textContent = src("Google Analytics, opsera.ai");
 
     // Rage and dead clicks on key pages
     if (cl?.days?.length) {

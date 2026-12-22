@@ -34,7 +34,9 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
-- [x] 22 Dec 2026, Purav: the Monday company names DM is removed (workflow and script deleted), with its names section for downloads and offer claims. The buying-signal company counts are off the dashboard. No names file is written any more. Customers and prospects counts stay.
+- [x] 22 Dec 2026, Purav: the customer and prospect company counts (Warmly) are off What visitors do, and the HubSpot pull no longer reads Warmly's companies. The Sign in clicks card stays (Google Analytics).
+
+- [x] 22 Dec 2026, Purav: the Monday company names DM is removed (workflow and script deleted), with its names section for downloads and offer claims. The buying-signal company counts are off the dashboard. No names file is written any more.
 
 - [x] 22 Dec 2026: Monday company DM fixed: no visit counts, each line says what the company did (viewed /demo or /pricing, which asset it downloaded); existing customers in their own section; Warmly robots left out (7 days up to the last visit must be engaged: 10+ active seconds or 2+ pages, 10+ seconds when every visit came on an email link). Same rule on the dashboard's company counts. 14 to 20 Dec: 171 companies (was 221), 19 with a buying signal (was 22): 14 prospects, 5 customers.
 
