@@ -26,6 +26,30 @@ SOURCES = {"ORGANIC_SEARCH": "Search", "PAID_SEARCH": "Paid search", "DIRECT_TRA
            "SOCIAL_MEDIA": "Organic social", "PAID_SOCIAL": "Paid social", "EMAIL_MARKETING": "Email",
            "OTHER_CAMPAIGNS": "Other campaigns", "AI_REFERRALS": "AI assistants", "OFFLINE": "Offline", "": "Unknown"}
 NAMES = customer_pattern()
+COMPANY_PROPS = ["name", "domain", "warmlylastseenat", "warmlylastpagesviewed7d", "warmlytotalpagesviewed7d", "lifecyclestage", "hs_num_open_deals"]
+SIGNAL_PAGES = re.compile(r"/(demo|pricing)\b|-vs-|/vs-|alternative|compar", re.I)
+REPEAT_VIEWS = 10   # 10 or more page views in the 7 days up to the last visit also counts as a buying signal
+NAMES_FILE = Path(__file__).resolve().parent.parent / ".private" / "visitor_companies.json"   # never committed (.gitignore)
+
+
+def companies(s, since_ms):
+    """Companies Warmly saw (as synced to HubSpot). Counts go to the public file; names only to a private file for the DM."""
+    rows = p.search(s, "companies", [{"propertyName": "warmlylastseenat", "operator": "GTE", "value": since_ms}], COMPANY_PROPS)
+    public, private = [], []
+    for c in rows:
+        d = pacific_day(c.get("warmlylastseenat"))
+        if not d:
+            continue
+        pages = [x.strip() for x in re.split(r"[,;\n]", c.get("warmlylastpagesviewed7d") or "") if x.strip()]
+        views = int(float(c.get("warmlytotalpagesviewed7d") or 0))
+        sig = sorted({re.sub(r"^https?://[^/]+", "", x) for x in pages if SIGNAL_PAGES.search(x)})
+        kind = "customer" if (c.get("lifecyclestage") or "") == "customer" else ("open deal" if int(float(c.get("hs_num_open_deals") or 0)) else "prospect")
+        signal = bool(sig) or views >= REPEAT_VIEWS
+        public.append({"date": d.isoformat(), "kind": kind, "signal": signal, "signal_pages": len(sig), "views_7d": views})
+        if signal or kind != "prospect":
+            private.append({"date": d.isoformat(), "name": c.get("name") or c.get("domain"), "kind": kind, "views_7d": views,
+                            "signal_pages": sig[:5]})
+    return public, private
 
 
 def pacific_day(value):
@@ -80,13 +104,20 @@ def main():
             d = pacific_day(c.get(prop))
             if d:
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
+    seen, names = companies(s, since_ms)
+    NAMES_FILE.parent.mkdir(exist_ok=True)
+    NAMES_FILE.write_text(json.dumps(names, indent=1) + "\n")
     OUT.write_text(json.dumps({
         "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's "
                   "original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
         "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "start_date": SINCE, "end_date": end,
-        "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())]}, indent=1) + "\n")
+        "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())],
+        "companies_rule": f"Companies Warmly identified, by the day each was last seen. Buying signal: a demo, pricing, comparison or "
+                          f"alternatives page, or {REPEAT_VIEWS}+ page views, in the 7 days up to that visit. Customer and open deal from HubSpot.",
+        "companies": sorted(seen, key=lambda r: r["date"])}, indent=1) + "\n")
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
-          f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view.")
+          f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
+          f"{sum(r['signal'] for r in seen)} with a buying signal.")
 
 
 if __name__ == "__main__":
