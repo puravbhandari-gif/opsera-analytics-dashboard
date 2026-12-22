@@ -1,6 +1,6 @@
 {
  "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
- "pulled_at": "2026-12-22T10:03:35+00:00",
+ "pulled_at": "2026-12-22T12:45:36+00:00",
  "start_date": "2026-10-01",
  "end_date": "2026-12-21",
  "requests": [
@@ -226,7 +226,7 @@
   }
  ],
  "interactive_demo_views": [],
- "companies_rule": "Companies Warmly identified, by the day each was last seen. Buying signal: viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to that visit, and 2 or more visits in all. Customer and open deal from HubSpot.",
+ "companies_rule": "Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). Buying signal: viewed /pricing or /demo, or downloaded a gated asset, in those 7 days, and 2 or more visits in all. Customers are HubSpot customers and anyone on the customer list.",
  "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. Asset downloads are the gated asset forms.",
  "asset_form_pattern": "report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download|on-demand|recording",
  "form_sends": [
@@ -733,6 +733,12 @@
    "Tokenomics: The Currency of Enterprise AI - Opsera: DG-FY27-Q4-Tokenomics-Whitepaper",
    1,
    "Tokenomics: The Currency of Enterprise AI"
+  ],
+  [
+   "2026-12-22",
+   "Partners - Opsera: Partners Form",
+   1,
+   null
   ]
  ],
  "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request (DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a logged sales contact after it. Names are only in Purav's DM.",
@@ -1681,7 +1687,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 7,
    "views_7d": 9
   },
   {
@@ -1717,7 +1723,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -1739,30 +1745,12 @@
    "views_7d": 1
   },
   {
-   "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
    "date": "2026-10-02",
    "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-02",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 23,
    "views_7d": 1
   },
   {
@@ -1821,30 +1809,12 @@
   },
   {
    "date": "2026-10-02",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 18,
    "views_7d": 18
-  },
-  {
-   "date": "2026-10-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
   },
   {
    "date": "2026-10-04",
@@ -1857,11 +1827,11 @@
   },
   {
    "date": "2026-10-05",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -1879,7 +1849,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -1888,7 +1858,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -1915,7 +1885,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 5
   },
   {
@@ -1924,16 +1894,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
    "date": "2026-10-06",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
@@ -1970,24 +1940,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 2
   },
   {
@@ -1997,15 +1949,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-07",
-   "kind": "open deal",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 26,
    "views_7d": 1
   },
   {
@@ -2023,7 +1966,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -2032,7 +1975,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 11
   },
   {
@@ -2041,7 +1984,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 11
   },
   {
@@ -2050,16 +1993,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 33,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2068,16 +2002,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2086,7 +2011,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2100,15 +2025,6 @@
   },
   {
    "date": "2026-10-08",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-08",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
@@ -2122,16 +2038,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2194,44 +2101,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 6
-  },
-  {
-   "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-09",
@@ -2284,24 +2155,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
   },
@@ -2320,7 +2173,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -2331,15 +2184,6 @@
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 9
-  },
-  {
-   "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-11",
@@ -2383,7 +2227,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 7,
    "views_7d": 17
   },
   {
@@ -2428,7 +2272,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -2437,7 +2281,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 7
   },
   {
@@ -2452,10 +2296,10 @@
   {
    "date": "2026-10-12",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 6
   },
   {
@@ -2491,7 +2335,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 6
   },
   {
@@ -2536,7 +2380,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 7,
    "views_7d": 12
   },
   {
@@ -2545,7 +2389,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -2554,7 +2398,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
@@ -2563,7 +2407,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2608,7 +2452,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2617,7 +2461,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -2662,7 +2506,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2690,7 +2534,16 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
+   "views_7d": 2
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 2
   },
   {
    "date": "2026-10-14",
@@ -2699,43 +2552,7 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 2
-  },
-  {
-   "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-15",
@@ -2743,16 +2560,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 38,
-   "views_7d": 32
-  },
-  {
-   "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -2767,19 +2575,19 @@
   {
    "date": "2026-10-15",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 6
   },
   {
    "date": "2026-10-15",
-   "kind": "open deal",
-   "signal": false,
+   "kind": "customer",
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
@@ -2788,16 +2596,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 80,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
   },
   {
@@ -2824,16 +2623,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 10
   },
   {
@@ -2842,7 +2632,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 7
   },
   {
@@ -2851,16 +2641,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 6
   },
   {
@@ -2893,15 +2674,6 @@
   {
    "date": "2026-10-16",
    "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-16",
-   "kind": "prospect",
    "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
@@ -2911,28 +2683,10 @@
   {
    "date": "2026-10-16",
    "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-16",
-   "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 68,
    "views_7d": 1
   },
   {
@@ -2959,7 +2713,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -2978,15 +2732,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 8
   },
   {
@@ -2996,15 +2741,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
    "views_7d": 1
   },
   {
@@ -3031,7 +2767,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -3051,33 +2787,6 @@
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 2
-  },
-  {
-   "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-19",
@@ -3134,15 +2843,6 @@
    "views_7d": 1
   },
   {
-   "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
    "date": "2026-10-20",
    "kind": "prospect",
    "signal": false,
@@ -3150,15 +2850,6 @@
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 2
-  },
-  {
-   "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 1
   },
   {
    "date": "2026-10-20",
@@ -3193,7 +2884,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
   },
   {
@@ -3202,30 +2893,21 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 6
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 23,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 16
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -3265,7 +2947,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -3305,15 +2987,6 @@
    "views_7d": 2
   },
   {
-   "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
    "date": "2026-10-21",
    "kind": "customer",
    "signal": false,
@@ -3328,30 +3001,12 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 12
   },
   {
    "date": "2026-10-21",
    "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-21",
-   "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -3396,11 +3051,11 @@
   },
   {
    "date": "2026-10-21",
-   "kind": "open deal",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 9
   },
   {
@@ -3418,7 +3073,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -3445,15 +3100,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 2
   },
@@ -3463,7 +3109,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 4
   },
   {
@@ -3490,7 +3136,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 5
   },
   {
@@ -3508,17 +3154,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
-  },
-  {
-   "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-22",
@@ -3544,7 +3181,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -3564,24 +3201,6 @@
    "asset_downloads": 0,
    "visits": 18,
    "views_7d": 2
-  },
-  {
-   "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-23",
@@ -3634,7 +3253,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -3643,7 +3262,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 8
   },
   {
@@ -3652,16 +3271,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 23,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 27,
    "views_7d": 30
   },
   {
@@ -3688,7 +3298,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 9
   },
   {
@@ -3697,21 +3307,12 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
    "date": "2026-10-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-26",
-   "kind": "open deal",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -3751,17 +3352,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 12
-  },
-  {
-   "date": "2026-10-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-10-27",
@@ -3769,7 +3361,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
@@ -3796,25 +3388,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 7
   },
   {
@@ -3823,7 +3397,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 6
   },
   {
@@ -3833,15 +3407,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 6,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 1
   },
   {
@@ -3868,7 +3433,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -3886,7 +3451,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -3994,7 +3559,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4021,7 +3586,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 9
   },
   {
@@ -4048,7 +3613,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4093,7 +3658,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
@@ -4102,7 +3667,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 13,
    "views_7d": 27
   },
   {
@@ -4120,7 +3685,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 7,
    "views_7d": 7
   },
   {
@@ -4156,25 +3721,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4192,17 +3739,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
    "visits": 2,
-   "views_7d": 1
+   "views_7d": 2
   },
   {
    "date": "2026-10-30",
@@ -4282,17 +3820,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
-  },
-  {
-   "date": "2026-11-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-11-01",
@@ -4336,15 +3865,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 9,
    "views_7d": 2
   },
@@ -4354,7 +3874,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 7
   },
   {
@@ -4394,39 +3914,12 @@
    "views_7d": 1
   },
   {
-   "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
    "date": "2026-11-03",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -4435,7 +3928,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4453,7 +3946,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 15
   },
   {
@@ -4462,7 +3955,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 9
   },
   {
@@ -4471,7 +3964,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -4480,7 +3973,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -4489,7 +3982,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4516,24 +4009,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
   },
@@ -4562,15 +4037,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 144,
    "views_7d": 1
   },
   {
@@ -4589,15 +4055,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 6,
    "views_7d": 1
   },
   {
@@ -4612,19 +4069,10 @@
   {
    "date": "2026-11-04",
    "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-04",
-   "kind": "open deal",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 14,
    "views_7d": 15
   },
   {
@@ -4633,7 +4081,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4651,7 +4099,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -4678,7 +4126,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4687,16 +4135,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 73,
-   "views_7d": 5
-  },
-  {
-   "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 9,
    "views_7d": 9
   },
   {
@@ -4714,26 +4153,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
-  },
-  {
-   "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-11-04",
@@ -4741,7 +4162,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 10
   },
   {
@@ -4750,7 +4171,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 12
   },
   {
@@ -4773,11 +4194,11 @@
   },
   {
    "date": "2026-11-05",
-   "kind": "open deal",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -4804,7 +4225,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4858,7 +4279,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 7
   },
   {
@@ -4867,7 +4288,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4876,7 +4297,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 5
   },
   {
@@ -4894,7 +4315,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 6
   },
   {
@@ -4930,7 +4351,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4944,20 +4365,11 @@
   },
   {
    "date": "2026-11-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 12,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-07",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -4975,33 +4387,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 23,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
   },
@@ -5011,7 +4396,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -5047,7 +4432,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
   },
   {
@@ -5065,7 +4450,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -5083,34 +4468,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-10",
    "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-10",
-   "kind": "customer",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 12
   },
   {
@@ -5137,17 +4504,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
-  },
-  {
-   "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 28,
-   "views_7d": 1
   },
   {
    "date": "2026-11-10",
@@ -5205,7 +4563,7 @@
   },
   {
    "date": "2026-11-11",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 1,
    "asset_downloads": 0,
@@ -5241,15 +4599,6 @@
   },
   {
    "date": "2026-11-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-12",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
@@ -5300,15 +4649,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 2
   },
   {
@@ -5317,7 +4657,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 5
   },
   {
@@ -5353,7 +4693,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 6
   },
   {
@@ -5376,16 +4716,16 @@
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -5398,16 +4738,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -5488,7 +4819,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -5497,7 +4828,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
   },
   {
@@ -5534,34 +4865,7 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 3
-  },
-  {
-   "date": "2026-11-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-11-15",
@@ -5587,7 +4891,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 5
   },
   {
@@ -5596,17 +4900,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 7
-  },
-  {
-   "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 22,
-   "views_7d": 1
   },
   {
    "date": "2026-11-15",
@@ -5632,16 +4927,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 62,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -5668,7 +4954,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -5704,16 +4990,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -5731,7 +5008,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -5740,7 +5017,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 4
   },
   {
@@ -5750,15 +5027,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 2,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 2
   },
   {
@@ -5794,7 +5062,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -5830,7 +5098,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 21,
    "views_7d": 23
   },
   {
@@ -5848,17 +5116,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
-  },
-  {
-   "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
   },
   {
    "date": "2026-11-17",
@@ -5902,7 +5161,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -5911,34 +5170,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -5965,17 +5197,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
-  },
-  {
-   "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 70,
-   "views_7d": 1
   },
   {
    "date": "2026-11-18",
@@ -5992,7 +5215,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -6007,47 +5230,11 @@
   {
    "date": "2026-11-18",
    "kind": "customer",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
-  },
-  {
-   "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 22,
-   "views_7d": 5
   },
   {
    "date": "2026-11-18",
@@ -6136,16 +5323,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 8
   },
   {
@@ -6154,26 +5332,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
-  },
-  {
-   "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 26,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-11-19",
@@ -6199,7 +5359,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6208,7 +5368,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6250,55 +5410,19 @@
   {
    "date": "2026-11-19",
    "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 11
-  },
-  {
-   "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 10
   },
   {
-   "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
    "date": "2026-11-20",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -6307,7 +5431,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -6318,15 +5442,6 @@
    "asset_downloads": 0,
    "visits": 19,
    "views_7d": 7
-  },
-  {
-   "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 1
   },
   {
    "date": "2026-11-20",
@@ -6388,7 +5503,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6406,7 +5521,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 12,
    "views_7d": 36
   },
   {
@@ -6415,7 +5530,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6443,15 +5558,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
    "views_7d": 1
   },
   {
@@ -6469,35 +5575,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 4
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
   },
   {
    "date": "2026-11-23",
@@ -6506,7 +5585,16 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 4,
-   "views_7d": 1
+   "views_7d": 4
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "customer",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 2
   },
   {
    "date": "2026-11-23",
@@ -6514,16 +5602,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 17,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6550,71 +5629,26 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 7,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
    "views_7d": 2
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-11-23",
@@ -6685,7 +5719,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 7
   },
   {
@@ -6694,7 +5728,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6739,7 +5773,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6753,11 +5787,11 @@
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -6777,15 +5811,6 @@
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
-  },
-  {
-   "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 122,
-   "views_7d": 122
   },
   {
    "date": "2026-11-24",
@@ -6847,7 +5872,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6865,7 +5890,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 6
   },
   {
@@ -6910,25 +5935,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6937,7 +5944,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6955,7 +5962,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -6964,16 +5971,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -6986,24 +5984,6 @@
    "views_7d": 1
   },
   {
-   "date": "2026-11-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-29",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 44,
-   "views_7d": 1
-  },
-  {
    "date": "2026-11-29",
    "kind": "prospect",
    "signal": false,
@@ -7014,30 +5994,12 @@
   },
   {
    "date": "2026-11-29",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 9
-  },
-  {
-   "date": "2026-11-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-11-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
   },
   {
    "date": "2026-11-29",
@@ -7081,7 +6043,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7090,7 +6052,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7135,7 +6097,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 6
   },
   {
@@ -7144,7 +6106,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7153,7 +6115,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 6
   },
   {
@@ -7180,7 +6142,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -7207,25 +6169,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -7243,7 +6187,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7297,7 +6241,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7324,7 +6268,25 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 2
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
    "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7334,33 +6296,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 5,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 5
   },
   {
@@ -7369,16 +6304,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7396,25 +6322,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 23
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 44,
    "views_7d": 1
   },
   {
@@ -7441,24 +6358,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 21,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
   },
@@ -7477,38 +6376,11 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
    "date": "2026-12-03",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 54,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 72,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 15,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
@@ -7522,17 +6394,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-03",
@@ -7558,15 +6421,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 183,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 2
   },
@@ -7576,7 +6430,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -7603,7 +6457,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7621,16 +6475,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 51,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7648,20 +6493,11 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
    "date": "2026-12-04",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 41,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-04",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
@@ -7675,26 +6511,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 7
-  },
-  {
-   "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 114,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
   },
   {
    "date": "2026-12-04",
@@ -7729,25 +6547,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 8
   },
   {
@@ -7792,7 +6592,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -7814,21 +6614,12 @@
    "views_7d": 1
   },
   {
-   "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 10
-  },
-  {
    "date": "2026-12-07",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7855,7 +6646,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -7864,7 +6655,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -7873,17 +6664,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 4
-  },
-  {
-   "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-07",
@@ -7893,15 +6675,6 @@
    "asset_downloads": 0,
    "visits": 33,
    "views_7d": 4
-  },
-  {
-   "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
   },
   {
    "date": "2026-12-07",
@@ -7941,15 +6714,6 @@
   },
   {
    "date": "2026-12-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-07",
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
@@ -7990,17 +6754,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
-  },
-  {
-   "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
   },
   {
    "date": "2026-12-07",
@@ -8017,7 +6772,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -8026,17 +6781,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
-  },
-  {
-   "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
   },
   {
    "date": "2026-12-07",
@@ -8053,16 +6799,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 16,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -8071,7 +6808,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 6
   },
   {
@@ -8086,15 +6823,6 @@
   {
    "date": "2026-12-08",
    "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -8130,29 +6858,11 @@
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 15,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
    "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8184,16 +6894,7 @@
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -8215,26 +6916,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-08",
@@ -8260,8 +6943,53 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 33,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
    "views_7d": 2
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 2
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 4
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
   },
   {
    "date": "2026-12-08",
@@ -8270,7 +6998,7 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 4,
-   "views_7d": 1
+   "views_7d": 4
   },
   {
    "date": "2026-12-08",
@@ -8287,26 +7015,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 33,
+   "visits": 1,
    "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
   },
   {
    "date": "2026-12-08",
@@ -8324,96 +7034,15 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 7
   },
   {
    "date": "2026-12-08",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 12
   },
   {
@@ -8431,7 +7060,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 11,
    "views_7d": 12
   },
   {
@@ -8440,7 +7069,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8476,7 +7105,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8494,7 +7123,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -8512,7 +7141,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8521,7 +7150,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 16,
    "views_7d": 81
   },
   {
@@ -8530,7 +7159,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 7,
    "views_7d": 14
   },
   {
@@ -8539,25 +7168,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8584,24 +7195,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 80,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 1,
    "visits": 1,
    "views_7d": 1
   },
@@ -8665,7 +7258,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 11
   },
   {
@@ -8674,7 +7267,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 7
   },
   {
@@ -8692,7 +7285,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -8719,7 +7312,34 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 25,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 2
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
    "views_7d": 1
   },
   {
@@ -8755,70 +7375,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -8836,7 +7402,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 14,
    "views_7d": 15
   },
   {
@@ -8881,17 +7447,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 8
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-11",
@@ -8904,20 +7461,11 @@
   },
   {
    "date": "2026-12-11",
-   "kind": "open deal",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 32,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-11",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 0,
    "asset_downloads": 1,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8931,38 +7479,20 @@
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-11",
    "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 4
   },
   {
    "date": "2026-12-11",
    "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 0,
    "asset_downloads": 1,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -8989,7 +7519,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 10,
    "views_7d": 10
   },
   {
@@ -8998,7 +7528,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9007,7 +7537,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9025,7 +7555,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 8,
    "views_7d": 23
   },
   {
@@ -9034,16 +7564,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
    "date": "2026-12-11",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -9079,15 +7609,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 9,
    "views_7d": 10
   },
@@ -9097,17 +7618,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 6
-  },
-  {
-   "date": "2026-12-12",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 1
   },
   {
    "date": "2026-12-12",
@@ -9115,7 +7627,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 8
   },
   {
@@ -9142,16 +7654,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 5
   },
   {
@@ -9169,7 +7672,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9187,7 +7690,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 22
   },
   {
@@ -9223,25 +7726,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9259,7 +7744,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -9277,7 +7762,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 21,
    "views_7d": 21
   },
   {
@@ -9295,7 +7780,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9304,7 +7789,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 8,
    "views_7d": 8
   },
   {
@@ -9331,17 +7816,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-14",
@@ -9358,7 +7834,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9394,7 +7870,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 13
   },
   {
@@ -9412,7 +7888,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
   },
   {
@@ -9421,7 +7897,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 16,
    "views_7d": 16
   },
   {
@@ -9430,7 +7906,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
+   "views_7d": 5
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 4,
    "views_7d": 5
   },
   {
@@ -9440,15 +7925,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 5
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 1
   },
   {
@@ -9466,16 +7942,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 23,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -9493,52 +7960,16 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 27,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
    "date": "2026-12-14",
    "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 28
   },
   {
@@ -9561,11 +7992,11 @@
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -9574,7 +8005,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9597,11 +8028,11 @@
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9610,7 +8041,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -9655,7 +8086,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9664,7 +8095,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -9682,15 +8113,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 21,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
   },
@@ -9700,7 +8122,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 7,
    "views_7d": 7
   },
   {
@@ -9718,7 +8140,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9727,6 +8149,15 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 2
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 2
   },
@@ -9737,6 +8168,15 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
+   "views_7d": 3
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -9764,24 +8204,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 1
   },
   {
@@ -9790,16 +8212,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 14,
    "views_7d": 17
   },
   {
@@ -9826,7 +8239,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -9853,7 +8266,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -9871,53 +8284,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 37,
-   "views_7d": 6
   },
   {
    "date": "2026-12-16",
@@ -9934,7 +8302,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -9943,16 +8311,16 @@
    "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 2,
+   "visits": 111,
    "views_7d": 111
   },
   {
    "date": "2026-12-16",
    "kind": "customer",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 95,
    "views_7d": 95
   },
   {
@@ -9962,33 +8330,6 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 3
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
    "views_7d": 1
   },
   {
@@ -10011,16 +8352,7 @@
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -10033,7 +8365,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 4
   },
   {
@@ -10051,16 +8383,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -10078,34 +8401,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -10159,42 +8455,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 56,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 153,
-   "views_7d": 7
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 16,
-   "views_7d": 6
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 17,
-   "views_7d": 16
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1017,
    "views_7d": 12
   },
@@ -10231,15 +8491,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 26,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 38,
    "views_7d": 12
   },
@@ -10249,25 +8500,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
    "views_7d": 3
   },
   {
@@ -10278,51 +8511,6 @@
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 60,
-   "views_7d": 30
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 13
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 82,
-   "views_7d": 67
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 6
   },
   {
    "date": "2026-12-16",
@@ -10384,25 +8572,7 @@
    "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 25,
-   "views_7d": 23
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 12,
-   "views_7d": 9
-  },
-  {
-   "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 29,
    "views_7d": 29
   },
   {
@@ -10411,17 +8581,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 10,
    "views_7d": 12
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 40,
-   "views_7d": 1
   },
   {
    "date": "2026-12-17",
@@ -10474,7 +8635,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 5
   },
   {
@@ -10483,17 +8644,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 8,
    "views_7d": 10
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-17",
@@ -10501,7 +8653,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -10519,7 +8671,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 8,
    "views_7d": 11
   },
   {
@@ -10528,7 +8680,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 14,
    "views_7d": 21
   },
   {
@@ -10551,7 +8703,7 @@
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -10573,7 +8725,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -10582,16 +8734,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 38,
-   "views_7d": 4
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
@@ -10600,7 +8743,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -10627,7 +8770,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 7
   },
   {
@@ -10672,16 +8815,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 26,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 5,
    "views_7d": 7
   },
   {
@@ -10726,7 +8860,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 9
   },
   {
@@ -10744,7 +8878,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -10758,25 +8892,7 @@
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 5
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 80,
-   "views_7d": 54
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -10789,25 +8905,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 8,
    "views_7d": 8
   },
   {
@@ -10825,7 +8923,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -10843,15 +8941,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 12,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-18",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 866,
    "views_7d": 9
   },
@@ -10861,12 +8950,12 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 9
   },
   {
    "date": "2026-12-18",
-   "kind": "open deal",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -10879,7 +8968,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -10915,7 +9004,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 5
   },
   {
@@ -10926,33 +9015,6 @@
    "asset_downloads": 0,
    "visits": 91,
    "views_7d": 11
-  },
-  {
-   "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 63,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
   },
   {
    "date": "2026-12-18",
@@ -10987,7 +9049,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 4
   },
   {
@@ -11023,7 +9085,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 3
   },
   {
@@ -11077,7 +9139,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 11,
    "views_7d": 13
   },
   {
@@ -11111,15 +9173,6 @@
    "date": "2026-12-19",
    "kind": "prospect",
    "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
@@ -11131,21 +9184,12 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
    "date": "2026-12-20",
    "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-20",
-   "kind": "prospect",
    "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
@@ -11158,7 +9202,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -11167,7 +9211,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 2
   },
   {
@@ -11175,15 +9219,6 @@
    "kind": "prospect",
    "signal": false,
    "signal_pages": 0,
-   "asset_downloads": 1,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
@@ -11194,7 +9229,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 13
   },
   {
@@ -11226,16 +9261,16 @@
   },
   {
    "date": "2026-12-20",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 10
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
+   "kind": "customer",
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
@@ -11248,16 +9283,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
+   "visits": 14,
    "views_7d": 20
   },
   {
@@ -11266,17 +9292,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 4
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 87
   },
   {
    "date": "2026-12-21",
@@ -11284,7 +9301,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 6,
    "views_7d": 6
   },
   {
@@ -11293,15 +9310,6 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 1
   },
@@ -11311,7 +9319,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 8,
    "views_7d": 9
   },
   {
@@ -11320,7 +9328,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 2,
    "views_7d": 6
   },
   {
@@ -11347,7 +9355,7 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 8
   },
   {
@@ -11356,125 +9364,17 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 3,
    "views_7d": 3
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
    "kind": "customer",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 9
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 11
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
-  },
-  {
-   "date": "2026-12-21",
-   "kind": "prospect",
    "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
    "visits": 7,
-   "views_7d": 10
+   "views_7d": 9
   },
   {
    "date": "2026-12-21",
@@ -11483,7 +9383,7 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 3
+   "views_7d": 1
   },
   {
    "date": "2026-12-21",
@@ -11492,7 +9392,7 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
-   "views_7d": 5
+   "views_7d": 1
   },
   {
    "date": "2026-12-21",
@@ -11500,8 +9400,8 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "visits": 5,
+   "views_7d": 11
   },
   {
    "date": "2026-12-21",
@@ -11527,6 +9427,60 @@
    "signal": false,
    "signal_pages": 0,
    "asset_downloads": 0,
+   "visits": 6,
+   "views_7d": 6
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 4,
+   "views_7d": 6
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 3
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": true,
+   "signal_pages": 1,
+   "asset_downloads": 0,
+   "visits": 7,
+   "views_7d": 10
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "customer",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 3
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
    "visits": 1,
    "views_7d": 5
   },
@@ -11537,6 +9491,33 @@
    "signal_pages": 0,
    "asset_downloads": 0,
    "visits": 1,
+   "views_7d": 3
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 2
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 4,
+   "views_7d": 5
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 6,
    "views_7d": 10
   },
   {
@@ -11551,12 +9532,66 @@
   {
    "date": "2026-12-21",
    "kind": "prospect",
-   "signal": false,
+   "signal": true,
    "signal_pages": 1,
    "asset_downloads": 0,
-   "visits": 1,
+   "visits": 4,
    "views_7d": 7
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "prospect",
+   "signal": true,
+   "signal_pages": 1,
+   "asset_downloads": 0,
+   "visits": 58,
+   "views_7d": 85
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 3,
+   "views_7d": 3
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 1,
+   "views_7d": 1
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "prospect",
+   "signal": false,
+   "signal_pages": 0,
+   "asset_downloads": 0,
+   "visits": 2,
+   "views_7d": 3
   }
  ],
- "company_weeks": []
+ "company_weeks": [
+  {
+   "week_start": "2026-12-14",
+   "read": "2026-12-21",
+   "companies": 171,
+   "signal": 19,
+   "customers": 43,
+   "open_deals": 1
+  }
+ ]
 }
