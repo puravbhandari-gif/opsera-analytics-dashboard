@@ -7,8 +7,10 @@ LinkedIn newsletter: each issue is a "Newsletter" row in the "MOST RECENT POSTS"
 export that lists an issue gives its numbers, and the issue counts as "still counting" when that export ends under 7
 days after it went out (LinkedIn keeps counting a post for a while). LinkedIn's exports have no subscriber count;
 "email sends" (how many subscribers LinkedIn emailed the issue to) is the closest figure. They leave "Visits to links"
-empty for newsletter issues, and the issues carry no link tag, so visits to opsera.ai and demo requests can't be told
-apart from other LinkedIn visits: those stay empty, never 0.
+empty for newsletter issues. The links inside the first 3 issues (20 Nov, 2 Dec, 16 Dec) had no UTM tags, so their visits
+can't be told apart from other LinkedIn visits: those stay empty, never 0. From the next issue every link carries
+utm_medium=newsletter, utm_campaign=kumar; visits and demo form sends with that tag are counted for the latest issue on or
+before the day of the visit (needs the Google key).
 
 Brand email newsletter: the Email tab's sends with the topic "Newsletter" (data/email_sends.json, HubSpot and Google
 Analytics, robots and link checkers out). A resend of an earlier issue to a small list is shown but left out of the
@@ -89,6 +91,39 @@ def linkedin_issues():
     return sorted(issues.values(), key=lambda x: x["date"])
 
 
+TAG = {"medium": "newsletter", "campaign": "kumar"}   # from the next issue after 16 Dec 2026 (Purav, 22 Dec 2026)
+TAGGED_FROM = "2026-12-17"   # issues before this went out with untagged links: their visits stay empty, never 0
+
+
+def tagged_visits(issues):
+    """Visits and demo requests from links tagged utm_medium=newsletter, utm_campaign=kumar, by day, each counted for the
+    issue that went out last on or before that day. Needs the Google key (GOOGLE_APPLICATION_CREDENTIALS); without it the
+    columns stay empty."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import fetch_data as f
+        s = f.session()
+    except (Exception, SystemExit) as e:
+        print(f"Google Analytics not read ({e}); visits and demo requests stay empty.")
+        return
+    tag = [{"filter": {"fieldName": "sessionMedium", "stringFilter": {"matchType": "EXACT", "value": TAG["medium"], "caseSensitive": False}}},
+           {"filter": {"fieldName": "sessionCampaignName", "stringFilter": {"matchType": "EXACT", "value": TAG["campaign"], "caseSensitive": False}}}]
+    end = dt.date.today().isoformat()
+    visits = {r["date"]: r["sessions"] for r in f.ga_report(s, end, ["date"], ["sessions"], flt={"andGroup": {"expressions": tag}}, start=TAGGED_FROM)}
+    demo_flt = {"andGroup": {"expressions": tag + [{"filter": {"fieldName": "pagePath", "inListFilter": {"values": ["/demo", "/demo/"]}}}]}}
+    demos = {r["date"]: r["eventCount"] for r in f.ga_report(s, end, ["date"], ["eventCount"], event_names=[f.FORM_EVENT], flt=demo_flt, start=TAGGED_FROM)}
+    iso = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else d
+    tagged = [x for x in issues if x["date"] >= TAGGED_FROM]
+    for x in tagged:
+        x["visits"], x["demo_requests"] = 0, 0
+    for src, key in ((visits, "visits"), (demos, "demo_requests")):
+        for d, v in src.items():
+            owner = [x for x in tagged if x["date"] <= iso(d)]
+            if owner:
+                owner[-1][key] += v
+    print(f"Tagged newsletter visits since {TAGGED_FROM}: {sum(visits.values())}, demo form sends {sum(demos.values())}")
+
+
 def email_sends():
     es = json.loads((ROOT / "data" / "email_sends.json").read_text())
     rows = sorted((r for r in es["rows"] if r["topic"] == "Newsletter"), key=lambda r: r["sent_on"])
@@ -108,6 +143,7 @@ def main():
     li = linkedin_issues()
     if not li:
         sys.exit(f"No LinkedIn newsletter issues found in Kumar's exports in {SRC}. Nothing was written.")
+    tagged_visits(li)
     em, es = email_sends()
     # Goals are typed in by hand in data/newsletters.json ("goal" under linkedin and email); a rebuild keeps them
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -117,7 +153,10 @@ def main():
         "linkedin": {
             "source": "LinkedIn exports, Kumar Chivukula's profile, MOST RECENT POSTS (the newest export that lists each issue)",
             "subscribers_note": "LinkedIn's exports have no subscriber count. Emailed to is LinkedIn's \"email sends\": the subscribers it emailed the issue to. The first issue wasn't emailed.",
-            "visits_note": "LinkedIn leaves link clicks empty for newsletter issues, and the issues carry no link tag, so visits to opsera.ai and demo requests from them can't be told apart from other LinkedIn visits.",
+            "visits_note": ("Each issue links to opsera.ai inside the article (20 Nov: 2 blogs and /demo; 2 Dec: /php2shell, /forge, a blog and /demo; "
+                            "16 Dec: a blog, /forge and /demo), but those links had no UTM tags, so Google Analytics counts their visits as plain "
+                            "LinkedIn traffic, and visits and demo requests from these issues can't be told apart. LinkedIn also leaves link clicks "
+                            "empty. From the next issue, every link carries utm_medium=newsletter, utm_campaign=kumar."),
             "still_counting_days": STILL_COUNTING_DAYS,
             "goal": goal("linkedin"),
             "issues": li,
