@@ -43,10 +43,6 @@ def warmly_robot(c):
     if sources and sources <= EMAIL_TAGS:
         return active < 10
     return active < 10 and pages < 2
-# Buying signal (Purav, 22 Dec 2026): viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to the last
-# visit, AND 2 or more visits in all (Warmly's session count)
-SIGNAL_PAGES = re.compile(r"/(demo|pricing)/?$", re.I)
-MIN_VISITS = 2
 # Gated asset forms, by the form name HubSpot records for each submission (checked against the form names on 22 Dec 2026)
 ASSET_FORM = re.compile(r"report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download|on-demand|recording", re.I)
 NOT_ASSET = re.compile(r"symposium|roundtable|book a meeting|happy hour|second form|demo|contact us|partners|subscriber", re.I)   # offers, events and other forms
@@ -59,7 +55,6 @@ def asset_title(name):
     if re.search(r"magic quadrant", name, re.I):
         return "Gartner Magic Quadrant report"   # the form was renamed during Q4, so 2 names
     return re.split(r"\s+[-–—]\s+Opsera", name)[0].strip()
-NAMES_FILE = Path(__file__).resolve().parent.parent / ".private" / "visitor_companies.json"   # never committed (.gitignore)
 
 
 def offer_title(name):
@@ -103,7 +98,7 @@ def match_results(s, subs, people):
     demo_emails = set(demo_emails)
     cos = batch(s, "companies", [x["company"] for x in subs], MATCH_COMPANY)
     after = lambda v, d: bool(v) and pacific_day(v).isoformat() >= d
-    public, private = [], []
+    public = []
     for x in subs:
         c, co = people.get(x["cid"], {}), cos.get(x["company"] or "", {})
         d = x["date"]
@@ -114,9 +109,7 @@ def match_results(s, subs, people):
         row = {"date": d, "kind": x["kind"], "title": x["title"], "demo": demo, "contacted": contacted, "meeting": meeting,
                "deal": deals > 0, "open_deal": open_ > 0}
         public.append(row)
-        person = " ".join(filter(None, [c.get("firstname"), c.get("lastname")])) or "Name not in HubSpot"
-        private.append({**row, "person": person, "company": co.get("name") or co.get("domain") or "No company in HubSpot"})
-    return public, private
+    return public
 
 
 def form_history(s, since_ms):
@@ -154,30 +147,20 @@ def form_history(s, since_ms):
     return [[d, n, k, asset_title(n)] for (d, n), k in sorted(sends.items())], by_company, subs, people
 
 
-def companies(s, since_ms, assets_by_company):
-    """Companies Warmly saw (as synced to HubSpot). Counts go to the public file; names only to a private file for the DM."""
+def companies(s, since_ms):
+    """Companies Warmly saw (as synced to HubSpot), counts only, for customers and prospects. The buying-signal counts and the
+    Monday names DM were removed (Purav, 22 Dec 2026)."""
     rows = p.search(s, "companies", [{"propertyName": "warmlylastseenat", "operator": "GTE", "value": since_ms}], COMPANY_PROPS)
-    public, private = [], []
+    public = []
     for c in rows:
         d = pacific_day(c.get("warmlylastseenat"))
         if not d or warmly_robot(c):
             continue
-        pages = [x.strip() for x in re.split(r"[,;\n]", c.get("warmlylastpagesviewed7d") or "") if x.strip()]
-        views = int(float(c.get("warmlytotalpagesviewed7d") or 0))
-        visits = max(int(float(c.get("warmlytotalsessions") or 0)), int(float(c.get("warmlytotalsessions7d") or 0)))
-        sig = sorted({re.sub(r"[?#].*$", "", re.sub(r"^https?://[^/]+", "", x)) for x in pages if SIGNAL_PAGES.search(re.sub(r"[?#].*$", "", x))})
-        week = (d - dt.timedelta(days=6)).isoformat()
-        got = sorted({title for a, title in assets_by_company.get(c.get("hs_object_id"), []) if week <= a <= d.isoformat()})
         name = c.get("name") or c.get("domain") or ""
         customer = (c.get("lifecyclestage") or "") == "customer" or bool(NAMES and NAMES.search(name)) or bool(NAMES and NAMES.search(c.get("domain") or ""))
         kind = "customer" if customer else ("open deal" if int(float(c.get("hs_num_open_deals") or 0)) else "prospect")
-        signal = bool(sig or got) and visits >= MIN_VISITS
-        public.append({"date": d.isoformat(), "kind": kind, "signal": signal, "signal_pages": len(sig), "asset_downloads": len(got),
-                       "visits": visits, "views_7d": views})
-        if signal or kind != "prospect":
-            private.append({"date": d.isoformat(), "name": name, "kind": kind, "signal": signal,
-                            "visits": visits, "views_7d": views, "signal_pages": sig[:5], "assets": got})
-    return public, private
+        public.append({"date": d.isoformat(), "kind": kind})
+    return public
 
 
 def pacific_day(value):
@@ -233,41 +216,27 @@ def main():
             if d:
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
     form_sends, assets_by_company, subs, people = form_history(s, since_ms)
-    matched, matched_names = match_results(s, subs, people)
-    (NAMES_FILE.parent).mkdir(exist_ok=True)
-    (NAMES_FILE.parent / "asset_matches.json").write_text(json.dumps(matched_names, indent=1) + "\n")
-    seen, names = companies(s, since_ms, assets_by_company)
-    # Each company counts on the day it was last seen, so a week's count drops as companies come back. The first read of
-    # each finished week (Monday to Sunday) is kept as it was (first-read numbers are kept).
-    weeks = {w["week_start"]: w for w in (json.loads(OUT.read_text()).get("company_weeks", []) if OUT.exists() else [])}
-    last_sunday = dt.date.fromisoformat(end) - dt.timedelta(days=(dt.date.fromisoformat(end).weekday() + 1) % 7)
-    mon = (last_sunday - dt.timedelta(days=6)).isoformat()
-    if mon not in weeks:
-        wk = [r for r in seen if mon <= r["date"] <= last_sunday.isoformat()]
-        weeks[mon] = {"week_start": mon, "read": end, "companies": len(wk), "signal": sum(r["signal"] for r in wk),
-                      "customers": sum(r["kind"] == "customer" for r in wk), "open_deals": sum(r["kind"] == "open deal" for r in wk)}
-    NAMES_FILE.parent.mkdir(exist_ok=True)
-    NAMES_FILE.write_text(json.dumps(names, indent=1) + "\n")
+    matched = match_results(s, subs, people)
+    seen = companies(s, since_ms)
     OUT.write_text(json.dumps({
         "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's "
                   "original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
         "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "start_date": SINCE, "end_date": end,
         "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())],
-        "companies_rule": f"Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit "
-                          f"must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). Buying signal: "
-                          f"viewed /pricing or /demo, or downloaded a gated asset, in those 7 days, and {MIN_VISITS} or more visits in all. "
-                          f"Customers are HubSpot customers and anyone on the customer list.",
+        "companies_rule": "Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit "
+                          "must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). "
+                          "Customers are HubSpot customers and anyone on the customer list.",
         "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. "
                            "Asset downloads are the gated asset forms.",
         "asset_form_pattern": ASSET_FORM.pattern, "form_sends": form_sends,
         "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request "
                         "(DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a "
-                        "logged sales contact after it. Names are only in Purav's DM.",
+                        "logged sales contact after it. No names are kept.",
         "matches": sorted(matched, key=lambda r: (r["date"], r["kind"], r["title"])),
-        "companies": sorted(seen, key=lambda r: r["date"]), "company_weeks": [weeks[k] for k in sorted(weeks)]}, indent=1) + "\n")
+        "companies": sorted(seen, key=lambda r: r["date"])}, indent=1) + "\n")
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
           f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
-          f"{sum(r['signal'] for r in seen)} with a buying signal, {sum(r[2] for r in form_sends)} form sends "
+          f"{sum(r[2] for r in form_sends)} form sends "
           f"({sum(r[2] for r in form_sends if r[3])} on asset forms).")
     for k in ("asset", "offer"):
         m = [r for r in matched if r["kind"] == k]

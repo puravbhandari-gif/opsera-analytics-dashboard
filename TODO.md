@@ -34,10 +34,11 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] 22 Dec 2026, Purav: the Monday company names DM is removed (workflow and script deleted), with its names section for downloads and offer claims. The buying-signal company counts are off the dashboard. No names file is written any more. Customers and prospects counts stay.
+
 - [x] 22 Dec 2026: Monday company DM fixed: no visit counts, each line says what the company did (viewed /demo or /pricing, which asset it downloaded); existing customers in their own section; Warmly robots left out (7 days up to the last visit must be engaged: 10+ active seconds or 2+ pages, 10+ seconds when every visit came on an email link). Same rule on the dashboard's company counts. 14 to 20 Dec: 171 companies (was 221), 19 with a buying signal (was 22): 14 prospects, 5 customers.
 
 - [x] 22 Dec 2026: What visitors do: each asset download and Gartner Symposium offer claim matched by person and company to sales contact, meeting held, company deal and demo request (counts only). Since 1 Oct: 39 downloads (1 contacted, 1 meeting, 2 with a company deal, 1 demo request); 51 offer claims (1 meeting, 2 with a company deal). Executive roundtable left out (event sign-up).
-- [ ] Waiting on Purav's go: the names section (downloads and offer claims) in the Monday company DM (MATCHES_ON in post_visitor_companies.py).
 
 - [x] 22 Dec 2026: "What visitors do" tab (Traffic group). Steps to a demo (Google funnel report), demo form, path to a demo request, channel quality, asset downloads, top 10 clicks per 100 views, high-intent pages, companies with buying signals, customers and prospects, rage and dead clicks with heat maps, buying-stage searches, video watch rate, links to Events, AEO and Awareness. Counts only.
 - [x] 22 Dec 2026: Leads tab: GA demo form sends and HubSpot DG-Demo Requests side by side by week. Awareness tab: share of search from Ahrefs (US, from Jul 2026).

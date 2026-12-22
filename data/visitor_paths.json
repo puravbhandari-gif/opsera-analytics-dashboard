@@ -226,7 +226,7 @@
   }
  ],
  "interactive_demo_views": [],
- "companies_rule": "Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). Buying signal: viewed /pricing or /demo, or downloaded a gated asset, in those 7 days, and 2 or more visits in all. Customers are HubSpot customers and anyone on the customer list.",
+ "companies_rule": "Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). Customers are HubSpot customers and anyone on the customer list.",
  "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. Asset downloads are the gated asset forms.",
  "asset_form_pattern": "report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download|on-demand|recording",
  "form_sends": [
@@ -741,7 +741,7 @@
    null
   ]
  ],
- "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request (DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a logged sales contact after it. Names are only in Purav's DM.",
+ "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request (DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a logged sales contact after it. No names are kept.",
  "matches": [
   {
    "date": "2026-10-07",
@@ -1647,7951 +1647,3531 @@
  "companies": [
   {
    "date": "2026-09-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-09-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-02",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-10-02",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-10-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-02",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 18
+   "kind": "customer"
   },
   {
    "date": "2026-10-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-05",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-10-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 15
+   "kind": "prospect"
   },
   {
    "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-06",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 5
+   "kind": "customer"
   },
   {
    "date": "2026-10-06",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "customer"
   },
   {
    "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 16,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-10-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 11
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 11
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-10-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-11",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 9
+   "kind": "prospect"
   },
   {
    "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 17
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "customer"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 12,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "customer"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 9
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 24,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-10-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 6
+   "kind": "customer"
   },
   {
    "date": "2026-10-20",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 16
+   "kind": "customer"
   },
   {
    "date": "2026-10-20",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 27,
-   "views_7d": 10
+   "kind": "customer"
   },
   {
    "date": "2026-10-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-10-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-10-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-10-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 23,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 108,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-10-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 27,
-   "views_7d": 30
+   "kind": "prospect"
   },
   {
    "date": "2026-10-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-26",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-10-26",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-10-26",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-10-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 20,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 13
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-10-28",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 8
+   "kind": "customer"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 9
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "customer"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 27
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 7
+   "kind": "customer"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-10-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-10-31",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-10-31",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-01",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 18
+   "kind": "prospect"
   },
   {
    "date": "2026-11-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 15
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-04",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-04",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 15
+   "kind": "customer"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 9
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-11-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-05",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 12
+   "kind": "customer"
   },
   {
    "date": "2026-11-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-11",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 15,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 25,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-12",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 8
+   "kind": "customer"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 22,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-13",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 40,
-   "views_7d": 4
+   "kind": "customer"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 45,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 65,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 17,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 31,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 21,
-   "views_7d": 23
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 77,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 30,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "customer"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 28,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 25,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 25,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 218,
-   "views_7d": 65
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 54,
-   "views_7d": 13
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-19",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 29,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-11-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 12,
-   "views_7d": 36
+   "kind": "prospect"
   },
   {
    "date": "2026-11-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 69,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-23",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 7
+   "kind": "customer"
   },
   {
    "date": "2026-11-24",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 194,
-   "views_7d": 9
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-24",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 32,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-25",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 52,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-26",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-27",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "customer"
   },
   {
    "date": "2026-11-27",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-28",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-29",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-11-29",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 54,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 26,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 9
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-11-30",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 46,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-01",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "customer"
   },
   {
    "date": "2026-12-01",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 15,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-01",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 1,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 50,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-02",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 23
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 98,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "open deal",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "open deal"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 35,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-03",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 30,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-04",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-12-05",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 349,
-   "views_7d": 15
+   "kind": "prospect"
   },
   {
    "date": "2026-12-06",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 1,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 158,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-07",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 4
+   "kind": "customer"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 33,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 53,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 72,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 577,
-   "views_7d": 208
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 17,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-07",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 17,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 24,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-08",
-   "kind": "open deal",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 252,
-   "views_7d": 2
+   "kind": "open deal"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 12,
-   "views_7d": 14
+   "kind": "customer"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-12-08",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 12
+   "kind": "customer"
   },
   {
    "date": "2026-12-09",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 738,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-09",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 16,
-   "views_7d": 81
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 14
+   "kind": "customer"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-09",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 6
+   "kind": "customer"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 30,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 11
+   "kind": "customer"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 1,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 77,
-   "views_7d": 46
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 15
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-10",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 0,
-   "asset_downloads": 1,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 4
+   "kind": "customer"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 0,
-   "asset_downloads": 1,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "open deal",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "open deal"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 27,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 23
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 24,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 9,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-12-11",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-12",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 11
+   "kind": "prospect"
   },
   {
    "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 22
+   "kind": "prospect"
   },
   {
    "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-13",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 21,
-   "views_7d": 21
+   "kind": "customer"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 13
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 16,
-   "views_7d": 16
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 28
+   "kind": "prospect"
   },
   {
    "date": "2026-12-14",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 283,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 164,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 20,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 7
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 23
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 17
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-15",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 375,
-   "views_7d": 8
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 111,
-   "views_7d": 111
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 95,
-   "views_7d": 95
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 27,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 13,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 229,
-   "views_7d": 22
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1017,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 34,
-   "views_7d": 34
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 16
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 18,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 38,
-   "views_7d": 12
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 727,
-   "views_7d": 864
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-16",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 29,
-   "views_7d": 29
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 12
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 362,
-   "views_7d": 170
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 11
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 21
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 41,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 19,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 96,
-   "views_7d": 18
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 55,
-   "views_7d": 31
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 825,
-   "views_7d": 81
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 23,
-   "views_7d": 17
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-12-17",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 75,
-   "views_7d": 75
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 866,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-12-18",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-12-18",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-18",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 10,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 998,
-   "views_7d": 35
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 91,
-   "views_7d": 11
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 2105,
-   "views_7d": 1522
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 238,
-   "views_7d": 18
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 169,
-   "views_7d": 111
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-18",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 11
+   "kind": "customer"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "open deal",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "open deal"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 11,
-   "views_7d": 13
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-19",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-20",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 384,
-   "views_7d": 10
+   "kind": "customer"
   },
   {
    "date": "2026-12-20",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-20",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 13
+   "kind": "prospect"
   },
   {
    "date": "2026-12-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-20",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-20",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 10
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 189,
-   "views_7d": 2
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 14,
-   "views_7d": 20
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 4
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 6
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 8,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 6
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2177,
-   "views_7d": 8
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 8
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 9
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 11
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 6
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 7,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "customer",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
+   "kind": "customer"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 2
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 5
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 6,
-   "views_7d": 10
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 5,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-21",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 4,
-   "views_7d": 7
+   "kind": "prospect"
   },
   {
    "date": "2026-12-22",
-   "kind": "prospect",
-   "signal": true,
-   "signal_pages": 1,
-   "asset_downloads": 0,
-   "visits": 58,
-   "views_7d": 85
+   "kind": "prospect"
   },
   {
    "date": "2026-12-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 3,
-   "views_7d": 3
+   "kind": "prospect"
   },
   {
    "date": "2026-12-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 1,
-   "views_7d": 1
+   "kind": "prospect"
   },
   {
    "date": "2026-12-22",
-   "kind": "prospect",
-   "signal": false,
-   "signal_pages": 0,
-   "asset_downloads": 0,
-   "visits": 2,
-   "views_7d": 3
-  }
- ],
- "company_weeks": [
-  {
-   "week_start": "2026-12-14",
-   "read": "2026-12-21",
-   "companies": 171,
-   "signal": 19,
-   "customers": 43,
-   "open_deals": 1
+   "kind": "prospect"
   }
  ]
 }

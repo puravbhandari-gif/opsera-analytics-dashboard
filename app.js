@@ -4445,7 +4445,7 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       $("vd-match").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Asset or offer</th><th class="num" scope="col">Sent</th><th class="num" scope="col">Contacted by sales</th><th class="num" scope="col">Meeting held</th><th class="num" scope="col">Company has a deal</th><th class="num" scope="col">Demo request</th></tr></thead><tbody>${
         list.map((x) => `<tr${x.total ? ' class="total"' : ""}><td>${x.total ? `<strong>${esc(x.title)}</strong>` : `${esc(x.title)}${x.kind === "offer" ? ' <span class="muted">(offer claim, not a download)</span>' : ""}`}</td><td class="num">${num(x.n)}</td><td class="num">${num(x.contacted)}</td><td class="num">${num(x.meeting)}</td><td class="num">${num(x.deal)}${x.open ? ` <span class="muted">(${num(x.open)} open)</span>` : ""}</td><td class="num">${num(x.demo)}</td></tr>`).join("")}</tbody></table></div>`
         : `<p class="muted">No downloads or offer claims in these dates.</p>`;
-      $("vd-match-note").textContent = "Each send counts once, matched by the person or anyone at their company. Contacted and meeting count only when they came after the send; a deal and a demo request count at any time. The steps don't have to happen in order, so a later column can be higher. Sales activity logged only in Salesforce isn't in HubSpot, so contacted can be low. The executive roundtable is an event sign-up, so it's left out. Names go to Purav's DM.";
+      $("vd-match-note").textContent = "Each send counts once, matched by the person or anyone at their company. Contacted and meeting count only when they came after the send; a deal and a demo request count at any time. The steps don't have to happen in order, so a later column can be higher. Sales activity logged only in Salesforce isn't in HubSpot, so contacted can be low. The executive roundtable is an event sign-up, so it's left out.";
       $("vd-match-source").textContent = `Source: HubSpot form history, contacts, companies, deals and DG-Demo Requests, internal tests left out. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
     }
 
@@ -4485,22 +4485,12 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     $("vd-intent-note").textContent = "Views leave out email robots. People and Then sent a form come from Google's funnel report, which can't leave robots out. Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
     $("vd-intent-source").textContent = src("Google Analytics, opsera.ai");
 
-    // Companies (Warmly as synced to HubSpot)
+    // Customers and prospects (Warmly as synced to HubSpot). The buying-signal counts were removed (Purav, 22 Dec 2026).
     if (hp?.companies) {
       const co = (w, k) => hp.companies.filter((r) => inP(r.date, w) && k(r)).length;
-      const wk = periodMode === "week" ? (hp.company_weeks || []).find((x) => x.week_start === c.start) : null;
-      const wkp = periodMode === "week" && pr ? (hp.company_weeks || []).find((x) => x.week_start === pr.start) : null;
-      const val = (k, fn) => (wk ? wk[k] : co(c, fn)), pval = (k, fn) => (wkp ? wkp[k] : pr ? co(pr, fn) : null);
-      const rowsC = [["companies", "Companies seen", () => true], ["signal", "With a buying signal", (r) => r.signal]];
-      // an arrow only when both weeks are first reads: other counts drop as companies come back, so they'd mislead
-      const fair = Boolean(wk && wkp);
-      $("vd-co-cards").innerHTML = rowsC.map(([k, l, fn]) => card(l, num(val(k, fn)), pr ? `${pn}: ${num(pval(k, fn))}${fair ? "" : " (lower, as companies that came back count in their latest week, so no arrow)"}` : p.none, fair ? cmpDelta(val(k, fn), pval(k, fn)) : "")).join("") +
-        card("Open-deal companies seen", num(val("open_deals", (r) => r.kind === "open deal")), pr ? `${pn}: ${num(pval("open_deals", (r) => r.kind === "open deal"))}` : "");
-      $("vd-co-note").textContent = `${hp.companies_rule} Each company counts once, on the day it was last seen, so earlier periods drop as companies come back; full weeks keep their first count. Names go to Purav's DM each week.`;
-      $("vd-co-source").textContent = `Source: Warmly, as synced to HubSpot companies. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
       const cust = (w) => (w ? hp.companies.filter((r) => inP(r.date, w) && r.kind === "customer").length : null);
       const so = (w) => (w ? v.customers.filter((r) => inP(r.date, w)).reduce((t, r) => t + r.visits, 0) : null);
-      $("vd-cust-cards").innerHTML = card("Customer companies seen", num(cust(c)), pr ? `${pn}: ${num(cust(pr))}` : "", cmpDelta(cust(c), cust(pr))) +
+      $("vd-cust-cards").innerHTML = card("Customer companies seen", num(cust(c)), pr ? `${pn}: ${num(cust(pr))} (no arrow: a company counts only in the period it was last seen)` : "") +
         card("Prospect companies seen", num(co(c, (r) => r.kind === "prospect")), pr ? `${pn}: ${num(co(pr, (r) => r.kind === "prospect"))}` : "") +
         card("Visits with a Sign in click", num(so(c)), pr ? `${pn}: ${num(so(pr))}` : "", cmpDelta(so(c), so(pr)));
       $("vd-cust-note").textContent = "Customer logins happen on forge.opsera.ai, which this Google Analytics doesn't see, so Sign in clicks on opsera.ai stand in for customer visits. Customer and prospect come from each company's HubSpot lifecycle stage.";
