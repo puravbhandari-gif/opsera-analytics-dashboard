@@ -87,19 +87,40 @@ def short_dates(a, b):
     return f"{a.day}–{b.day} {m(b)}" if a.month == b.month else f"{a.day} {m(a)}–{b.day} {m(b)}"
 
 
+COLORS = {"good": "#2EB67D", "bad": "#E01E5A", "flat": "#9AA0A6"}   # Slack green, red, grey
+
+
+def direction(cur, prev):
+    """The dashboard's arrow rule (cmpDelta in app.js): no comparison without a number before it, flat under 0.05%,
+    otherwise better when up (every number in the post is better higher). For the AI assistants line, prev is the
+    4-week average and the rule is the AEO tab's (aivDelta): flat when within 0.05."""
+    if prev is None or not prev:
+        return None
+    if abs((cur - prev) / prev * 100) < 0.05:
+        return "flat"
+    return "good" if cur > prev else "bad"
+
+
 def change(cur, prev, same="same as last week"):
-    """", up 24%" when both are 20 or more, else " (6 last week)"; equal numbers read "same as last week"."""
+    """", ▼ down 24%" when both are 20 or more, else " ▲ (6 last week)"; equal numbers read "same as last week"."""
+    d = direction(cur, prev)
     if prev is None:
         return ""
-    if cur == prev:
+    if cur == prev or d == "flat":
         return f", {same}"
+    arrow = {"good": "▲", "bad": "▼"}.get(d, "")
     if cur >= 20 and prev >= 20:
-        pct = round((cur - prev) / prev * 100)
-        return f", {'up' if cur > prev else 'down'} {abs(pct)}%" if pct else f", {same}"
-    return f" ({short_num(prev)} last week)"
+        pct = abs(round((cur - prev) / prev * 100))
+        return f", {arrow} {'up' if cur > prev else 'down'} {pct if pct else '<1'}%"
+    return f" {arrow} ({short_num(prev)} last week)".replace("  ", " ")
 
 
-def plain_lines(cur, prev, ga, without, clicks, demos, meetings):
+def link(tab, words):
+    return f"<{DASHBOARD}#{tab}|{words}>"   # Slack's link format: the words open the dashboard tab
+
+
+def plain_sections(cur, prev, ga, without, clicks, demos, meetings):
+    """The post's sections: each {"title", "dir" (its main number against last week), "lines"} (Purav, 22 Dec 2026)."""
     add = lambda d, n: (dt.date.fromisoformat(d) + dt.timedelta(days=n)).isoformat()
     span = lambda end: (add(end, -6), end)
     sunday_on_or_before = lambda d: d if dt.date.fromisoformat(d).weekday() == 6 else add(d, -(dt.date.fromisoformat(d).weekday() + 1))
@@ -107,69 +128,76 @@ def plain_lines(cur, prev, ga, without, clicks, demos, meetings):
     inw = lambda d, w: w[0] <= d <= w[1]
     other = lambda w: f" ({short_dates(*w)})" if w != c else ""
     note = WEEK_NOTES.get(c[1], {})
-    out = [f"Opsera marketing, {short_dates(*c)}", "", "SEO and website"]
-    out.append(f"• {short_num(without[0])} visits{change(*without)}" + (f" ({note['visits']})" if note.get("visits") else ""))
-    out.append(f"• {short_num(clicks[0])} clicks from Google{change(*clicks)}")
+    sections = []
 
-    out += ["", "AEO"]
+    lines = [f"{link('visits', f'{short_num(without[0])} visits')}{change(*without)}" + (f" ({note['visits']})" if note.get("visits") else ""),
+             f"{link('search', f'{short_num(clicks[0])} clicks from Google')}{change(*clicks)}"]
+    sections.append({"title": "SEO and website", "dir": direction(*without), "lines": lines})
+
     ai = ga["ai"]["daily"]
     wsum = lambda w: sum(r["visits"] for r in ai if inw(r["date"], w))
-    avg = sum(wsum(span(add(c[1], -7 * i))) for i in range(1, 5)) / 4   # against the 4-week average, as on the AEO tab
-    out.append(f"• {short_num(wsum(c))} visits from AI assistants{change(wsum(c), round(avg, 1))}")
+    avg = round(sum(wsum(span(add(c[1], -7 * i))) for i in range(1, 5)) / 4, 1)   # the 4-week average, as on the AEO tab
+    ai_dir = None if not avg else ("flat" if abs(wsum(c) - avg) < 0.05 else "good" if wsum(c) > avg else "bad")
+    lines = [f"{link('aeo', f'{short_num(wsum(c))} visits from AI assistants')}{change(wsum(c), avg)}"]
     fp = ga["ai"].get("fact_pages") or {}
     users = set(fp.get("user_bots", []))
     if any(x["page"] == "/ai-info" for x in fp.get("pages", [])):
         u = lambda w: sum(r["visits"] for r in fp["bots"] if r["page"] == "/ai-info" and r["bot"] in users and inw(r["date"], w))
-        out.append(f"• AI tools used our /ai-info page {short_num(u(c))} times to answer questions{change(u(c), u(p))}")
+        lines.append(f"{link('aeo', f'AI tools used our /ai-info page {short_num(u(c))} times to answer questions')}{change(u(c), u(p))}")
     hub = json.loads((DATA / "chatgpt_hub.json").read_text())
     weeks = sorted((w for w in hub["weeks"] if not w.get("partial")), key=lambda w: w["week_to"])
     if weeks:
         hw = weeks[-1]
-        out.append(f"• ChatGPT mentioned opsera.ai {short_num(hw['mentions'])} times{other((hw['week_from'], hw['week_to']))}")
+        mentions = short_num(hw["mentions"])
+        lines.append(link("aeo", f"ChatGPT mentioned opsera.ai {mentions} times") + other((hw["week_from"], hw["week_to"])))
+    sections.append({"title": "AEO", "dir": ai_dir, "lines": lines})
 
-    out += ["", "Social media"]
     li = json.loads((DATA / "linkedin.json").read_text())
     k, co = li["kumar_all"], li["company"]
     seen = lambda rows, key, w: sum(r.get(key) or 0 for r in rows if inw(r["date"], w))
-    out.append(f"• Kumar's posts seen {short_num(seen(k['daily'], 'seen', c))} times{change(seen(k['daily'], 'seen', c), seen(k['daily'], 'seen', p))}")
+    ks, kp = seen(k["daily"], "seen", c), seen(k["daily"], "seen", p)
+    lines = [link("linkedin-exec", f"Kumar's posts seen {short_num(ks)} times") + change(ks, kp)]
     cw = span(min(sunday_on_or_before(co["end_date"]), c[1]))   # the latest complete week in the company page export
-    out.append(f"• Company page seen {short_num(seen(co['daily'], 'seen_total', cw))} times{other(cw)}")
+    company = short_num(seen(co["daily"], "seen_total", cw))
+    lines.append(link("linkedin", f"Company page seen {company} times") + other(cw))
     yt = json.loads((DATA / "youtube.json").read_text())
     yw = span(min(sunday_on_or_before(yt.get("last_day_with_data") or yt["end_date"]), c[1]))   # the latest full week YouTube has
     yv = lambda w: sum(r["views"] for r in yt["types"]["long"]["daily"] + yt["types"]["shorts"]["daily"] if inw(r["date"], w))
-    ytp = span(add(yw[1], -7))
-    out.append(f"• YouTube: {short_num(yv(yw))} views{change(yv(yw), yv(ytp))}{other(yw)}")
+    lines.append(f"{link('youtube', f'YouTube: {short_num(yv(yw))} views')}{change(yv(yw), yv(span(add(yw[1], -7))))}{other(yw)}")
     lts = json.loads((DATA / "linkedin_to_site.json").read_text())
-    out.append(f"• {short_num(sum(r[4] for r in lts['landed'] if inw(r[0], c)))} visits to the site from LinkedIn")
+    lines.append(link("linkedin-site", f"{short_num(sum(r[4] for r in lts['landed'] if inw(r[0], c)))} visits to the site from LinkedIn"))
+    sections.append({"title": "Social media", "dir": direction(ks, kp), "lines": lines})
 
-    out += ["", "PR and content"]
     pr = json.loads((DATA / "pr_media.json").read_text())["items"]
     placed = {"Press release", "Byline", "Interview", "Podcast", "Mention"}   # PR_PLACED in app.js
-    n, releases = 0, {}
-    for x in pr:
-        if x.get("status") or x["type"] not in placed:
-            continue
-        if x["type"] == "Press release":   # a press release counts once, on its first day
-            key = " ".join(re.findall(r"[a-z0-9]+", x["title"].lower()))
-            releases[key] = min(releases.get(key, x["date"]), x["date"])
-        elif inw(x["date"], c):
-            n += 1
-    n += sum(1 for d in releases.values() if inw(d, c))
+    def placements(w):
+        n, releases = 0, {}
+        for x in pr:
+            if x.get("status") or x["type"] not in placed:
+                continue
+            if x["type"] == "Press release":   # a press release counts once, on its first day
+                key = " ".join(re.findall(r"[a-z0-9]+", x["title"].lower()))
+                releases[key] = min(releases.get(key, x["date"]), x["date"])
+            elif inw(x["date"], w):
+                n += 1
+        return n + sum(1 for d in releases.values() if inw(d, w))
+    n = placements(c)
     pub = json.loads((DATA / "published.json").read_text())["items"]
     pieces = sum(1 for x in pub if inw(x["date"], c))
-    out.append(f"• {n} media placement{'' if n == 1 else 's'}, {pieces} piece{'' if pieces == 1 else 's'} published")
+    lines = [f"{link('pr', f'{n} media placement' + ('' if n == 1 else 's'))}, {link('content', f'{pieces} piece' + ('' if pieces == 1 else 's') + ' published')}"]
+    sections.append({"title": "PR and content", "dir": direction(n, placements(p)), "lines": lines})
 
-    out += ["", "Pipeline"]
-    out.append(f"• {demos[0]} demo request{'' if demos[0] == 1 else 's'}{change(*demos)}")
-    out.append(f"• {meetings[0]} meeting{'' if meetings[0] == 1 else 's'} held{change(*meetings)}")
     sf = json.loads((DATA / "salesforce_pipeline.json").read_text())
     pv = lambda key: sum(r[key] for r in sf["days"] if inw(r["date"], c))
     opened = money(sum(r["open_value"] for r in sf["marketing_status_days"]))
     sourced, influenced = pv("sourced_value"), pv("influenced_value")   # never added together (only the exec card adds them)
     new = "No new pipeline this week" if not (sourced or influenced) else \
         " and ".join(x for x in (f"{money(sourced)} sourced" if sourced else "", f"{money(influenced)} influenced" if influenced else "") if x) + " new pipeline"
-    out.append(f"• {new}; {opened} open")
-    return out
+    lines = [f"{link('leads', f'{demos[0]} demo request' + ('' if demos[0] == 1 else 's'))}{change(*demos)}",
+             f"{link('leads', f'{meetings[0]} meeting' + ('' if meetings[0] == 1 else 's') + ' held')}{change(*meetings)}",
+             link("pipeline", f"{new}; {opened} open")]
+    sections.append({"title": "Pipeline", "dir": direction(*demos), "lines": lines})
+    return f"Opsera marketing, {short_dates(*c)}", sections
 
 
 def message():
@@ -217,20 +245,21 @@ def message():
     early = [d for d in gsc.get("early_days", []) if prev["start"] <= d <= cur["end"]]
     early_note = ([f"Google's clicks for {' and '.join(day_name(d) for d in early)} are an early figure and may change."] if early else [])
     hub_day = hub["pulled_at"][:10]
-    return cur["end"], "\n".join([
-        *plain_lines(cur, prev, ga, without, clicks, demos, meetings),
-        *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),
-        *early_note,
-        "",
-        f"Dashboard: {DASHBOARD}",
-    ])
+    title, sections = plain_sections(cur, prev, ga, without, clicks, demos, meetings)
+    extra = [os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []
+    attachments = [{"color": COLORS[s["dir"] or "flat"], "title": s["title"], "text": "\n".join(f"• {l}" for l in s["lines"]),
+                    "mrkdwn_in": ["text"]} for s in sections]
+    attachments.append({"color": COLORS["flat"], "text": "\n".join(extra + early_note + [f"<{DASHBOARD}|Dashboard>"]), "mrkdwn_in": ["text"]})
+    return cur["end"], title, attachments
 
 
 def main():
     from slack_send import is_test
-    sunday, text = message()
+    sunday, text, attachments = message()
     if "--dry-run" in sys.argv:
         print(text)
+        for x in attachments:
+            print(f"\n[{x['color']}] {x.get('title', '')}\n{x['text']}")
         return
     key = f"weekly:{sunday}"
     done = posts_log.posted(key)
@@ -239,10 +268,10 @@ def main():
         return
     # The bot token (deletable, no link previews), the webhook as a backup: scripts/slack_send.py (14 Dec 2026)
     from slack_send import send
-    send(text, "core", "SLACK_WEBHOOK_URL")
+    send(text, "core", "SLACK_WEBHOOK_URL", attachments=attachments)
     if not is_test():
         posts_log.record(key, channel="core-marketing-team")
-    print("Posted to Slack:\n" + text)
+    print("Posted to Slack:\n" + text + "".join(f"\n[{x['color']}] {x.get('title', '')}\n{x['text']}" for x in attachments))
 
 
 if __name__ == "__main__":

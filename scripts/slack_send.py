@@ -25,8 +25,10 @@ def is_test():
     return (os.environ.get("SLACK_TEST") or "").strip().lower() == "true"
 
 
-def send(text, where, webhook_env):
-    """Post `text` to the channel `where` ("core" or "demand"), or to Purav's DM in a test. Stops the run if it can't."""
+def send(text, where, webhook_env, attachments=None):
+    """Post `text` to the channel `where` ("core" or "demand"), or to Purav's DM in a test. Stops the run if it can't.
+    `attachments` (22 Dec 2026): Slack attachments, each a section with a coloured left bar, under `text`."""
+    extra = {"attachments": attachments} if attachments else {}
     test = is_test()
     webhook_value = os.environ.get(webhook_env) or ""
     if test and not webhook_value.startswith("TEST "):
@@ -37,7 +39,7 @@ def send(text, where, webhook_env):
             r = requests.post("https://slack.com/api/chat.postMessage", timeout=30,
                               headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=utf-8"},
                               json={"channel": TEST_DM if test else CHANNELS[where], "text": text,
-                                    "unfurl_links": False, "unfurl_media": False})
+                                    "unfurl_links": False, "unfurl_media": False, **extra})
             reply = r.json() if r.headers.get("content-type", "").startswith("application/json") else {"error": f"HTTP {r.status_code}"}
         except (requests.RequestException, ValueError) as e:
             # No clear answer: the post may have gone out, so the webhook isn't tried (it could post it twice)
@@ -51,7 +53,7 @@ def send(text, where, webhook_env):
     if not found:
         sys.exit(f"{webhook_env} doesn't contain a Slack webhook address and the bot token didn't post, so nothing was posted.")
     try:
-        r = requests.post(found.group(0), json={"text": text, "unfurl_links": False, "unfurl_media": False}, timeout=30)
+        r = requests.post(found.group(0), json={"text": text, "unfurl_links": False, "unfurl_media": False, **extra}, timeout=30)
     except requests.RequestException as e:
         sys.exit(f"Couldn't reach Slack ({type(e).__name__}), so nothing was posted.")
     if r.status_code != 200:
