@@ -71,7 +71,7 @@ def vs(cur, prev):
 # Plain-words format (Purav, 22 Dec 2026): one short line per number, big numbers rounded (17.2K), no source names, bot
 # names or technical terms, a % only when both numbers are 20 or more (else "(X last week)"), every line for the post's
 # week unless it names other dates. Section order and wording follow Purav's template.
-WEEK_NOTES = {"2026-12-20": {"visits": "holiday week"}}   # a short note on one line for one week, by the week's Sunday
+WEEK_NOTES = {}   # a short note on one line for one week, by the week's Sunday; only with Purav's own wording (22 Dec 2026)
 
 
 def short_num(n):
