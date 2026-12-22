@@ -48,13 +48,70 @@ def asset_title(name):
 NAMES_FILE = Path(__file__).resolve().parent.parent / ".private" / "visitor_companies.json"   # never committed (.gitignore)
 
 
+def offer_title(name):
+    """The Gartner Symposium "Claim your free modernization project" form: an offer claim, not a download (Purav, 22 Dec 2026)."""
+    return "Gartner Symposium modernization offer" if re.search(r"symposium", name, re.I) and re.search(r"claim", name, re.I) else None
+
+
+MATCH_PROPS = ["email", "hs_lead_status", "associatedcompanyid", "hs_object_id", "firstname", "lastname", "notes_last_contacted",
+               "leadmeeting_set_date", "contactmeeting_set_date", "engagements_last_meeting_booked"]
+MATCH_COMPANY = ["name", "domain", "notes_last_contacted", "engagements_last_meeting_booked", "hs_last_booked_meeting_date",
+                 "hs_num_open_deals", "num_associated_deals"]
+
+
+def batch(s, obj, ids, props):
+    out = {}
+    ids = [i for i in dict.fromkeys(ids) if i]
+    for i in range(0, len(ids), 100):
+        for wait in (1, 2, 4, 8, 0):
+            r = s.post(f"{p.API}/crm/v3/objects/{obj}/batch/read", timeout=60, json={"inputs": [{"id": x} for x in ids[i:i + 100]], "properties": props})
+            if r.status_code != 429 or not wait:
+                break
+            time.sleep(wait)
+        if r.status_code not in (200, 207):
+            p.stop(f"HubSpot answered {r.status_code} reading {obj}.")
+        out.update({x["id"]: x.get("properties") or {} for x in r.json().get("results", [])})
+    return out
+
+
+def match_results(s, subs, people):
+    """Each asset download and offer claim matched, by the person and their company, to a demo request (any time), a meeting
+    held after it, a deal for the company (open or closed), and a logged sales contact after it. Public rows carry no names."""
+    all_ms = str(int(dt.datetime(2025, 1, 1, tzinfo=dt.timezone.utc).timestamp() * 1000))
+    members = p.search(s, p.MEMBERS, [{"propertyName": "campaignid", "operator": "EQ", "value": p.DEMO_CAMPAIGN},
+                                      {"propertyName": "added_to_campaign", "operator": "GTE", "value": all_ms}], ["email", "campaignid"])
+    demo_emails = sorted({(m.get("email") or "").strip().lower() for m in members if m.get("email")})
+    demo_companies = set()
+    for i in range(0, len(demo_emails), 100):
+        for c in p.search(s, "contacts", [{"propertyName": "email", "operator": "IN", "values": demo_emails[i:i + 100]}], ["email", "hs_lead_status", "associatedcompanyid"]):
+            if not p.internal(c.get("email"), c) and c.get("associatedcompanyid"):
+                demo_companies.add(c["associatedcompanyid"])
+    demo_emails = set(demo_emails)
+    cos = batch(s, "companies", [x["company"] for x in subs], MATCH_COMPANY)
+    after = lambda v, d: bool(v) and pacific_day(v).isoformat() >= d
+    public, private = [], []
+    for x in subs:
+        c, co = people.get(x["cid"], {}), cos.get(x["company"] or "", {})
+        d = x["date"]
+        demo = (c.get("email") or "").lower() in demo_emails or (x["company"] in demo_companies)
+        contacted = after(c.get("notes_last_contacted"), d) or after(co.get("notes_last_contacted"), d)
+        meeting = p.met(c, d) or after(co.get("engagements_last_meeting_booked"), d) or after(co.get("hs_last_booked_meeting_date"), d)
+        deals, open_ = int(float(co.get("num_associated_deals") or 0)), int(float(co.get("hs_num_open_deals") or 0))
+        row = {"date": d, "kind": x["kind"], "title": x["title"], "demo": demo, "contacted": contacted, "meeting": meeting,
+               "deal": deals > 0, "open_deal": open_ > 0}
+        public.append(row)
+        person = " ".join(filter(None, [c.get("firstname"), c.get("lastname")])) or "Name not in HubSpot"
+        private.append({**row, "person": person, "company": co.get("name") or co.get("domain") or "No company in HubSpot"})
+    return public, private
+
+
 def form_history(s, since_ms):
     """Every form submission since SINCE from each contact's form history (not only the latest form), internal and test
     contacts out. Returns ([date, form name, count] rows, {company id: [asset download dates]})."""
-    rows = p.search(s, "contacts", [{"propertyName": "recent_conversion_date", "operator": "GTE", "value": since_ms}],
-                    ["email", "hs_lead_status", "associatedcompanyid", "hs_object_id"])
+    rows = p.search(s, "contacts", [{"propertyName": "recent_conversion_date", "operator": "GTE", "value": since_ms}], MATCH_PROPS)
     rows = [c for c in rows if not p.internal(c.get("email"), c)]
-    sends, by_company = {}, {}
+    people = {c["hs_object_id"]: c for c in rows}
+    sends, by_company, subs = {}, {}, []
     for i in range(0, len(rows), 50):
         chunk = rows[i:i + 50]
         for wait in (1, 2, 4, 8, 0):   # wait and try again when HubSpot says too many calls a second
@@ -67,6 +124,7 @@ def form_history(s, since_ms):
             p.stop(f"HubSpot answered {r.status_code} reading form history.")
         for x in r.json().get("results", []):
             co = (x.get("properties") or {}).get("associatedcompanyid")
+            cid = x["id"]
             for h in (x.get("propertiesWithHistory") or {}).get(CONVERSION) or []:
                 d = pacific_day(h["timestamp"]).isoformat()
                 name = (h.get("value") or "").strip()
@@ -76,7 +134,10 @@ def form_history(s, since_ms):
                 sends[(d, name)] = sends.get((d, name), 0) + 1
                 if co and asset_title(name):
                     by_company.setdefault(co, []).append(d)
-    return [[d, n, k, asset_title(n)] for (d, n), k in sorted(sends.items())], by_company
+                kind, title = ("asset", asset_title(name)) if asset_title(name) else ("offer", offer_title(name))
+                if title:
+                    subs.append({"cid": cid, "company": co, "date": d, "kind": kind, "title": title})
+    return [[d, n, k, asset_title(n)] for (d, n), k in sorted(sends.items())], by_company, subs, people
 
 
 def companies(s, since_ms, assets_by_company):
@@ -155,7 +216,10 @@ def main():
             d = pacific_day(c.get(prop))
             if d:
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
-    form_sends, assets_by_company = form_history(s, since_ms)
+    form_sends, assets_by_company, subs, people = form_history(s, since_ms)
+    matched, matched_names = match_results(s, subs, people)
+    (NAMES_FILE.parent).mkdir(exist_ok=True)
+    (NAMES_FILE.parent / "asset_matches.json").write_text(json.dumps(matched_names, indent=1) + "\n")
     seen, names = companies(s, since_ms, assets_by_company)
     # Each company counts on the day it was last seen, so a week's count drops as companies come back. The first read of
     # each finished week (Monday to Sunday) is kept as it was (first-read numbers are kept).
@@ -178,11 +242,19 @@ def main():
         "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. "
                            "Asset downloads are the gated asset forms.",
         "asset_form_pattern": ASSET_FORM.pattern, "form_sends": form_sends,
+        "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request "
+                        "(DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a "
+                        "logged sales contact after it. Names are only in Purav's DM.",
+        "matches": sorted(matched, key=lambda r: (r["date"], r["kind"], r["title"])),
         "companies": sorted(seen, key=lambda r: r["date"]), "company_weeks": [weeks[k] for k in sorted(weeks)]}, indent=1) + "\n")
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
           f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
           f"{sum(r['signal'] for r in seen)} with a buying signal, {sum(r[2] for r in form_sends)} form sends "
           f"({sum(r[2] for r in form_sends if r[3])} on asset forms).")
+    for k in ("asset", "offer"):
+        m = [r for r in matched if r["kind"] == k]
+        print(f"{k}: {len(m)} sends, demo {sum(r['demo'] for r in m)}, contacted {sum(r['contacted'] for r in m)}, "
+              f"meeting {sum(r['meeting'] for r in m)}, deal {sum(r['deal'] for r in m)} (open {sum(r['open_deal'] for r in m)})")
     names_count = {}
     for r in form_sends:
         names_count[r[1]] = names_count.get(r[1], 0) + r[2]
