@@ -26,13 +26,45 @@ SOURCES = {"ORGANIC_SEARCH": "Search", "PAID_SEARCH": "Paid search", "DIRECT_TRA
            "SOCIAL_MEDIA": "Organic social", "PAID_SOCIAL": "Paid social", "EMAIL_MARKETING": "Email",
            "OTHER_CAMPAIGNS": "Other campaigns", "AI_REFERRALS": "AI assistants", "OFFLINE": "Offline", "": "Unknown"}
 NAMES = customer_pattern()
-COMPANY_PROPS = ["name", "domain", "warmlylastseenat", "warmlylastpagesviewed7d", "warmlytotalpagesviewed7d", "lifecyclestage", "hs_num_open_deals"]
-SIGNAL_PAGES = re.compile(r"/(demo|pricing)\b|-vs-|/vs-|alternative|compar", re.I)
-REPEAT_VIEWS = 10   # 10 or more page views in the 7 days up to the last visit also counts as a buying signal
+COMPANY_PROPS = ["name", "domain", "warmlylastseenat", "warmlylastpagesviewed7d", "warmlytotalpagesviewed7d", "warmlytotalsessions",
+                 "lifecyclestage", "hs_num_open_deals", "hs_object_id"]
+# Buying signal (Purav, 22 Dec 2026): viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to the last
+# visit, AND 2 or more visits in all (Warmly's session count)
+SIGNAL_PAGES = re.compile(r"/(demo|pricing)/?$", re.I)
+MIN_VISITS = 2
+# Gated asset forms, by the form name HubSpot records for each submission (checked against the form names on 22 Dec 2026)
+ASSET_FORM = re.compile(r"report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download", re.I)
 NAMES_FILE = Path(__file__).resolve().parent.parent / ".private" / "visitor_companies.json"   # never committed (.gitignore)
 
 
-def companies(s, since_ms):
+def form_history(s, since_ms):
+    """Every form submission since SINCE from each contact's form history (not only the latest form), internal and test
+    contacts out. Returns ([date, form name, count] rows, {company id: [asset download dates]})."""
+    rows = p.search(s, "contacts", [{"propertyName": "recent_conversion_date", "operator": "GTE", "value": since_ms}],
+                    ["email", "hs_lead_status", "associatedcompanyid", "hs_object_id"])
+    rows = [c for c in rows if not p.internal(c.get("email"), c)]
+    sends, by_company = {}, {}
+    for i in range(0, len(rows), 50):
+        chunk = rows[i:i + 50]
+        r = s.post(f"{p.API}/crm/v3/objects/contacts/batch/read", timeout=60,
+                   json={"inputs": [{"id": c["hs_object_id"]} for c in chunk], "properties": ["associatedcompanyid"], "propertiesWithHistory": [CONVERSION]})
+        if r.status_code not in (200, 207):
+            p.stop(f"HubSpot answered {r.status_code} reading form history.")
+        for x in r.json().get("results", []):
+            co = (x.get("properties") or {}).get("associatedcompanyid")
+            for h in (x.get("propertiesWithHistory") or {}).get(CONVERSION) or []:
+                d = pacific_day(h["timestamp"]).isoformat()
+                name = (h.get("value") or "").strip()
+                if d < SINCE or not name:
+                    continue
+                name = NAMES.sub("a customer", name) if NAMES else name
+                sends[(d, name)] = sends.get((d, name), 0) + 1
+                if co and ASSET_FORM.search(name) and not DEMO_FORM.search(name):
+                    by_company.setdefault(co, []).append(d)
+    return [[d, n, k] for (d, n), k in sorted(sends.items())], by_company
+
+
+def companies(s, since_ms, assets_by_company):
     """Companies Warmly saw (as synced to HubSpot). Counts go to the public file; names only to a private file for the DM."""
     rows = p.search(s, "companies", [{"propertyName": "warmlylastseenat", "operator": "GTE", "value": since_ms}], COMPANY_PROPS)
     public, private = [], []
@@ -42,13 +74,17 @@ def companies(s, since_ms):
             continue
         pages = [x.strip() for x in re.split(r"[,;\n]", c.get("warmlylastpagesviewed7d") or "") if x.strip()]
         views = int(float(c.get("warmlytotalpagesviewed7d") or 0))
-        sig = sorted({re.sub(r"^https?://[^/]+", "", x) for x in pages if SIGNAL_PAGES.search(x)})
+        visits = int(float(c.get("warmlytotalsessions") or 0))
+        sig = sorted({re.sub(r"[?#].*$", "", re.sub(r"^https?://[^/]+", "", x)) for x in pages if SIGNAL_PAGES.search(re.sub(r"[?#].*$", "", x))})
+        week = (d - dt.timedelta(days=6)).isoformat()
+        assets = sum(1 for a in assets_by_company.get(c.get("hs_object_id"), []) if week <= a <= d.isoformat())
         kind = "customer" if (c.get("lifecyclestage") or "") == "customer" else ("open deal" if int(float(c.get("hs_num_open_deals") or 0)) else "prospect")
-        signal = bool(sig) or views >= REPEAT_VIEWS
-        public.append({"date": d.isoformat(), "kind": kind, "signal": signal, "signal_pages": len(sig), "views_7d": views})
+        signal = bool(sig or assets) and visits >= MIN_VISITS
+        public.append({"date": d.isoformat(), "kind": kind, "signal": signal, "signal_pages": len(sig), "asset_downloads": assets,
+                       "visits": visits, "views_7d": views})
         if signal or kind != "prospect":
-            private.append({"date": d.isoformat(), "name": c.get("name") or c.get("domain"), "kind": kind, "views_7d": views,
-                            "signal_pages": sig[:5]})
+            private.append({"date": d.isoformat(), "name": c.get("name") or c.get("domain"), "kind": kind, "signal": signal,
+                            "visits": visits, "views_7d": views, "signal_pages": sig[:5], "asset_downloads": assets})
     return public, private
 
 
@@ -104,7 +140,8 @@ def main():
             d = pacific_day(c.get(prop))
             if d:
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
-    seen, names = companies(s, since_ms)
+    form_sends, assets_by_company = form_history(s, since_ms)
+    seen, names = companies(s, since_ms, assets_by_company)
     # Each company counts on the day it was last seen, so a week's count drops as companies come back. The first read of
     # each finished week (Monday to Sunday) is kept as it was (first-read numbers are kept).
     weeks = {w["week_start"]: w for w in (json.loads(OUT.read_text()).get("company_weeks", []) if OUT.exists() else [])}
@@ -121,12 +158,21 @@ def main():
                   "original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
         "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "start_date": SINCE, "end_date": end,
         "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())],
-        "companies_rule": f"Companies Warmly identified, by the day each was last seen. Buying signal: a demo, pricing, comparison or "
-                          f"alternatives page, or {REPEAT_VIEWS}+ page views, in the 7 days up to that visit. Customer and open deal from HubSpot.",
+        "companies_rule": f"Companies Warmly identified, by the day each was last seen. Buying signal: viewed /pricing or /demo, or "
+                          f"downloaded a gated asset, in the 7 days up to that visit, and {MIN_VISITS} or more visits in all. Customer and open deal from HubSpot.",
+        "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. "
+                           "Asset downloads are the gated asset forms.",
+        "asset_form_pattern": ASSET_FORM.pattern, "form_sends": form_sends,
         "companies": sorted(seen, key=lambda r: r["date"]), "company_weeks": [weeks[k] for k in sorted(weeks)]}, indent=1) + "\n")
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
           f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
-          f"{sum(r['signal'] for r in seen)} with a buying signal.")
+          f"{sum(r['signal'] for r in seen)} with a buying signal, {sum(r[2] for r in form_sends)} form sends "
+          f"({sum(r[2] for r in form_sends if ASSET_FORM.search(r[1]) and not DEMO_FORM.search(r[1]))} on asset forms).")
+    names_count = {}
+    for r in form_sends:
+        names_count[r[1]] = names_count.get(r[1], 0) + r[2]
+    for n, k in sorted(names_count.items(), key=lambda kv: -kv[1])[:60]:   # form names only, to check the asset rule
+        print(f"  {k:4d}  {'ASSET ' if ASSET_FORM.search(n) and not DEMO_FORM.search(n) else '      '}{n[:110]}")
 
 
 if __name__ == "__main__":

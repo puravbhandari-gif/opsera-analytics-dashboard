@@ -108,7 +108,35 @@ def main():
         p = scrub(f.page_key(r["pagePath"]))
         if p in pages or any(re.search(rx, p) for rx in INTENT.values()):
             views[(iso(r["date"]), p)] = views.get((iso(r["date"]), p), 0) + r["screenPageViews"]
+    # The email robot rule on page views (Purav, 22 Dec 2026), as on the Website visits tab: views from email-link visits
+    # (hs_email, dg_newsletter, hubspot, newsletter) that weren't engaged, plus engaged ones from link-checker towns. Google
+    # can't split page views by engaged visit, so an unengaged visit counts as 1 robot view (they open 1 page).
+    robots = {}
+    news = {"filter": {"fieldName": "sessionSource", "inListFilter": {"values": f.NEWSLETTER_SOURCES}}}
+    for r in report(s, end, ["date", "pagePath", "city"], ["screenPageViews", "sessions", "engagedSessions"], flt=news):
+        p = scrub(f.page_key(r["pagePath"]))
+        if (iso(r["date"]), p) not in views:
+            continue
+        n = r["screenPageViews"] if r["city"] in f.EMAIL_ROBOT_TOWNS else min(r["screenPageViews"], r["sessions"] - r["engagedSessions"])
+        if n > 0:
+            robots[(iso(r["date"]), p)] = robots.get((iso(r["date"]), p), 0) + n
+    for k, n in robots.items():
+        views[k] = max(views[k] - n, 0)
+    out["views_rule"] = "Page views without email robots: unengaged email-link visits, and engaged ones from link-checker towns, left out"
+    out["robot_views"] = [[d, p, n] for (d, p), n in sorted(robots.items())]
     out["views"] = [[d, p, n] for (d, p), n in sorted(views.items())]
+
+    # Call-to-action buttons only (cta_click from Tag Manager, from 30 Oct 2026): no menu or nav links (Purav, 22 Dec 2026)
+    ctas = {}
+    for r in report(s, end, ["date", "customEvent:cta_text", "customEvent:cta_page", "customEvent:cta_destination"], ["eventCount"], event="cta_click"):
+        text = (r["customEvent:cta_text"] or "").strip()
+        if not text or text == "(not set)":
+            continue
+        dest = re.sub(r"[?#].*$", "", r["customEvent:cta_destination"] or "")
+        dest = "" if "@" in dest else dest
+        k = (iso(r["date"]), scrub(f.page_key(r["customEvent:cta_page"] or "")), scrub(text[:60]), scrub(dest[:120]))
+        ctas[k] = ctas.get(k, 0) + r["eventCount"]
+    out["ctas"] = [[*k, n] for k, n in sorted(ctas.items())]
 
     # demo form: /demo views, demo form sends and "Book a demo" clicks by day
     demo = {}
