@@ -34,6 +34,9 @@ jobs:
           # 22 Dec 2026 is the first post with demo requests from HubSpot (changed 16 Dec), so it goes to Purav's DM as a
           # preview only; the channel post waits for his go (Purav, 21 Dec 2026). Later weeks post to the channel.
           if [ "$today" = "2026-12-22" ]; then
+            # started by hand earlier today (Purav, 22 Dec 2026): a late scheduled run doesn't send a second preview
+            started=$(gh run list -R "${{ github.repository }}" --workflow update.yml --event workflow_dispatch --created ">=$today" --json databaseId -q length)
+            if [ "${started:-0}" -gt 0 ]; then echo "An update was already started by hand today, so the preview went out. Nothing to do."; exit 0; fi
             echo "Preview to Purav's DM: the week ending $sunday."
             gh workflow run update.yml -R "${{ github.repository }}" --ref main -f slack_week="$sunday" -f test=true
             exit 0
