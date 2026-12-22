@@ -17,6 +17,12 @@ jobs:
         run: |
           python -m pip install -q -r requirements.txt
           python scripts/fetch_hubspot.py
+      - name: Pull the What visitors do counts from HubSpot (no names)
+        continue-on-error: true
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
+        run: python scripts/fetch_visitor_paths.py
       - name: Count Kumar's posts with Apify (doesn't change the page)
         continue-on-error: true
         env:
@@ -27,6 +33,7 @@ jobs:
           name: hubspot-check
           path: |
             data/hubspot.json
+            data/visitor_paths.json
             data/kumar_post_list.json
             data/kumar_posts.json
           retention-days: 1
