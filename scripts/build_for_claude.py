@@ -803,7 +803,6 @@ How marketing turns website visits into demo requests, meetings and deals. The f
 {listing('visit_sources')}
 {listing('button_clicks')}
 {listing('heat_map')}
-{listing('who_visits')}
 
 ## Leads tab
 
