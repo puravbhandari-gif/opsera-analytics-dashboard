@@ -2,7 +2,7 @@
  "source": "HubSpot",
  "start_date": "2026-04-01",
  "end_date": "2026-12-20",
- "pulled_at": "2026-12-22T11:44+05:30",
+ "pulled_at": "2026-12-22T12:35+05:30",
  "contacts_daily": [
   {
    "date": "2026-04-01",
@@ -4084,7 +4084,7 @@
    "start": null,
    "contactFirstTouch": 5,
    "contactFirstTouch_also_flutter_guests": 0,
-   "influencedContacts": 1097,
+   "influencedContacts": 1098,
    "influencedContacts_also_flutter_guests": 10
   },
   {
@@ -4488,7 +4488,7 @@
    ],
    [
     "Manufacturing and industrial",
-    139
+    140
    ],
    [
     "Business services and consulting",
@@ -4507,11 +4507,11 @@
     65
    ],
    [
-    "Energy, utilities and transport",
-    41
+    "Other industries",
+    40
    ],
    [
-    "Other industries",
+    "Energy, utilities and transport",
     40
    ],
    [
@@ -10230,10 +10230,10 @@
     "sent_on": "2026-11-02",
     "subject": "{{ contact.firstname }} How's it going with Forge?",
     "kind": "AUTOMATED_EMAIL",
-    "sends": 224,
-    "opens": 17,
+    "sends": 233,
+    "opens": 18,
     "clicks": 0,
-    "open_rate_pct": 7.7,
+    "open_rate_pct": 7.8,
     "click_rate_pct": 0.0,
     "campaign": "",
     "words": [
@@ -14178,7 +14178,7 @@
     ]
    },
    {
-    "people": 33308,
+    "people": 33309,
     "kind": "Active",
     "updated_on": "2026-08-11",
     "words": [
@@ -14197,7 +14197,7 @@
     ]
    },
    {
-    "people": 27916,
+    "people": 27917,
     "kind": "Active",
     "updated_on": "2026-10-30",
     "words": [
@@ -14217,7 +14217,7 @@
     ]
    },
    {
-    "people": 24490,
+    "people": 24499,
     "kind": "Active",
     "updated_on": "2026-07-31",
     "words": [
@@ -16566,7 +16566,7 @@
     ]
    },
    {
-    "people": 223,
+    "people": 222,
     "kind": "Active",
     "updated_on": "2026-07-06",
     "words": [
@@ -17644,6 +17644,17 @@
     ]
    },
    {
+    "people": 51,
+    "kind": "Active",
+    "updated_on": "2026-04-17",
+    "words": [
+     "f2200e9f",
+     "5a45cc6a",
+     "63e1d819",
+     "f691d28a"
+    ]
+   },
+   {
     "people": 50,
     "kind": "Static",
     "updated_on": "2026-04-30",
@@ -17652,17 +17663,6 @@
      "e39b1245",
      "54eed4d0",
      "f847265f"
-    ]
-   },
-   {
-    "people": 50,
-    "kind": "Active",
-    "updated_on": "2026-04-17",
-    "words": [
-     "f2200e9f",
-     "5a45cc6a",
-     "63e1d819",
-     "f691d28a"
     ]
    },
    {
