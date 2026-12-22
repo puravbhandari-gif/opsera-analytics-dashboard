@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=62">
+<link rel="stylesheet" href="styles.css?v=63">
 <script>
   document.documentElement.classList.add("js");
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -531,7 +531,7 @@
     <div class="panel"><h3>Customer sign-ins</h3><div class="cards" id="vd-cust-cards"></div><p class="note" id="vd-cust-note"></p><p class="source" id="vd-cust-source"></p></div>
     <div class="panel"><h3>Rage and dead clicks on key pages</h3><div id="vd-rage"></div><p class="note">Rage clicks are fast repeat clicks on one spot. Dead clicks do nothing. Open in Clarity shows the heat map for the same days.</p><p class="source" id="vd-rage-source"></p></div>
     <div class="panel"><h3>Buying-stage searches</h3><div id="vd-searches"></div><div id="vd-searches-top"></div><p class="note" id="vd-searches-note"></p><p class="source" id="vd-searches-source"></p></div>
-    <div class="panel"><h3>Video watch rate</h3><div id="vd-video"></div><p class="note">Totals since each video went up, so no period comparison. Wistia can't name the companies that watched with our access.</p><p class="source" id="vd-video-source"></p></div>
+    <div class="panel"><h3>Video watch rate</h3><div id="vd-video"></div><p class="note">Totals since each video went up, so no period comparison. Play rate is Wistia's own figure, and it can pass 100%. A dash means Wistia recorded no visitors. Wistia can't name the companies that watched with our access.</p><p class="source" id="vd-video-source"></p></div>
     <div class="panel"><h3>Events, AI answers and share of search</h3><ul id="vd-links"></ul><p class="source" id="vd-links-source"></p></div>
   </section>
   <section id="tab-search" class="tab" role="tabpanel" hidden>
@@ -641,12 +641,6 @@
       <p class="source" id="visits-clarity-source"></p>
     </div>
 
-    <div class="panel" id="visits-who-panel" hidden>
-      <h3>Who visits</h3>
-      <p class="muted">Companies and people Warmly matched to a visit on opsera.ai, by industry, company size and seniority. Counts only, no names.</p>
-      <div class="who-grid" id="visits-who"></div>
-      <p class="source" id="visits-who-source"></p>
-    </div>
     <details class="more">
       <summary>More detail</summary>
       <div class="cards" id="visits-cards"></div>
@@ -716,7 +710,7 @@
     <div class="panel" id="leads-two-panel">
       <h3>Demo requests, two sources side by side</h3>
       <div id="leads-two"></div>
-      <p class="note">Google Analytics counts demo form sends on opsera.ai, internal tests included. HubSpot counts people added to DG-Demo Requests, internal tests left out. They count different things, so they're never added together. A gap that moves a lot can mean a form or a sync broke.</p>
+      <p class="note">Google Analytics counts demo form sends on opsera.ai, internal tests included. HubSpot counts people added to DG-Demo Requests, internal tests left out. They count different things, so they're never added together. A gap of 3 or more can mean a form or a sync broke.</p>
       <p class="source" id="leads-two-source"></p>
     </div>
 
@@ -1477,6 +1471,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=208"></script>
+<script src="app.js?v=209"></script>
 </body>
 </html>

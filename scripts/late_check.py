@@ -33,20 +33,24 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 GRACE = dt.timedelta(hours=2)
 WEEKLY_FROM = dt.date(2026, 12, 22)
 # Two-source check (Purav, 22 Dec 2026): Google Analytics demo form sends against HubSpot DG-Demo Requests, each full week.
-# Approved 22 Dec 2026: sent on Tuesdays when last week's gap is 3 or more, in Purav's wording.
+# Approved 22 Dec 2026: sent once for a week, when its gap is 3 or more, in Purav's wording and under its own heading. It waits
+# until both files cover the week's Sunday to the end in Pacific time (Monday's update can stop at Saturday), so it goes out
+# on Tuesday, or on Wednesday after Tuesday's refresh.
 TWO_SOURCE_ON = True
 TWO_SOURCE_GAP = 3
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 
-def two_source_line(today):
-    """One line when last week's gap between the 2 sources is 3 or more; else None."""
+def two_source_line(sunday):
+    """One line when the gap between the 2 sources in the week ending `sunday` is 3 or more; else None."""
     try:
-        ga = {r["date"]: r["sends"] for r in json.loads((DATA / "visitors.json").read_text())["demo_form"]}
-        hs = {r["date"]: r["requests"] for r in json.loads((DATA / "demo_campaign.json").read_text())["daily"]}
+        v, d = (json.loads((DATA / n).read_text()) for n in ("visitors.json", "demo_campaign.json"))
+        ga = {r["date"]: r["sends"] for r in v["demo_form"]}
+        hs = {r["date"]: r["requests"] for r in d["daily"]}
+        if min(v["end_date"], d["end_date"]) < sunday.isoformat():   # both end on the last whole Pacific day
+            return None
     except (OSError, KeyError, ValueError):
         return None
-    sunday = today - dt.timedelta(days=today.weekday() + 1)
     def week(end):
         days = [(end - dt.timedelta(days=i)).isoformat() for i in range(7)]
         return sum(ga.get(d, 0) for d in days), sum(hs.get(d, 0) for d in days)
@@ -248,25 +252,29 @@ def main():
         return
     lines = checks(now)
     today = now.astimezone(INDIA).date()
-    extra = two_source_line(today) if (TWO_SOURCE_ON and today.weekday() == 1) or dry else None   # Tuesdays only, once a week
-    if extra:
-        print(("Would add: " if not TWO_SOURCE_ON else "") + extra)
-        if TWO_SOURCE_ON:
-            lines.append(extra)
+    sunday = today - dt.timedelta(days=today.weekday() + 1)
+    two_key = f"two-source:{sunday}"
+    extra = two_source_line(sunday) if TWO_SOURCE_ON and (dry or not posts_log.posted(two_key)) else None   # once a week
     if dry:   # shows the no-posting content check works, for when an alert never ran
         new = alert_has_new()
         print("Content alert checked without posting: " + {True: "new pieces are waiting.", False: "nothing new.", None: "couldn't be checked."}[new])
-    if not lines:
+    if not lines and not extra:
         print(f"Daily late-post check for {india(anchor)}: nothing late or skipped, so no DM.")
         return
-    text = (f"Late or skipped posts, 24 hours to {india(anchor)} India time:\n"
-            + "\n".join(f"- {x}" for x in lines))
+    parts = []
+    if lines:
+        parts.append(f"Late or skipped posts, 24 hours to {india(anchor)} India time:\n" + "\n".join(f"- {x}" for x in lines))
+    if extra:
+        parts.append(f"Demo request check, {week_name(sunday)}:\n- {extra}")
+    text = "\n\n".join(parts)
     print(text)
     if dry:
         return
     from slack_send import send
     send(text, "core", "SLACK_WEBHOOK_LATE")   # SLACK_TEST=true in the workflow: always Purav's DM, never a channel
     posts_log.record(key)
+    if extra:
+        posts_log.record(two_key)
     print("Sent.")
 
 

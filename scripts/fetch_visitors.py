@@ -25,6 +25,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_data as f   # noqa: E402  (the same Google sign-in and page rules)
+from fetch_awareness import tool_made   # noqa: E402  (the same rule for searches made by tools)
 from privacy import customer_pattern   # noqa: E402  (the private customer list; names never reach the file)
 from build_summary import periods_for, last_full_day_pacific   # noqa: E402  (the dashboard's own periods)
 
@@ -65,8 +66,10 @@ def report(s, end, dims, metrics, flt=None, event=None):
 
 
 def funnel(s, steps, a, b):
-    """People at each step of a closed funnel between dates a and b (Google's funnel report, a beta API)."""
-    body = {"dateRanges": [{"startDate": a, "endDate": b}], "funnel": {"isOpenFunnel": False, "steps": steps}}
+    """People at each step of a closed funnel between dates a and b (Google's funnel report, a beta API). Visits from email
+    links are left out (Purav, 22 Dec 2026): most are link checkers, and this report can't tell the few real readers apart."""
+    body = {"dateRanges": [{"startDate": a, "endDate": b}], "funnel": {"isOpenFunnel": False, "steps": steps},
+            "dimensionFilter": {"notExpression": {"filter": {"fieldName": "sessionSource", "inListFilter": {"values": f.NEWSLETTER_SOURCES}}}}}
     r = f.call(s, "POST", f"https://analyticsdata.googleapis.com/v1alpha/properties/{f.GA_PROPERTY_ID}:runFunnelReport", body)
     rows = (r.get("funnelTable") or {}).get("rows", [])
     got = [int(float(x["metricValues"][0]["value"])) for x in rows]
@@ -200,15 +203,24 @@ def main():
         if re.search(r"\bvs\b|versus|compar", q):
             return "comparisons"
         return "competitor names"
+    # Machine-made searches are left out (Purav, 22 Dec 2026): the Awareness tab's rule (5 or more words, or operators such as
+    # quotes and site:), only when the search never brought a click, so a long search a person clicked stays in
+    clicked = {x["keys"][1] for x in r.get("rows", []) if x["clicks"]}
+    machine = lambda q: tool_made(q) and q not in clicked
+    left_out = {}
     days, months = {}, {}
     for x in r.get("rows", []):
         d, q = x["keys"]
+        if machine(q):
+            left_out[d] = left_out.get(d, 0) + x["impressions"]
+            continue
         k = (d, kind(q))
         days.setdefault(k, [0, 0]); days[k][0] += x["clicks"]; days[k][1] += x["impressions"]
         m = months.setdefault(d[:7], {}).setdefault(scrub(q), [0, 0]); m[0] += x["clicks"]; m[1] += x["impressions"]
     out["buying_searches"] = [[d, k, c, i] for (d, k), (c, i) in sorted(days.items())]
     out["buying_searches_top"] = {m: [[q, c, i] for q, (c, i) in sorted(qs.items(), key=lambda kv: (-kv[1][0], -kv[1][1]))[:15]]
                                   for m, qs in sorted(months.items())}
+    out["buying_searches_left_out"] = [[d, i] for d, i in sorted(left_out.items())]
     out["buying_search_rule"] = "Searches with pricing, cost, alternative, vs, versus, compare, or " + ", ".join(COMPETITORS)
 
     OUT.write_text(json.dumps(out, separators=(",", ":")) + "\n")

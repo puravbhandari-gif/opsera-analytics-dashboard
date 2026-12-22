@@ -87,8 +87,8 @@ def short_dates(a, b):
     return f"{a.day}–{b.day} {m(b)}" if a.month == b.month else f"{a.day} {m(a)}–{b.day} {m(b)}"
 
 
-# "What visitors did" (Purav, 22 Dec 2026): approved, in every post from the 29 Dec 2026 one (the week to 28 Dec)
-VISITORS_FROM = "2026-12-28"
+# "What visitors did" (Purav, 22 Dec 2026): approved, in every post from the 29 Dec 2026 one (the week ending Sunday 27 Dec)
+VISITORS_FROM = "2026-12-27"
 COLORS = {"good": "#2EB67D", "bad": "#E01E5A", "flat": "#9AA0A6"}   # Slack green, red, grey
 
 
@@ -217,11 +217,6 @@ def visitors_section(c, p):
     hp = DATA / "visitor_paths.json"
     sends = json.loads(hp.read_text()).get("form_sends", []) if hp.exists() else []
     dl = [sum(r[2] for r in sends if r[3] and inw(r[0], w)) for w in (c, p)]
-    top = {}
-    for r in v["assets"]:
-        if inw(r[0], c):
-            top[r[1]] = top.get(r[1], 0) + r[2]
-    best = max(top.items(), key=lambda kv: kv[1])[0].rstrip("/").rsplit("/", 1)[-1].replace("-", " ") if top else ""
     clicks = {}   # call-to-action buttons only, not menu or nav links (Purav, 22 Dec 2026)
     for r in v.get("ctas", []):
         for w, k in ((c, 0), (p, 1)):

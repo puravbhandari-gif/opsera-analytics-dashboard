@@ -1401,7 +1401,7 @@ function renderJourney(ga, leads, hub, gsc) {
     const visits = ch === "all" ? ga.daily.filter(inRange).reduce((t2, r) => t2 + r.sessions, 0) : gaSum("visits");
     const steps = [
       { label: "Visits", value: visits, src: "Google Analytics", higherNote: "Higher than clicks, because Google Analytics also counts return visits" },
-      { label: "Saw the demo page", value: gaSum("demo_page"), src: "Google Analytics" },
+      { label: "Saw the demo page", value: gaSum("demo_page"), src: "Google Analytics", note: "Visits, without email robots" },
       { label: "Filled the demo form", value: gaSum("demo_form"), src: "Google Analytics" },
       { label: "New contact", value: contacts, src: "HubSpot" },
       { label: "Meeting", value: hubSum(booked, "count"), src: "HubSpot",
@@ -1880,7 +1880,6 @@ function renderLeadsHubspot(hub) {
     [e.note, e.joined_daily.length ? `Added ${e.joined_daily.length > 1 ? `${dayYear(e.joined_daily[0].date)} to ${dayYear(e.joined_daily[e.joined_daily.length - 1].date)}` : dayYear(e.joined_daily[0].date)}` : ""].filter(Boolean).join(". "))).join("");
   $("leads-hubspot-events-source").textContent = `Source: HubSpot lists, updated ${dayYear(hub.pulled_at.slice(0, 10))}.`;
   renderDemoUseCase(hub);
-  renderWhoVisits(hub);
 }
 
 // Demo requests by product, from the demo form's own "Primary use case" field in HubSpot (agreed 18 Nov 2026). Each HubSpot
@@ -1897,25 +1896,6 @@ function renderDemoUseCase(hub) {
     source: (a, b) => `Source: HubSpot, people whose latest form was the demo form, by its "Primary use case" field, ${range(a, b)}. ` +
       `Total ${num(rangeSum(rows, "count")(a, b))}. The field started at the end of June 2026. Google Analytics counts form fills, so its demo count differs.`,
     metrics: DEMO_USE_CASES.map(([label, values]) => ({ label, value: demoUseCase(rows, values), fmt: num, noDelta: true })) });
-}
-
-// Who visits (agreed 18 Nov 2026): companies and people Warmly matched to a visit in the last 90 days, from HubSpot. Each list
-// shows its own "Not known" share, since many records have no industry, size or seniority. Counts only, never a name.
-function renderWhoVisits(hub) {
-  const w = hub.warmly_profile;
-  if (!w) return;
-  $("visits-who-panel").hidden = false;
-  const block = (title, rows, total, unit) => {
-    const known = rows.filter(([k]) => k !== "Not known"), unknown = (rows.find(([k]) => k === "Not known") || [0, 0])[1];
-    const top = Math.max(...known.map(([, n]) => n), 1);
-    return `<div class="who-block"><h4>${esc(title)}</h4>` +
-      known.map(([k, n]) => `<div class="who-row"><span class="who-name">${esc(k)}</span><span class="who-bar"><i style="width:${(n / top) * 100}%"></i></span><span class="who-n">${num(n)}</span></div>`).join("") +
-      `<p class="muted who-unknown">Not known: ${num(unknown)} of ${num(total)} ${unit} (${Math.round((unknown / total) * 100)}%)</p></div>`;
-  };
-  $("visits-who").innerHTML = block("Industry", w.industry, w.companies, "companies") + block("Company size", w.size, w.companies, "companies") +
-    block("Seniority", w.seniority, w.people, "people");
-  $("visits-who-source").textContent = `Source: HubSpot, companies and people Warmly saw on opsera.ai from ${dayYear(w.from)} to ${dayYear(w.to || hub.pulled_at.slice(0, 10))} ` +
-    `(the last ${w.days} days, by their latest visit): ${num(w.companies)} companies and ${num(w.people)} people. Industries are grouped from the names HubSpot's data tools give. Warmly matches only some visits to a company.`;
 }
 
 // From LinkedIn to the demo form: homepage -> /demo -> demo form, for each LinkedIn line, never added together
@@ -4386,13 +4366,14 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     const drops = f ? f.slice(0, -1).map((x, i) => ({ i, lost: x ? 1 - f[i + 1] / x : 0 })) : [];
     const big = drops.sort((a, b) => b.lost - a.lost)[0];
     $("vd-funnel-note").textContent = (big ? `Biggest drop-off: ${v.funnel_steps[big.i]} to ${v.funnel_steps[big.i + 1]}, ${pct(big.lost * 100, 0)} don't go on. ` : "") +
-      "Google Analytics' data feed has no exit pages, so top exit pages aren't shown. People who skip a step (straight to /demo from an ad) aren't in these counts.";
+      "Google Analytics' data feed has no exit pages, so top exit pages aren't shown. People who skip a step (straight to /demo from an ad) aren't in these counts. Visits from email links are left out, because most are link checkers, not people.";
     $("vd-funnel-source").textContent = src("Google Analytics funnel report, opsera.ai");
 
     // Demo form
     const dsum = (k, w) => (w ? v.demo_form.filter((r) => inP(r.date, w)).reduce((t, r) => t + r[k], 0) : null);
+    const dvis = (w) => (w ? ga.journey.filter((r) => r.channel === "all" && inP(r.date, w)).reduce((t, r) => t + r.demo_page, 0) : null);   // the Customer journey tab's "Saw the demo page"
     const dv = dsum("views", c), ds = dsum("sends", c), dk = dsum("clicks", c);
-    $("vd-demo-cards").innerHTML = card("/demo page views", num(dv), pr ? `${pn}: ${num(dsum("views", pr))}` : p.none, cmpDelta(dv, dsum("views", pr))) +
+    $("vd-demo-cards").innerHTML = card("/demo page views", num(dv), `In ${num(dvis(c))} visits, as on Customer journey. ${pr ? `${pn}: ${num(dsum("views", pr))}, in ${num(dvis(pr))} visits` : p.none}`, cmpDelta(dv, dsum("views", pr))) +
       card("Demo form sends", num(ds), pr ? `${pn}: ${num(dsum("sends", pr))}` : p.none, cmpDelta(ds, dsum("sends", pr))) +
       card("Sends per 100 views", dv ? (ds / dv * 100).toFixed(1) : "-", pr && dsum("views", pr) ? `${pn}: ${(dsum("sends", pr) / dsum("views", pr) * 100).toFixed(1)}` : "") +
       card("\"Book a demo\" clicks without a send", num(Math.max(dk - ds, 0)), `${num(dk)} clicks, ${num(ds)} sends`);
@@ -4427,8 +4408,8 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     table($("vd-assets"), { rows: Object.values(ac), sortKey: "cur", columns: [
       { key: "asset", label: "Asset" }, { key: "cur", label: "Downloads", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num },
       { key: "all", label: hp ? `Since ${dayYear(hp.start_date)}` : "Since 1 Oct", num: true, fmt: num } ] });
-    const ledAll = hp ? hp.requests.filter((r) => r.assets.length) : [];
-    $("vd-assets-note").textContent = `A download is a gated-asset form send. Every send counts, not only each person's latest form. Offers and event forms (the Gartner Symposium modernization offer, roundtables) aren't assets. Led to a demo: ${hp ? `${num(ledAll.length)} of ${num(hp.requests.length)} demo requests since ${dayYear(hp.start_date)} sent another form first, and none of those was an asset form` : "comes with the next update"}.`;
+    const ledAll = hp ? hp.requests.filter((r) => r.downloads?.length) : [];
+    $("vd-assets-note").textContent = `A download is a gated-asset form send. Every send counts, not only each person's latest form. Offers and event forms (the Gartner Symposium modernization offer, roundtables) aren't assets. Led to a demo: ${hp ? `${num(ledAll.length)} of ${num(hp.requests.length)} demo requests since ${dayYear(hp.start_date)} came from someone who had downloaded an asset first, the same day included${ledAll.length ? ` (${ledAll.map((r) => `${day(r.date)}: ${r.downloads.join(", ")}`).join("; ")})` : ""}` : "comes with the next update"}.`;
     $("vd-assets-source").textContent = hp ? `Source: ${hp.form_sends_rule} ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.` : "";
 
     // Downloads and offer claims matched to results by person and company (Purav, 22 Dec 2026). Counts only.
@@ -4445,7 +4426,7 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       $("vd-match").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Asset or offer</th><th class="num" scope="col">Sent</th><th class="num" scope="col">Contacted by sales</th><th class="num" scope="col">Meeting held</th><th class="num" scope="col">Company has a deal</th><th class="num" scope="col">Demo request</th></tr></thead><tbody>${
         list.map((x) => `<tr${x.total ? ' class="total"' : ""}><td>${x.total ? `<strong>${esc(x.title)}</strong>` : `${esc(x.title)}${x.kind === "offer" ? ' <span class="muted">(offer claim, not a download)</span>' : ""}`}</td><td class="num">${num(x.n)}</td><td class="num">${num(x.contacted)}</td><td class="num">${num(x.meeting)}</td><td class="num">${num(x.deal)}${x.open ? ` <span class="muted">(${num(x.open)} open)</span>` : ""}</td><td class="num">${num(x.demo)}</td></tr>`).join("")}</tbody></table></div>`
         : `<p class="muted">No downloads or offer claims in these dates.</p>`;
-      $("vd-match-note").textContent = "Each send counts once, matched by the person or anyone at their company. Contacted and meeting count only when they came after the send; a deal and a demo request count at any time. The steps don't have to happen in order, so a later column can be higher. Sales activity logged only in Salesforce isn't in HubSpot, so contacted can be low. The executive roundtable is an event sign-up, so it's left out.";
+      $("vd-match-note").textContent = "Each send counts once, matched by the person or anyone at their company. Contacted counts only when it came after the send, and a meeting only when it was both booked and held after the send (HubSpot's meeting records, not cancelled), so calls already on the calendar don't count; a deal and a demo request count at any time. The steps don't have to happen in order, so a later column can be higher. Sales activity logged only in Salesforce isn't in HubSpot, so contacted can be low. The executive roundtable is an event sign-up, so it's left out.";
       $("vd-match-source").textContent = `Source: HubSpot form history, contacts, companies, deals and DG-Demo Requests, internal tests left out. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
     }
 
@@ -4482,7 +4463,7 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     table($("vd-intent"), { rows: groups.map(([k, label, rx]) => ({ label, cur: vsum(rx, c), prev: pr ? vsum(rx, pr) : null, people: ifc[k]?.[0] ?? null, forms: ifc[k] ? ifc[k][1] ?? 0 : null })), sortKey: "cur", columns: [
       { key: "label", label: "Pages" }, { key: "cur", label: "Views", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num },
       { key: "people", label: "People", num: true, fmt: num }, { key: "forms", label: "Then sent a form", num: true, fmt: num } ] });
-    $("vd-intent-note").textContent = "Views leave out email robots. People and Then sent a form come from Google's funnel report, which can't leave robots out. Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
+    $("vd-intent-note").textContent = "Views leave out email robots. People and Then sent a form leave out every visit from an email link. Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
     $("vd-intent-source").textContent = src("Google Analytics, opsera.ai");
 
     // Customer sign-ins (Google Analytics). The Warmly company counts were removed (Purav, 22 Dec 2026).
@@ -4512,15 +4493,16 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       { key: "pclicks", label: pr ? `Clicks, ${pn}` : "Before", num: true, fmt: num } ] });
     const mon = c.end.slice(0, 7), topq = (v.buying_searches_top[mon] || []).slice(0, 10);
     $("vd-searches-top").innerHTML = topq.length ? `<p class="sub">Top buying-stage searches, ${monthName(c.end + "")} ${c.end.slice(0, 4)}: ${topq.map((q) => `${esc(q[0])} (${num(q[1])} click${q[1] === 1 ? "" : "s"})`).join(", ")}</p>` : "";
-    $("vd-searches-note").textContent = `${v.buying_search_rule}. Search Console's final numbers lag about 2 days.`;
+    const lo = (v.buying_searches_left_out || []).reduce((t, r) => (inP(r[0], c) ? t + r[1] : t), 0);
+    $("vd-searches-note").textContent = `${v.buying_search_rule}. Machine-made searches are left out, like "evaluate flosum on devops tools": 5 or more words, or with operators such as quotes, and never clicked. They were shown ${num(lo)} times in these dates. Search Console's final numbers lag about 2 days.`;
     $("vd-searches-source").textContent = src("Google Search Console, opsera.ai");
 
     // Video watch rate (totals)
     if (wi) {
-      table($("vd-video"), { rows: wi.videos.map((x) => ({ ...x, rate: x.visitors ? Math.min(x.plays / x.visitors, 1) * 100 : null })), sortKey: "added", columns: [
+      table($("vd-video"), { rows: wi.videos, sortKey: "added", columns: [
         { key: "name", label: "Video" }, { key: "added", label: "Added", fmt: dayYear }, { key: "visitors", label: "Visitors", num: true, fmt: num },
-        { key: "plays", label: "Plays", num: true, fmt: num }, { key: "rate", label: "Visitors who pressed play", num: true, fmt: (x) => (x == null ? "-" : pct(x, 0)) },
-        { key: "avg_watched_pct", label: "Average watched", num: true, fmt: (x) => pct(x, 0) } ] });
+        { key: "plays", label: "Plays", num: true, fmt: num }, { key: "play_rate_pct", label: "Play rate", num: true, fmt: (x) => (x == null ? "-" : pct(x, 0)) },
+        { key: "avg_watched_pct", label: "Average watched", num: true, fmt: (x) => (x == null ? "-" : pct(x, 0)) } ] });
       $("vd-video-source").textContent = `Source: ${wi.source}.`;
     }
 
@@ -4546,16 +4528,14 @@ function renderTwoSources(dc) {
     const end = dc.end_date < v.end_date ? dc.end_date : v.end_date;
     const lastSun = toDate(end).getUTCDay() === 0 ? end : addDays(end, -toDate(end).getUTCDay());
     const rows = [];
-    for (let s = lastSun, i = 0; i < 8; i++, s = addDays(s, -7)) {
+    for (let s = lastSun, i = 0; i < 4; i++, s = addDays(s, -7)) {
       const days = [...Array(7)].map((_, k) => addDays(s, -k));
       const g = days.reduce((t, d) => t + (ga[d] || 0), 0), h = days.reduce((t, d) => t + (hs[d] || 0), 0);
       rows.push({ week: `${day(addDays(s, -6))} to ${day(s)}`, ga: g, hs: h, gap: g - h });
     }
-    rows.forEach((r, i) => { const b = rows.slice(i + 1, i + 5); r.avg = b.length === 4 ? b.reduce((t, x) => t + x.gap, 0) / 4 : null;
-      r.moved = r.avg != null && !(r.gap === 0 && r.avg === 0) && Math.abs(r.gap - r.avg) > Math.abs(r.avg) / 2; });
-    $("leads-two").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th class="num" scope="col">Google Analytics form sends</th><th class="num" scope="col">HubSpot demo requests</th><th class="num" scope="col">Gap</th><th class="num" scope="col">4-week average gap before</th></tr></thead><tbody>${
-      rows.slice(0, 4).map((r) => `<tr><td>${r.week}</td><td class="num">${num(r.ga)}</td><td class="num">${num(r.hs)}</td><td class="num">${r.gap > 0 ? "+" : ""}${r.gap}${r.moved ? " <span class=\"muted\">(moved)</span>" : ""}</td><td class="num">${r.avg == null ? "-" : (r.avg > 0 ? "+" : "") + r.avg.toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
-    $("leads-two-source").textContent = `Source: Google Analytics demo form sends (hs_demo_request) and HubSpot DG-Demo Requests, Monday to Sunday weeks to ${dayYear(lastSun)}. Moved: the gap is more than half away from the 4-week average.`;
+    $("leads-two").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th class="num" scope="col">Google Analytics form sends</th><th class="num" scope="col">HubSpot demo requests</th><th class="num" scope="col">Gap</th></tr></thead><tbody>${
+      rows.slice(0, 4).map((r) => `<tr><td>${r.week}</td><td class="num">${num(r.ga)}</td><td class="num">${num(r.hs)}</td><td class="num">${r.gap > 0 ? "+" : ""}${r.gap}${Math.abs(r.gap) >= 3 ? " <span class=\"muted\">(3 or more)</span>" : ""}</td></tr>`).join("")}</tbody></table></div>`;
+    $("leads-two-source").textContent = `Source: Google Analytics demo form sends (hs_demo_request) and HubSpot DG-Demo Requests, Monday to Sunday weeks to ${dayYear(lastSun)}. A gap of 3 or more is marked, the same rule as the daily DM.`;
   }).catch(() => { $("leads-two-panel").hidden = true; });
 }
 

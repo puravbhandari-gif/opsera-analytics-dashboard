@@ -428,6 +428,13 @@ def journey(s, end):
         add(r, "visits", r["sessions"])
     for r in ga_report(s, end, dims, ["sessions"], flt=demo):
         add(r, "demo_page", r["sessions"])
+    # email robots out of the demo page step (Purav, 22 Dec 2026), the email rule from "Without email robots": unengaged
+    # email-link visits, plus engaged ones from link-checker towns
+    mail = {"filter": {"fieldName": "sessionSource", "inListFilter": {"values": NEWSLETTER_SOURCES}}}
+    for r in ga_report(s, end, dims, ["sessions", "engagedSessions"], flt={"andGroup": {"expressions": [demo, mail]}}):
+        add(r, "demo_page", r["engagedSessions"] - r["sessions"])
+    for r in ga_report(s, end, dims, ["engagedSessions"], flt={"andGroup": {"expressions": [demo, EMAIL_ROBOT_ENGAGED]}}):
+        add(r, "demo_page", -r["engagedSessions"])
     for r in ga_report(s, end, dims, ["eventCount"], event_names=[FORM_EVENT], flt=demo, start=LEADS_START):
         add(r, "demo_form", r["eventCount"])
     # the AI tools channel leaves out visits landing on careers pages, the same as the AEO tab (25 Nov 2026)

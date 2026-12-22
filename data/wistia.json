@@ -8,7 +8,8 @@
    "page_loads": 5,
    "visitors": 5,
    "plays": 0,
-   "avg_watched_pct": 0
+   "avg_watched_pct": 0,
+   "play_rate_pct": 0
   },
   {
    "name": "Modernizing Application Security Against Frontier Model Threats",
@@ -16,7 +17,8 @@
    "page_loads": 14,
    "visitors": 9,
    "plays": 11,
-   "avg_watched_pct": 15
+   "avg_watched_pct": 15,
+   "play_rate_pct": 89
   },
   {
    "name": "Opsera's Forge",
@@ -24,7 +26,8 @@
    "page_loads": 3,
    "visitors": 2,
    "plays": 1,
-   "avg_watched_pct": 50
+   "avg_watched_pct": 50,
+   "play_rate_pct": 50
   },
   {
    "name": "Opsera Forge for Product Builders",
@@ -32,7 +35,8 @@
    "page_loads": 6,
    "visitors": 1,
    "plays": 6,
-   "avg_watched_pct": 5
+   "avg_watched_pct": 5,
+   "play_rate_pct": 100
   },
   {
    "name": "Dealing with Multiple Reworks",
@@ -40,7 +44,8 @@
    "page_loads": 15,
    "visitors": 7,
    "plays": 0,
-   "avg_watched_pct": 0
+   "avg_watched_pct": 0,
+   "play_rate_pct": 0
   },
   {
    "name": "Wrestling with Visibility Gap",
@@ -48,7 +53,8 @@
    "page_loads": 16,
    "visitors": 9,
    "plays": 1,
-   "avg_watched_pct": 14
+   "avg_watched_pct": 14,
+   "play_rate_pct": 11
   },
   {
    "name": "Dealing with Requirement Changes",
@@ -56,7 +62,8 @@
    "page_loads": 13,
    "visitors": 5,
    "plays": 1,
-   "avg_watched_pct": 6
+   "avg_watched_pct": 6,
+   "play_rate_pct": 20
   },
   {
    "name": "Dealing with Compliance",
@@ -64,7 +71,8 @@
    "page_loads": 16,
    "visitors": 7,
    "plays": 2,
-   "avg_watched_pct": 13
+   "avg_watched_pct": 13,
+   "play_rate_pct": 29
   },
   {
    "name": "Tokenomics: The Currency of Enterprise AI",
@@ -72,7 +80,26 @@
    "page_loads": 14,
    "visitors": 11,
    "plays": 12,
-   "avg_watched_pct": 17
+   "avg_watched_pct": 17,
+   "play_rate_pct": 100
+  },
+  {
+   "name": "Opsera Insights Data Extractor Setup",
+   "added": "2026-09-03",
+   "page_loads": 2,
+   "visitors": 0,
+   "plays": 1,
+   "avg_watched_pct": null,
+   "play_rate_pct": null
+  },
+  {
+   "name": "Opsera_UnifiedInsights",
+   "added": "2026-09-02",
+   "page_loads": 9,
+   "visitors": 4,
+   "plays": 1,
+   "avg_watched_pct": 55,
+   "play_rate_pct": 25
   },
   {
    "name": "Forge Modernization",
@@ -80,7 +107,35 @@
    "page_loads": 13,
    "visitors": 7,
    "plays": 14,
-   "avg_watched_pct": 31
+   "avg_watched_pct": 31,
+   "play_rate_pct": 143
+  },
+  {
+   "name": "Application Context",
+   "added": "2026-08-21",
+   "page_loads": 5,
+   "visitors": 3,
+   "plays": 5,
+   "avg_watched_pct": 21,
+   "play_rate_pct": 167
+  },
+  {
+   "name": "Forge New Build",
+   "added": "2026-08-21",
+   "page_loads": 7,
+   "visitors": 6,
+   "plays": 3,
+   "avg_watched_pct": 29,
+   "play_rate_pct": 50
+  },
+  {
+   "name": "Opsera's ForgeScore",
+   "added": "2026-08-21",
+   "page_loads": 9,
+   "visitors": 3,
+   "plays": 7,
+   "avg_watched_pct": 22,
+   "play_rate_pct": 167
   }
  ]
 }

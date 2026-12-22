@@ -34,6 +34,18 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] 22 Dec 2026, Purav: 11 fixes after the look-only check of the day's work.
+  - Steps to a demo and the People column leave out visits from email links (14 to 20 Dec: homepage 663, was 1,773; /demo 95, was 582; comparison pages 202, was 3,045). The biggest drop-off is now product page to /demo.
+  - Downloads table: a meeting counts only when it was booked and held after the send, from HubSpot's meeting records. Now 0 for downloads and 0 for offer claims (was 1 and 1).
+  - Downloads note: same-day demo requests count. 1 of 27 demo requests since 1 Oct came after a download (1 Dec, Gartner Magic Quadrant report).
+  - Video: Wistia's own play rate, and the 5 missing videos added (15 in all).
+  - Weekly post: "What visitors did" starts with the 29 Dec post (week ending 27 Dec), with the robot-free drop-off.
+  - Two-source line: waits until both files cover Sunday to the end in Pacific time, goes out once a week, under its own heading "Demo request check".
+  - Leads two-source table: marks a gap of 3 or more, the same as the DM.
+  - Customer journey "Saw the demo page": email robots out (105 visits, was 590). What visitors do shows the same visits next to its 125 page views.
+  - "Who visits" (Warmly) removed from Website visits, the HubSpot pull and the for-claude files.
+  - Buying-stage searches: machine-made ones left out (5 or more words or with operators, and never clicked) and the card says so.
+
 - [x] 22 Dec 2026, Purav: the customer and prospect company counts (Warmly) are off What visitors do, and the HubSpot pull no longer reads Warmly's companies. The Sign in clicks card stays (Google Analytics).
 
 - [x] 22 Dec 2026, Purav: the Monday company names DM is removed (workflow and script deleted), with its names section for downloads and offer claims. The buying-signal company counts are off the dashboard. No names file is written any more.

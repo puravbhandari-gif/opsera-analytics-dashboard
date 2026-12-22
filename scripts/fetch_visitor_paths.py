@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch_hubspot as hub   # noqa: E402  (meeting search and record links)
 import post_demand_gen as p   # noqa: E402  (HubSpot sign-in, campaign members, the internal-test rule)
 from privacy import customer_pattern   # noqa: E402
 
@@ -48,8 +49,28 @@ def offer_title(name):
 
 MATCH_PROPS = ["email", "hs_lead_status", "associatedcompanyid", "hs_object_id", "firstname", "lastname", "notes_last_contacted",
                "leadmeeting_set_date", "contactmeeting_set_date", "engagements_last_meeting_booked"]
-MATCH_COMPANY = ["name", "domain", "notes_last_contacted", "engagements_last_meeting_booked", "hs_last_booked_meeting_date",
-                 "hs_num_open_deals", "num_associated_deals"]
+MATCH_COMPANY = ["name", "domain", "notes_last_contacted", "hs_num_open_deals", "num_associated_deals"]
+NOT_HELD = {"CANCELED", "CANCELLED", "NO_SHOW", "RESCHEDULED"}
+
+
+def held_meetings(s, since_ms):
+    """(Day booked, day held) of meetings that have happened, by contact and by company, from HubSpot's meeting records (Purav, 22 Dec
+    2026): the start time has passed and the meeting wasn't cancelled, moved or missed. A booked date alone never counts,
+    and a call already on the calendar before a download (a running weekly project call, say) isn't a result of it."""
+    now = dt.datetime.now(dt.timezone.utc)
+    rows = hub.search(s, "meetings", [{"propertyName": "hs_meeting_start_time", "operator": "GTE", "value": since_ms}],
+                      ["hs_meeting_start_time", "hs_meeting_outcome", "hs_createdate"])
+    both = lambda q: tuple(pacific_day(q.get(k) or q["hs_meeting_start_time"]).isoformat() for k in ("hs_createdate", "hs_meeting_start_time"))
+    day = {str(m["id"]): both(m["properties"]) for m in rows
+           if dt.datetime.fromisoformat(m["properties"]["hs_meeting_start_time"].replace("Z", "+00:00")) < now
+           and (m["properties"].get("hs_meeting_outcome") or "").upper() not in NOT_HELD}
+    out = {}
+    for kind in ("contacts", "companies"):
+        out[kind] = {}
+        for mid, ids in hub.associations(s, "meetings", kind, day).items():
+            for i in ids:
+                out[kind].setdefault(i, []).append(day[mid])
+    return out
 
 
 def batch(s, obj, ids, props):
@@ -67,7 +88,7 @@ def batch(s, obj, ids, props):
     return out
 
 
-def match_results(s, subs, people):
+def match_results(s, subs, people, held):
     """Each asset download and offer claim matched, by the person and their company, to a demo request (any time), a meeting
     held after it, a deal for the company (open or closed), and a logged sales contact after it. Public rows carry no names."""
     all_ms = str(int(dt.datetime(2025, 1, 1, tzinfo=dt.timezone.utc).timestamp() * 1000))
@@ -88,7 +109,7 @@ def match_results(s, subs, people):
         d = x["date"]
         demo = (c.get("email") or "").lower() in demo_emails or (x["company"] in demo_companies)
         contacted = after(c.get("notes_last_contacted"), d) or after(co.get("notes_last_contacted"), d)
-        meeting = p.met(c, d) or after(co.get("engagements_last_meeting_booked"), d) or after(co.get("hs_last_booked_meeting_date"), d)
+        meeting = any(booked >= d and start >= d for booked, start in held["contacts"].get(x["cid"], []) + held["companies"].get(x["company"] or "", []))
         deals, open_ = int(float(co.get("num_associated_deals") or 0)), int(float(co.get("hs_num_open_deals") or 0))
         row = {"date": d, "kind": x["kind"], "title": x["title"], "demo": demo, "contacted": contacted, "meeting": meeting,
                "deal": deals > 0, "open_deal": open_ > 0}
@@ -140,13 +161,18 @@ def pacific_day(value):
 
 
 def assets_before(s, cid, asked):
-    """Names of the forms this contact sent before the demo request (not the demo form), oldest first."""
+    """Names of the forms this contact sent before the demo request (not the demo form), oldest first. The demo form's own time
+    decides, so a form sent minutes earlier on the same day counts (Purav, 22 Dec 2026)."""
     r = s.get(f"{p.API}/crm/v3/objects/contacts/{cid}", params={"propertiesWithHistory": CONVERSION}, timeout=60)
     hist = (r.json().get("propertiesWithHistory") or {}).get(CONVERSION) or [] if r.status_code == 200 else []
-    seen = []
-    for h in sorted(hist, key=lambda h: h["timestamp"]):
+    seen, stamp = [], lambda h: dt.datetime.fromisoformat(h["timestamp"].replace("Z", "+00:00"))
+    # the campaign day is when Salesforce added the person, up to 2 days after the form; no demo form then: earlier days only
+    first_ok = (dt.date.fromisoformat(asked) - dt.timedelta(days=2)).isoformat()
+    demos = [stamp(h) for h in hist if DEMO_FORM.search(h.get("value") or "") and first_ok <= pacific_day(h["timestamp"]).isoformat() <= asked]
+    before = (lambda h: stamp(h) < min(demos)) if demos else (lambda h: pacific_day(h["timestamp"]).isoformat() < asked)
+    for h in sorted(hist, key=stamp):
         name = (h.get("value") or "").strip()
-        if name and not DEMO_FORM.search(name) and pacific_day(h["timestamp"]).isoformat() < asked and name not in seen:
+        if name and not DEMO_FORM.search(name) and before(h) and name not in seen:
             seen.append(NAMES.sub("a customer", name) if NAMES else name)
     return seen
 
@@ -168,13 +194,14 @@ def main():
     for e, day in sorted(first.items(), key=lambda kv: kv[1]):
         c = contacts.get(e)
         if not c:
-            rows.append({"date": day, "source": "Unknown", "visits": None, "days": None, "meeting": False, "assets": []})
+            rows.append({"date": day, "source": "Unknown", "visits": None, "days": None, "meeting": False, "assets": [], "downloads": []})
             continue
         fv = pacific_day(c.get("hs_analytics_first_timestamp"))
+        earlier = assets_before(s, c["hs_object_id"], day)
         rows.append({"date": day, "source": SOURCES.get(c.get("hs_analytics_source") or "", (c.get("hs_analytics_source") or "").title()),
                      "visits": int(c["hs_analytics_num_visits"]) if (c.get("hs_analytics_num_visits") or "").isdigit() else None,
                      "days": (dt.date.fromisoformat(day) - fv).days if fv else None,
-                     "meeting": p.met(c, day), "assets": assets_before(s, c["hs_object_id"], day)})
+                     "meeting": p.met(c, day), "assets": earlier, "downloads": sorted({asset_title(n) for n in earlier} - {None})})
     views = {}
     for tool, prop in INTERACTIVE.items():
         for c in p.search(s, "contacts", [{"propertyName": prop, "operator": "GTE", "value": since_ms}], ["email", "hs_lead_status", prop]):
@@ -184,7 +211,7 @@ def main():
             if d:
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
     form_sends, assets_by_company, subs, people = form_history(s, since_ms)
-    matched = match_results(s, subs, people)
+    matched = match_results(s, subs, people, held_meetings(s, since_ms))
     OUT.write_text(json.dumps({
         "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's "
                   "original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
@@ -194,10 +221,10 @@ def main():
                            "Asset downloads are the gated asset forms.",
         "asset_form_pattern": ASSET_FORM.pattern, "form_sends": form_sends,
         "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request "
-                        "(DG-Demo Requests, any time), a meeting held after it, a deal for the company (open or closed), and a "
+                        "(DG-Demo Requests, any time), a meeting booked and held since (HubSpot's meeting records, not cancelled), a deal for the company (open or closed), and a "
                         "logged sales contact after it. No names are kept.",
         "matches": sorted(matched, key=lambda r: (r["date"], r["kind"], r["title"]))}, indent=1) + "\n")
-    print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
+    print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['downloads'])} with an asset download first, "
           f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, "
           f"{sum(r[2] for r in form_sends)} form sends "
           f"({sum(r[2] for r in form_sends if r[3])} on asset forms).")

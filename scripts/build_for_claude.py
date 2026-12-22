@@ -684,10 +684,6 @@ def extra_tabs():
         write("heat_map_by_day", ["pulled_on", "page", "sessions", "bot_sessions", "scroll_depth_pct", "rage_clicks", "dead_clicks"],
               [[d["date"], p["page"], p["sessions"], p["bot_sessions"], p["scroll_depth"], p["rage_clicks"], p["dead_clicks"]] for d in cl["days"] for p in d["pages"]],
               "Website visits tab, heat map numbers: each day covers the 24 hours before the pull. Source: Microsoft Clarity")
-    wp = (load("hubspot.json").get("warmly_profile") or {})
-    if wp:
-        write("who_visits", ["group", "value", "count"], [[g, v, n] for g in ("industry", "size", "seniority") for v, n in wp.get(g, [])],
-              f"Website visits tab, Who visits: {wp.get('companies')} companies and {wp.get('people')} people Warmly matched to visits, {wp.get('from')} to {wp.get('to')}. Counts only. Source: HubSpot (Warmly)")
     # Events tab: Luma
     lu = opt("luma_flutter.json")
     if lu.get("sources"):
