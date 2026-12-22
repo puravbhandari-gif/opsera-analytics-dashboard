@@ -4431,6 +4431,24 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     $("vd-assets-note").textContent = `A download is a gated-asset form send. Every send counts, not only each person's latest form. Offers and event forms (the Gartner Symposium modernization offer, roundtables) aren't assets. Led to a demo: ${hp ? `${num(ledAll.length)} of ${num(hp.requests.length)} demo requests since ${dayYear(hp.start_date)} sent another form first, and none of those was an asset form` : "comes with the next update"}.`;
     $("vd-assets-source").textContent = hp ? `Source: ${hp.form_sends_rule} ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.` : "";
 
+    // Downloads and offer claims matched to results by person and company (Purav, 22 Dec 2026). Counts only.
+    if (hp?.matches) {
+      const mt = {};
+      hp.matches.filter((r) => inP(r.date, c)).forEach((r) => {
+        const k = `${r.kind}|${r.title}`, x = mt[k] || (mt[k] = { kind: r.kind, title: r.title, n: 0, contacted: 0, meeting: 0, deal: 0, open: 0, demo: 0 });
+        x.n += 1; x.contacted += r.contacted; x.meeting += r.meeting; x.deal += r.deal; x.open += r.open_deal; x.demo += r.demo; });
+      const list = Object.values(mt).sort((a, b) => (a.kind === b.kind ? b.n - a.n : a.kind === "asset" ? -1 : 1));
+      const tot = (k, kind) => list.filter((x) => x.kind === kind).reduce((s, x) => s + x[k], 0);
+      ["asset", "offer"].forEach((kind) => { if (list.some((x) => x.kind === kind)) list.splice(kind === "asset" ? list.filter((x) => x.kind === "asset").length : list.length, 0,
+        { kind, title: kind === "asset" ? "All asset downloads" : "All offer claims", total: true, n: tot("n", kind), contacted: tot("contacted", kind), meeting: tot("meeting", kind), deal: tot("deal", kind), open: tot("open", kind), demo: tot("demo", kind) }); });
+      $("vd-match-sub").textContent = `Downloads and offer claims sent ${cn}, and what followed for the person or their company`;
+      $("vd-match").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Asset or offer</th><th class="num" scope="col">Sent</th><th class="num" scope="col">Contacted by sales</th><th class="num" scope="col">Meeting held</th><th class="num" scope="col">Company has a deal</th><th class="num" scope="col">Demo request</th></tr></thead><tbody>${
+        list.map((x) => `<tr${x.total ? ' class="total"' : ""}><td>${x.total ? `<strong>${esc(x.title)}</strong>` : `${esc(x.title)}${x.kind === "offer" ? ' <span class="muted">(offer claim, not a download)</span>' : ""}`}</td><td class="num">${num(x.n)}</td><td class="num">${num(x.contacted)}</td><td class="num">${num(x.meeting)}</td><td class="num">${num(x.deal)}${x.open ? ` <span class="muted">(${num(x.open)} open)</span>` : ""}</td><td class="num">${num(x.demo)}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="muted">No downloads or offer claims in these dates.</p>`;
+      $("vd-match-note").textContent = "Each send counts once, matched by the person or anyone at their company. Contacted and meeting count only when they came after the send; a deal and a demo request count at any time. The steps don't have to happen in order, so a later column can be higher. Sales activity logged only in Salesforce isn't in HubSpot, so contacted can be low. The executive roundtable is an event sign-up, so it's left out. Names go to Purav's DM.";
+      $("vd-match-source").textContent = `Source: HubSpot form history, contacts, companies, deals and DG-Demo Requests, internal tests left out. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
+    }
+
     // Top call-to-action buttons (cta_click), not menu or nav links
     const ct = {};
     (v.ctas || []).forEach((r) => { const k = `${r[2]}|${r[1]}`; const x = ct[k] || (ct[k] = { text: r[2], page: r[1], to: r[3], cur: 0, prev: pr ? 0 : null });

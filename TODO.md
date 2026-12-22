@@ -34,6 +34,9 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] 22 Dec 2026: What visitors do: each asset download and Gartner Symposium offer claim matched by person and company to sales contact, meeting held, company deal and demo request (counts only). Since 1 Oct: 39 downloads (1 contacted, 1 meeting, 2 with a company deal, 1 demo request); 51 offer claims (1 meeting, 2 with a company deal). Executive roundtable left out (event sign-up).
+- [ ] Waiting on Purav's go: the names section (downloads and offer claims) in the Monday company DM (MATCHES_ON in post_visitor_companies.py).
+
 - [x] 22 Dec 2026: "What visitors do" tab (Traffic group). Steps to a demo (Google funnel report), demo form, path to a demo request, channel quality, asset downloads, top 10 clicks per 100 views, high-intent pages, companies with buying signals, customers and prospects, rage and dead clicks with heat maps, buying-stage searches, video watch rate, links to Events, AEO and Awareness. Counts only.
 - [x] 22 Dec 2026: Leads tab: GA demo form sends and HubSpot DG-Demo Requests side by side by week. Awareness tab: share of search from Ahrefs (US, from Jul 2026).
 - [x] 22 Dec 2026: hs_demo_request checked: not broken. It matches the demo form sends day for day; the last sends were 17 Dec.
