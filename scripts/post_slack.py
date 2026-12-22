@@ -68,86 +68,107 @@ def vs(cur, prev):
     return f" (week before {prev:,}, {'no change' if abs(ch) < 0.05 else f'{ch:+.1f}%'})"
 
 
-def more_lines(cur, prev, ga):
-    """AEO, LinkedIn, pipeline, PR and content lines (Purav, 22 Dec 2026), each with its own dates against the week before.
-    A source that ends before the week ends shows its latest complete week, named in the line."""
+# Plain-words format (Purav, 22 Dec 2026): one short line per number, big numbers rounded (17.2K), no source names, bot
+# names or technical terms, a % only when both numbers are 20 or more (else "(X last week)"), every line for the post's
+# week unless it names other dates. Section order and wording follow Purav's template.
+WEEK_NOTES = {"2026-12-20": {"visits": "holiday week"}}   # a short note on one line for one week, by the week's Sunday
+
+
+def short_num(n):
+    if n >= 9500:
+        k = round(n / 1000, 1)
+        return f"{k:.0f}K" if k == int(k) else f"{k}K"
+    return f"{n:,}"
+
+
+def short_dates(a, b):
+    a, b = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+    m = lambda d: d.strftime("%b")
+    return f"{a.day}–{b.day} {m(b)}" if a.month == b.month else f"{a.day} {m(a)}–{b.day} {m(b)}"
+
+
+def change(cur, prev, same="same as last week"):
+    """", up 24%" when both are 20 or more, else " (6 last week)"; equal numbers read "same as last week"."""
+    if prev is None:
+        return ""
+    if cur == prev:
+        return f", {same}"
+    if cur >= 20 and prev >= 20:
+        pct = round((cur - prev) / prev * 100)
+        return f", {'up' if cur > prev else 'down'} {abs(pct)}%" if pct else f", {same}"
+    return f" ({short_num(prev)} last week)"
+
+
+def plain_lines(cur, prev, ga, without, clicks, demos, meetings):
     add = lambda d, n: (dt.date.fromisoformat(d) + dt.timedelta(days=n)).isoformat()
     span = lambda end: (add(end, -6), end)
+    sunday_on_or_before = lambda d: d if dt.date.fromisoformat(d).weekday() == 6 else add(d, -(dt.date.fromisoformat(d).weekday() + 1))
     c, p = (cur["start"], cur["end"]), (prev["start"], prev["end"])
     inw = lambda d, w: w[0] <= d <= w[1]
-    out = ["", "AEO"]
-    # visits from AI assistants against the average of the 4 weeks before, as on the AEO tab
+    other = lambda w: f" ({short_dates(*w)})" if w != c else ""
+    note = WEEK_NOTES.get(c[1], {})
+    out = [f"Opsera marketing, {short_dates(*c)}", "", "SEO and website"]
+    out.append(f"• {short_num(without[0])} visits{change(*without)}" + (f" ({note['visits']})" if note.get("visits") else ""))
+    out.append(f"• {short_num(clicks[0])} clicks from Google{change(*clicks)}")
+
+    out += ["", "AEO"]
     ai = ga["ai"]["daily"]
     wsum = lambda w: sum(r["visits"] for r in ai if inw(r["date"], w))
-    four = [wsum(span(add(c[1], -7 * i))) for i in range(1, 5)]
-    avg = sum(four) / 4
-    diff = wsum(c) - avg
-    trend = (f"level with" if abs(diff) < 0.05 else f"{'up' if diff > 0 else 'down'} {abs(diff / avg * 100):.0f}% on") if avg >= 5 else \
-        (f"level with" if abs(diff) < 0.05 else f"{'up' if diff > 0 else 'down'} {abs(diff):.1f} on")
-    out.append(f"- Visits from AI assistants, {wk(*c)}: {wsum(c):,} ({trend} the 4-week average of {avg:.1f}). Google Analytics.")
+    avg = sum(wsum(span(add(c[1], -7 * i))) for i in range(1, 5)) / 4   # against the 4-week average, as on the AEO tab
+    out.append(f"• {short_num(wsum(c))} visits from AI assistants{change(wsum(c), round(avg, 1))}")
     fp = ga["ai"].get("fact_pages") or {}
     users = set(fp.get("user_bots", []))
-    live = {x["page"]: x["live"] for x in fp.get("pages", [])}
-    if "/ai-info" in live:
+    if any(x["page"] == "/ai-info" for x in fp.get("pages", [])):
         u = lambda w: sum(r["visits"] for r in fp["bots"] if r["page"] == "/ai-info" and r["bot"] in users and inw(r["date"], w))
-        part = f", counted from {day_name(live['/ai-info'])}, when it went live" if live["/ai-info"] > p[0] else ""
-        out.append(f"- AI tools opening /ai-info to answer someone (ChatGPT-User, Claude-User, Perplexity-User), {wk(*c)}: {u(c):,} "
-                   f"(week before {u(p):,}{part}). AI bots log.")
+        out.append(f"• AI tools used our /ai-info page {short_num(u(c))} times to answer questions{change(u(c), u(p))}")
     hub = json.loads((DATA / "chatgpt_hub.json").read_text())
     weeks = sorted((w for w in hub["weeks"] if not w.get("partial")), key=lambda w: w["week_to"])
-    if len(weeks) >= 2:
-        hw, hp = weeks[-1], weeks[-2]
-        clicks = "" if hw["clicks"] is None else f", {hw['clicks']:,} clicks" + ("" if hp["clicks"] is None else f" (week before {hp['clicks']:,})")
-        out.append(f"- ChatGPT mentions, {wk(hw['week_from'], hw['week_to'])}, latest complete week: {hw['mentions']:,} (week before {hp['mentions']:,}){clicks}. "
-                   f"ChatGPT Business Hub, as first read.")
-    out += ["", "LinkedIn"]
+    if weeks:
+        hw = weeks[-1]
+        out.append(f"• ChatGPT mentioned opsera.ai {short_num(hw['mentions'])} times{other((hw['week_from'], hw['week_to']))}")
+
+    out += ["", "Social media"]
     li = json.loads((DATA / "linkedin.json").read_text())
-    co = li["company"]
-    co_end = co["end_date"] if dt.date.fromisoformat(co["end_date"]).weekday() == 6 else add(co["end_date"], -(dt.date.fromisoformat(co["end_date"]).weekday() + 1))
-    cw, cp = span(min(co_end, c[1])), span(add(min(co_end, c[1]), -7))
-    seen = lambda rows, k, w: sum(r.get(k) or 0 for r in rows if inw(r["date"], w))
-    out.append(f"- Company page times seen, {wk(*cw)}{', latest complete week' if cw != c else ''}: {seen(co['daily'], 'seen_total', cw):,}"
-               f"{vs(seen(co['daily'], 'seen_total', cw), seen(co['daily'], 'seen_total', cp))}. LinkedIn export.")
-    k = li["kumar_all"]
-    out.append(f"- Kumar's posts times seen, {wk(*c)}: {seen(k['daily'], 'seen', c):,}{vs(seen(k['daily'], 'seen', c), seen(k['daily'], 'seen', p))}. LinkedIn export.")
+    k, co = li["kumar_all"], li["company"]
+    seen = lambda rows, key, w: sum(r.get(key) or 0 for r in rows if inw(r["date"], w))
+    out.append(f"• Kumar's posts seen {short_num(seen(k['daily'], 'seen', c))} times{change(seen(k['daily'], 'seen', c), seen(k['daily'], 'seen', p))}")
+    cw = span(min(sunday_on_or_before(co["end_date"]), c[1]))   # the latest complete week in the company page export
+    out.append(f"• Company page seen {short_num(seen(co['daily'], 'seen_total', cw))} times{other(cw)}")
+    yt = json.loads((DATA / "youtube.json").read_text())
+    yw = span(min(sunday_on_or_before(yt.get("last_day_with_data") or yt["end_date"]), c[1]))   # the latest full week YouTube has
+    yv = lambda w: sum(r["views"] for r in yt["types"]["long"]["daily"] + yt["types"]["shorts"]["daily"] if inw(r["date"], w))
+    ytp = span(add(yw[1], -7))
+    out.append(f"• YouTube: {short_num(yv(yw))} views{change(yv(yw), yv(ytp))}{other(yw)}")
     lts = json.loads((DATA / "linkedin_to_site.json").read_text())
-    lv = lambda w: sum(r[4] for r in lts["landed"] if inw(r[0], w))
-    out.append(f"- Visits to opsera.ai from LinkedIn, {wk(*c)}: {lv(c):,}{vs(lv(c), lv(p))}. Google Analytics.")
-    out += ["", "Pipeline"]
-    sf = json.loads((DATA / "salesforce_pipeline.json").read_text())
-    pv = lambda k, w: sum(r[k] for r in sf["days"] if inw(r["date"], w))
-    out.append(f"- New marketing pipeline created, {wk(*c)}: {money(pv('sourced_value', c))} sourced, {money(pv('influenced_value', c))} influenced "
-               f"(week before {money(pv('sourced_value', p))} and {money(pv('influenced_value', p))}). Salesforce deals as synced to HubSpot.")
-    opened = sum(r["open_value"] for r in sf["marketing_status_days"])
-    out.append(f"- Open marketing pipeline, sourced and influenced together as on the exec card: {money(opened)}, as of "
-               f"{day_name(sf['open_by_stage']['as_of'])}; last week's figure isn't kept, so no comparison. Salesforce deals as synced to HubSpot.")
+    out.append(f"• {short_num(sum(r[4] for r in lts['landed'] if inw(r[0], c)))} visits to the site from LinkedIn")
+
     out += ["", "PR and content"]
     pr = json.loads((DATA / "pr_media.json").read_text())["items"]
     placed = {"Press release", "Byline", "Interview", "Podcast", "Mention"}   # PR_PLACED in app.js
-    def placements(w):
-        n, releases = 0, {}
-        for x in pr:
-            if x.get("status") or x["type"] not in placed:
-                continue
-            if x["type"] == "Press release":   # a press release counts once, on its first day
-                key = " ".join(re.findall(r"[a-z0-9]+", x["title"].lower()))
-                releases[key] = min(releases.get(key, x["date"]), x["date"])
-            elif inw(x["date"], w):
-                n += 1
-        return n + sum(1 for d in releases.values() if inw(d, w))
-    out.append(f"- PR placements, {wk(*c)}: {placements(c):,}{vs(placements(c), placements(p))}. PR and media tab.")
+    n, releases = 0, {}
+    for x in pr:
+        if x.get("status") or x["type"] not in placed:
+            continue
+        if x["type"] == "Press release":   # a press release counts once, on its first day
+            key = " ".join(re.findall(r"[a-z0-9]+", x["title"].lower()))
+            releases[key] = min(releases.get(key, x["date"]), x["date"])
+        elif inw(x["date"], c):
+            n += 1
+    n += sum(1 for d in releases.values() if inw(d, c))
     pub = json.loads((DATA / "published.json").read_text())["items"]
-    kind = lambda x: "blogs" if x["type"] == "Blog" else "videos" if x["type"].startswith("YouTube") else "pages"
-    def pieces(w):
-        got = {"blogs": 0, "videos": 0, "pages": 0}
-        for x in pub:
-            if inw(x["date"], w):
-                got[kind(x)] += 1
-        return got
-    pc, pp = pieces(c), pieces(p)
-    pl = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
-    out.append(f"- Content published, {wk(*c)}: {sum(pc.values()):,} ({pl(pc['blogs'], 'blog')}, {pl(pc['videos'], 'video')}, {pl(pc['pages'], 'page')})"
-               f"{vs(sum(pc.values()), sum(pp.values()))}. Contentful, YouTube and the site's pages.")
+    pieces = sum(1 for x in pub if inw(x["date"], c))
+    out.append(f"• {n} media placement{'' if n == 1 else 's'}, {pieces} piece{'' if pieces == 1 else 's'} published")
+
+    out += ["", "Pipeline"]
+    out.append(f"• {demos[0]} demo request{'' if demos[0] == 1 else 's'}{change(*demos)}")
+    out.append(f"• {meetings[0]} meeting{'' if meetings[0] == 1 else 's'} held{change(*meetings)}")
+    sf = json.loads((DATA / "salesforce_pipeline.json").read_text())
+    pv = lambda key: sum(r[key] for r in sf["days"] if inw(r["date"], c))
+    opened = money(sum(r["open_value"] for r in sf["marketing_status_days"]))
+    sourced, influenced = pv("sourced_value"), pv("influenced_value")   # never added together (only the exec card adds them)
+    new = "No new pipeline this week" if not (sourced or influenced) else \
+        " and ".join(x for x in (f"{money(sourced)} sourced" if sourced else "", f"{money(influenced)} influenced" if influenced else "") if x) + " new pipeline"
+    out.append(f"• {new}; {opened} open")
     return out
 
 
@@ -194,26 +215,14 @@ def message():
     meetings = both(hub["meetings_daily"], "count", lambda r: r["kind"] == "booked")
 
     early = [d for d in gsc.get("early_days", []) if prev["start"] <= d <= cur["end"]]
-    early_note = ([f"Search Console: {' and '.join(dt.date.fromisoformat(d).strftime('%A') + ' ' + day_name(d) for d in early)} "
-                   f"is Google's early figure and may change."] if early else [])
+    early_note = ([f"Google's clicks for {' and '.join(day_name(d) for d in early)} are an early figure and may change."] if early else [])
     hub_day = hub["pulled_at"][:10]
     return cur["end"], "\n".join([
-        f"Opsera marketing numbers, week of {week_name(cur['start'], cur['end'])}",
-        "",
-        # No "Website visits" line with robots (Purav, 24 Nov 2026): the newsletter goes every 2 weeks and its link checkers
-        # inflate it each time. SLACK_NOTE, for one post, adds a line under the numbers (moved there 2 Dec 2026).
-        line("Website visits without email robots", *without, "Google Analytics"),
-        line("Engaged visits without email robots", *engaged, "Google Analytics"),
-        line("Demo requests", *demos, "HubSpot, people added to the DG-Demo Requests campaign"),
-        line("Clicks from Google search", *clicks, "Search Console"),
-        line("Meetings held with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
-        *more_lines(cur, prev, ga),
+        *plain_lines(cur, prev, ga, without, clicks, demos, meetings),
         *([os.environ["SLACK_NOTE"].strip()] if os.environ.get("SLACK_NOTE", "").strip() else []),
         *early_note,
         "",
-        f"Week before: {week_name(prev['start'], prev['end'])}. Google Analytics days follow US Pacific time.",
         f"Dashboard: {DASHBOARD}",
-        f"Ask Claude about these numbers: paste {DASHBOARD}for-claude/index.md into Claude.",
     ])
 
 
