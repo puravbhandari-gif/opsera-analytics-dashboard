@@ -28,7 +28,21 @@ SOURCES = {"ORGANIC_SEARCH": "Search", "PAID_SEARCH": "Paid search", "DIRECT_TRA
            "OTHER_CAMPAIGNS": "Other campaigns", "AI_REFERRALS": "AI assistants", "OFFLINE": "Offline", "": "Unknown"}
 NAMES = customer_pattern()
 COMPANY_PROPS = ["name", "domain", "warmlylastseenat", "warmlylastpagesviewed7d", "warmlytotalpagesviewed7d", "warmlytotalsessions",
-                 "lifecyclestage", "hs_num_open_deals", "hs_object_id"]
+                 "warmlytotalsessions7d", "warmlytotalactivetime7d", "warmlyutmsources", "lifecyclestage", "hs_num_open_deals", "hs_object_id"]
+# The robot rule for Warmly (Purav, 22 Dec 2026), as close to Google Analytics' as HubSpot's Warmly fields allow: HubSpot gets
+# each company's 7-day totals, not each visit's source. A company counts only when its 7 days up to the last visit were engaged:
+# 10+ active seconds or 2+ pages. A company whose visits only came on email link tags needs 10+ active seconds (link checkers
+# open 1 or more pages for 0 seconds). Email tags as on the Website visits tab.
+EMAIL_TAGS = {"hs_email", "dg_newsletter", "hubspot", "newsletter"}
+
+
+def warmly_robot(c):
+    active = float(c.get("warmlytotalactivetime7d") or 0)
+    pages = int(float(c.get("warmlytotalpagesviewed7d") or 0))
+    sources = {x.strip().lower() for x in re.split(r"[;,]", c.get("warmlyutmsources") or "") if x.strip()}
+    if sources and sources <= EMAIL_TAGS:
+        return active < 10
+    return active < 10 and pages < 2
 # Buying signal (Purav, 22 Dec 2026): viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to the last
 # visit, AND 2 or more visits in all (Warmly's session count)
 SIGNAL_PAGES = re.compile(r"/(demo|pricing)/?$", re.I)
@@ -133,7 +147,7 @@ def form_history(s, since_ms):
                 name = NAMES.sub("a customer", name) if NAMES else name
                 sends[(d, name)] = sends.get((d, name), 0) + 1
                 if co and asset_title(name):
-                    by_company.setdefault(co, []).append(d)
+                    by_company.setdefault(co, []).append((d, asset_title(name)))
                 kind, title = ("asset", asset_title(name)) if asset_title(name) else ("offer", offer_title(name))
                 if title:
                     subs.append({"cid": cid, "company": co, "date": d, "kind": kind, "title": title})
@@ -146,21 +160,23 @@ def companies(s, since_ms, assets_by_company):
     public, private = [], []
     for c in rows:
         d = pacific_day(c.get("warmlylastseenat"))
-        if not d:
+        if not d or warmly_robot(c):
             continue
         pages = [x.strip() for x in re.split(r"[,;\n]", c.get("warmlylastpagesviewed7d") or "") if x.strip()]
         views = int(float(c.get("warmlytotalpagesviewed7d") or 0))
-        visits = int(float(c.get("warmlytotalsessions") or 0))
+        visits = max(int(float(c.get("warmlytotalsessions") or 0)), int(float(c.get("warmlytotalsessions7d") or 0)))
         sig = sorted({re.sub(r"[?#].*$", "", re.sub(r"^https?://[^/]+", "", x)) for x in pages if SIGNAL_PAGES.search(re.sub(r"[?#].*$", "", x))})
         week = (d - dt.timedelta(days=6)).isoformat()
-        assets = sum(1 for a in assets_by_company.get(c.get("hs_object_id"), []) if week <= a <= d.isoformat())
-        kind = "customer" if (c.get("lifecyclestage") or "") == "customer" else ("open deal" if int(float(c.get("hs_num_open_deals") or 0)) else "prospect")
-        signal = bool(sig or assets) and visits >= MIN_VISITS
-        public.append({"date": d.isoformat(), "kind": kind, "signal": signal, "signal_pages": len(sig), "asset_downloads": assets,
+        got = sorted({title for a, title in assets_by_company.get(c.get("hs_object_id"), []) if week <= a <= d.isoformat()})
+        name = c.get("name") or c.get("domain") or ""
+        customer = (c.get("lifecyclestage") or "") == "customer" or bool(NAMES and NAMES.search(name)) or bool(NAMES and NAMES.search(c.get("domain") or ""))
+        kind = "customer" if customer else ("open deal" if int(float(c.get("hs_num_open_deals") or 0)) else "prospect")
+        signal = bool(sig or got) and visits >= MIN_VISITS
+        public.append({"date": d.isoformat(), "kind": kind, "signal": signal, "signal_pages": len(sig), "asset_downloads": len(got),
                        "visits": visits, "views_7d": views})
         if signal or kind != "prospect":
-            private.append({"date": d.isoformat(), "name": c.get("name") or c.get("domain"), "kind": kind, "signal": signal,
-                            "visits": visits, "views_7d": views, "signal_pages": sig[:5], "asset_downloads": assets})
+            private.append({"date": d.isoformat(), "name": name, "kind": kind, "signal": signal,
+                            "visits": visits, "views_7d": views, "signal_pages": sig[:5], "assets": got})
     return public, private
 
 
@@ -237,8 +253,10 @@ def main():
                   "original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
         "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "start_date": SINCE, "end_date": end,
         "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())],
-        "companies_rule": f"Companies Warmly identified, by the day each was last seen. Buying signal: viewed /pricing or /demo, or "
-                          f"downloaded a gated asset, in the 7 days up to that visit, and {MIN_VISITS} or more visits in all. Customer and open deal from HubSpot.",
+        "companies_rule": f"Companies Warmly identified, by the day each was last seen, without robots: the 7 days up to the last visit "
+                          f"must be engaged (10+ active seconds or 2+ pages; 10+ seconds when every visit came on an email link). Buying signal: "
+                          f"viewed /pricing or /demo, or downloaded a gated asset, in those 7 days, and {MIN_VISITS} or more visits in all. "
+                          f"Customers are HubSpot customers and anyone on the customer list.",
         "form_sends_rule": "Every form submission since 1 Oct 2026 from each contact's HubSpot form history, internal and test contacts out. "
                            "Asset downloads are the gated asset forms.",
         "asset_form_pattern": ASSET_FORM.pattern, "form_sends": form_sends,

@@ -11,6 +11,10 @@ on:
         description: "Only count, don't send"
         type: boolean
         default: false
+      resend:
+        description: "Send again for a week that already went out (a test)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to save that the week's DM went out
@@ -39,6 +43,7 @@ jobs:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_TEST: "true"   # always Purav's DM, never a channel
           SLACK_WEBHOOK_LATE: ${{ format('TEST {0}', secrets.SLACK_WEBHOOK_TEST) }}
+          RESEND: ${{ inputs.resend && '1' || '' }}
         run: python scripts/post_visitor_companies.py ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Save that the DM went out
         if: ${{ !inputs.dry_run }}

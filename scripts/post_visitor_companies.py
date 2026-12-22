@@ -5,6 +5,7 @@ Rule: viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to
 """
 import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -50,30 +51,31 @@ def main():
     sunday = end - dt.timedelta(days=(end.weekday() + 1) % 7)
     monday = sunday - dt.timedelta(days=6)
     key = f"companies:{sunday}"
-    if posts_log.posted(key) and "--again" not in sys.argv:
+    if posts_log.posted(key) and "--again" not in sys.argv and not os.environ.get("RESEND"):
         print(f"The company list for the week to {sunday} already went out.")
         return
     week = [r for r in rows if r["signal"] and monday.isoformat() <= r["date"] <= sunday.isoformat()]
-    week.sort(key=lambda r: (-r["visits"], -r["views_7d"]))
-    def why(r):
-        bits = [", ".join(r["signal_pages"])] if r["signal_pages"] else []
-        if r["asset_downloads"]:
-            bits.append(f"{r['asset_downloads']} asset download" + ("" if r["asset_downloads"] == 1 else "s"))
-        tag = {"customer": " (customer)", "open deal": " (open deal)"}.get(r["kind"], "")
-        return f"• {r['name']}{tag}: {'; '.join(bits)}; {r['visits']} visits"
-    head = (f"Companies with buying signals, {short(monday, sunday)}: {len(week)} in all"
-            + (f", the top {MAX} by visits" if len(week) > MAX else "") + ".")
-    extra = matches_section(monday, sunday) if MATCHES_ON or "--matches" in sys.argv else []
-    text = "\n".join([head] + [why(r) for r in week[:MAX]] + extra + [
-        "Signal: viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to the last visit, and 2 or more visits in all.",
-        f"Source: Warmly, as synced to HubSpot. Private list for you only. <{DASHBOARD}|Counts on the dashboard>"])
+    week.sort(key=lambda r: (-len(r["signal_pages"]) - len(r.get("assets", [])), r["name"].lower()))
+    prospects = [r for r in week if r["kind"] != "customer"]
+    customers = [r for r in week if r["kind"] == "customer"]
+    def did(r):   # what the company did, no visit counts (Purav, 22 Dec 2026)
+        bits = [f"viewed {pg}" for pg in r["signal_pages"]] + [f"downloaded {a}" for a in r.get("assets", [])]
+        return f"• {r['name']}{' (open deal)' if r['kind'] == 'open deal' else ''}: {', '.join(bits)}"
+    text = "\n".join(
+        [f"Companies with buying signals, {short(monday, sunday)}: {len(prospects)} prospects" + (f", the first {MAX} below" if len(prospects) > MAX else "")]
+        + [did(r) for r in prospects[:MAX]]
+        + ([f"Existing customers: {len(customers)}"] + [did(r) for r in customers[:10]] if customers else [])
+        + (matches_section(monday, sunday) if MATCHES_ON or "--matches" in sys.argv else [])
+        + ["Signal: viewed /pricing or /demo, or downloaded a gated asset, in the 7 days up to the last visit, and 2 or more visits. "
+           "Robots left out: email link checkers and visits with no engagement.",
+           f"Source: Warmly, as synced to HubSpot. Private list for you only. <{DASHBOARD}|Counts on the dashboard>"])
     if "--dry-run" in sys.argv:
-        print(f"Would send {min(len(week), MAX)} of {len(week)} companies (names not printed: the log is public).")
+        print(f"Would send {min(len(prospects), MAX)} of {len(prospects)} prospects and {min(len(customers), 10)} customers (names not printed: the log is public).")
         return
     from slack_send import send
     send(text, "core", "SLACK_WEBHOOK_LATE")   # SLACK_TEST=true in the workflow: always Purav's DM, never a channel
     posts_log.record(key)
-    print(f"Sent {min(len(week), MAX)} of {len(week)} companies to Purav's DM.")
+    print(f"Sent {min(len(prospects), MAX)} of {len(prospects)} prospects and {min(len(customers), 10)} customers to Purav's DM.")
 
 
 if __name__ == "__main__":
