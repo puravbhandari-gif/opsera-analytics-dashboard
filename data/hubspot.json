@@ -2,7 +2,7 @@
  "source": "HubSpot",
  "start_date": "2026-04-01",
  "end_date": "2026-12-21",
- "pulled_at": "2026-12-22T13:37+05:30",
+ "pulled_at": "2026-12-22T13:57+05:30",
  "contacts_daily": [
   {
    "date": "2026-04-01",
@@ -13998,7 +13998,7 @@
   "error": null,
   "rows": [
    {
-    "people": 104891,
+    "people": 104890,
     "kind": "Active",
     "updated_on": "2026-11-02",
     "words": [
@@ -14008,7 +14008,7 @@
     ]
    },
    {
-    "people": 89434,
+    "people": 89435,
     "kind": "Active",
     "updated_on": "2026-07-02",
     "words": [
@@ -14054,7 +14054,7 @@
     ]
    },
    {
-    "people": 66709,
+    "people": 66710,
     "kind": "Active",
     "updated_on": "2026-11-24",
     "words": [
@@ -14079,7 +14079,7 @@
     ]
    },
    {
-    "people": 55549,
+    "people": 55550,
     "kind": "Active",
     "updated_on": "2026-06-08",
     "words": [
@@ -14207,7 +14207,7 @@
     ]
    },
    {
-    "people": 25142,
+    "people": 25141,
     "kind": "Active",
     "updated_on": "2026-11-23",
     "words": [
@@ -14217,7 +14217,7 @@
     ]
    },
    {
-    "people": 24506,
+    "people": 24509,
     "kind": "Active",
     "updated_on": "2026-07-31",
     "words": [
@@ -14298,7 +14298,7 @@
     ]
    },
    {
-    "people": 14930,
+    "people": 14931,
     "kind": "Active",
     "updated_on": "2026-06-23",
     "words": [
@@ -14307,7 +14307,7 @@
     ]
    },
    {
-    "people": 14930,
+    "people": 14931,
     "kind": "Active",
     "updated_on": "2026-06-19",
     "words": [
@@ -14317,7 +14317,7 @@
     ]
    },
    {
-    "people": 14596,
+    "people": 14589,
     "kind": "Active",
     "updated_on": "2026-04-29",
     "words": [
@@ -14465,7 +14465,7 @@
     ]
    },
    {
-    "people": 8330,
+    "people": 8340,
     "kind": "Active",
     "updated_on": "2026-12-05",
     "words": [
@@ -14476,7 +14476,7 @@
     ]
    },
    {
-    "people": 8130,
+    "people": 8131,
     "kind": "Active",
     "updated_on": "2026-06-15",
     "words": [
@@ -15518,7 +15518,7 @@
     ]
    },
    {
-    "people": 1137,
+    "people": 1136,
     "kind": "Active",
     "updated_on": "2026-12-21",
     "words": [
@@ -16045,7 +16045,7 @@
     ]
    },
    {
-    "people": 407,
+    "people": 406,
     "kind": "Active",
     "updated_on": "2026-08-12",
     "words": [
@@ -16532,6 +16532,18 @@
     ]
    },
    {
+    "people": 228,
+    "kind": "Active",
+    "updated_on": "2026-07-06",
+    "words": [
+     "f2200e9f",
+     "8c6e32a8",
+     "63e1d819",
+     "5a45cc6a",
+     "f691d28a"
+    ]
+   },
+   {
     "people": 226,
     "kind": "Active",
     "updated_on": "2026-08-11",
@@ -16586,18 +16598,6 @@
      "2a4a32b2",
      "7d1fb3a2",
      "40293d93"
-    ]
-   },
-   {
-    "people": 218,
-    "kind": "Active",
-    "updated_on": "2026-07-06",
-    "words": [
-     "f2200e9f",
-     "8c6e32a8",
-     "63e1d819",
-     "5a45cc6a",
-     "f691d28a"
     ]
    },
    {
@@ -17458,34 +17458,6 @@
     ]
    },
    {
-    "people": 62,
-    "kind": "Active",
-    "updated_on": "2026-06-22",
-    "words": [
-     "31ed74bb",
-     "82416065"
-    ]
-   },
-   {
-    "people": 62,
-    "kind": "Active",
-    "updated_on": "2026-08-27",
-    "words": [
-     "31ed74bb",
-     "420372be"
-    ]
-   },
-   {
-    "people": 62,
-    "kind": "Active",
-    "updated_on": "2026-07-01",
-    "words": [
-     "0746795c",
-     "7a968ed4",
-     "420372be"
-    ]
-   },
-   {
     "people": 60,
     "kind": "Active",
     "updated_on": "2026-09-03",
@@ -18169,6 +18141,15 @@
     ]
    },
    {
+    "people": 20,
+    "kind": "Active",
+    "updated_on": "2026-06-22",
+    "words": [
+     "31ed74bb",
+     "82416065"
+    ]
+   },
+   {
     "people": 19,
     "kind": "Static",
     "updated_on": "2026-10-22",
@@ -18283,6 +18264,25 @@
      "0e8eae33",
      "e336320f",
      "d568180c"
+    ]
+   },
+   {
+    "people": 15,
+    "kind": "Active",
+    "updated_on": "2026-08-27",
+    "words": [
+     "31ed74bb",
+     "420372be"
+    ]
+   },
+   {
+    "people": 15,
+    "kind": "Active",
+    "updated_on": "2026-07-01",
+    "words": [
+     "0746795c",
+     "7a968ed4",
+     "420372be"
     ]
    },
    {
