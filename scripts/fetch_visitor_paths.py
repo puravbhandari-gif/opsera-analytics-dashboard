@@ -105,6 +105,15 @@ def main():
             if d:
                 views.setdefault(d.isoformat(), {"walnut": 0, "storylane": 0})[tool] += 1
     seen, names = companies(s, since_ms)
+    # Each company counts on the day it was last seen, so a week's count drops as companies come back. The first read of
+    # each finished week (Monday to Sunday) is kept as it was (first-read numbers are kept).
+    weeks = {w["week_start"]: w for w in (json.loads(OUT.read_text()).get("company_weeks", []) if OUT.exists() else [])}
+    last_sunday = dt.date.fromisoformat(end) - dt.timedelta(days=(dt.date.fromisoformat(end).weekday() + 1) % 7)
+    mon = (last_sunday - dt.timedelta(days=6)).isoformat()
+    if mon not in weeks:
+        wk = [r for r in seen if mon <= r["date"] <= last_sunday.isoformat()]
+        weeks[mon] = {"week_start": mon, "read": end, "companies": len(wk), "signal": sum(r["signal"] for r in wk),
+                      "customers": sum(r["kind"] == "customer" for r in wk), "open_deals": sum(r["kind"] == "open deal" for r in wk)}
     NAMES_FILE.parent.mkdir(exist_ok=True)
     NAMES_FILE.write_text(json.dumps(names, indent=1) + "\n")
     OUT.write_text(json.dumps({
@@ -114,7 +123,7 @@ def main():
         "requests": rows, "interactive_demo_views": [{"date": d, **v} for d, v in sorted(views.items())],
         "companies_rule": f"Companies Warmly identified, by the day each was last seen. Buying signal: a demo, pricing, comparison or "
                           f"alternatives page, or {REPEAT_VIEWS}+ page views, in the 7 days up to that visit. Customer and open deal from HubSpot.",
-        "companies": sorted(seen, key=lambda r: r["date"])}, indent=1) + "\n")
+        "companies": sorted(seen, key=lambda r: r["date"]), "company_weeks": [weeks[k] for k in sorted(weeks)]}, indent=1) + "\n")
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
           f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
           f"{sum(r['signal'] for r in seen)} with a buying signal.")

@@ -3551,6 +3551,7 @@ function showTab(name) {
   if (name === "campaigns") openCampaigns();
   if (name === "email") openEmail();
   if (name === "newsletters") openNewsletters();
+  if (name === "visitors") openVisitors();
   if (name === "awareness") openAwareness();
   // the exec view and the footer views aren't in the list, so start them at the top of the page
   if (!listed) window.scrollTo(0, 0);
@@ -3901,7 +3902,7 @@ function renderExecReviews(d) {
     $("pulled").textContent = `Google numbers updated ${dayYear(gsc.pulled_at.slice(0, 10))} at ${gsc.pulled_at.slice(11, 16)} IST.`;
     renderSearch(gsc);
     renderVisits(ga);
-    load("demo_campaign.json").catch(() => null).then((dc) => { renderLeads(leads, dc); renderHeardAbout(dc); });
+    load("demo_campaign.json").catch(() => null).then((dc) => { renderLeads(leads, dc); renderHeardAbout(dc); renderTwoSources(dc); });
     load("demo_requests.json").then((sf) => renderDemoOutcomes(sf, leads)).catch(() => { $("leads-demo-panel").hidden = true; });
     renderLinkedIn(li);
     renderKumarPosts(kp);
@@ -4074,7 +4075,7 @@ const emailNumbersNote = (hub) => {
 let awarenessLoad = null;
 function openAwareness() {
   if (!awarenessLoad) awarenessLoad = Promise.all(["awareness.json", "analytics.json", "linkedin_to_site.json", "linkedin.json", "chatgpt_hub.json",
-    "ai_answers.json", "pr_media.json", "demo_requests.json"].map(load)).then(renderAwareness)
+    "ai_answers.json", "pr_media.json", "demo_requests.json"].map(load)).then((x) => { renderShareOfSearch(); return renderAwareness(x); })
     .catch((err) => { $("awareness-status").textContent = `Couldn't load the awareness numbers: ${err.message}`; });
 }
 // Monday-to-Sunday weeks, the last n full ones ending on or before last: [{ from, to }]
@@ -4351,4 +4352,204 @@ function renderAwareness([d, ga, lts, li, hub, ans, pr, demo]) {
       { ...line(`Best month, ${month(d.google_peak.month)}`, gm.map(() => d.google_peak.visits), th.muted), type: "line", borderDash: [5, 4], borderWidth: 1.5 },
     ] },
   }));
+}
+
+// What visitors do (Purav, 22 Dec 2026). data/visitors.json (Google Analytics and Search Console, scripts/fetch_visitors.py),
+// data/visitor_paths.json (HubSpot, scripts/fetch_visitor_paths.py), data/wistia.json (Wistia, by hand), data/clarity.json.
+// Counts only: company and person names never reach this page.
+let visitorsLoad = null;
+function openVisitors() {
+  if (!visitorsLoad) visitorsLoad = Promise.all(["visitors.json", "visitor_paths.json", "wistia.json", "clarity.json", "analytics.json", "ai_answers.json"]
+    .map((f) => load(f).catch(() => null))).then(renderVisitors)
+    .catch((err) => { $("vd-status").textContent = `Couldn't load What visitors do: ${err.message}`; });
+}
+function renderVisitors([v, hp, wi, cl, ga, ai]) {
+  if (!v) { $("vd-status").textContent = "No data yet."; return; }
+  $("vd-status").hidden = true;
+  const last = lastFullDayPacific(ga.end_date, ga.pulled_at);
+  const inP = (d, w) => w && d >= w.start && d <= w.end;
+  const sumRows = (rows, i, w, keep = () => true) => rows.reduce((t, r) => (inP(r[0], w) && keep(r) ? t + r[i] : t), 0);
+  const prevCell = (cur, prev) => `${num(prev)}${cmpDelta(cur, prev).replace(/<\/?div[^>]*>/g, " ")}`;
+  const median = (xs) => { const s = xs.filter((x) => x != null).sort((a, b) => a - b); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const fill = () => {
+    const p = periodsFor(periodMode, v.start_date, last);
+    if (!p.cur) return;
+    const c = p.cur, pr = p.prev, cn = range(c.start, c.end), pn = pr ? p.prevName : "";
+    const src = (s) => `Source: ${s}. ${cn}${pr ? `, against ${range(pr.start, pr.end)}` : ""}. Pulled ${dayYear(v.pulled_at.slice(0, 10))}.`;
+
+    // Steps to a demo: Google's funnel report for these exact dates (it can't be added up from days)
+    const f = v.funnels[`${c.start}|${c.end}`], fp = pr ? v.funnels[`${pr.start}|${pr.end}`] : null;
+    $("vd-funnel-sub").textContent = `People who saw the homepage, then a product page, then /demo, then sent the demo form, ${cn}`;
+    if (!f) $("vd-funnel").innerHTML = `<p class="muted">Not counted for these dates yet. The next update adds them.</p>`;
+    else $("vd-funnel").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Step</th><th class="num" scope="col">People</th><th class="num" scope="col">Went on to the next step</th><th class="num" scope="col">${pr ? esc(pn) : "Before"}</th></tr></thead><tbody>${
+      v.funnel_steps.map((s, i) => `<tr><td>${esc(s)}</td><td class="num">${num(f[i])}</td><td class="num">${i < f.length - 1 && f[i] ? pct((f[i + 1] / f[i]) * 100, 1) : ""}</td><td class="num">${fp ? prevCell(f[i], fp[i]) : "-"}</td></tr>`).join("")}</tbody></table></div>`;
+    const drops = f ? f.slice(0, -1).map((x, i) => ({ i, lost: x ? 1 - f[i + 1] / x : 0 })) : [];
+    const big = drops.sort((a, b) => b.lost - a.lost)[0];
+    $("vd-funnel-note").textContent = (big ? `Biggest drop-off: ${v.funnel_steps[big.i]} to ${v.funnel_steps[big.i + 1]}, ${pct(big.lost * 100, 0)} don't go on. ` : "") +
+      "Google Analytics' data feed has no exit pages, so top exit pages aren't shown. People who skip a step (straight to /demo from an ad) aren't in these counts.";
+    $("vd-funnel-source").textContent = src("Google Analytics funnel report, opsera.ai");
+
+    // Demo form
+    const dsum = (k, w) => (w ? v.demo_form.filter((r) => inP(r.date, w)).reduce((t, r) => t + r[k], 0) : null);
+    const dv = dsum("views", c), ds = dsum("sends", c), dk = dsum("clicks", c);
+    $("vd-demo-cards").innerHTML = card("/demo page views", num(dv), pr ? `${pn}: ${num(dsum("views", pr))}` : p.none, cmpDelta(dv, dsum("views", pr))) +
+      card("Demo form sends", num(ds), pr ? `${pn}: ${num(dsum("sends", pr))}` : p.none, cmpDelta(ds, dsum("sends", pr))) +
+      card("Sends per 100 views", dv ? (ds / dv * 100).toFixed(1) : "-", pr && dsum("views", pr) ? `${pn}: ${(dsum("sends", pr) / dsum("views", pr) * 100).toFixed(1)}` : "") +
+      card("\"Book a demo\" clicks without a send", num(Math.max(dk - ds, 0)), `${num(dk)} clicks, ${num(ds)} sends`);
+    $("vd-demo-note").textContent = "Demo form sends are the Tag Manager demo conversion. They include internal tests, so they can be above HubSpot's demo requests. A spike in /demo views with no sends is often robots.";
+    $("vd-demo-source").textContent = src("Google Analytics, opsera.ai");
+
+    // HubSpot: path to a demo request, channels, earlier forms
+    const reqs = (w) => (hp && w ? hp.requests.filter((r) => inP(r.date, w)) : []);
+    const rc = reqs(c), rp = reqs(pr);
+    if (hp) {
+      const mv = median(rc.map((r) => r.visits)), md = median(rc.map((r) => r.days));
+      $("vd-path-cards").innerHTML = card("Demo requests", num(rc.length), pr ? `${pn}: ${num(rp.length)}` : p.none, cmpDelta(rc.length, rp.length)) +
+        card("Median visits before asking", mv == null ? "-" : num(mv), pr ? `${pn}: ${median(rp.map((r) => r.visits)) ?? "-"}` : "") +
+        card("Median days from first visit", md == null ? "-" : num(md), pr ? `${pn}: ${median(rp.map((r) => r.days)) ?? "-"}` : "");
+      $("vd-path-note").textContent = "Visits are each person's total in HubSpot so far, so they can grow after the request. HubSpot keeps only the first and last page per person, so the pages seen in between aren't shown.";
+      $("vd-path-source").textContent = `Source: HubSpot, people added to the DG-Demo Requests campaign, internal tests left out. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
+      const by = {};
+      [[rc, "cur"], [rp, "prev"]].forEach(([rows, k]) => rows.forEach((r) => { const b = by[r.source] || (by[r.source] = { source: r.source, cur: 0, prev: 0, met: 0 }); b[k] += 1; if (k === "cur" && r.meeting) b.met += 1; }));
+      table($("vd-channels"), { rows: Object.values(by), sortKey: "cur", columns: [
+        { key: "source", label: "Original source" }, { key: "cur", label: "Demo requests", num: true, fmt: num },
+        { key: "met", label: "Meetings held after", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num } ] });
+      if (!pr) Object.values(by).forEach((b) => { b.prev = null; });
+      $("vd-channels-note").innerHTML = `Deals by channel come from Salesforce on the <a href="#pipeline">Pipeline tab</a>; they're a different source, so they're not added to this table. Some sales meetings aren't in HubSpot, so meetings can be low.`;
+      $("vd-channels-source").textContent = `Source: HubSpot, each requester's original source and meetings. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
+    } else ["vd-path-cards", "vd-channels"].forEach((id) => { $(id).innerHTML = `<p class="muted">HubSpot numbers arrive with the next update.</p>`; });
+
+    // Asset downloads (gated asset form sends)
+    const ac = {};
+    v.assets.forEach((r) => { const a = ac[r[1]] || (ac[r[1]] = { page: r[1], cur: 0, prev: 0 }); if (inP(r[0], c)) a.cur += r[2]; if (pr && inP(r[0], pr)) a.prev += r[2]; else if (!pr) a.prev = null; });
+    table($("vd-assets"), { rows: Object.values(ac).filter((a) => a.cur || a.prev), sortKey: "cur", columns: [
+      { key: "page", label: "Asset page", fmt: opseraLink }, { key: "cur", label: "Downloads", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num } ] });
+    const ledAll = hp ? hp.requests.filter((r) => r.assets.length) : [];
+    $("vd-assets-note").textContent = `A download is a form sent on a gated asset page. Led to a demo: ${hp ? `${num(ledAll.length)} of ${num(hp.requests.length)} demo requests since ${dayYear(hp.start_date)} sent another form first, and none of those was an asset form, so no asset has led to a demo request yet` : "comes with the next update"}.`;
+    $("vd-assets-source").textContent = src("Google Analytics HubSpot form sends; HubSpot form history for demo requesters");
+
+    // Top 10 clicks
+    const views = {};
+    v.views.forEach((r) => { if (inP(r[0], c)) views[r[1]] = (views[r[1]] || 0) + r[2]; });
+    const cc = {};
+    v.clicks.forEach((r) => { const k = `${r[2]}|${r[3]}`; const x = cc[k] || (cc[k] = { text: r[2], to: r[3], cur: 0, prev: 0, pages: {} });
+      if (inP(r[0], c)) { x.cur += r[4]; x.pages[r[1]] = (x.pages[r[1]] || 0) + r[4]; } if (pr && inP(r[0], pr)) x.prev += r[4]; else if (!pr) x.prev = null; });
+    const top = Object.values(cc).filter((x) => x.cur).sort((a, b) => b.cur - a.cur).slice(0, 10).map((x) => {
+      const pg = Object.entries(x.pages).sort((a, b) => b[1] - a[1])[0][0];
+      return { ...x, page: pg, per100: views[pg] ? (x.pages[pg] / views[pg]) * 100 : null };
+    });
+    table($("vd-clicks"), { rows: top, sortKey: "cur", pageSize: 10, columns: [
+      { key: "text", label: "Button or link", fmt: (t, r) => `${esc(t)}<br><span class="muted">${esc(r.to.replace(/^https:\/\/(www\.)?opsera\.ai/, ""))}</span>` },
+      { key: "page", label: "Most clicked on", fmt: opseraLink }, { key: "cur", label: "Clicks", num: true, fmt: num },
+      { key: "per100", label: "Per 100 views", num: true, fmt: (x) => (x == null ? "-" : x.toFixed(1)) }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num } ] });
+    $("vd-clicks-source").textContent = src("Google Analytics link and button clicks (click_all_links), opsera.ai");
+
+    // High-intent pages
+    const groups = [["demo", "/demo", /^\/demo\/?$/], ["pricing", "/pricing", /^\/pricing\/?$/], ["comparison", "Comparison and alternatives pages, blogs included", /(-vs-|\/vs-|alternative|compar)/], ["salesforce", "Salesforce pages", /salesforce/]];
+    const vsum = (rx, w) => v.views.reduce((t, r) => (inP(r[0], w) && rx.test(r[1]) ? t + r[2] : t), 0);
+    const ifc = v.intent_forms[`${c.start}|${c.end}`] || {};
+    table($("vd-intent"), { rows: groups.map(([k, label, rx]) => ({ label, cur: vsum(rx, c), prev: pr ? vsum(rx, pr) : null, people: ifc[k]?.[0] ?? null, forms: ifc[k] ? ifc[k][1] ?? 0 : null })), sortKey: "cur", columns: [
+      { key: "label", label: "Pages" }, { key: "cur", label: "Views", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num },
+      { key: "people", label: "People", num: true, fmt: num }, { key: "forms", label: "Then sent a form", num: true, fmt: num } ] });
+    $("vd-intent-note").textContent = "Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
+    $("vd-intent-source").textContent = src("Google Analytics, opsera.ai");
+
+    // Companies (Warmly as synced to HubSpot)
+    if (hp?.companies) {
+      const co = (w, k) => hp.companies.filter((r) => inP(r.date, w) && k(r)).length;
+      const wk = periodMode === "week" ? (hp.company_weeks || []).find((x) => x.week_start === c.start) : null;
+      const wkp = periodMode === "week" && pr ? (hp.company_weeks || []).find((x) => x.week_start === pr.start) : null;
+      const val = (k, fn) => (wk ? wk[k] : co(c, fn)), pval = (k, fn) => (wkp ? wkp[k] : pr ? co(pr, fn) : null);
+      const rowsC = [["companies", "Companies seen", () => true], ["signal", "With a buying signal", (r) => r.signal]];
+      $("vd-co-cards").innerHTML = rowsC.map(([k, l, fn]) => card(l, num(val(k, fn)), pr ? `${pn}: ${num(pval(k, fn))}` : p.none, cmpDelta(val(k, fn), pval(k, fn)))).join("") +
+        card("Open-deal companies seen", num(val("open_deals", (r) => r.kind === "open deal")), pr ? `${pn}: ${num(pval("open_deals", (r) => r.kind === "open deal"))}` : "");
+      $("vd-co-note").textContent = `${hp.companies_rule} Each company counts once, on the day it was last seen, so earlier periods drop as companies come back; full weeks keep their first count. Names go to Purav's DM each week.`;
+      $("vd-co-source").textContent = `Source: Warmly, as synced to HubSpot companies. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
+      const cust = (w) => (w ? hp.companies.filter((r) => inP(r.date, w) && r.kind === "customer").length : null);
+      const so = (w) => (w ? v.customers.filter((r) => inP(r.date, w)).reduce((t, r) => t + r.visits, 0) : null);
+      $("vd-cust-cards").innerHTML = card("Customer companies seen", num(cust(c)), pr ? `${pn}: ${num(cust(pr))}` : "", cmpDelta(cust(c), cust(pr))) +
+        card("Prospect companies seen", num(co(c, (r) => r.kind === "prospect")), pr ? `${pn}: ${num(co(pr, (r) => r.kind === "prospect"))}` : "") +
+        card("Visits with a Sign in click", num(so(c)), pr ? `${pn}: ${num(so(pr))}` : "", cmpDelta(so(c), so(pr)));
+      $("vd-cust-note").textContent = "Customer logins happen on forge.opsera.ai, which this Google Analytics doesn't see, so Sign in clicks on opsera.ai stand in for customer visits. Customer and prospect come from each company's HubSpot lifecycle stage.";
+      $("vd-cust-source").textContent = `Source: Warmly in HubSpot; Google Analytics for Sign in clicks. ${cn}.`;
+    }
+
+    // Rage and dead clicks on key pages
+    if (cl?.days?.length) {
+      const days = cl.days.filter((x) => inP(x.date, c));
+      const keys = [...CLARITY_FOCUS, ["/demo", "Demo"], ["/pricing", "Pricing"]];
+      const by = {};
+      days.forEach((x) => x.pages.forEach((r) => { const g = by[r.page] || (by[r.page] = { s: 0, rage: 0, dead: 0 }); g.s += r.sessions; g.rage += r.rage_clicks; g.dead += r.dead_clicks; }));
+      table($("vd-rage"), { rows: keys.map(([page, name]) => ({ page, name, ...(by[page] || { s: 0, rage: 0, dead: 0 }) })), sortKey: "dead", columns: [
+        { key: "name", label: "Page" }, { key: "s", label: "Clarity sessions", num: true, fmt: num }, { key: "rage", label: "Rage clicks", num: true, fmt: num },
+        { key: "dead", label: "Dead clicks", num: true, fmt: num },
+        { key: "page", label: "Heat map", sort: false, fmt: (pg, r) => (r.s && days.length ? `<a href="${clarityHeatmap(pg, days)}" target="_blank" rel="noopener">Open in Clarity</a>` : "") } ] });
+      $("vd-rage-source").textContent = `Source: Microsoft Clarity, daily pulls dated ${cn}.`;
+    }
+
+    // Buying-stage searches
+    const kinds = ["pricing or cost", "alternatives", "comparisons", "competitor names"];
+    const bs = (k, w, i) => v.buying_searches.reduce((t, r) => (inP(r[0], w) && r[1] === k ? t + r[i] : t), 0);
+    table($("vd-searches"), { rows: kinds.map((k) => ({ k, clicks: bs(k, c, 2), shown: bs(k, c, 3), pclicks: pr ? bs(k, pr, 2) : null })), sortKey: "shown", columns: [
+      { key: "k", label: "Searches with" }, { key: "clicks", label: "Clicks", num: true, fmt: num }, { key: "shown", label: "Times shown", num: true, fmt: num },
+      { key: "pclicks", label: pr ? `Clicks, ${pn}` : "Before", num: true, fmt: num } ] });
+    const mon = c.end.slice(0, 7), topq = (v.buying_searches_top[mon] || []).slice(0, 10);
+    $("vd-searches-top").innerHTML = topq.length ? `<p class="sub">Top buying-stage searches, ${monthName(c.end + "")} ${c.end.slice(0, 4)}: ${topq.map((q) => `${esc(q[0])} (${num(q[1])} click${q[1] === 1 ? "" : "s"})`).join(", ")}</p>` : "";
+    $("vd-searches-note").textContent = `${v.buying_search_rule}. Search Console's final numbers lag about 2 days.`;
+    $("vd-searches-source").textContent = src("Google Search Console, opsera.ai");
+
+    // Video watch rate (totals)
+    if (wi) {
+      table($("vd-video"), { rows: wi.videos.map((x) => ({ ...x, rate: x.visitors ? Math.min(x.plays / x.visitors, 1) * 100 : null })), sortKey: "added", columns: [
+        { key: "name", label: "Video" }, { key: "added", label: "Added", fmt: dayYear }, { key: "visitors", label: "Visitors", num: true, fmt: num },
+        { key: "plays", label: "Plays", num: true, fmt: num }, { key: "rate", label: "Visitors who pressed play", num: true, fmt: (x) => (x == null ? "-" : pct(x, 0)) },
+        { key: "avg_watched_pct", label: "Average watched", num: true, fmt: (x) => pct(x, 0) } ] });
+      $("vd-video-source").textContent = `Source: ${wi.source}.`;
+    }
+
+    // Links: events, AI landing pages, AI share of voice, share of search
+    const evb = hp ? hp.requests.filter((r) => inP(r.date, c) && r.assets.some((a) => /event|happy hour|dinner|webinar|summit|symposium|reinvent|dreamforce/i.test(a))).length : null;
+    $("vd-links").innerHTML = [
+      `<li>Webinars and events: sign-ups, attendance and meetings per event are on the <a href="#events">Events tab</a>. Demo requests ${cn} whose person had signed up for an event first: ${evb == null ? "-" : num(evb)}.</li>`,
+      `<li>AI landing pages: visits from AI assistants and the AI fact pages are on the <a href="#aeo">AEO tab</a>.</li>`,
+      `<li>AI share of voice: the AI answer checks on the <a href="#aeo">AEO tab</a>${ai ? `, last checked ${dayYear(ai.last_check)}; it updates when Ahrefs runs its checks again` : ""}.</li>`,
+      `<li>Share of search against blitzy, faros, augment code and 8090 is on the <a href="#awareness">Awareness tab</a>.</li>`].join("");
+    $("vd-links-source").textContent = "Each tab carries its own source and date.";
+  };
+  fill(); monthlyTabs.push(fill);
+}
+
+// Two sources side by side on the Leads tab (Purav, 22 Dec 2026): Google Analytics demo form sends and HubSpot DG-Demo Requests, by week.
+function renderTwoSources(dc) {
+  load("visitors.json").then((v) => {
+    if (!dc || !v) { $("leads-two-panel").hidden = true; return; }
+    const ga = {}, hs = {};
+    v.demo_form.forEach((r) => { ga[r.date] = r.sends; });
+    dc.daily.forEach((r) => { hs[r.date] = r.requests; });
+    const end = dc.end_date < v.end_date ? dc.end_date : v.end_date;
+    const lastSun = toDate(end).getUTCDay() === 0 ? end : addDays(end, -toDate(end).getUTCDay());
+    const rows = [];
+    for (let s = lastSun, i = 0; i < 8; i++, s = addDays(s, -7)) {
+      const days = [...Array(7)].map((_, k) => addDays(s, -k));
+      const g = days.reduce((t, d) => t + (ga[d] || 0), 0), h = days.reduce((t, d) => t + (hs[d] || 0), 0);
+      rows.push({ week: `${day(addDays(s, -6))} to ${day(s)}`, ga: g, hs: h, gap: g - h });
+    }
+    rows.forEach((r, i) => { const b = rows.slice(i + 1, i + 5); r.avg = b.length === 4 ? b.reduce((t, x) => t + x.gap, 0) / 4 : null;
+      r.moved = r.avg != null && !(r.gap === 0 && r.avg === 0) && Math.abs(r.gap - r.avg) > Math.abs(r.avg) / 2; });
+    $("leads-two").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th class="num" scope="col">Google Analytics form sends</th><th class="num" scope="col">HubSpot demo requests</th><th class="num" scope="col">Gap</th><th class="num" scope="col">4-week average gap before</th></tr></thead><tbody>${
+      rows.slice(0, 4).map((r) => `<tr><td>${r.week}</td><td class="num">${num(r.ga)}</td><td class="num">${num(r.hs)}</td><td class="num">${r.gap > 0 ? "+" : ""}${r.gap}${r.moved ? " <span class=\"muted\">(moved)</span>" : ""}</td><td class="num">${r.avg == null ? "-" : (r.avg > 0 ? "+" : "") + r.avg.toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
+    $("leads-two-source").textContent = `Source: Google Analytics demo form sends (hs_demo_request) and HubSpot DG-Demo Requests, Monday to Sunday weeks to ${dayYear(lastSun)}. Moved: the gap is more than half away from the 4-week average.`;
+  }).catch(() => { $("leads-two-panel").hidden = true; });
+}
+
+// Share of search on the Awareness tab (Purav, 22 Dec 2026): Ahrefs' monthly US search volume estimates, from Jul 2026.
+function renderShareOfSearch() {
+  load("share_of_search.json").then((s) => {
+    const names = s.order || Object.keys(s.volumes);   // JavaScript puts number-like keys ("8090") first, so the file sets the order
+    const rows = s.months.map((m, i) => { const r = { month: m }; let t = 0; names.forEach((n) => { r[n] = s.volumes[n][i]; t += r[n]; }); r.share = t ? (r.opsera / t) * 100 : null; return r; });
+    $("aw-sos").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Month</th>${names.map((n) => `<th class="num" scope="col">${esc(n)}</th>`).join("")}<th class="num" scope="col">Opsera's share</th></tr></thead><tbody>${
+      rows.map((r) => `<tr><td>${monthName(r.month + "-01")} ${r.month.slice(0, 4)}</td>${names.map((n) => `<td class="num">${num(r[n])}</td>`).join("")}<td class="num">${pct(r.share, 0)}</td></tr>`).join("")}</tbody></table></div>`;
+    $("aw-sos-note").textContent = `Opsera's share is searches for "opsera" out of searches for all 5 names in the month. ${s.note}`;
+    $("aw-sos-source").textContent = `Source: ${s.source}.`;
+  }).catch(() => { $("aw-sos-panel").hidden = true; });
 }

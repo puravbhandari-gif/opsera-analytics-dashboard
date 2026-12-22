@@ -87,6 +87,8 @@ def short_dates(a, b):
     return f"{a.day}–{b.day} {m(b)}" if a.month == b.month else f"{a.day} {m(a)}–{b.day} {m(b)}"
 
 
+# "What visitors did" (Purav, 22 Dec 2026), for the post from 29 Dec 2026. Off until Purav approves the exact lines.
+VISITORS_SECTION_ON = False
 COLORS = {"good": "#2EB67D", "bad": "#E01E5A", "flat": "#9AA0A6"}   # Slack green, red, grey
 
 
@@ -197,7 +199,41 @@ def plain_sections(cur, prev, ga, without, clicks, demos, meetings):
              f"{link('leads', f'{meetings[0]} meeting' + ('' if meetings[0] == 1 else 's') + ' held')}{change(*meetings)}",
              link("pipeline", f"{new}; {opened} open")]
     sections.append({"title": "Pipeline", "dir": direction(*demos), "lines": lines})
+    if VISITORS_SECTION_ON or os.environ.get("VISITORS_PREVIEW"):
+        s = visitors_section(c, p)
+        if s:
+            sections.append(s)
     return f"Opsera marketing, {short_dates(*c)}", sections
+
+
+def visitors_section(c, p):
+    """3 lines from data/visitors.json: asset downloads, the top clicked button, the biggest drop-off on the way to a demo."""
+    f = DATA / "visitors.json"
+    if not f.exists():
+        return None
+    v = json.loads(f.read_text())
+    inw = lambda d, w: w[0] <= d <= w[1]
+    dl = [sum(r[2] for r in v["assets"] if inw(r[0], w)) for w in (c, p)]
+    top = {}
+    for r in v["assets"]:
+        if inw(r[0], c):
+            top[r[1]] = top.get(r[1], 0) + r[2]
+    best = max(top.items(), key=lambda kv: kv[1])[0].rstrip("/").rsplit("/", 1)[-1].replace("-", " ") if top else ""
+    clicks = {}
+    for r in v["clicks"]:
+        for w, k in ((c, 0), (p, 1)):
+            if inw(r[0], w):
+                clicks.setdefault(r[2], [0, 0])[k] += r[4]
+    btn, (bc, bp) = max(clicks.items(), key=lambda kv: kv[1][0]) if clicks else ("", (0, 0))
+    lines = [f"{link('visitors', f'{dl[0]} asset download' + ('' if dl[0] == 1 else 's'))}{change(*dl)}",
+             f"{link('visitors', f'Top click: {btn}, {bc} times')}{change(bc, bp)}" if btn else ""]
+    fun = v.get("funnels", {}).get(f"{c[0]}|{c[1]}")
+    if fun:
+        steps = ["the homepage", "a product page", "/demo", "a demo form send"]
+        i = max(range(len(fun) - 1), key=lambda k: (1 - fun[k + 1] / fun[k]) if fun[k] else -1)
+        lost = round((1 - fun[i + 1] / fun[i]) * 100) if fun[i] else 0
+        lines.append(link("visitors", f"Biggest drop-off: {steps[i]} to {steps[i + 1]}, {lost}% didn't go on"))
+    return {"title": "What visitors did", "dir": direction(*dl), "lines": [x for x in lines if x]}
 
 
 def message():

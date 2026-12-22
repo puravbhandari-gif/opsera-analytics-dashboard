@@ -109,6 +109,15 @@ jobs:
           HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
         run: python scripts/fetch_demo_campaign.py
 
+      # What visitors do (Purav, 22 Dec 2026): demo request paths, channels and interactive demo views, counts only.
+      - name: Pull the What visitors do counts from HubSpot (optional)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
+        run: python scripts/fetch_visitor_paths.py
+
       # Optional: if NOTION_TOKEN is missing or Notion fails, last week's calendar markers stay.
       # The GTM calendar from Notion is frozen at 28 Oct 2026 (Purav, 23 Nov 2026), so the Monday run no longer pulls it.
 
@@ -190,6 +199,15 @@ jobs:
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
         run: python scripts/fetch_search_terms.py
+
+      # What visitors do (Purav, 22 Dec 2026): clicks, asset downloads, steps to a demo, buying-stage searches. Counts only.
+      - name: Pull the What visitors do counts from Google (optional)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
+        run: python scripts/fetch_visitors.py
 
       # Optional: brand searches and organic plus direct visits by region, for the Awareness tab (14 Dec 2026). If this fails, last week's stay.
       - name: Pull the Awareness numbers (optional)

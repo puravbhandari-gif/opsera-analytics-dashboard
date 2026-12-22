@@ -32,6 +32,31 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 GRACE = dt.timedelta(hours=2)
 WEEKLY_FROM = dt.date(2026, 12, 22)
+# Two-source check (Purav, 22 Dec 2026): Google Analytics demo form sends against HubSpot DG-Demo Requests, each full week.
+# Off until Purav approves the exact line.
+TWO_SOURCE_ON = False
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+
+def two_source_line(today):
+    """One line when last week's gap moved by more than half against the 4 weeks before it; else None."""
+    try:
+        ga = {r["date"]: r["sends"] for r in json.loads((DATA / "visitors.json").read_text())["demo_form"]}
+        hs = {r["date"]: r["requests"] for r in json.loads((DATA / "demo_campaign.json").read_text())["daily"]}
+    except (OSError, KeyError, ValueError):
+        return None
+    sunday = today - dt.timedelta(days=today.weekday() + 1)
+    def week(end):
+        days = [(end - dt.timedelta(days=i)).isoformat() for i in range(7)]
+        return sum(ga.get(d, 0) for d in days), sum(hs.get(d, 0) for d in days)
+    g, h = week(sunday)
+    before = [week(sunday - dt.timedelta(days=7 * k)) for k in range(1, 5)]
+    avg = sum(a - b for a, b in before) / 4
+    gap = g - h
+    if abs(gap - avg) <= abs(avg) / 2 or (avg == 0 and gap == 0):
+        return None
+    return (f"Demo requests, two sources: week to {day_month(sunday)}, Google Analytics {g} form sends, HubSpot {h} requests, "
+            f"a gap of {gap:+d} against {avg:+.1f} on average over the 4 weeks before.")
 
 
 def day_month(d):
@@ -225,6 +250,12 @@ def main():
         print(f"The daily late-post DM for {day_month(anchor.date())} already went out.")
         return
     lines = checks(now)
+    today = now.astimezone(INDIA).date()
+    extra = two_source_line(today) if (TWO_SOURCE_ON and today.weekday() == 1) or dry else None   # Tuesdays only, once a week
+    if extra:
+        print(("Would add: " if not TWO_SOURCE_ON else "") + extra)
+        if TWO_SOURCE_ON:
+            lines.append(extra)
     if dry:   # shows the no-posting content check works, for when an alert never ran
         new = alert_has_new()
         print("Content alert checked without posting: " + {True: "new pieces are waiting.", False: "nothing new.", None: "couldn't be checked."}[new])
