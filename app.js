@@ -4474,7 +4474,9 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       const wkp = periodMode === "week" && pr ? (hp.company_weeks || []).find((x) => x.week_start === pr.start) : null;
       const val = (k, fn) => (wk ? wk[k] : co(c, fn)), pval = (k, fn) => (wkp ? wkp[k] : pr ? co(pr, fn) : null);
       const rowsC = [["companies", "Companies seen", () => true], ["signal", "With a buying signal", (r) => r.signal]];
-      $("vd-co-cards").innerHTML = rowsC.map(([k, l, fn]) => card(l, num(val(k, fn)), pr ? `${pn}: ${num(pval(k, fn))}` : p.none, cmpDelta(val(k, fn), pval(k, fn)))).join("") +
+      // an arrow only when both weeks are first reads: other counts drop as companies come back, so they'd mislead
+      const fair = Boolean(wk && wkp);
+      $("vd-co-cards").innerHTML = rowsC.map(([k, l, fn]) => card(l, num(val(k, fn)), pr ? `${pn}: ${num(pval(k, fn))}${fair ? "" : " (lower, as companies that came back count in their latest week, so no arrow)"}` : p.none, fair ? cmpDelta(val(k, fn), pval(k, fn)) : "")).join("") +
         card("Open-deal companies seen", num(val("open_deals", (r) => r.kind === "open deal")), pr ? `${pn}: ${num(pval("open_deals", (r) => r.kind === "open deal"))}` : "");
       $("vd-co-note").textContent = `${hp.companies_rule} Each company counts once, on the day it was last seen, so earlier periods drop as companies come back; full weeks keep their first count. Names go to Purav's DM each week.`;
       $("vd-co-source").textContent = `Source: Warmly, as synced to HubSpot companies. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;

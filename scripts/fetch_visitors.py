@@ -52,6 +52,13 @@ def scrub(text):
     return NAMES.sub("a customer", text) if NAMES and text else text
 
 
+def tidy_url(u):
+    """File links (Contentful PDFs and the like) become "a PDF" or "a file": their names can carry a customer's name."""
+    if re.search(r"ctfassets\.net|\.(pdf|docx?|pptx?|zip)$", u, re.I):
+        return "a PDF" if u.lower().endswith(".pdf") or "ctfassets" in u else "a file"
+    return u
+
+
 def report(s, end, dims, metrics, flt=None, event=None):
     rows = f.ga_report(s, end, dims, metrics, event_names=[event] if event else None, start=START, flt=flt)
     return rows
@@ -98,7 +105,7 @@ def main():
         if not text or text == "(not set)":
             continue
         url = re.sub(r"[?#].*$", "", r["customEvent:click_url"] or "")
-        url = "" if "@" in url or "w_email" in url else url   # never keep an address that could carry a person
+        url = "" if "@" in url or "w_email" in url else tidy_url(url)   # never keep an address that could carry a person
         k = (iso(r["date"]), scrub(f.page_key(r["pagePath"])), scrub(text[:60]), scrub(url[:120]))
         clicks[k] = clicks.get(k, 0) + r["eventCount"]
     out["clicks"] = [[*k, n] for k, n in sorted(clicks.items())]
@@ -133,7 +140,7 @@ def main():
         if not text or text == "(not set)":
             continue
         dest = re.sub(r"[?#].*$", "", r["customEvent:cta_destination"] or "")
-        dest = "" if "@" in dest else dest
+        dest = "" if "@" in dest else tidy_url(dest)
         k = (iso(r["date"]), scrub(f.page_key(r["customEvent:cta_page"] or "")), scrub(text[:60]), scrub(dest[:120]))
         ctas[k] = ctas.get(k, 0) + r["eventCount"]
     out["ctas"] = [[*k, n] for k, n in sorted(ctas.items())]
