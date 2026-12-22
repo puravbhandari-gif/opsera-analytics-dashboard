@@ -87,8 +87,8 @@ def short_dates(a, b):
     return f"{a.day}–{b.day} {m(b)}" if a.month == b.month else f"{a.day} {m(a)}–{b.day} {m(b)}"
 
 
-# "What visitors did" (Purav, 22 Dec 2026), for the post from 29 Dec 2026. Off until Purav approves the exact lines.
-VISITORS_SECTION_ON = False
+# "What visitors did" (Purav, 22 Dec 2026): approved, in every post from the 29 Dec 2026 one (the week to 28 Dec)
+VISITORS_FROM = "2026-12-28"
 COLORS = {"good": "#2EB67D", "bad": "#E01E5A", "flat": "#9AA0A6"}   # Slack green, red, grey
 
 
@@ -199,7 +199,7 @@ def plain_sections(cur, prev, ga, without, clicks, demos, meetings):
              f"{link('leads', f'{meetings[0]} meeting' + ('' if meetings[0] == 1 else 's') + ' held')}{change(*meetings)}",
              link("pipeline", f"{new}; {opened} open")]
     sections.append({"title": "Pipeline", "dir": direction(*demos), "lines": lines})
-    if VISITORS_SECTION_ON or os.environ.get("VISITORS_PREVIEW"):
+    if c[1] >= VISITORS_FROM or os.environ.get("VISITORS_PREVIEW"):
         s = visitors_section(c, p)
         if s:
             sections.append(s)
@@ -213,20 +213,23 @@ def visitors_section(c, p):
         return None
     v = json.loads(f.read_text())
     inw = lambda d, w: w[0] <= d <= w[1]
-    dl = [sum(r[2] for r in v["assets"] if inw(r[0], w)) for w in (c, p)]
+    # Asset downloads: every gated-asset form send in HubSpot's form history, internal and test contacts out (Purav, 22 Dec 2026)
+    hp = DATA / "visitor_paths.json"
+    sends = json.loads(hp.read_text()).get("form_sends", []) if hp.exists() else []
+    dl = [sum(r[2] for r in sends if r[3] and inw(r[0], w)) for w in (c, p)]
     top = {}
     for r in v["assets"]:
         if inw(r[0], c):
             top[r[1]] = top.get(r[1], 0) + r[2]
     best = max(top.items(), key=lambda kv: kv[1])[0].rstrip("/").rsplit("/", 1)[-1].replace("-", " ") if top else ""
-    clicks = {}
-    for r in v["clicks"]:
+    clicks = {}   # call-to-action buttons only, not menu or nav links (Purav, 22 Dec 2026)
+    for r in v.get("ctas", []):
         for w, k in ((c, 0), (p, 1)):
             if inw(r[0], w):
                 clicks.setdefault(r[2], [0, 0])[k] += r[4]
     btn, (bc, bp) = max(clicks.items(), key=lambda kv: kv[1][0]) if clicks else ("", (0, 0))
     lines = [f"{link('visitors', f'{dl[0]} asset download' + ('' if dl[0] == 1 else 's'))}{change(*dl)}",
-             f"{link('visitors', f'Top click: {btn}, {bc} times')}{change(bc, bp)}" if btn else ""]
+             f"{link('visitors', f'Top button: {btn}, {bc} click' + ('' if bc == 1 else 's'))}{change(bc, bp)}" if btn else ""]
     fun = v.get("funnels", {}).get(f"{c[0]}|{c[1]}")
     if fun:
         steps = ["the homepage", "a product page", "/demo", "a demo form send"]

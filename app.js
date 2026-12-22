@@ -4396,7 +4396,7 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       card("Demo form sends", num(ds), pr ? `${pn}: ${num(dsum("sends", pr))}` : p.none, cmpDelta(ds, dsum("sends", pr))) +
       card("Sends per 100 views", dv ? (ds / dv * 100).toFixed(1) : "-", pr && dsum("views", pr) ? `${pn}: ${(dsum("sends", pr) / dsum("views", pr) * 100).toFixed(1)}` : "") +
       card("\"Book a demo\" clicks without a send", num(Math.max(dk - ds, 0)), `${num(dk)} clicks, ${num(ds)} sends`);
-    $("vd-demo-note").textContent = "Demo form sends are the Tag Manager demo conversion. They include internal tests, so they can be above HubSpot's demo requests. A spike in /demo views with no sends is often robots.";
+    $("vd-demo-note").textContent = "Demo form sends are the Tag Manager demo conversion. They include internal tests, so they can be above HubSpot's demo requests. Page views on this tab leave out email robots, the same rule as the Website visits tab.";
     $("vd-demo-source").textContent = src("Google Analytics, opsera.ai");
 
     // HubSpot: path to a demo request, channels, earlier forms
@@ -4419,15 +4419,22 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       $("vd-channels-source").textContent = `Source: HubSpot, each requester's original source and meetings. ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.`;
     } else ["vd-path-cards", "vd-channels"].forEach((id) => { $(id).innerHTML = `<p class="muted">HubSpot numbers arrive with the next update.</p>`; });
 
-    // Asset downloads (gated asset form sends)
+    // Asset downloads: every gated-asset form send in HubSpot's form history, internal and test contacts out (Purav, 22 Dec 2026)
+    const fs = hp?.form_sends || [];
     const ac = {};
-    v.assets.forEach((r) => { const a = ac[r[1]] || (ac[r[1]] = { page: r[1], cur: 0, prev: 0 }); if (inP(r[0], c)) a.cur += r[2]; if (pr && inP(r[0], pr)) a.prev += r[2]; else if (!pr) a.prev = null; });
-    table($("vd-assets"), { rows: Object.values(ac).filter((a) => a.cur || a.prev), sortKey: "cur", columns: [
-      { key: "page", label: "Asset page", fmt: opseraLink }, { key: "cur", label: "Downloads", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num } ] });
+    fs.filter((r) => r[3]).forEach((r) => { const a = ac[r[3]] || (ac[r[3]] = { asset: r[3], cur: 0, prev: pr ? 0 : null, all: 0 });
+      a.all += r[2]; if (inP(r[0], c)) a.cur += r[2]; if (pr && inP(r[0], pr)) a.prev += r[2]; });
+    table($("vd-assets"), { rows: Object.values(ac), sortKey: "cur", columns: [
+      { key: "asset", label: "Asset" }, { key: "cur", label: "Downloads", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num },
+      { key: "all", label: hp ? `Since ${dayYear(hp.start_date)}` : "Since 1 Oct", num: true, fmt: num } ] });
     const ledAll = hp ? hp.requests.filter((r) => r.assets.length) : [];
-    $("vd-assets-note").textContent = `A download is a form sent on a gated asset page. Led to a demo: ${hp ? `${num(ledAll.length)} of ${num(hp.requests.length)} demo requests since ${dayYear(hp.start_date)} sent another form first, and none of those was an asset form, so no asset has led to a demo request yet` : "comes with the next update"}.`;
-    $("vd-assets-source").textContent = src("Google Analytics HubSpot form sends; HubSpot form history for demo requesters");
+    $("vd-assets-note").textContent = `A download is a gated-asset form send. Every send counts, not only each person's latest form. Offers and event forms (the Gartner Symposium modernization offer, roundtables) aren't assets. Led to a demo: ${hp ? `${num(ledAll.length)} of ${num(hp.requests.length)} demo requests since ${dayYear(hp.start_date)} sent another form first, and none of those was an asset form` : "comes with the next update"}.`;
+    $("vd-assets-source").textContent = hp ? `Source: ${hp.form_sends_rule} ${cn}. Pulled ${dayYear(hp.pulled_at.slice(0, 10))}.` : "";
 
+    // Top call-to-action buttons (cta_click), not menu or nav links
+    const ct = {};
+    (v.ctas || []).forEach((r) => { const k = `${r[2]}|${r[1]}`; const x = ct[k] || (ct[k] = { text: r[2], page: r[1], to: r[3], cur: 0, prev: pr ? 0 : null });
+      if (inP(r[0], c)) x.cur += r[4]; if (pr && inP(r[0], pr)) x.prev += r[4]; });
     // Top 10 clicks
     const views = {};
     v.views.forEach((r) => { if (inP(r[0], c)) views[r[1]] = (views[r[1]] || 0) + r[2]; });
@@ -4443,6 +4450,12 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
       { key: "page", label: "Most clicked on", fmt: opseraLink }, { key: "cur", label: "Clicks", num: true, fmt: num },
       { key: "per100", label: "Per 100 views", num: true, fmt: (x) => (x == null ? "-" : x.toFixed(1)) }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num } ] });
     $("vd-clicks-source").textContent = src("Google Analytics link and button clicks (click_all_links), opsera.ai");
+    table($("vd-ctas"), { rows: Object.values(ct).filter((x) => x.cur).sort((a, b) => b.cur - a.cur).slice(0, 10), sortKey: "cur", pageSize: 10, columns: [
+      { key: "text", label: "Button", fmt: (x, r) => `${esc(x)}<br><span class="muted">${esc((r.to || "").replace(/^https:\/\/(www\.)?opsera\.ai/, ""))}</span>` },
+      { key: "page", label: "On page", fmt: opseraLink }, { key: "cur", label: "Clicks", num: true, fmt: num },
+      { key: "per100", label: "Per 100 views", num: true, fmt: (x, r) => (views[r.page] ? ((r.cur / views[r.page]) * 100).toFixed(1) : "-") },
+      { key: "prev", label: pr ? pn : "Before", num: true, fmt: num } ] });
+    $("vd-ctas-source").textContent = src("Google Analytics call-to-action clicks (cta_click, from 30 Oct 2026), opsera.ai");
 
     // High-intent pages
     const groups = [["demo", "/demo", /^\/demo\/?$/], ["pricing", "/pricing", /^\/pricing\/?$/], ["comparison", "Comparison and alternatives pages, blogs included", /(-vs-|\/vs-|alternative|compar)/], ["salesforce", "Salesforce pages", /salesforce/]];
@@ -4451,7 +4464,7 @@ function renderVisitors([v, hp, wi, cl, ga, ai]) {
     table($("vd-intent"), { rows: groups.map(([k, label, rx]) => ({ label, cur: vsum(rx, c), prev: pr ? vsum(rx, pr) : null, people: ifc[k]?.[0] ?? null, forms: ifc[k] ? ifc[k][1] ?? 0 : null })), sortKey: "cur", columns: [
       { key: "label", label: "Pages" }, { key: "cur", label: "Views", num: true, fmt: num }, { key: "prev", label: pr ? pn : "Before", num: true, fmt: num },
       { key: "people", label: "People", num: true, fmt: num }, { key: "forms", label: "Then sent a form", num: true, fmt: num } ] });
-    $("vd-intent-note").textContent = "Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
+    $("vd-intent-note").textContent = "Views leave out email robots. People and Then sent a form come from Google's funnel report, which can't leave robots out. Then sent a form: people who saw these pages and sent any HubSpot form after, in the same dates (Google's funnel report).";
     $("vd-intent-source").textContent = src("Google Analytics, opsera.ai");
 
     // Companies (Warmly as synced to HubSpot)

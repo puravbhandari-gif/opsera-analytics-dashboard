@@ -33,7 +33,17 @@ COMPANY_PROPS = ["name", "domain", "warmlylastseenat", "warmlylastpagesviewed7d"
 SIGNAL_PAGES = re.compile(r"/(demo|pricing)/?$", re.I)
 MIN_VISITS = 2
 # Gated asset forms, by the form name HubSpot records for each submission (checked against the form names on 22 Dec 2026)
-ASSET_FORM = re.compile(r"report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download", re.I)
+ASSET_FORM = re.compile(r"report|white ?paper|ebook|e-book|guide|gartner|tokenomics|benchmark|playbook|handbook|checklist|download|on-demand|recording", re.I)
+NOT_ASSET = re.compile(r"symposium|roundtable|book a meeting|happy hour|second form|demo|contact us|partners|subscriber", re.I)   # offers, events and other forms
+
+
+def asset_title(name):
+    """The asset a form gives, e.g. "AI Coding Impact 2026 Benchmark Report", or None when the form isn't a gated asset."""
+    if not ASSET_FORM.search(name) or NOT_ASSET.search(name):
+        return None
+    if re.search(r"magic quadrant", name, re.I):
+        return "Gartner Magic Quadrant report"   # the form was renamed during Q4, so 2 names
+    return re.split(r"\s+[-–—]\s+Opsera", name)[0].strip()
 NAMES_FILE = Path(__file__).resolve().parent.parent / ".private" / "visitor_companies.json"   # never committed (.gitignore)
 
 
@@ -59,9 +69,9 @@ def form_history(s, since_ms):
                     continue
                 name = NAMES.sub("a customer", name) if NAMES else name
                 sends[(d, name)] = sends.get((d, name), 0) + 1
-                if co and ASSET_FORM.search(name) and not DEMO_FORM.search(name):
+                if co and asset_title(name):
                     by_company.setdefault(co, []).append(d)
-    return [[d, n, k] for (d, n), k in sorted(sends.items())], by_company
+    return [[d, n, k, asset_title(n)] for (d, n), k in sorted(sends.items())], by_company
 
 
 def companies(s, since_ms, assets_by_company):
@@ -167,12 +177,12 @@ def main():
     print(f"Visitor paths: {len(rows)} demo requests since {SINCE}, {sum(1 for r in rows if r['assets'])} with an asset form first, "
           f"{sum(sum(v.values()) for v in views.values())} people with an interactive demo view, {len(seen)} companies seen, "
           f"{sum(r['signal'] for r in seen)} with a buying signal, {sum(r[2] for r in form_sends)} form sends "
-          f"({sum(r[2] for r in form_sends if ASSET_FORM.search(r[1]) and not DEMO_FORM.search(r[1]))} on asset forms).")
+          f"({sum(r[2] for r in form_sends if r[3])} on asset forms).")
     names_count = {}
     for r in form_sends:
         names_count[r[1]] = names_count.get(r[1], 0) + r[2]
     for n, k in sorted(names_count.items(), key=lambda kv: -kv[1])[:60]:   # form names only, to check the asset rule
-        print(f"  {k:4d}  {'ASSET ' if ASSET_FORM.search(n) and not DEMO_FORM.search(n) else '      '}{n[:110]}")
+        print(f"  {k:4d}  {'ASSET ' if asset_title(n) else '      '}{n[:110]}")
 
 
 if __name__ == "__main__":

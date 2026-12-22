@@ -33,13 +33,14 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 GRACE = dt.timedelta(hours=2)
 WEEKLY_FROM = dt.date(2026, 12, 22)
 # Two-source check (Purav, 22 Dec 2026): Google Analytics demo form sends against HubSpot DG-Demo Requests, each full week.
-# Off until Purav approves the exact line.
-TWO_SOURCE_ON = False
+# Approved 22 Dec 2026: sent on Tuesdays when last week's gap is 3 or more, in Purav's wording.
+TWO_SOURCE_ON = True
+TWO_SOURCE_GAP = 3
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 
 def two_source_line(today):
-    """One line when last week's gap moved by more than half against the 4 weeks before it; else None."""
+    """One line when last week's gap between the 2 sources is 3 or more; else None."""
     try:
         ga = {r["date"]: r["sends"] for r in json.loads((DATA / "visitors.json").read_text())["demo_form"]}
         hs = {r["date"]: r["requests"] for r in json.loads((DATA / "demo_campaign.json").read_text())["daily"]}
@@ -50,13 +51,9 @@ def two_source_line(today):
         days = [(end - dt.timedelta(days=i)).isoformat() for i in range(7)]
         return sum(ga.get(d, 0) for d in days), sum(hs.get(d, 0) for d in days)
     g, h = week(sunday)
-    before = [week(sunday - dt.timedelta(days=7 * k)) for k in range(1, 5)]
-    avg = sum(a - b for a, b in before) / 4
-    gap = g - h
-    if abs(gap - avg) <= abs(avg) / 2 or (avg == 0 and gap == 0):
+    if abs(g - h) < TWO_SOURCE_GAP:
         return None
-    return (f"Demo requests, two sources: week to {day_month(sunday)}, Google Analytics {g} form sends, HubSpot {h} requests, "
-            f"a gap of {gap:+d} against {avg:+.1f} on average over the 4 weeks before.")
+    return f"Demo requests: Google Analytics counted {g}, HubSpot counted {h}."
 
 
 def day_month(d):
