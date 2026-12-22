@@ -657,6 +657,16 @@ def extra_tabs():
               "AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by day (UTC), entered by hand as the Hub reports them. Source: ChatGPT Business Hub")
     # Website visits tab panels
     ga = load("analytics.json")
+    fp = (ga.get("ai") or {}).get("fact_pages")
+    if fp:   # AEO tab, AI fact pages (22 Dec 2026): bots and people from different properties, never added together
+        live = {p["page"]: p["live"] for p in fp["pages"]}
+        write("aeo_ai_fact_pages_bots", ["page", "live_since", "date", "bot", "opened_for_a_user", "visits"],
+              [[r["page"], live[r["page"]], r["date"], r["bot"], "yes" if r["bot"] in fp["user_bots"] else "no", r["visits"]] for r in fp["bots"]],
+              "AEO tab, AI fact pages: AI tool visits by day and bot, from each page's live day. Pages with a dot in the address (/llms.txt, /llms-full.txt, "
+              "/site-knowledge.jsonld) aren't recorded by the website's bot log. Source: Google Analytics property Opsera – AI bots")
+        write("aeo_ai_fact_pages_people", ["page", "live_since", "date", "page_views"],
+              [[r["page"], live[r["page"]], r["date"], r["views"]] for r in fp["views"]],
+              "AEO tab, AI fact pages: page views from people by day, from each page's live day. Text and JSON files can't be counted. Source: Google Analytics, opsera.ai")
     if ga.get("cta_clicks"):
         write("button_clicks", ["date", "kind", "page", "button", "clicks"], [[r["date"], r["kind"], r["page"], r["button"], r["clicks"]] for r in ga["cta_clicks"]],
               "Website visits tab: clicks on Book a demo and other buttons, by day and page. Source: Google Analytics")

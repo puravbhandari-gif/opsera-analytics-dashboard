@@ -492,6 +492,7 @@ def ai_visits(s, end):
             "landing": sorted(landing.values(), key=lambda r: -r["visits"]),
             "landing_weekly": ai_landing_weekly(s, end),
             "bots": ai_bots(s, end),
+            "fact_pages": ai_fact_pages(s, end),
             "sources": [{"source": k, "tool": v} for k, v in sorted(sources.items())]}
 
 
@@ -534,6 +535,40 @@ AI_BOT_ASK_FROM = "2026-10-25"
 # Google Analytics' plain total (no bot split) leaves out some days the count by bot includes. The count by bot is the one
 # source (Purav, 17 Nov 2026); the plain total is never shown. Days already reported to Purav:
 AI_BOT_KNOWN_GAPS = ["2026-11-13"]
+
+
+# AI fact pages (Purav, 22 Dec 2026): pages written for AI assistants, with the day each went live (the day its pull
+# request reached main in opsera-landing-page). The website's bot log skips any address with a "." in it (isPagePath in
+# lib/ai-bots.ts), so the 3 files can't show bot visits until that changes; people's page views can't be counted on
+# them either, as the Google tag can't run inside a text or JSON file.
+AI_FACT_PAGES = [("/ai-info", "2026-12-10"), ("/llms.txt", "2026-12-09"), ("/llms-full.txt", "2026-12-09"), ("/site-knowledge.jsonld", "2026-12-09")]
+USER_BOTS = ["ChatGPT-User", "Claude-User", "Perplexity-User"]   # an AI tool opening the page for a person, not a crawler
+
+
+def ai_fact_pages(s, end):
+    """AI bot visits by day and bot, and people's page views by day, for each AI fact page from the day it went live."""
+    live = dict(AI_FACT_PAGES)
+    norm = lambda path: (path or "").split("?")[0].rstrip("/").lower() or "/"
+    out = {"pages": [{"page": p, "live": d} for p, d in AI_FACT_PAGES], "user_bots": USER_BOTS, "bots": [], "views": []}
+    try:
+        for r in ga_report(s, end, ["date", "customEvent:page_path", "customEvent:bot_name"], ["eventCount"],
+                           event_names=[AI_BOT_EVENT], start=min(live.values()), prop=AI_BOT_PROPERTY_ID):
+            p = norm(r["customEvent:page_path"])
+            if p in live and r["date"] >= live[p]:
+                out["bots"].append({"page": p, "date": r["date"], "bot": r["customEvent:bot_name"], "visits": r["eventCount"]})
+    except Exception as e:
+        print(f"AI fact pages, bot visits skipped: {str(e)[:200]}")
+    views = {}
+    for r in ga_report(s, end, ["date", "pagePath"], ["screenPageViews"], start=min(live.values())):
+        p = norm(r["pagePath"])
+        if p in live and r["date"] >= live[p]:
+            views[(p, r["date"])] = views.get((p, r["date"]), 0) + r["screenPageViews"]
+    out["views"] = [{"page": p, "date": d, "views": v} for (p, d), v in sorted(views.items())]
+    out["bots"].sort(key=lambda r: (r["page"], r["date"], r["bot"]))
+    for p, d in AI_FACT_PAGES:
+        print(f"AI fact page {p} (live {d}): bot visits {sum(r['visits'] for r in out['bots'] if r['page'] == p)}, "
+              f"people's page views {sum(r['views'] for r in out['views'] if r['page'] == p)}")
+    return out
 
 
 def ai_bots(s, end):

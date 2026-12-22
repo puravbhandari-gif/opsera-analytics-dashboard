@@ -1602,6 +1602,57 @@ function renderChatgptHub(h) {
   $("hub-source").textContent = `Source: ${h.source}, ${range(weeks[0].week_from || weeks[0].week_to, all[all.length - 1].data_through || all[all.length - 1].week_to)}, entered by hand (latest ${dayYear(latest)}). ${(h.days || []).length ? "Days run on UTC; weeks run Tuesday to Monday, as the Hub gives them. " : ""}${h.note ? h.note + " " : ""}${(h.revisions || []).map((r) => r.text + " ").join("")}Never added to Google Analytics visits.`;
 }
 
+// AI fact pages (Purav, 22 Dec 2026): /ai-info, /llms.txt, /llms-full.txt and /site-knowledge.jsonld, from the day each
+// went live. Bots from the AI bots property, people's page views from the main property; never added together.
+function renderAiFactPages(ga) {
+  const f = ga.ai && ga.ai.fact_pages;
+  if (!f || !f.pages) { $("aif-panel").hidden = true; return; }
+  const last = lastFullDayPacific(ga.end_date, ga.pulled_at);
+  const lastWeek = weekEnding(last) === last ? last : addDays(weekEnding(last), -7);
+  const wk = (end) => ({ start: addDays(end, -6), end });
+  const cur = wk(lastWeek), prev = wk(addDays(lastWeek, -7));
+  const users = new Set(f.user_bots);
+  const sum = (rows, k, keep) => rows.filter(keep).reduce((s, r) => s + r[k], 0);
+  const inW = (w) => (r) => r.date >= w.start && r.date <= w.end;
+  const rows = f.pages.map((p) => {
+    const b = f.bots.filter((r) => r.page === p.page && r.date <= last), v = f.views.filter((r) => r.page === p.page && r.date <= last);
+    const byBot = {};
+    b.forEach((r) => { byBot[r.bot] = (byBot[r.bot] || 0) + r.visits; });
+    const isFile = p.page.includes(".");
+    return { page: p.page, live: p.live, isFile, all: sum(b, "visits", () => true), user: sum(b, "visits", (r) => users.has(r.bot)),
+      crawl: sum(b, "visits", (r) => !users.has(r.bot)), views: sum(v, "views", () => true), byBot,
+      wkCur: sum(b, "visits", inW(cur)), wkPrev: sum(b, "visits", inW(prev)), prevPartial: p.live > prev.start, prevNone: p.live > prev.end,
+      vCur: sum(v, "views", inW(cur)), vPrev: sum(v, "views", inW(prev)) };
+  });
+  const tracked = rows.filter((r) => !r.isFile);
+  const t = (k) => tracked.reduce((s, r) => s + r[k], 0);
+  // like with like: no arrow while the week before is only part of a week (a page went live during it)
+  const isPartial = tracked.some((r) => r.prevPartial);
+  const partial = isPartial ? ` (only from each page's live day, so no arrow)` : "";
+  const arrow = (a, b) => (isPartial ? "" : cmpDelta(a, b));
+  $("aif-cards").innerHTML = card(`AI tool visits, ${range(cur.start, cur.end)}`, num(t("wkCur")), `Week before: ${num(t("wkPrev"))}${partial}`, arrow(t("wkCur"), t("wkPrev"))) +
+    card(`Opened for a user, ${range(cur.start, cur.end)}`, num(tracked.reduce((s, r) => s + sum(f.bots.filter((x) => x.page === r.page && users.has(x.bot)), "visits", inW(cur)), 0)),
+      `Week before: ${num(tracked.reduce((s, r) => s + sum(f.bots.filter((x) => x.page === r.page && users.has(x.bot)), "visits", inW(prev)), 0))}`) +
+    card(`Page views from people, ${range(cur.start, cur.end)}`, num(t("vCur")), `Week before: ${num(t("vPrev"))}${partial}`, arrow(t("vCur"), t("vPrev")));
+  const dash = (r, v) => (r.isFile ? `<span class="muted">Not tracked</span>` : num(v));
+  const trend = (r) => (r.isFile ? `<span class="muted">Not tracked</span>` : r.prevNone ? `${num(r.wkCur)} <span class="muted">(not live the week before)</span>`
+    : `${num(r.wkCur)} against ${num(r.wkPrev)}${r.prevPartial ? ` <span class="muted">(from ${day(r.live)}, part of a week, so no arrow)</span>` : ` ${cmpDelta(r.wkCur, r.wkPrev).replace(/<\/?div[^>]*>/g, "")}`}`);
+  table($("aif-table"), { rows, sortKey: "live", sortDir: 1, columns: [
+    { key: "page", label: "Page", fmt: (v) => `<a href="https://opsera.ai${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` },
+    { key: "live", label: "Live since", fmt: (v) => dayYear(v) },
+    { key: "all", label: "AI tool visits", num: true, fmt: (v, r) => dash(r, v) },
+    { key: "user", label: "Opened for a user", num: true, fmt: (v, r) => dash(r, v) },
+    { key: "crawl", label: "Crawlers", num: true, fmt: (v, r) => dash(r, v) },
+    { key: "views", label: "Page views from people", num: true, fmt: (v, r) => dash(r, v) },
+    { key: "wkCur", label: `AI tool visits, ${range(cur.start, cur.end)} against the week before`, num: true, fmt: (v, r) => trend(r) },
+  ] });
+  $("aif-bots").innerHTML = tracked.map((r) => `<p class="sub"><strong>${esc(r.page)}</strong>, by bot since ${day(r.live)}: ${Object.entries(r.byBot).sort((a, b) => b[1] - a[1])
+    .map(([bot, n]) => `${esc(bot)} ${num(n)}${users.has(bot) ? " (opened for a user)" : ""}`).join(", ") || "none yet"}.</p>`).join("");
+  $("aif-note").textContent = "The website's AI bot log only counts pages, so it skips any address with a dot in it, such as /llms.txt, /llms-full.txt and /site-knowledge.jsonld: their bot visits aren't recorded yet. People's page views can't be counted on them either, as the Google tag can't run inside a text or JSON file. Live dates are the days each page reached the website's main branch. Bots and people come from different Google Analytics properties and are never added together.";
+  $("aif-source").textContent = `Sources: AI tool visits from Google Analytics property "Opsera – AI bots"; page views from people from Google Analytics, opsera.ai; each page from its live day to ${dayYear(last)} (Pacific time). Weeks run Monday to Sunday.`;
+  countUp($("aif-cards"));
+}
+
 async function renderAiVisibility(ga) {
   const ai = ga.ai, last = lastFullDayPacific(ga.end_date, ga.pulled_at);
   const lastWeek = weekEnding(last) === last ? last : addDays(weekEnding(last), -7);   // the last full week
@@ -1731,6 +1782,7 @@ async function renderAiVisibility(ga) {
 
 function renderAeo(ga, hub) {
   renderAiVisibility(ga).catch((e) => console.error("AI visibility", e));
+  renderAiFactPages(ga);
   load("chatgpt_hub.json").then(renderChatgptHub).catch(() => { $("hub-panel").hidden = true; });
   const ai = ga.ai;
   const start = ga.start_date, last = lastFullDayPacific(ga.end_date, ga.pulled_at);

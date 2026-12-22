@@ -1898,7 +1898,7 @@
    "sessions": 10764,
    "totalUsers": 9866,
    "engagedSessions": 1376,
-   "averageSessionDuration": 31.43117575092903
+   "averageSessionDuration": 31.431175750929025
   },
   {
    "sessionDefaultChannelGroup": "Referral",
@@ -90070,6 +90070,408 @@
     }
    ],
    "plain_total_gaps": []
+  },
+  "fact_pages": {
+   "pages": [
+    {
+     "page": "/ai-info",
+     "live": "2026-12-10"
+    },
+    {
+     "page": "/llms.txt",
+     "live": "2026-12-09"
+    },
+    {
+     "page": "/llms-full.txt",
+     "live": "2026-12-09"
+    },
+    {
+     "page": "/site-knowledge.jsonld",
+     "live": "2026-12-09"
+    }
+   ],
+   "user_bots": [
+    "ChatGPT-User",
+    "Claude-User",
+    "Perplexity-User"
+   ],
+   "bots": [
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "Amazonbot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "Bytespider",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "ChatGPT-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "Claude-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "OAI-SearchBot",
+     "visits": 34
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "bot": "meta-externalagent",
+     "visits": 41
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-11",
+     "bot": "Claude-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-11",
+     "bot": "ClaudeBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-11",
+     "bot": "OAI-SearchBot",
+     "visits": 20
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-11",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-11",
+     "bot": "meta-externalagent",
+     "visits": 79
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-12",
+     "bot": "OAI-SearchBot",
+     "visits": 19
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-12",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-12",
+     "bot": "meta-externalagent",
+     "visits": 72
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-13",
+     "bot": "Claude-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-13",
+     "bot": "OAI-SearchBot",
+     "visits": 16
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-13",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-13",
+     "bot": "meta-externalagent",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-14",
+     "bot": "Claude-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-14",
+     "bot": "OAI-SearchBot",
+     "visits": 7
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-14",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-14",
+     "bot": "meta-externalagent",
+     "visits": 20
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-15",
+     "bot": "ChatGPT-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-15",
+     "bot": "Claude-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-15",
+     "bot": "OAI-SearchBot",
+     "visits": 11
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-15",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-15",
+     "bot": "meta-externalagent",
+     "visits": 9
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-16",
+     "bot": "OAI-SearchBot",
+     "visits": 21
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-16",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-16",
+     "bot": "meta-externalagent",
+     "visits": 43
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "bot": "ChatGPT-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "bot": "Claude-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "bot": "GPTBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "bot": "OAI-SearchBot",
+     "visits": 17
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "bot": "meta-externalagent",
+     "visits": 6
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-18",
+     "bot": "ChatGPT-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-18",
+     "bot": "Claude-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-18",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-18",
+     "bot": "meta-externalagent",
+     "visits": 19
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-19",
+     "bot": "Claude-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-19",
+     "bot": "OAI-SearchBot",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-19",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-19",
+     "bot": "meta-externalagent",
+     "visits": 59
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-20",
+     "bot": "ChatGPT-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-20",
+     "bot": "OAI-SearchBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-20",
+     "bot": "meta-externalagent",
+     "visits": 5
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-21",
+     "bot": "ChatGPT-User",
+     "visits": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-21",
+     "bot": "Claude-User",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-21",
+     "bot": "OAI-SearchBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-21",
+     "bot": "PerplexityBot",
+     "visits": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-21",
+     "bot": "meta-externalagent",
+     "visits": 19
+    }
+   ],
+   "views": [
+    {
+     "page": "/ai-info",
+     "date": "2026-12-10",
+     "views": 8
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-11",
+     "views": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-12",
+     "views": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-13",
+     "views": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-14",
+     "views": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-15",
+     "views": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-16",
+     "views": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-17",
+     "views": 6
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-19",
+     "views": 2
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-20",
+     "views": 1
+    },
+    {
+     "page": "/ai-info",
+     "date": "2026-12-21",
+     "views": 3
+    }
+   ]
   },
   "sources": [
    {
