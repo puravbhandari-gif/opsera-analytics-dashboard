@@ -1,7 +1,7 @@
 {
  "start_date": "2026-04-01",
- "end_date": "2026-12-20",
- "pulled_at": "2026-12-21T16:49+05:30",
+ "end_date": "2026-12-21",
+ "pulled_at": "2026-12-22T11:18+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286), form event hs_form_submission",
  "time_zone": "America/Los_Angeles",
  "event": "hs_form_submission",
@@ -94,7 +94,7 @@
   },
   "other": {
    "label": "Other forms",
-   "count": 358,
+   "count": 360,
    "pages": [
     {
      "page": "/resources/report/ai-coding-impact-2026-benchmark-report",
@@ -153,6 +153,10 @@
      "count": 3
     },
     {
+     "page": "/resources/ebooks/software-factory-guide-early-access",
+     "count": 3
+    },
+    {
      "page": "/resources/white-papers/how-engineering-leaders-use-data-to-drive-productivity",
      "count": 3
     },
@@ -178,10 +182,6 @@
     },
     {
      "page": "/resources/webinars/unlock-devops-performance-success-with-dora-metrics",
-     "count": 2
-    },
-    {
-     "page": "/resources/ebooks/software-factory-guide-early-access",
      "count": 2
     },
     {
@@ -326,6 +326,10 @@
     },
     {
      "page": "/resources/ebooks/build-vs-buy-the-salesforce-devops-handbook",
+     "count": 1
+    },
+    {
+     "page": "/resources/report/state-of-the-ai-sdlc-early-access",
      "count": 1
     }
    ]
@@ -2139,6 +2143,15 @@
    "gartner_offer": 0,
    "events": 0,
    "other": 1,
+   "demo_fills": 0
+  },
+  {
+   "date": "2026-12-21",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 2,
    "demo_fills": 0
   }
  ],

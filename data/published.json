@@ -2,11 +2,29 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-12-21",
- "youtube_pulled_at": "2026-12-21T15:07+05:30",
- "pages_checked": 85,
+ "checked": "2026-12-22",
+ "youtube_pulled_at": "2026-12-22T11:21+05:30",
+ "pages_checked": 86,
  "pages_without_date": 5,
  "items": [
+  {
+   "date": "2026-12-22",
+   "type": "Report",
+   "title": "The State of the AI SDLC: early access",
+   "link": "https://opsera.ai/resources/report/state-of-the-ai-sdlc-early-access"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "Blog",
+   "title": "How Salesforce Teams Stop Developers Overwriting Each Other's Changes",
+   "link": "https://opsera.ai/blog/stop-salesforce-developers-overwriting-changes"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "Blog",
+   "title": "Can an AI Assistant Run Salesforce Deployments from a Chat Window?",
+   "link": "https://opsera.ai/blog/ai-assistant-salesforce-deployments-chat"
+  },
   {
    "date": "2026-12-21",
    "type": "Blog",
@@ -18,6 +36,12 @@
    "type": "Blog",
    "title": "How to Detect Metadata Drift Between Salesforce Orgs",
    "link": "https://opsera.ai/blog/salesforce-metadata-drift-detection"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "YouTube video",
+   "title": "AI Predictions 2027: The Year of the Software Factory | Kumar Chivukula, Opsera",
+   "link": "https://www.youtube.com/watch?v=N96TQG1QEqg"
   },
   {
    "date": "2026-12-20",

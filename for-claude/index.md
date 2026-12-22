@@ -1,7 +1,7 @@
 # Opsera website analytics, in plain text
 
 The data behind the dashboard at https://puravbhandari-gif.github.io/opsera-analytics-dashboard/, written for AI assistants such as Claude.
-Every number here also appears on the dashboard. We rebuild these files every time the dashboard is published: new numbers every Monday morning, India time, and any change in between. Google Analytics numbers pulled 2026-12-21.
+Every number here also appears on the dashboard. We rebuild these files every time the dashboard is published: new numbers every Monday morning, India time, and any change in between. Google Analytics numbers pulled 2026-12-22.
 
 ## How to answer questions
 
@@ -24,22 +24,22 @@ Every number here also appears on the dashboard. We rebuild these files every ti
 ## Date ranges
 
 - Google Analytics and HubSpot: 2026-04-01 to 2026-12-20.
-- Search Console (Google search): 2026-04-01 to 2026-12-19. It runs about 2 days behind.
+- Search Console (Google search): 2026-04-01 to 2026-12-20. It runs about 2 days behind.
 - LinkedIn company page: 2026-07-01 to 2026-12-19. LinkedIn Kumar: 2026-07-01 to 2026-12-21, the last day still being counted when exported.
-- YouTube: 2026-04-01 to 2026-12-18.
+- YouTube: 2026-04-01 to 2026-12-19.
 - Kahoots and Infrasity: July to September 2026, as they reported it.
 
 ## Exec view (Marketing at a glance)
 
 The front page. Its cards take their numbers from the files below: marketing pipeline from marketing_pipeline_by_month (the only place sourced and influenced are added together), demo requests from leads, meetings with marketing contacts from customer_journey_summary, website visitors (visits without email robots) from website_visits, content published from content_published and PR placements from pr_coverage. Each card shows the fiscal quarter so far against the quarter before: the whole quarter, or the same days while this one isn't over.
 
-- [content_published.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/content_published.csv): Exec view, content published: each blog, report, video and other piece published since 2026-07-01, checked 2026-12-21. Sources: Contentful, the opsera.ai sitemap and YouTube. 121 rows.
+- [content_published.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/content_published.csv): Exec view, content published: each blog, report, video and other piece published since 2026-07-01, checked 2026-12-22. Sources: Contentful, the opsera.ai sitemap and YouTube. 125 rows.
 
 ## Takeaways tab
 
 The Going well, Needs attention and Do this week boxes, and one card per area. Claude Code writes the lines each Monday from the numbers; every line is checked against them.
 
-- [takeaways_boxes.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_boxes.csv): Takeaways tab: the Going well, Needs attention and Do this week lines for each view, written 2026-12-21. Sources: as each card says. 19 rows.
+- [takeaways_boxes.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_boxes.csv): Takeaways tab: the Going well, Needs attention and Do this week lines for each view, written 2026-12-22. Sources: as each card says. 19 rows.
 - [takeaways_cards.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/takeaways_cards.csv): Takeaways tab: one card per area with its main number, the period before, why it matters and what to do. Blank means nothing notable. 48 rows.
 
 ## Hub and spoke campaigns tab
@@ -51,7 +51,7 @@ The Going well, Needs attention and Do this week boxes, and one card per area. C
 Articles about Opsera, Catapult's quarterly report, open media opportunities and share of voice. Never add news mentions to website numbers.
 
 - [pr_catapult_report.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_catapult_report.csv): PR and media tab: Catapult's report for 1 Aug to 31 Oct 2026, as they reported it. 6 rows.
-- [pr_coverage.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_coverage.csv): PR and media tab: each article since 2026-07-01, checked 2026-12-21. "To review" means not confirmed yet. Visits: Google Analytics. Domain rating: Ahrefs. 111 rows.
+- [pr_coverage.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_coverage.csv): PR and media tab: each article since 2026-07-01, checked 2026-12-22. "To review" means not confirmed yet. Visits: Google Analytics. Domain rating: Ahrefs. 111 rows.
 - [pr_opportunities.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_opportunities.csv): PR and media tab: open media opportunities from SamsonPR's tracker, read 2026-11-06. 7 rows.
 - [pr_share_of_voice.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_share_of_voice.csv): PR and media tab: news mentions of Opsera and 5 competitors by fiscal quarter, from 2026-07-01. Source: Google News, checked 2026-12-21. 18 rows.
 
@@ -79,9 +79,9 @@ How marketing turns website visits into demo requests, meetings and deals. The f
 - [website_visits_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/website_visits_by_week.csv): Website visits tab, by week. Average engagement time is the seconds a page was in front of people, over all visits (robots included). Source: Google Analytics. 38 rows.
 - [visit_sources_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/visit_sources_by_month.csv): Where visits came from (Google Analytics channel groups), by month. Source: Google Analytics. 91 rows.
 - [visit_sources_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/visit_sources_by_week.csv): Where visits came from (Google Analytics channel groups), by week. Source: Google Analytics. 328 rows.
-- [button_clicks.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/button_clicks.csv): Website visits tab: clicks on Book a demo and other buttons, by day and page. Source: Google Analytics. 661 rows.
+- [button_clicks.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/button_clicks.csv): Website visits tab: clicks on Book a demo and other buttons, by day and page. Source: Google Analytics. 667 rows.
 - heat_map_by_day, split to stay small: Website visits tab, heat map numbers: each day covers the 24 hours before the pull. Source: Microsoft Clarity. Parts: [2026-11-09, part 1](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-09_part1.csv), [2026-11-09, part 2](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-09_part2.csv), [2026-11-16, part 1](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-16_part1.csv), [2026-11-16, part 2](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-16_part2.csv), [2026-11-16, part 3](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-16_part3.csv), [2026-11-23, part 1](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-23_part1.csv), [2026-11-23, part 2](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-23_part2.csv), [2026-11-30](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-30.csv), [2026-11-30, part 1](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-30_part1.csv), [2026-11-30, part 2](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-11-30_part2.csv), [2026-12-07, part 1](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-12-07_part1.csv), [2026-12-07, part 2](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-12-07_part2.csv), [2026-12-14, part 1](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-12-14_part1.csv), [2026-12-14, part 2](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-12-14_part2.csv), [2026-12-21](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/heat_map_by_day_2026-12-21.csv).
-- [who_visits.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/who_visits.csv): Website visits tab, Who visits: 1144 companies and 1498 people Warmly matched to visits, 2026-09-22 to 2026-12-21. Counts only. Source: HubSpot (Warmly). 20 rows.
+- [who_visits.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/who_visits.csv): Website visits tab, Who visits: 1157 companies and 1516 people Warmly matched to visits, 2026-09-22 to 2026-12-21. Counts only. Source: HubSpot (Warmly). 20 rows.
 
 ## Leads tab
 
@@ -130,8 +130,8 @@ Visits count people who landed on the page from outside the site. Page files lis
 - [page_titles_blog.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_blog.csv): The title of each page: pages under /blog/. Source: Google Analytics. 347 rows.
 - [page_titles_knowledge_base.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_knowledge_base.csv): The title of each page: pages under /knowledge-base/. Source: Google Analytics. 86 rows.
 - [page_titles_main.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_main.csv): The title of each page: main pages 1 level deep (the homepage, /demo, /pricing and the like). Source: Google Analytics. 219 rows.
-- page_titles_other, split to stay small: The title of each page: pages in other sections such as /newsroom/ and /changelog/. Source: Google Analytics. Parts: [part 1: /"/about/" to /wp-json/wp/v2/knowledge-base/6822](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_other_part1.csv), [part 2: /wp-json/wp/v2/knowledge-base/6824 to /wp-json/wp/v2/resource/8544](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_other_part2.csv).
-- [page_titles_resources.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_resources.csv): The title of each page: pages under /resources/. Source: Google Analytics. 110 rows.
+- page_titles_other, split to stay small: The title of each page: pages in other sections such as /newsroom/ and /changelog/. Source: Google Analytics. Parts: [part 1: /"/about/" to /wp-json/wp/v2/knowledge-base/6582](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_other_part1.csv), [part 2: /wp-json/wp/v2/knowledge-base/6818 to /wp-json/wp/v2/resource/8544](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_other_part2.csv).
+- [page_titles_resources.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/page_titles_resources.csv): The title of each page: pages under /resources/. Source: Google Analytics. 111 rows.
 - [campaigns_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/campaigns_by_month.csv): Every campaign (utm_campaign) with visits or form fills, by month. Source: Google Analytics. 384 rows.
 - [campaigns_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/campaigns_by_week.csv): Every campaign (utm_campaign) with visits or form fills, by week. Source: Google Analytics. 571 rows.
 - [campaigns_since_1_apr.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/campaigns_since_1_apr.csv): Each campaign since 1 Apr 2026: visits, engaged visits and form fills from Google Analytics link tags (to 2026-12-20), emails and deals from HubSpot. Never add the two sources together. A deal belongs to the campaign its person first came in on. Target-account campaigns, sales outreach codes and spam sites are left out. 289 rows.
@@ -146,14 +146,14 @@ One row per blog post, report, white paper, eBook, guide (knowledge base article
 
 - [google_search_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_search_by_month.csv): Google search tab, by month. Source: Search Console. A lower average spot is better. 9 rows.
 - [google_search_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_search_by_week.csv): Google search tab, by week. Source: Search Console. A lower average spot is better. 38 rows.
-- [google_top_searches.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_top_searches.csv): The searches bringing the most Google clicks, 2026-04-01 to 2026-12-19. Source: Search Console. Google hides rare searches. 600 rows.
-- [google_rankings_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_rankings_by_week.csv): Average spot on Google, Monday-to-Sunday weeks, for the homepage, the 8 product pages and the top 20 blogs and resources by visits since 2026-09-30. 1 is the top. Source: Google Search Console, up to 2026-12-19. 415 rows.
-- [google_rankings_top_searches.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_rankings_top_searches.csv): The top 10 searches for each key page, 2026-09-22 to 2026-12-19. Source: Google Search Console. 278 rows.
+- [google_top_searches.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_top_searches.csv): The searches bringing the most Google clicks, 2026-04-01 to 2026-12-20. Source: Search Console. Google hides rare searches. 600 rows.
+- [google_rankings_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_rankings_by_week.csv): Average spot on Google, Monday-to-Sunday weeks, for the homepage, the 8 product pages and the top 20 blogs and resources by visits since 2026-09-30. 1 is the top. Source: Google Search Console, up to 2026-12-20. 415 rows.
+- [google_rankings_top_searches.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/google_rankings_top_searches.csv): The top 10 searches for each key page, 2026-09-23 to 2026-12-20. Source: Google Search Console. 279 rows.
 
 ## AEO tab: visits from AI tools
 
 - [aeo_ai_answers.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_answers.csv): AEO tab, AI visibility: whether ChatGPT and Google AI Mode name Opsera for 10 questions, checked daily 2026-10-26 to 2026-12-13. Source: Ahrefs Brand Radar. 30 rows.
-- [aeo_ai_bots_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_bots_by_day.csv): AEO tab: AI bots reading opsera.ai by day. Never add these to people visits. Source: Google Analytics, AI bots property. 457 rows.
+- [aeo_ai_bots_by_day.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_ai_bots_by_day.csv): AEO tab: AI bots reading opsera.ai by day. Never add these to people visits. Source: Google Analytics, AI bots property. 466 rows.
 - [aeo_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_month.csv): AEO tab: visits from each AI tool and what came next, by month. Sources: Google Analytics, HubSpot. 37 rows.
 - [aeo_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_by_week.csv): AEO tab: visits from each AI tool and what came next, by week. Sources: Google Analytics, HubSpot. 120 rows.
 - [aeo_chatgpt_hub.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/aeo_chatgpt_hub.csv): AEO tab: ChatGPT Business Hub mentions of Opsera and clicks through, by week (Tuesday to Monday), entered by hand as the Hub reports them. A partial_data_through date marks a week still running, with numbers only up to that day. An empty clicks cell means the Hub didn't show clicks for that week. OpenAI revises past numbers, so each week is recorded as first read. Source: ChatGPT Business Hub. 5 rows.
@@ -173,15 +173,15 @@ Paid means sponsored posts. LinkedIn's own sheets disagree on reposts, so we lea
 - [linkedin_exec_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_by_week.csv): LinkedIn exec tab (Kumar Chivukula's profile), by week. Source: LinkedIn exports, dates in UTC. 25 rows.
 - [linkedin_exec_exports.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_exports.csv): Each LinkedIn export of Kumar's profile as LinkedIn gave it. People reached doesn't add up across days. Source: LinkedIn exports. 14 rows.
 - [linkedin_exec_post_list.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_post_list.csv): Each of Kumar's own LinkedIn posts since 1 Jul 2026 with reactions and comments. Source: his public profile, read with Apify. 40 rows.
-- [linkedin_exec_posts_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_posts_by_month.csv): Kumar's own posts and reposts by month (UTC), 2 separate counts. Source: Kumar's public LinkedIn profile, read with Apify, checked 2026-12-21. 6 rows.
+- [linkedin_exec_posts_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_exec_posts_by_month.csv): Kumar's own posts and reposts by month (UTC), 2 separate counts. Source: Kumar's public LinkedIn profile, read with Apify, checked 2026-12-22. 6 rows.
 
 ## LinkedIn to website tab
 
 From a LinkedIn post to the demo form, by account. Visits are matched to posts by the UTM tags on the post's link: utm_content brand-post (or utm_campaign brand-page, the profile button) is the brand page, utm_content kumar (or utm_campaign kumar, or the source "Kumar LinkedIn" on HubSpot-tracked links) is Kumar, utm_content vishnu is other Opsera people, paid mediums are LinkedIn ads, and everything else is "LinkedIn, account unknown". Tagged links started on 27 Oct 2026 for the brand page and 17 Nov 2026 for Kumar. Product pages are the site menu's: /software-factory, /forge, /unified-insights, /agents, /agentic-devops, /salesforce-devops and /brickforge. Times seen and clicks come from LinkedIn, visits and steps from Google Analytics: never add them together, and never add the brand page and Kumar together. Brand page clicks are every click on a post; Kumar's are visits to links, only for his 3 latest posts.
 
 - [linkedin_to_site_posts.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_posts.csv): LinkedIn to website tab: each brand page and Kumar post with times seen and clicks (LinkedIn) and the opsera.ai links in it with their tags (read with Apify). 85 rows.
-- [linkedin_to_site_steps.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_steps.csv): LinkedIn to website tab: visits from LinkedIn that opened a product page, /demo and sent the demo form, by day, account and tag. Source: Google Analytics. 100 rows.
-- linkedin_to_site_visits, split to stay small: LinkedIn to website tab: visits from LinkedIn by day, account, tag (campaign / content) and landing page, 2026-08-22 to 2026-12-20. Source: Google Analytics. Parts: [2026-Q3](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits_2026-Q3.csv), [2026-Q4](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits_2026-Q4.csv).
+- [linkedin_to_site_steps.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_steps.csv): LinkedIn to website tab: visits from LinkedIn that opened a product page, /demo and sent the demo form, by day, account and tag. Source: Google Analytics. 101 rows.
+- linkedin_to_site_visits, split to stay small: LinkedIn to website tab: visits from LinkedIn by day, account, tag (campaign / content) and landing page, 2026-08-23 to 2026-12-21. Source: Google Analytics. Parts: [2026-Q3](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits_2026-Q3.csv), [2026-Q4](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/linkedin_to_site_visits_2026-Q4.csv).
 
 ## LinkedIn visits to opsera.ai
 
@@ -198,7 +198,7 @@ We never add Shorts and long videos together.
 
 - [youtube_by_month.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/youtube_by_month.csv): YouTube tab, by month. Source: YouTube Analytics. 9 rows.
 - [youtube_by_week.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/youtube_by_week.csv): YouTube tab, by week. Source: YouTube Analytics. 38 rows.
-- [youtube_videos.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/youtube_videos.csv): Each video's views and watch time, 2026-04-01 to 2026-12-18. Source: YouTube Analytics. 196 rows.
+- [youtube_videos.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/youtube_videos.csv): Each video's views and watch time, 2026-04-01 to 2026-12-19. Source: YouTube Analytics. 196 rows.
 
 ## Pipeline tab
 

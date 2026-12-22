@@ -1,5 +1,5 @@
 {
- "written_on": "2026-12-21",
+ "written_on": "2026-12-22",
  "views": {
   "week": {
    "period": "14 to 20 Dec 2026",
@@ -129,8 +129,8 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "2,831",
-      "cur": 2831,
+      "value": "2,832",
+      "cur": 2832,
       "prev": 3725,
       "before": "3,725",
       "change_pct": -24.0,
@@ -162,7 +162,7 @@
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 2831
+       "value": 2832
       }
      ]
     },
@@ -172,46 +172,46 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "7 to 13 Dec 2026",
-     "period_before": "30 Nov to 6 Dec 2026",
+     "period": "14 to 20 Dec 2026",
+     "period_before": "7 to 13 Dec 2026",
      "notable": true,
      "main": {
-      "key": "times_shown",
-      "label": "Times Google showed our pages",
-      "value": "160,122",
-      "cur": 160122,
-      "prev": 130410,
-      "before": "130,410",
-      "change_pct": 22.8,
-      "good": true,
+      "key": "clicks",
+      "label": "Clicks from Google search",
+      "value": "567",
+      "cur": 567,
+      "prev": 691,
+      "before": "691",
+      "change_pct": -17.9,
+      "good": false,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
       {
-       "week": "2 to 8 Nov 2026",
-       "value": 101781
-      },
-      {
        "week": "9 to 15 Nov 2026",
-       "value": 111839
+       "value": 637
       },
       {
        "week": "16 to 22 Nov 2026",
-       "value": 107297
+       "value": 585
       },
       {
        "week": "23 to 29 Nov 2026",
-       "value": 108734
+       "value": 514
       },
       {
        "week": "30 Nov to 6 Dec 2026",
-       "value": 130410
+       "value": 612
       },
       {
        "week": "7 to 13 Dec 2026",
-       "value": 160122
+       "value": 691
+      },
+      {
+       "week": "14 to 20 Dec 2026",
+       "value": 567
       }
      ]
     },
@@ -640,27 +640,23 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "1 to 19 Dec 2026",
-     "period_before": "1 to 19 Nov 2026",
+     "period": "1 to 20 Dec 2026",
+     "period_before": "1 to 20 Nov 2026",
      "notable": true,
      "main": {
       "key": "times_shown",
       "label": "Times Google showed our pages",
-      "value": "369,453",
-      "cur": 369453,
-      "prev": 301452,
-      "before": "301,452",
-      "change_pct": 22.6,
+      "value": "379,852",
+      "cur": 379852,
+      "prev": 314159,
+      "before": "314,159",
+      "change_pct": 20.9,
       "good": true,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "2 to 8 Nov 2026",
-       "value": 101781
-      },
       {
        "week": "9 to 15 Nov 2026",
        "value": 111839
@@ -680,6 +676,10 @@
       {
        "week": "7 to 13 Dec 2026",
        "value": 160122
+      },
+      {
+       "week": "14 to 20 Dec 2026",
+       "value": 108033
       }
      ]
     },
@@ -878,17 +878,17 @@
      "tab": "youtube",
      "source": "YouTube Analytics",
      "note": null,
-     "period": "1 to 18 Dec 2026",
-     "period_before": "1 to 18 Nov 2026",
+     "period": "1 to 19 Dec 2026",
+     "period_before": "1 to 19 Nov 2026",
      "notable": true,
      "main": {
       "key": "long_video_views",
       "label": "Long video views",
-      "value": "782",
-      "cur": 782,
-      "prev": 401,
-      "before": "401",
-      "change_pct": 95.0,
+      "value": "795",
+      "cur": 795,
+      "prev": 437,
+      "before": "437",
+      "change_pct": 81.9,
       "good": true,
       "min_change_pct": 15
      },
@@ -1096,8 +1096,8 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "21,315",
-      "cur": 21315,
+      "value": "21,316",
+      "cur": 21316,
       "prev": 11979,
       "before": "11,979",
       "change_pct": 77.9,
@@ -1129,7 +1129,7 @@
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 2831
+       "value": 2832
       }
      ]
     },
@@ -1139,27 +1139,23 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "1 Nov to 19 Dec 2026",
-     "period_before": "1 Aug to 18 Sep 2026",
+     "period": "1 Nov to 20 Dec 2026",
+     "period_before": "1 Aug to 19 Sep 2026",
      "notable": true,
      "main": {
       "key": "times_shown",
       "label": "Times Google showed our pages",
-      "value": "830,134",
-      "cur": 830134,
-      "prev": 1326676,
-      "before": "1,326,676",
-      "change_pct": -37.4,
+      "value": "840,533",
+      "cur": 840533,
+      "prev": 1337930,
+      "before": "1,337,930",
+      "change_pct": -37.2,
       "good": false,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "2 to 8 Nov 2026",
-       "value": 101781
-      },
       {
        "week": "9 to 15 Nov 2026",
        "value": 111839
@@ -1179,6 +1175,10 @@
       {
        "week": "7 to 13 Dec 2026",
        "value": 160122
+      },
+      {
+       "week": "14 to 20 Dec 2026",
+       "value": 108033
       }
      ]
     },
@@ -1412,17 +1412,17 @@
      "tab": "youtube",
      "source": "YouTube Analytics",
      "note": null,
-     "period": "1 Nov to 18 Dec 2026",
-     "period_before": "1 Aug to 17 Sep 2026",
+     "period": "1 Nov to 19 Dec 2026",
+     "period_before": "1 Aug to 18 Sep 2026",
      "notable": true,
      "main": {
       "key": "long_video_views",
       "label": "Long video views",
-      "value": "1,552",
-      "cur": 1552,
-      "prev": 522,
-      "before": "522",
-      "change_pct": 197.3,
+      "value": "1,565",
+      "cur": 1565,
+      "prev": 526,
+      "before": "526",
+      "change_pct": 197.5,
       "good": true,
       "min_change_pct": 15
      },
@@ -1459,13 +1459,13 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Long video views up 197.3%",
+     "Long video views up 197.5%",
      "Visits from AI tools up 147.4%",
      "Content page visits up 143.8%"
     ],
     "attention": [
      "Times the company page's posts were seen down 62%",
-     "Times Google showed our pages down 37.4%",
+     "Times Google showed our pages down 37.2%",
      "Marketing sourced deals down 25%"
     ],
     "do": []
@@ -1634,8 +1634,8 @@
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "36,987",
-      "cur": 36987,
+      "value": "36,988",
+      "cur": 36988,
       "prev": 22402,
       "before": "22,402",
       "change_pct": 65.1,
@@ -1667,7 +1667,7 @@
       },
       {
        "week": "14 to 20 Dec 2026",
-       "value": 2831
+       "value": 2832
       }
      ]
     },
@@ -1677,27 +1677,23 @@
      "tab": "search",
      "source": "Search Console",
      "note": null,
-     "period": "20 Sep to 19 Dec 2026",
-     "period_before": "21 Jun to 19 Sep 2026",
+     "period": "21 Sep to 20 Dec 2026",
+     "period_before": "22 Jun to 20 Sep 2026",
      "notable": true,
      "main": {
       "key": "times_shown",
       "label": "Times Google showed our pages",
-      "value": "1,439,170",
-      "cur": 1439170,
-      "prev": 3138771,
-      "before": "3,138,771",
-      "change_pct": -54.1,
+      "value": "1,435,344",
+      "cur": 1435344,
+      "prev": 3109263,
+      "before": "3,109,263",
+      "change_pct": -53.8,
       "good": false,
       "min_change_pct": 15
      },
      "why": null,
      "do": null,
      "trend": [
-      {
-       "week": "2 to 8 Nov 2026",
-       "value": 101781
-      },
       {
        "week": "9 to 15 Nov 2026",
        "value": 111839
@@ -1717,6 +1713,10 @@
       {
        "week": "7 to 13 Dec 2026",
        "value": 160122
+      },
+      {
+       "week": "14 to 20 Dec 2026",
+       "value": 108033
       }
      ]
     },
@@ -1889,17 +1889,17 @@
      "tab": "youtube",
      "source": "YouTube Analytics",
      "note": null,
-     "period": "19 Sep to 18 Dec 2026",
-     "period_before": "20 Jun to 18 Sep 2026",
+     "period": "20 Sep to 19 Dec 2026",
+     "period_before": "21 Jun to 19 Sep 2026",
      "notable": true,
      "main": {
       "key": "long_video_views",
       "label": "Long video views",
-      "value": "2,108",
-      "cur": 2108,
-      "prev": 992,
-      "before": "992",
-      "change_pct": 112.5,
+      "value": "2,115",
+      "cur": 2115,
+      "prev": 987,
+      "before": "987",
+      "change_pct": 114.3,
       "good": true,
       "min_change_pct": 15
      },
@@ -1936,12 +1936,12 @@
    "by_claude": false,
    "boxes": {
     "well": [
-     "Long video views up 112.5%",
+     "Long video views up 114.3%",
      "Content page visits up 108.6%",
      "Meetings held with marketing contacts up 107.7%"
     ],
     "attention": [
-     "Times Google showed our pages down 54.1%"
+     "Times Google showed our pages down 53.8%"
     ],
     "do": []
    }

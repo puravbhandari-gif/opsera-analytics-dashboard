@@ -1,8 +1,8 @@
 {
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
- "start_date": "2026-08-22",
- "end_date": "2026-12-20",
- "pulled_at": "2026-12-21T10:55Z",
+ "start_date": "2026-08-23",
+ "end_date": "2026-12-21",
+ "pulled_at": "2026-12-22T05:55Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -21,22 +21,6 @@
   "kumar": "2026-12-21"
  },
  "landed": [
-  [
-   "2026-08-22",
-   "unknown",
-   "",
-   "/",
-   1,
-   1
-  ],
-  [
-   "2026-08-22",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1,
-   0
-  ],
   [
    "2026-08-23",
    "unknown",
@@ -5225,8 +5209,16 @@
    "2026-12-20",
    "brand",
    "brand-page / flutter-2026-recap",
+   "(not set)",
+   1,
+   0
+  ],
+  [
+   "2026-12-20",
+   "brand",
+   "brand-page / flutter-2026-recap",
    "/",
-   2,
+   1,
    1
   ],
   [
@@ -5244,23 +5236,41 @@
    "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
    1,
    0
+  ],
+  [
+   "2026-12-21",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/",
+   1,
+   0
+  ],
+  [
+   "2026-12-21",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/events/flutter-2026-recap",
+   1,
+   1
+  ],
+  [
+   "2026-12-21",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   2,
+   1
+  ],
+  [
+   "2026-12-21",
+   "kumar",
+   "kumar / profile-button",
+   "/forge",
+   2,
+   0
   ]
  ],
  "opened": [
-  [
-   "2026-08-22",
-   "unknown",
-   "",
-   "/",
-   1
-  ],
-  [
-   "2026-08-22",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1
-  ],
   [
    "2026-08-23",
    "unknown",
@@ -14297,6 +14307,34 @@
    "",
    "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
    1
+  ],
+  [
+   "2026-12-21",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/",
+   2
+  ],
+  [
+   "2026-12-21",
+   "brand",
+   "brand-page / flutter-2026-recap",
+   "/events/flutter-2026-recap",
+   1
+  ],
+  [
+   "2026-12-21",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   2
+  ],
+  [
+   "2026-12-21",
+   "kumar",
+   "kumar / profile-button",
+   "/forge",
+   3
   ]
  ],
  "steps": [
@@ -15097,6 +15135,14 @@
    "brand",
    "brand-page / flutter-2026-recap",
    2,
+   0,
+   0
+  ],
+  [
+   "2026-12-21",
+   "kumar",
+   "kumar / profile-button",
+   3,
    0,
    0
   ]

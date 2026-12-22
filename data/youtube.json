@@ -1,12 +1,12 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-12-20",
- "last_day_with_data": "2026-12-18",
- "pulled_at": "2026-12-21T15:07+05:30",
+ "end_date": "2026-12-21",
+ "last_day_with_data": "2026-12-19",
+ "pulled_at": "2026-12-22T11:21+05:30",
  "channel": {
-  "views": 4343,
-  "minutes": 5836,
+  "views": 4356,
+  "minutes": 5841,
   "subs_gained": 43,
   "subs_lost": 27,
   "subs_daily": [
@@ -1319,6 +1319,11 @@
     "date": "2026-12-18",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-12-19",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1419,7 +1424,7 @@
    }
   ],
   "search_terms_left_out": 2,
-  "search_views": 1787,
+  "search_views": 1793,
   "other_sites": [
    {
     "site": "iframely.net",
@@ -1712,13 +1717,19 @@
     "id": "TTAKoLTxqIQ",
     "title": "Opsera's New Brand Identity: The Hummingbird and Origami | Susmitha Vakkalanka, Opsera",
     "type": "long"
+   },
+   {
+    "date": "2026-12-21",
+    "id": "N96TQG1QEqg",
+    "title": "AI Predictions 2027: The Year of the Software Factory | Kumar Chivukula, Opsera",
+    "type": "unknown"
    }
   ]
  },
  "types": {
   "long": {
-   "views": 4326,
-   "minutes": 5835,
+   "views": 4339,
+   "minutes": 5840,
    "avg_seconds": 104,
    "daily": [
     {
@@ -3292,6 +3303,12 @@
      "type": "long",
      "views": 23,
      "minutes": 39
+    },
+    {
+     "date": "2026-12-19",
+     "type": "long",
+     "views": 13,
+     "minutes": 5
     }
    ],
    "videos": [
@@ -3326,7 +3343,7 @@
     {
      "id": "MHJH12_8jtQ",
      "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
-     "views": 114,
+     "views": 118,
      "minutes": 140,
      "avg_seconds": 169
     },
@@ -3387,6 +3404,13 @@
      "avg_seconds": 91
     },
     {
+     "id": "OO8Nj_Z0g4A",
+     "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
+     "views": 69,
+     "minutes": 46,
+     "avg_seconds": 140
+    },
+    {
      "id": "k1gbs62f0F0",
      "title": "Kumar Chivukula on the AI SDLC at GitHub Universe 2026",
      "views": 68,
@@ -3401,13 +3425,6 @@
      "avg_seconds": 28
     },
     {
-     "id": "OO8Nj_Z0g4A",
-     "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
-     "views": 65,
-     "minutes": 43,
-     "avg_seconds": 167
-    },
-    {
      "id": "aZjMAfIbgMY",
      "title": "Amazon Q and Opsera: Scaling and Governing the AI-Driven Development Lifecycle",
      "views": 64,
@@ -3417,7 +3434,7 @@
     {
      "id": "2hODmiViPio",
      "title": "Monolith to Modern: Unlocking Legacy Treasure with the Software Factory | Flutter 2026",
-     "views": 56,
+     "views": 57,
      "minutes": 159,
      "avg_seconds": 452
     },
@@ -3480,9 +3497,9 @@
     {
      "id": "_7K0TxJZHHs",
      "title": "Claude Code Security Audit with Markdown and HTML Reports | Opsera",
-     "views": 45,
-     "minutes": 22,
-     "avg_seconds": 36
+     "views": 47,
+     "minutes": 23,
+     "avg_seconds": 35
     },
     {
      "id": "iBa8cXPLJk8",
@@ -3751,18 +3768,18 @@
      "avg_seconds": 95
     },
     {
+     "id": "QgCaPaxP_yI",
+     "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
+     "views": 19,
+     "minutes": 7,
+     "avg_seconds": 58
+    },
+    {
      "id": "KHPIcKFUAEo",
      "title": "Salesforce Code Review: Pull Request Validation Dashboard in Opsera",
      "views": 18,
      "minutes": 14,
      "avg_seconds": 54
-    },
-    {
-     "id": "QgCaPaxP_yI",
-     "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
-     "views": 18,
-     "minutes": 7,
-     "avg_seconds": 67
     },
     {
      "id": "S0KTo3VSwd0",
@@ -3954,6 +3971,13 @@
      "avg_seconds": 40
     },
     {
+     "id": "5hn7Hg2krD0",
+     "title": "Data Engineering DevOps: Automation Strategies for Modern Analytics (TDWI Webinar)",
+     "views": 11,
+     "minutes": 93,
+     "avg_seconds": 559
+    },
+    {
      "id": "7HAKuKhJ5e4",
      "title": "Webinar | DevSecOps at Workday: Shift Left Security Across Hundreds of Pipelines",
      "views": 11,
@@ -4001,13 +4025,6 @@
      "views": 11,
      "minutes": 29,
      "avg_seconds": 179
-    },
-    {
-     "id": "5hn7Hg2krD0",
-     "title": "Data Engineering DevOps: Automation Strategies for Modern Analytics (TDWI Webinar)",
-     "views": 10,
-     "minutes": 91,
-     "avg_seconds": 611
     },
     {
      "id": "EKB9DfOWJnc",
@@ -4662,21 +4679,21 @@
     }
    ],
    "videos_listed": {
-    "views": 4250,
-    "minutes": 5641
+    "views": 4263,
+    "minutes": 5647
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1774
+     "views": 1780
     },
     {
      "source": "Direct or unknown",
-     "views": 484
+     "views": 486
     },
     {
      "source": "Google",
-     "views": 459
+     "views": 462
     },
     {
      "source": "Subscribers' home feeds",
@@ -4692,11 +4709,11 @@
     },
     {
      "source": "Suggested videos",
-     "views": 244
+     "views": 245
     },
     {
      "source": "Playlists",
-     "views": 228
+     "views": 229
     },
     {
      "source": "Other YouTube pages",

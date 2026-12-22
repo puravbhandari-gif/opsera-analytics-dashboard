@@ -11,12 +11,12 @@
  ],
  "spellings": {
   "opsera": {
-   "clicks": 7775,
-   "times_shown": 33029
+   "clicks": 7789,
+   "times_shown": 33065
   },
   "ospera": {
    "clicks": 280,
-   "times_shown": 3738
+   "times_shown": 3746
   },
   "opsea": {
    "clicks": 0,
@@ -24,11 +24,11 @@
   },
   "opser": {
    "clicks": 1,
-   "times_shown": 47
+   "times_shown": 48
   },
   "opsra": {
    "clicks": 0,
-   "times_shown": 41
+   "times_shown": 43
   },
   "opsyra": {
    "clicks": 1,
@@ -470,7 +470,7 @@
   },
   "give me customer stories for opsera.ai": {
    "clicks": 0,
-   "times_shown": 19437
+   "times_shown": 19438
   },
   "opsera cursor partnership may 2026": {
    "clicks": 0,
@@ -654,7 +654,7 @@
   },
   "plandek vs opsera unified insights for github for delivery analytics": {
    "clicks": 0,
-   "times_shown": 745
+   "times_shown": 746
   },
   "site:docs.opsera.ai": {
    "clicks": 0,
@@ -702,7 +702,7 @@
   },
   "is opsera and gearset the same thing": {
    "clicks": 0,
-   "times_shown": 249
+   "times_shown": 259
   },
   "is opsera enterprise-ready and who actually uses it": {
    "clicks": 0,
@@ -746,7 +746,7 @@
   },
   "snyk integration site:opsera.io": {
    "clicks": 0,
-   "times_shown": 21
+   "times_shown": 22
   },
   "\"kumar chivukula\" opsera -site:opsera.ai -site:linkedin.com after:2026-07-01": {
    "clicks": 0,
@@ -818,8 +818,8 @@
   "from": "2026-10-01",
   "rule": "direct visits that weren't engaged"
  },
- "search_last_day": "2026-12-19",
- "visits_last_day": "2026-12-20",
+ "search_last_day": "2026-12-20",
+ "visits_last_day": "2026-12-21",
  "markers": [
   {
    "date": "2026-09-30",
@@ -965,14 +965,14 @@
   },
   {
    "month": "2026-12",
-   "to": "2026-12-19",
-   "clicks": 390,
-   "times_shown": 1438,
+   "to": "2026-12-20",
+   "clicks": 404,
+   "times_shown": 1485,
    "before": {
     "from": "2026-11-01",
-    "to": "2026-11-19",
-    "clicks": 365,
-    "times_shown": 4178
+    "to": "2026-11-20",
+    "clicks": 379,
+    "times_shown": 4234
    }
   }
  ],
@@ -1309,42 +1309,36 @@
   },
   {
    "month": "2026-12",
-   "to": "2026-12-20",
+   "to": "2026-12-21",
    "organic": {
-    "us": 947,
-    "india": 721,
-    "rest": 1395
+    "us": 990,
+    "india": 765,
+    "rest": 1457
    },
    "direct": {
-    "us": 2225,
-    "india": 310,
-    "rest": 1223
+    "us": 2340,
+    "india": 338,
+    "rest": 1274
    },
-   "robots": 998,
+   "robots": 1018,
    "before": {
     "from": "2026-11-01",
-    "to": "2026-11-20",
+    "to": "2026-11-21",
     "organic": {
-     "us": 791,
-     "india": 567,
-     "rest": 1024
+     "us": 804,
+     "india": 574,
+     "rest": 1053
     },
     "direct": {
-     "us": 2393,
-     "india": 197,
-     "rest": 1510
+     "us": 2451,
+     "india": 199,
+     "rest": 1550
     },
-    "robots": 1207
+    "robots": 1259
    }
   }
  ],
  "brand_weeks": [
-  {
-   "from": "2026-09-07",
-   "to": "2026-09-13",
-   "clicks": 161,
-   "times_shown": 463
-  },
   {
    "from": "2026-09-14",
    "to": "2026-09-20",
@@ -1422,6 +1416,12 @@
    "to": "2026-12-13",
    "clicks": 155,
    "times_shown": 609
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "clicks": 167,
+   "times_shown": 532
   }
  ],
  "opsera_alone": [
@@ -1636,21 +1636,21 @@
   },
   {
    "month": "2026-12",
-   "to": "2026-12-19",
-   "clicks": 277,
-   "times_shown": 730,
-   "position": 2.8726,
+   "to": "2026-12-20",
+   "clicks": 286,
+   "times_shown": 748,
+   "position": 2.8275,
    "us": {
-    "clicks": 122,
-    "times_shown": 356
+    "clicks": 125,
+    "times_shown": 363
    },
    "india": {
-    "clicks": 107,
-    "times_shown": 234
+    "clicks": 108,
+    "times_shown": 240
    },
    "outside": {
-    "clicks": 48,
-    "times_shown": 140
+    "clicks": 53,
+    "times_shown": 145
    }
   }
  ],
@@ -1745,11 +1745,11 @@
   },
   {
    "month": "2026-12",
-   "to": "2026-12-19",
-   "all": 459,
-   "brand": 173,
+   "to": "2026-12-20",
+   "all": 465,
+   "brand": 177,
    "other": 54,
-   "private": 232
+   "private": 234
   }
  ],
  "google_months": [
@@ -1821,9 +1821,9 @@
   },
   {
    "month": "2026-12",
-   "to": "2026-12-20",
-   "all": 2947,
-   "us": 886
+   "to": "2026-12-21",
+   "all": 3083,
+   "us": 919
   }
  ],
  "google_weeks": [
@@ -1908,8 +1908,8 @@
   {
    "from": "2026-12-14",
    "to": "2026-12-20",
-   "all": 966,
-   "us": 242
+   "all": 979,
+   "us": 243
   }
  ],
  "google_peak": {
@@ -2012,8 +2012,8 @@
   {
    "from": "2026-12-14",
    "to": "2026-12-20",
-   "direct": 1171,
-   "us": 689,
+   "direct": 1180,
+   "us": 691,
    "robots": 313
   }
  ],
@@ -2173,5 +2173,5 @@
    "total": 154
   }
  ],
- "pulled_at": "2026-12-21T09:51Z"
+ "pulled_at": "2026-12-22T06:03Z"
 }
