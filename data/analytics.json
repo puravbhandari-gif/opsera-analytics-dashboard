@@ -1,18 +1,18 @@
 {
  "start_date": "2026-04-01",
  "end_date": "2026-12-21",
- "pulled_at": "2026-12-22T12:32+05:30",
+ "pulled_at": "2026-12-22T12:51+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286)",
  "time_zone": "America/Los_Angeles",
  "totals": {
-  "sessions": 106217,
+  "sessions": 106421,
   "totalUsers": 83526,
   "engagedSessions": 35816,
   "userEngagementDuration": 1807263
  },
  "split_sums": {
-  "daily": 104061,
-  "channels": 104765
+  "daily": 104069,
+  "channels": 104791
  },
  "daily": [
   {
@@ -1865,8 +1865,8 @@
   },
   {
    "date": "2026-12-21",
-   "sessions": 390,
-   "totalUsers": 335,
+   "sessions": 398,
+   "totalUsers": 342,
    "engagedSessions": 115,
    "userEngagementDuration": 5449
   }
@@ -1874,17 +1874,17 @@
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 35872,
-   "totalUsers": 32155,
+   "sessions": 35886,
+   "totalUsers": 32164,
    "engagedSessions": 10118,
-   "averageSessionDuration": 60.026020999247336
+   "averageSessionDuration": 60.00260339087667
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 29828,
-   "totalUsers": 18553,
+   "sessions": 29840,
+   "totalUsers": 18554,
    "engagedSessions": 15072,
-   "averageSessionDuration": 168.24286941870054
+   "averageSessionDuration": 168.17521142831768
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -2320,6 +2320,12 @@
    "engagedSessions": 37
   },
   {
+   "date": "2026-12-21",
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 226,
+   "engagedSessions": 43
+  },
+  {
    "date": "2026-11-17",
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 225,
@@ -2360,12 +2366,6 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 221,
    "engagedSessions": 46
-  },
-  {
-   "date": "2026-12-21",
-   "sessionDefaultChannelGroup": "Direct",
-   "sessions": 221,
-   "engagedSessions": 43
   },
   {
    "date": "2026-12-02",
@@ -3136,6 +3136,12 @@
    "engagedSessions": 83
   },
   {
+   "date": "2026-12-21",
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 140,
+   "engagedSessions": 61
+  },
+  {
    "date": "2026-06-24",
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 139,
@@ -3188,12 +3194,6 @@
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 137,
    "engagedSessions": 59
-  },
-  {
-   "date": "2026-12-21",
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 137,
-   "engagedSessions": 61
   },
   {
    "date": "2026-07-24",
@@ -13197,19 +13197,19 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "sessionMedium": "(none)",
-   "sessions": 35872,
-   "totalUsers": 32155,
+   "sessions": 35886,
+   "totalUsers": 32164,
    "engagedSessions": 10118,
-   "averageSessionDuration": 60.02602099924732
+   "averageSessionDuration": 60.00260339087667
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "google",
    "sessionMedium": "organic",
-   "sessions": 28231,
-   "totalUsers": 17646,
+   "sessions": 28237,
+   "totalUsers": 17647,
    "engagedSessions": 14240,
-   "averageSessionDuration": 168.32800133558854
+   "averageSessionDuration": 168.2922337962602
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -13260,10 +13260,10 @@
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "bing",
    "sessionMedium": "organic",
-   "sessions": 1260,
-   "totalUsers": 692,
+   "sessions": 1261,
+   "totalUsers": 693,
    "engagedSessions": 613,
-   "averageSessionDuration": 169.71070199126984
+   "averageSessionDuration": 169.5761177708168
   },
   {
    "sessionDefaultChannelGroup": "Email",
@@ -18813,7 +18813,7 @@
  "pages": [
   {
    "page": "/",
-   "views": 29692,
+   "views": 29696,
    "engagement_seconds": 395294
   },
   {
@@ -19178,7 +19178,7 @@
   },
   {
    "page": "/blog/cobol-modernization",
-   "views": 324,
+   "views": 325,
    "engagement_seconds": 7528
   },
   {
@@ -19613,7 +19613,7 @@
   },
   {
    "page": "/blog/ai-agent-guardrails-ontologies",
-   "views": 87,
+   "views": 88,
    "engagement_seconds": 2071
   },
   {
@@ -20217,6 +20217,11 @@
    "engagement_seconds": 247
   },
   {
+   "page": "/blog/mainframe-modernization-ai",
+   "views": 38,
+   "engagement_seconds": 123
+  },
+  {
    "page": "/forge/modernization/perl-to-python",
    "views": 38,
    "engagement_seconds": 1091
@@ -20270,11 +20275,6 @@
    "page": "/blog/context-engineering-ai-coding",
    "views": 37,
    "engagement_seconds": 295
-  },
-  {
-   "page": "/blog/mainframe-modernization-ai",
-   "views": 37,
-   "engagement_seconds": 123
   },
   {
    "page": "/forge/modernization/cobol-to-java",
@@ -57099,14 +57099,14 @@
   {
    "date": "2026-12-21",
    "channel": "all",
-   "visits": 390,
+   "visits": 398,
    "demo_page": 5,
    "demo_form": 0
   },
   {
    "date": "2026-12-21",
    "channel": "direct",
-   "visits": 221,
+   "visits": 226,
    "demo_page": 3,
    "demo_form": 0
   },
@@ -57134,7 +57134,7 @@
   {
    "date": "2026-12-21",
    "channel": "search",
-   "visits": 124,
+   "visits": 126,
    "demo_page": 0,
    "demo_form": 0
   }
@@ -65029,7 +65029,7 @@
     {
      "date": "2026-12-21",
      "bot": "OAI-SearchBot",
-     "visits": 29
+     "visits": 32
     },
     {
      "date": "2026-12-21",
@@ -65141,7 +65141,7 @@
     {
      "page": "/",
      "bot": "OAI-SearchBot",
-     "visits": 1151
+     "visits": 1152
     },
     {
      "page": "/customer-stories",
@@ -65196,7 +65196,7 @@
     {
      "page": "/salesforce-devops",
      "bot": "OAI-SearchBot",
-     "visits": 567
+     "visits": 568
     },
     {
      "page": "/agents",
@@ -79924,6 +79924,11 @@
      "visits": 1
     },
     {
+     "page": "/blog/claude-code-alternative",
+     "bot": "OAI-SearchBot",
+     "visits": 1
+    },
+    {
      "page": "/blog/claude-mythos-vulnerability",
      "bot": "Amazonbot",
      "visits": 1
@@ -90551,7 +90556,7 @@
  "google_search_visits": [
   {
    "kind": "new",
-   "visits": 17087,
+   "visits": 17089,
    "engaged": 10136
   },
   {
