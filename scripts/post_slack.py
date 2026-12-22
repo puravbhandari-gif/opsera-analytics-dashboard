@@ -81,9 +81,13 @@ def message():
     visits, engaged = both(ga["daily"], "sessions"), both(ga["daily"], "engagedSessions")
     robots = both(ga.get("email_robots_daily", []), "robots")   # the dashboard's "Without email robots" rule
     without = [v - r for v, r in zip(visits, robots)]
+    # Engaged visits leave out engaged email link checkers too, the same as the dashboard (Purav, 22 Dec 2026): on 16 Dec
+    # 1,156 of the 1,202 engaged email visits came from data-centre towns, 4 New Jersey towns or no known city
+    engaged_robots = both(ga.get("email_robots_daily", []), "engaged_robots")
+    engaged = [e - r for e, r in zip(engaged, engaged_robots)]
     if engaged[0] > visits[0] or engaged[1] > visits[1]:
         stop("engaged visits are higher than all visits, which can't be right.")
-    if min(without) < 0:
+    if min(without) < 0 or min(engaged) < 0:
         stop("there are more email robot visits than visits, which can't be right.")
     demos = both(demo["daily"], "requests")
     clicks = both(gsc["daily"], "clicks")
@@ -99,7 +103,7 @@ def message():
         # No "Website visits" line with robots (Purav, 24 Nov 2026): the newsletter goes every 2 weeks and its link checkers
         # inflate it each time. SLACK_NOTE, for one post, adds a line under the numbers (moved there 2 Dec 2026).
         line("Website visits without email robots", *without, "Google Analytics"),
-        line("Engaged visits", *engaged, "Google Analytics"),
+        line("Engaged visits without email robots", *engaged, "Google Analytics"),
         line("Demo requests", *demos, "HubSpot, people added to the DG-Demo Requests campaign"),
         line("Clicks from Google search", *clicks, "Search Console"),
         line("Meetings held with marketing contacts", *meetings, f"HubSpot, updated {day_name(hub_day)}"),
