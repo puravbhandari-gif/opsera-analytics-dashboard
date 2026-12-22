@@ -1,18 +1,18 @@
 {
  "start_date": "2026-04-01",
  "end_date": "2026-12-21",
- "pulled_at": "2026-12-22T11:18+05:30",
+ "pulled_at": "2026-12-22T11:40+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286)",
  "time_zone": "America/Los_Angeles",
  "totals": {
   "sessions": 106188,
   "totalUsers": 83526,
   "engagedSessions": 35816,
-  "userEngagementDuration": 1807167
+  "userEngagementDuration": 1807168
  },
  "split_sums": {
-  "daily": 104041,
-  "channels": 104710
+  "daily": 104047,
+  "channels": 104756
  },
  "daily": [
   {
@@ -1865,19 +1865,19 @@
   },
   {
    "date": "2026-12-21",
-   "sessions": 370,
-   "totalUsers": 316,
+   "sessions": 376,
+   "totalUsers": 322,
    "engagedSessions": 112,
-   "userEngagementDuration": 5353
+   "userEngagementDuration": 5354
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 35817,
-   "totalUsers": 32149,
+   "sessions": 35863,
+   "totalUsers": 32155,
    "engagedSessions": 10118,
-   "averageSessionDuration": 60.11624804696094
+   "averageSessionDuration": 60.0393321090539
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
@@ -1912,7 +1912,7 @@
    "sessions": 4240,
    "totalUsers": 2565,
    "engagedSessions": 2439,
-   "averageSessionDuration": 166.15013962028306
+   "averageSessionDuration": 166.1518500584906
   },
   {
    "sessionDefaultChannelGroup": "Paid Search",
@@ -2404,6 +2404,12 @@
    "engagedSessions": 23
   },
   {
+   "date": "2026-12-21",
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 208,
+   "engagedSessions": 41
+  },
+  {
    "date": "2026-12-03",
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 207,
@@ -2426,12 +2432,6 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessions": 205,
    "engagedSessions": 31
-  },
-  {
-   "date": "2026-12-21",
-   "sessionDefaultChannelGroup": "Direct",
-   "sessions": 203,
-   "engagedSessions": 41
   },
   {
    "date": "2026-10-22",
@@ -8884,6 +8884,12 @@
    "engagedSessions": 2
   },
   {
+   "date": "2026-12-21",
+   "sessionDefaultChannelGroup": "Organic Social",
+   "sessions": 8,
+   "engagedSessions": 2
+  },
+  {
    "date": "2026-04-03",
    "sessionDefaultChannelGroup": "Organic Social",
    "sessions": 7,
@@ -9170,12 +9176,6 @@
    "sessionDefaultChannelGroup": "Organic Social",
    "sessions": 7,
    "engagedSessions": 3
-  },
-  {
-   "date": "2026-12-21",
-   "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 7,
-   "engagedSessions": 2
   },
   {
    "date": "2026-04-10",
@@ -13197,10 +13197,10 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "sessionMedium": "(none)",
-   "sessions": 35817,
-   "totalUsers": 32149,
+   "sessions": 35863,
+   "totalUsers": 32155,
    "engagedSessions": 10118,
-   "averageSessionDuration": 60.11624804696095
+   "averageSessionDuration": 60.0393321090539
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
@@ -13305,10 +13305,10 @@
    "sessionDefaultChannelGroup": "Organic Social",
    "sessionSource": "linkedin",
    "sessionMedium": "social",
-   "sessions": 568,
+   "sessions": 569,
    "totalUsers": 231,
    "engagedSessions": 285,
-   "averageSessionDuration": 308.95976201232395
+   "averageSessionDuration": 308.42952035325135
   },
   {
    "sessionDefaultChannelGroup": "Organic Video",
@@ -18813,12 +18813,12 @@
  "pages": [
   {
    "page": "/",
-   "views": 29679,
+   "views": 29683,
    "engagement_seconds": 395209
   },
   {
    "page": "/forge",
-   "views": 4521,
+   "views": 4522,
    "engagement_seconds": 51413
   },
   {
@@ -20262,6 +20262,11 @@
    "engagement_seconds": 127
   },
   {
+   "page": "/blog/ai-native-software-factories-enterprise-delivery-jim-mercer-flutter-2026",
+   "views": 37,
+   "engagement_seconds": 239
+  },
+  {
    "page": "/blog/context-engineering-ai-coding",
    "views": 37,
    "engagement_seconds": 295
@@ -20295,11 +20300,6 @@
    "page": "/knowledge-base/core-devex-metrics/pull-request-cycle-time-mastering-the-metric-that-defines-engineering-velocity",
    "views": 37,
    "engagement_seconds": 555
-  },
-  {
-   "page": "/blog/ai-native-software-factories-enterprise-delivery-jim-mercer-flutter-2026",
-   "views": 36,
-   "engagement_seconds": 238
   },
   {
    "page": "/blog/claude-mythos-vulnerability",
@@ -29329,7 +29329,7 @@
    {
     "date": "2026-12-21",
     "group": "kumar",
-    "visits": 4,
+    "visits": 5,
     "engaged": 1
    }
   ],
@@ -29409,7 +29409,7 @@
    {
     "page": "/",
     "group": "kumar",
-    "visits": 64,
+    "visits": 65,
     "engaged": 36
    },
    {
@@ -40798,7 +40798,7 @@
     "date": "2026-12-21",
     "page": "/",
     "group": "kumar",
-    "visits": 2,
+    "visits": 3,
     "engaged": 1
    },
    {
@@ -43376,7 +43376,7 @@
    {
     "date": "2026-12-21",
     "group": "kumar",
-    "landed_home": 2,
+    "landed_home": 3,
     "home_then_demo": 0,
     "home_demo_form": 0,
     "any_demo": 0,
@@ -43421,6 +43421,15 @@
     "engaged": 16
    },
    {
+    "sessionSource": "linkedin",
+    "sessionMedium": "social",
+    "sessionCampaignName": "kumar",
+    "content": "customer-post",
+    "group": "kumar",
+    "visits": 53,
+    "engaged": 19
+   },
+   {
     "sessionSource": "Kumar LinkedIn",
     "sessionMedium": "(not set)",
     "sessionCampaignName": "43702534-DG-FY27-Gartner-MQ",
@@ -43437,15 +43446,6 @@
     "group": "untagged",
     "visits": 52,
     "engaged": 13
-   },
-   {
-    "sessionSource": "linkedin",
-    "sessionMedium": "social",
-    "sessionCampaignName": "kumar",
-    "content": "customer-post",
-    "group": "kumar",
-    "visits": 52,
-    "engaged": 19
    },
    {
     "sessionSource": "linkedin",
@@ -57099,14 +57099,14 @@
   {
    "date": "2026-12-21",
    "channel": "all",
-   "visits": 370,
+   "visits": 376,
    "demo_page": 4,
    "demo_form": 0
   },
   {
    "date": "2026-12-21",
    "channel": "direct",
-   "visits": 203,
+   "visits": 208,
    "demo_page": 2,
    "demo_form": 0
   },
@@ -57120,7 +57120,7 @@
   {
    "date": "2026-12-21",
    "channel": "linkedin",
-   "visits": 6,
+   "visits": 7,
    "demo_page": 0,
    "demo_form": 0
   },
@@ -65009,7 +65009,7 @@
     {
      "date": "2026-12-21",
      "bot": "ChatGPT-User",
-     "visits": 52
+     "visits": 55
     },
     {
      "date": "2026-12-21",
@@ -65029,17 +65029,17 @@
     {
      "date": "2026-12-21",
      "bot": "OAI-SearchBot",
-     "visits": 28
+     "visits": 29
     },
     {
      "date": "2026-12-21",
      "bot": "PerplexityBot",
-     "visits": 151
+     "visits": 154
     },
     {
      "date": "2026-12-21",
      "bot": "meta-externalagent",
-     "visits": 649
+     "visits": 658
     }
    ],
    "pages": [
@@ -65086,7 +65086,7 @@
     {
      "page": "/brickforge",
      "bot": "meta-externalagent",
-     "visits": 2718
+     "visits": 2719
     },
     {
      "page": "/blog",
@@ -65226,7 +65226,7 @@
     {
      "page": "/",
      "bot": "ChatGPT-User",
-     "visits": 478
+     "visits": 480
     },
     {
      "page": "/events",
@@ -65704,6 +65704,11 @@
      "visits": 61
     },
     {
+     "page": "/blog/ai-software-factory",
+     "bot": "meta-externalagent",
+     "visits": 61
+    },
+    {
      "page": "/blog/cleaning-up-the-mess-refactoring-with-ai-agents",
      "bot": "meta-externalagent",
      "visits": 61
@@ -65790,11 +65795,6 @@
     },
     {
      "page": "/blog/ai-sdlc",
-     "bot": "meta-externalagent",
-     "visits": 60
-    },
-    {
-     "page": "/blog/ai-software-factory",
      "bot": "meta-externalagent",
      "visits": 60
     },
@@ -66499,6 +66499,11 @@
      "visits": 38
     },
     {
+     "page": "/blog/opsera-raises-20m-in-series-b-funding",
+     "bot": "PerplexityBot",
+     "visits": 38
+    },
+    {
      "page": "/events/operationalized-productivity-scaling-and-governing-the-ai-dlc-with-amazon-q-and-opsera",
      "bot": "meta-externalagent",
      "visits": 38
@@ -66541,11 +66546,6 @@
     {
      "page": "/blog/jurassic-park-wasnt-ready-for-smart-dinosaurs-is-your-enterprise-ready-for-smart-agents",
      "bot": "meta-externalagent",
-     "visits": 37
-    },
-    {
-     "page": "/blog/opsera-raises-20m-in-series-b-funding",
-     "bot": "PerplexityBot",
      "visits": 37
     },
     {
@@ -66645,6 +66645,11 @@
     },
     {
      "page": "/about",
+     "bot": "ChatGPT-User",
+     "visits": 35
+    },
+    {
+     "page": "/about",
      "bot": "ClaudeBot",
      "visits": 35
     },
@@ -66672,11 +66677,6 @@
      "page": "/forge/modernization",
      "bot": "ClaudeBot",
      "visits": 35
-    },
-    {
-     "page": "/about",
-     "bot": "ChatGPT-User",
-     "visits": 34
     },
     {
      "page": "/blog/13-code-quality-metrics-that-you-must-track",
@@ -67229,6 +67229,11 @@
      "visits": 32
     },
     {
+     "page": "/newsroom/opsera-shares-devops-breakthroughs-and-ai-innovation-at-dreamforce-2025-announces-new-part",
+     "bot": "meta-externalagent",
+     "visits": 32
+    },
+    {
      "page": "/resources/comparison-guides/blitzy",
      "bot": "meta-externalagent",
      "visits": 32
@@ -67424,6 +67429,11 @@
      "visits": 31
     },
     {
+     "page": "/blog/solving-merge-conflicts-in-salesforce",
+     "bot": "meta-externalagent",
+     "visits": 31
+    },
+    {
      "page": "/blog/taking-control-of-github-security-how-opseras-advanced-security-dashboard-helps-you-manage-ris",
      "bot": "meta-externalagent",
      "visits": 31
@@ -67490,6 +67500,11 @@
     },
     {
      "page": "/devops-huddle",
+     "bot": "meta-externalagent",
+     "visits": 31
+    },
+    {
+     "page": "/events/github-universe",
      "bot": "meta-externalagent",
      "visits": 31
     },
@@ -67584,6 +67599,11 @@
      "visits": 31
     },
     {
+     "page": "/newsroom/opsera-hires-patty-hatter-as-president-and-chief-operating-officer",
+     "bot": "meta-externalagent",
+     "visits": 31
+    },
+    {
      "page": "/newsroom/opsera-raises-15m-for-its-continuous-devops-orchestration-platform",
      "bot": "meta-externalagent",
      "visits": 31
@@ -67595,11 +67615,6 @@
     },
     {
      "page": "/newsroom/opsera-recognized-in-2021-gartner-r-market-guide-for-devops-value-stream-management-platfo",
-     "bot": "meta-externalagent",
-     "visits": 31
-    },
-    {
-     "page": "/newsroom/opsera-shares-devops-breakthroughs-and-ai-innovation-at-dreamforce-2025-announces-new-part",
      "bot": "meta-externalagent",
      "visits": 31
     },
@@ -67794,6 +67809,11 @@
      "visits": 30
     },
     {
+     "page": "/blog/opsera-recognized-in-spring-2024-g2-reports",
+     "bot": "meta-externalagent",
+     "visits": 30
+    },
+    {
      "page": "/blog/opsera-soc2-compliance",
      "bot": "meta-externalagent",
      "visits": 30
@@ -67810,11 +67830,6 @@
     },
     {
      "page": "/blog/software-delivery-industry-experts-share-2022-trends-and-predictions",
-     "bot": "meta-externalagent",
-     "visits": 30
-    },
-    {
-     "page": "/blog/solving-merge-conflicts-in-salesforce",
      "bot": "meta-externalagent",
      "visits": 30
     },
@@ -67855,11 +67870,6 @@
     },
     {
      "page": "/blog/what-is-devsecops",
-     "bot": "meta-externalagent",
-     "visits": 30
-    },
-    {
-     "page": "/events/github-universe",
      "bot": "meta-externalagent",
      "visits": 30
     },
@@ -67919,17 +67929,17 @@
      "visits": 30
     },
     {
+     "page": "/newsroom/opsera-announces-salesforce-devops-3-0-capabilities-to-speed-deployment-time-and-maximize-",
+     "bot": "meta-externalagent",
+     "visits": 30
+    },
+    {
      "page": "/newsroom/opsera-continuous-orchestration-platform-for-next-gen-devops",
      "bot": "meta-externalagent",
      "visits": 30
     },
     {
      "page": "/newsroom/opsera-extends-unified-insights-and-actionable-intelligence-for-github-actions-workflows",
-     "bot": "meta-externalagent",
-     "visits": 30
-    },
-    {
-     "page": "/newsroom/opsera-hires-patty-hatter-as-president-and-chief-operating-officer",
      "bot": "meta-externalagent",
      "visits": 30
     },
@@ -68084,11 +68094,6 @@
      "visits": 29
     },
     {
-     "page": "/blog/opsera-recognized-in-spring-2024-g2-reports",
-     "bot": "meta-externalagent",
-     "visits": 29
-    },
-    {
      "page": "/blog/release-roundup-august-2024",
      "bot": "meta-externalagent",
      "visits": 29
@@ -68220,11 +68225,6 @@
     },
     {
      "page": "/newsroom/opsera-announces-new-patents-for-ai-powered-cloud-native-unified-devops-platform",
-     "bot": "meta-externalagent",
-     "visits": 29
-    },
-    {
-     "page": "/newsroom/opsera-announces-salesforce-devops-3-0-capabilities-to-speed-deployment-time-and-maximize-",
      "bot": "meta-externalagent",
      "visits": 29
     },
@@ -68649,6 +68649,11 @@
      "visits": 27
     },
     {
+     "page": "/blog/cloud-security-posture-management",
+     "bot": "PerplexityBot",
+     "visits": 26
+    },
+    {
      "page": "/blog/copado-vs-opsera-the-devops-showdown-salesforce-teams-deserve",
      "bot": "OAI-SearchBot",
      "visits": 26
@@ -68740,11 +68745,6 @@
     },
     {
      "page": "/blog/back-to-back-g2-users-name-opsera-a-high-performer-again-in-summer-2026",
-     "bot": "PerplexityBot",
-     "visits": 25
-    },
-    {
-     "page": "/blog/cloud-security-posture-management",
      "bot": "PerplexityBot",
      "visits": 25
     },
@@ -68949,6 +68949,11 @@
      "visits": 23
     },
     {
+     "page": "/blog/will-ai-ever-replace-your-dev-team-spoiler-not-quite",
+     "bot": "meta-externalagent",
+     "visits": 23
+    },
+    {
      "page": "/knowledge-base/ai-code-assistant-comparisons/github-copilot-vs-amazon-q-developer",
      "bot": "Bytespider",
      "visits": 23
@@ -69011,11 +69016,6 @@
     {
      "page": "/blog/what-is-ai-sdlc-and-the-software-factory-model",
      "bot": "PerplexityBot",
-     "visits": 22
-    },
-    {
-     "page": "/blog/will-ai-ever-replace-your-dev-team-spoiler-not-quite",
-     "bot": "meta-externalagent",
      "visits": 22
     },
     {
@@ -69814,6 +69814,11 @@
      "visits": 15
     },
     {
+     "page": "/knowledge-base/core-devex-metrics/what-is-developer-experience-devex-a-friendly-guide-for-engineers",
+     "bot": "PerplexityBot",
+     "visits": 15
+    },
+    {
      "page": "/newsroom/new-opsera-report-reveals-how-ai-is-transforming-software-delivery-and-driving-business-ou",
      "bot": "Claude-User",
      "visits": 15
@@ -69901,11 +69906,6 @@
     {
      "page": "/gated/template",
      "bot": "meta-externalagent",
-     "visits": 14
-    },
-    {
-     "page": "/knowledge-base/core-devex-metrics/what-is-developer-experience-devex-a-friendly-guide-for-engineers",
-     "bot": "PerplexityBot",
      "visits": 14
     },
     {
@@ -76464,6 +76464,11 @@
      "visits": 2
     },
     {
+     "page": "/blog/whats-new-at-opsera-smarter-merges-sharper-test-mapping-and-salesforce-visibility-all-in-one-u",
+     "bot": "OAI-SearchBot",
+     "visits": 2
+    },
+    {
      "page": "/blog/when-the-fix-becomes-the-failure",
      "bot": "CCBot",
      "visits": 2
@@ -82996,11 +83001,6 @@
     {
      "page": "/blog/whats-new-at-opsera-smarter-merges-sharper-test-mapping-and-salesforce-visibility-all-in-one-u",
      "bot": "ClaudeBot",
-     "visits": 1
-    },
-    {
-     "page": "/blog/whats-new-at-opsera-smarter-merges-sharper-test-mapping-and-salesforce-visibility-all-in-one-u",
-     "bot": "OAI-SearchBot",
      "visits": 1
     },
     {
@@ -90552,6 +90552,12 @@
    "where": "profile",
    "visits": 4,
    "engaged": 1
+  },
+  {
+   "date": "2026-12-21",
+   "where": "posts",
+   "visits": 1,
+   "engaged": 0
   }
  ],
  "email_robots_daily": [

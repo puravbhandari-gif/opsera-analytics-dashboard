@@ -2,7 +2,7 @@
  "source": "HubSpot",
  "start_date": "2026-04-01",
  "end_date": "2026-12-20",
- "pulled_at": "2026-12-22T11:22+05:30",
+ "pulled_at": "2026-12-22T11:44+05:30",
  "contacts_daily": [
   {
    "date": "2026-04-01",
@@ -10230,10 +10230,10 @@
     "sent_on": "2026-11-02",
     "subject": "{{ contact.firstname }} How's it going with Forge?",
     "kind": "AUTOMATED_EMAIL",
-    "sends": 220,
+    "sends": 224,
     "opens": 17,
     "clicks": 0,
-    "open_rate_pct": 7.8,
+    "open_rate_pct": 7.7,
     "click_rate_pct": 0.0,
     "campaign": "",
     "words": [
@@ -14217,7 +14217,7 @@
     ]
    },
    {
-    "people": 24488,
+    "people": 24490,
     "kind": "Active",
     "updated_on": "2026-07-31",
     "words": [
@@ -14446,7 +14446,7 @@
     ]
    },
    {
-    "people": 9782,
+    "people": 9783,
     "kind": "Active",
     "updated_on": "2026-07-06",
     "words": [
@@ -16034,7 +16034,7 @@
     ]
    },
    {
-    "people": 409,
+    "people": 410,
     "kind": "Active",
     "updated_on": "2026-08-12",
     "words": [
@@ -16555,18 +16555,6 @@
     ]
    },
    {
-    "people": 224,
-    "kind": "Active",
-    "updated_on": "2026-07-06",
-    "words": [
-     "f2200e9f",
-     "8c6e32a8",
-     "63e1d819",
-     "5a45cc6a",
-     "f691d28a"
-    ]
-   },
-   {
     "people": 223,
     "kind": "Active",
     "updated_on": "2026-09-21",
@@ -16575,6 +16563,18 @@
      "40293d93",
      "35648278",
      "8c911c01"
+    ]
+   },
+   {
+    "people": 223,
+    "kind": "Active",
+    "updated_on": "2026-07-06",
+    "words": [
+     "f2200e9f",
+     "8c6e32a8",
+     "63e1d819",
+     "5a45cc6a",
+     "f691d28a"
     ]
    },
    {
@@ -17534,6 +17534,15 @@
     ]
    },
    {
+    "people": 56,
+    "kind": "Active",
+    "updated_on": "2026-12-14",
+    "words": [
+     "f2200e9f",
+     "130573cc"
+    ]
+   },
+   {
     "people": 55,
     "kind": "Active",
     "updated_on": "2026-04-28",
@@ -17542,15 +17551,6 @@
      "827a7e1d",
      "1e801cec",
      "8c6e32a8"
-    ]
-   },
-   {
-    "people": 55,
-    "kind": "Active",
-    "updated_on": "2026-12-14",
-    "words": [
-     "f2200e9f",
-     "130573cc"
     ]
    },
    {

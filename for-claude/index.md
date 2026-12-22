@@ -53,7 +53,7 @@ Articles about Opsera, Catapult's quarterly report, open media opportunities and
 - [pr_catapult_report.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_catapult_report.csv): PR and media tab: Catapult's report for 1 Aug to 31 Oct 2026, as they reported it. 6 rows.
 - [pr_coverage.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_coverage.csv): PR and media tab: each article since 2026-07-01, checked 2026-12-22. "To review" means not confirmed yet. Visits: Google Analytics. Domain rating: Ahrefs. 111 rows.
 - [pr_opportunities.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_opportunities.csv): PR and media tab: open media opportunities from SamsonPR's tracker, read 2026-11-06. 7 rows.
-- [pr_share_of_voice.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_share_of_voice.csv): PR and media tab: news mentions of Opsera and 5 competitors by fiscal quarter, from 2026-07-01. Source: Google News, checked 2026-12-21. 18 rows.
+- [pr_share_of_voice.csv](https://puravbhandari-gif.github.io/opsera-analytics-dashboard/for-claude/pr_share_of_voice.csv): PR and media tab: news mentions of Opsera and 5 competitors by fiscal quarter, from 2026-07-01. Source: Google News, checked 2026-12-22. 18 rows.
 
 ## SEO and AEO view
 
