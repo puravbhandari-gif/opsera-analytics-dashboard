@@ -505,8 +505,8 @@
    }
   },
   "month": {
-   "period": "1 to 20 Dec 2026",
-   "period_before": "1 to 20 Nov 2026",
+   "period": "1 to 21 Dec 2026",
+   "period_before": "1 to 21 Nov 2026",
    "areas": [
     {
      "key": "pipeline",
@@ -528,8 +528,8 @@
      "tab": "leads",
      "source": "HubSpot DG-Demo Requests campaign",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
      "notable": true,
      "main": {
       "key": "demo_requests",
@@ -577,17 +577,17 @@
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
      "notable": true,
      "main": {
       "key": "new_marketing_contacts",
       "label": "New marketing contacts",
       "value": "29",
       "cur": 29,
-      "prev": 9,
-      "before": "9",
-      "change_pct": 222.2,
+      "prev": 10,
+      "before": "10",
+      "change_pct": 190.0,
       "good": true,
       "min_change_pct": 15
      },
@@ -626,13 +626,48 @@
      "tab": "visits",
      "source": "Google Analytics",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
-     "notable": false,
-     "main": null,
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
+     "notable": true,
+     "main": {
+      "key": "engaged_visits",
+      "label": "Engaged visits without email robots",
+      "value": "2,873",
+      "cur": 2873,
+      "prev": 2552,
+      "before": "2,552",
+      "change_pct": 12.6,
+      "good": true,
+      "min_change_pct": 10
+     },
      "why": null,
      "do": null,
-     "trend": []
+     "trend": [
+      {
+       "week": "9 to 15 Nov 2026",
+       "value": 696
+      },
+      {
+       "week": "16 to 22 Nov 2026",
+       "value": 1003
+      },
+      {
+       "week": "23 to 29 Nov 2026",
+       "value": 667
+      },
+      {
+       "week": "30 Nov to 6 Dec 2026",
+       "value": 886
+      },
+      {
+       "week": "7 to 13 Dec 2026",
+       "value": 1096
+      },
+      {
+       "week": "14 to 20 Dec 2026",
+       "value": 919
+      }
+     ]
     },
     {
      "key": "search",
@@ -689,11 +724,11 @@
      "tab": "aeo",
      "source": "Google Analytics, visits from AI tools",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
      "notable": false,
      "main": null,
-     "why": "Gemini sent the most: 61 of 105.",
+     "why": "Gemini sent the most: 62 of 108.",
      "do": null,
      "trend": []
     },
@@ -703,21 +738,21 @@
      "tab": "campaigns",
      "source": "Google Analytics, tagged campaign links, without email link checkers",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
      "notable": true,
      "main": {
       "key": "campaign_visits",
       "label": "Visits from tagged campaigns",
-      "value": "414",
-      "cur": 414,
-      "prev": 182,
-      "before": "182",
-      "change_pct": 127.5,
+      "value": "425",
+      "cur": 425,
+      "prev": 185,
+      "before": "185",
+      "change_pct": 129.7,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "kumar brought the most: 88 visits, 29 of them engaged.",
+     "why": "kumar brought the most: 93 visits, 30 of them engaged.",
      "do": null,
      "trend": [
       {
@@ -752,8 +787,8 @@
      "tab": "events",
      "source": "HubSpot and Salesforce event campaigns",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
      "notable": false,
      "main": null,
      "why": null,
@@ -766,8 +801,8 @@
      "tab": "content",
      "source": "Google Analytics, landing pages",
      "note": null,
-     "period": "1 to 20 Dec 2026",
-     "period_before": "1 to 20 Nov 2026",
+     "period": "1 to 21 Dec 2026",
+     "period_before": "1 to 21 Nov 2026",
      "notable": false,
      "main": null,
      "why": null,
@@ -927,15 +962,15 @@
     "well": [
      "Demo requests up 400%",
      "Times Kumar's posts were seen up 330.8%",
-     "New marketing contacts up 222.2%"
+     "New marketing contacts up 190%"
     ],
     "attention": [],
     "do": []
    }
   },
   "cq": {
-   "period": "1 Nov to 20 Dec 2026",
-   "period_before": "1 Aug to 19 Sep 2026",
+   "period": "1 Nov to 21 Dec 2026",
+   "period_before": "1 Aug to 20 Sep 2026",
    "areas": [
     {
      "key": "pipeline",
@@ -992,8 +1027,8 @@
      "tab": "leads",
      "source": "HubSpot DG-Demo Requests campaign",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": true,
      "main": {
       "key": "demo_requests",
@@ -1041,17 +1076,17 @@
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": true,
      "main": {
       "key": "meetings_booked",
       "label": "Meetings held with marketing contacts",
-      "value": "18",
-      "cur": 18,
+      "value": "19",
+      "cur": 19,
       "prev": 9,
       "before": "9",
-      "change_pct": 100.0,
+      "change_pct": 111.1,
       "good": true,
       "min_change_pct": 15
      },
@@ -1090,17 +1125,17 @@
      "tab": "visits",
      "source": "Google Analytics",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": true,
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "21,316",
-      "cur": 21316,
-      "prev": 11979,
-      "before": "11,979",
-      "change_pct": 77.9,
+      "value": "21,712",
+      "cur": 21712,
+      "prev": 12201,
+      "before": "12,201",
+      "change_pct": 78.0,
       "good": true,
       "min_change_pct": 10
      },
@@ -1188,21 +1223,21 @@
      "tab": "aeo",
      "source": "Google Analytics, visits from AI tools",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": true,
      "main": {
       "key": "ai_visits",
       "label": "Visits from AI tools",
-      "value": "235",
-      "cur": 235,
+      "value": "238",
+      "cur": 238,
       "prev": 95,
       "before": "95",
-      "change_pct": 147.4,
+      "change_pct": 150.5,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "Gemini sent the most: 122 of 235.",
+     "why": "Gemini sent the most: 123 of 238.",
      "do": null,
      "trend": [
       {
@@ -1237,11 +1272,11 @@
      "tab": "campaigns",
      "source": "Google Analytics, tagged campaign links, without email link checkers",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": false,
      "main": null,
-     "why": "kumar brought the most: 104 visits, 41 of them engaged.",
+     "why": "kumar brought the most: 109 visits, 42 of them engaged.",
      "do": null,
      "trend": []
     },
@@ -1251,8 +1286,8 @@
      "tab": "events",
      "source": "HubSpot and Salesforce event campaigns",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": false,
      "main": null,
      "why": null,
@@ -1265,17 +1300,17 @@
      "tab": "content",
      "source": "Google Analytics, landing pages",
      "note": null,
-     "period": "1 Nov to 20 Dec 2026",
-     "period_before": "1 Aug to 19 Sep 2026",
+     "period": "1 Nov to 21 Dec 2026",
+     "period_before": "1 Aug to 20 Sep 2026",
      "notable": true,
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "8,472",
-      "cur": 8472,
-      "prev": 3475,
-      "before": "3,475",
-      "change_pct": 143.8,
+      "value": "8,589",
+      "cur": 8589,
+      "prev": 3592,
+      "before": "3,592",
+      "change_pct": 139.1,
       "good": true,
       "min_change_pct": 15
      },
@@ -1460,8 +1495,8 @@
    "boxes": {
     "well": [
      "Long video views up 197.5%",
-     "Visits from AI tools up 147.4%",
-     "Content page visits up 143.8%"
+     "Visits from AI tools up 150.5%",
+     "Content page visits up 139.1%"
     ],
     "attention": [
      "Times the company page's posts were seen down 62%",
@@ -1472,8 +1507,8 @@
    }
   },
   "quarter": {
-   "period": "21 Sep to 20 Dec 2026",
-   "period_before": "22 Jun to 20 Sep 2026",
+   "period": "22 Sep to 21 Dec 2026",
+   "period_before": "23 Jun to 21 Sep 2026",
    "areas": [
     {
      "key": "pipeline",
@@ -1530,8 +1565,8 @@
      "tab": "leads",
      "source": "HubSpot DG-Demo Requests campaign",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": true,
      "main": {
       "key": "demo_requests",
@@ -1544,7 +1579,7 @@
       "good": true,
       "min_change_pct": 15
      },
-     "why": "Event sign-ups: 50, down from 94.",
+     "why": "Event sign-ups: 50, down from 90.",
      "do": null,
      "trend": [
       {
@@ -1579,21 +1614,21 @@
      "tab": "journey",
      "source": "HubSpot, marketing contacts and meetings",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": true,
      "main": {
       "key": "meetings_booked",
       "label": "Meetings held with marketing contacts",
-      "value": "27",
-      "cur": 27,
+      "value": "28",
+      "cur": 28,
       "prev": 13,
       "before": "13",
-      "change_pct": 107.7,
+      "change_pct": 115.4,
       "good": true,
       "min_change_pct": 15
      },
-     "why": "The most new contacts came from direct visits: 95 of 148.",
+     "why": "The most new contacts came from direct visits: 95 of 146.",
      "do": null,
      "trend": [
       {
@@ -1628,17 +1663,17 @@
      "tab": "visits",
      "source": "Google Analytics",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": true,
      "main": {
       "key": "visits_without_email_robots",
       "label": "Visits without email robots",
-      "value": "36,988",
-      "cur": 36988,
-      "prev": 22402,
-      "before": "22,402",
-      "change_pct": 65.1,
+      "value": "37,138",
+      "cur": 37138,
+      "prev": 22230,
+      "before": "22,230",
+      "change_pct": 67.1,
       "good": true,
       "min_change_pct": 10
      },
@@ -1726,17 +1761,17 @@
      "tab": "aeo",
      "source": "Google Analytics, visits from AI tools",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": true,
      "main": {
       "key": "ai_visits",
       "label": "Visits from AI tools",
-      "value": "360",
-      "cur": 360,
-      "prev": 186,
-      "before": "186",
-      "change_pct": 93.5,
+      "value": "361",
+      "cur": 361,
+      "prev": 188,
+      "before": "188",
+      "change_pct": 92.0,
       "good": true,
       "min_change_pct": 15
      },
@@ -1775,11 +1810,11 @@
      "tab": "campaigns",
      "source": "Google Analytics, tagged campaign links, without email link checkers",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": false,
      "main": null,
-     "why": "kumar brought the most: 105 visits, 42 of them engaged.",
+     "why": "kumar brought the most: 110 visits, 43 of them engaged.",
      "do": null,
      "trend": []
     },
@@ -1789,8 +1824,8 @@
      "tab": "events",
      "source": "HubSpot and Salesforce event campaigns",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": true,
      "main": {
       "key": "attended",
@@ -1812,17 +1847,17 @@
      "tab": "content",
      "source": "Google Analytics, landing pages",
      "note": null,
-     "period": "21 Sep to 20 Dec 2026",
-     "period_before": "22 Jun to 20 Sep 2026",
+     "period": "22 Sep to 21 Dec 2026",
+     "period_before": "23 Jun to 21 Sep 2026",
      "notable": true,
      "main": {
       "key": "content_visits",
       "label": "Content page visits",
-      "value": "13,163",
-      "cur": 13163,
-      "prev": 6309,
-      "before": "6,309",
-      "change_pct": 108.6,
+      "value": "13,195",
+      "cur": 13195,
+      "prev": 6345,
+      "before": "6,345",
+      "change_pct": 108.0,
       "good": true,
       "min_change_pct": 15
      },
@@ -1936,9 +1971,9 @@
    "by_claude": false,
    "boxes": {
     "well": [
+     "Meetings held with marketing contacts up 115.4%",
      "Long video views up 114.3%",
-     "Content page visits up 108.6%",
-     "Meetings held with marketing contacts up 107.7%"
+     "Content page visits up 108%"
     ],
     "attention": [
      "Times Google showed our pages down 53.8%"
