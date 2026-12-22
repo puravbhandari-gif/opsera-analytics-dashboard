@@ -5,6 +5,11 @@
   "subscribers_note": "LinkedIn's exports have no subscriber count. Emailed to is LinkedIn's \"email sends\": the subscribers it emailed the issue to. The first issue wasn't emailed.",
   "visits_note": "Each issue links to opsera.ai inside the article (20 Nov: 2 blogs and /demo; 2 Dec: /php2shell, /forge, a blog and /demo; 16 Dec: a blog, /forge and /demo), but those links had no UTM tags, so Google Analytics counts their visits as plain LinkedIn traffic, and visits and demo requests from these issues can't be told apart. LinkedIn also leaves link clicks empty. From the next issue, every link carries utm_medium=newsletter, utm_campaign=kumar.",
   "still_counting_days": 7,
+  "tag": "utm_medium=newsletter, utm_campaign=kumar, utm_content=<the issue's date, YYYY-MM-DD>",
+  "tagged_not_matched": {
+   "visits": 0,
+   "demo_requests": 0
+  },
   "goal": null,
   "issues": [
    {

@@ -9,8 +9,8 @@ days after it went out (LinkedIn keeps counting a post for a while). LinkedIn's 
 "email sends" (how many subscribers LinkedIn emailed the issue to) is the closest figure. They leave "Visits to links"
 empty for newsletter issues. The links inside the first 3 issues (20 Nov, 2 Dec, 16 Dec) had no UTM tags, so their visits
 can't be told apart from other LinkedIn visits: those stay empty, never 0. From the next issue every link carries
-utm_medium=newsletter, utm_campaign=kumar; visits and demo form sends with that tag are counted for the latest issue on or
-before the day of the visit (needs the Google key).
+utm_medium=newsletter, utm_campaign=kumar and utm_content=<the issue's date>; tagged visits and demo form sends are credited
+to the issue named by their utm_content date (needs the Google key).
 
 Brand email newsletter: the Email tab's sends with the topic "Newsletter" (data/email_sends.json, HubSpot and Google
 Analytics, robots and link checkers out). A resend of an earlier issue to a small list is shown but left out of the
@@ -96,32 +96,43 @@ TAGGED_FROM = "2026-12-17"   # issues before this went out with untagged links: 
 
 
 def tagged_visits(issues):
-    """Visits and demo requests from links tagged utm_medium=newsletter, utm_campaign=kumar, by day, each counted for the
-    issue that went out last on or before that day. Needs the Google key (GOOGLE_APPLICATION_CREDENTIALS); without it the
-    columns stay empty."""
+    """Visits and demo requests from links tagged utm_medium=newsletter, utm_campaign=kumar. Each visit is credited to the issue
+    whose date is in its utm_content (Purav, 22 Dec 2026), written as YYYY-MM-DD (YYYYMMDD also reads). A tagged visit whose
+    utm_content holds no date, or a date with no issue, is counted as "not matched" and shown on the tab, never guessed.
+    Needs the Google key (GOOGLE_APPLICATION_CREDENTIALS); without it the columns stay empty."""
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         import fetch_data as f
         s = f.session()
     except (Exception, SystemExit) as e:
         print(f"Google Analytics not read ({e}); visits and demo requests stay empty.")
-        return
+        return {"visits": None, "demo_requests": None}
     tag = [{"filter": {"fieldName": "sessionMedium", "stringFilter": {"matchType": "EXACT", "value": TAG["medium"], "caseSensitive": False}}},
            {"filter": {"fieldName": "sessionCampaignName", "stringFilter": {"matchType": "EXACT", "value": TAG["campaign"], "caseSensitive": False}}}]
     end = dt.date.today().isoformat()
-    visits = {r["date"]: r["sessions"] for r in f.ga_report(s, end, ["date"], ["sessions"], flt={"andGroup": {"expressions": tag}}, start=TAGGED_FROM)}
+    dims = ["date", "sessionManualAdContent"]
+    visits = f.ga_report(s, end, dims, ["sessions"], flt={"andGroup": {"expressions": tag}}, start=TAGGED_FROM)
     demo_flt = {"andGroup": {"expressions": tag + [{"filter": {"fieldName": "pagePath", "inListFilter": {"values": ["/demo", "/demo/"]}}}]}}
-    demos = {r["date"]: r["eventCount"] for r in f.ga_report(s, end, ["date"], ["eventCount"], event_names=[f.FORM_EVENT], flt=demo_flt, start=TAGGED_FROM)}
-    iso = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else d
-    tagged = [x for x in issues if x["date"] >= TAGGED_FROM]
-    for x in tagged:
+    demos = f.ga_report(s, end, dims, ["eventCount"], event_names=[f.FORM_EVENT], flt=demo_flt, start=TAGGED_FROM)
+
+    def issue_date(content):
+        m = re.search(r"(20\d{2})-?(\d{2})-?(\d{2})", content or "")
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
+
+    by_date = {x["date"]: x for x in issues if x["date"] >= TAGGED_FROM}
+    for x in by_date.values():
         x["visits"], x["demo_requests"] = 0, 0
-    for src, key in ((visits, "visits"), (demos, "demo_requests")):
-        for d, v in src.items():
-            owner = [x for x in tagged if x["date"] <= iso(d)]
-            if owner:
-                owner[-1][key] += v
-    print(f"Tagged newsletter visits since {TAGGED_FROM}: {sum(visits.values())}, demo form sends {sum(demos.values())}")
+    unmatched = {"visits": 0, "demo_requests": 0}
+    for rows, key, metric in ((visits, "visits", "sessions"), (demos, "demo_requests", "eventCount")):
+        for r in rows:
+            x = by_date.get(issue_date(r["sessionManualAdContent"]))
+            if x:
+                x[key] += r[metric]
+            else:
+                unmatched[key] += r[metric]
+    print(f"Tagged newsletter visits since {TAGGED_FROM}: {sum(r['sessions'] for r in visits)}, demo form sends "
+          f"{sum(r['eventCount'] for r in demos)}; not matched to an issue: {unmatched}")
+    return unmatched
 
 
 def email_sends():
@@ -143,7 +154,7 @@ def main():
     li = linkedin_issues()
     if not li:
         sys.exit(f"No LinkedIn newsletter issues found in Kumar's exports in {SRC}. Nothing was written.")
-    tagged_visits(li)
+    unmatched = tagged_visits(li)
     em, es = email_sends()
     # Goals are typed in by hand in data/newsletters.json ("goal" under linkedin and email); a rebuild keeps them
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -158,6 +169,8 @@ def main():
                             "LinkedIn traffic, and visits and demo requests from these issues can't be told apart. LinkedIn also leaves link clicks "
                             "empty. From the next issue, every link carries utm_medium=newsletter, utm_campaign=kumar."),
             "still_counting_days": STILL_COUNTING_DAYS,
+            "tag": "utm_medium=newsletter, utm_campaign=kumar, utm_content=<the issue's date, YYYY-MM-DD>",
+            "tagged_not_matched": unmatched,
             "goal": goal("linkedin"),
             "issues": li,
         },

@@ -3896,7 +3896,10 @@ function renderNewsletters(d) {
     { key: "demo_requests", label: "Demo requests", num: true, fmt: (v) => n(v, "No tag") },
     { key: "state", label: "Counted" },
   ] });
-  $("nl-li-notes").textContent = `${li.subscribers_note} ${li.visits_note} An issue under ${li.still_counting_days} days old is still counting.`;
+  const um = li.tagged_not_matched || {};
+  $("nl-li-notes").textContent = `${li.subscribers_note} ${li.visits_note} Tagged visits count for the issue whose date is in their utm_content` +
+    `${um.visits ? `; ${num(um.visits)} tagged visit${um.visits === 1 ? "" : "s"}${um.demo_requests ? ` and ${num(um.demo_requests)} demo request${um.demo_requests === 1 ? "" : "s"}` : ""} had no matching issue date and aren't counted for any issue` : ""}. ` +
+    `An issue under ${li.still_counting_days} days old is still counting.`;
   $("nl-li-source").textContent = `Source: ${li.source}, ${issues.length} issues from ${dayYear(issues[0].date)} to ${dayYear(lastLi.date)}, newest export to ${dayYear(issues.reduce((m, r) => (r.read_on > m ? r.read_on : m), ""))}.`;
 
   const em = d.email, sends = em.sends, issuesEm = sends.filter((r) => !r.resend_of);
