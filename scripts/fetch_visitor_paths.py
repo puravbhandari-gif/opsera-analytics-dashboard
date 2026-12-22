@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -56,8 +57,12 @@ def form_history(s, since_ms):
     sends, by_company = {}, {}
     for i in range(0, len(rows), 50):
         chunk = rows[i:i + 50]
-        r = s.post(f"{p.API}/crm/v3/objects/contacts/batch/read", timeout=60,
-                   json={"inputs": [{"id": c["hs_object_id"]} for c in chunk], "properties": ["associatedcompanyid"], "propertiesWithHistory": [CONVERSION]})
+        for wait in (1, 2, 4, 8, 0):   # wait and try again when HubSpot says too many calls a second
+            r = s.post(f"{p.API}/crm/v3/objects/contacts/batch/read", timeout=60,
+                       json={"inputs": [{"id": c["hs_object_id"]} for c in chunk], "properties": ["associatedcompanyid"], "propertiesWithHistory": [CONVERSION]})
+            if r.status_code != 429 or not wait:
+                break
+            time.sleep(wait)
         if r.status_code not in (200, 207):
             p.stop(f"HubSpot answered {r.status_code} reading form history.")
         for x in r.json().get("results", []):

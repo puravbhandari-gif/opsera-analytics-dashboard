@@ -22,6 +22,7 @@ DG-Demo Requests file:
 import datetime as dt
 import os
 import sys
+import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -74,7 +75,11 @@ def search(s, obj, filters, props):
         body = {"filterGroups": [{"filters": filters}], "properties": props, "limit": 100}
         if after:
             body["after"] = after
-        r = s.post(f"{API}/crm/v3/objects/{obj}/search", json=body, timeout=60)
+        for wait in (1, 2, 4, 8, 0):   # HubSpot's search allows a few calls a second: wait and try again (22 Dec 2026)
+            r = s.post(f"{API}/crm/v3/objects/{obj}/search", json=body, timeout=60)
+            if r.status_code != 429 or not wait:
+                break
+            time.sleep(wait)
         if r.status_code != 200:
             # HubSpot's error text names the field or filter it refused, never a person
             stop(f"HubSpot answered {r.status_code} for {obj}: {r.json().get('message', '')[:300] if r.headers.get('content-type', '').startswith('application/json') else ''}")
