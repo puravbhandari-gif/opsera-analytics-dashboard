@@ -667,5 +667,80 @@
    "no_contact": 0,
    "meetings": 0
   }
- ]
+ ],
+ "heard_about": {
+  "form": "Second form after the demo form, live since 24 Nov 2026",
+  "from": "2026-11-24",
+  "options": [
+   "AI Assistant (e.g. ChatGPT, Perplexity, Gemini)",
+   "Classic Search Engine (e.g. Google, Bing, Yahoo)",
+   "Digital Ad (e.g. Google Ads, LinkedIn Ads)",
+   "Review Site or Directory (e.g. G2, Capterra)",
+   "Online Community (e.g., Slack, Reddit)",
+   "Opsera Email",
+   "Colleague or Peer Referral",
+   "Industry Newsletter or Blog",
+   "Event or Conference",
+   "Other"
+  ],
+  "answers": [
+   {
+    "date": "2026-11-24",
+    "answer": "Colleague or Peer Referral",
+    "demo_request": true
+   },
+   {
+    "date": "2026-12-01",
+    "answer": "Event or Conference",
+    "demo_request": true
+   },
+   {
+    "date": "2026-12-08",
+    "answer": "Classic Search Engine (e.g. Google, Bing, Yahoo)",
+    "demo_request": true
+   },
+   {
+    "date": "2026-12-15",
+    "answer": "Other",
+    "demo_request": false
+   },
+   {
+    "date": "2026-12-17",
+    "answer": "Colleague or Peer Referral",
+    "demo_request": true
+   }
+  ],
+  "requests": [
+   {
+    "date": "2026-11-24",
+    "requests": 5,
+    "answered": 1
+   },
+   {
+    "date": "2026-12-01",
+    "requests": 1,
+    "answered": 1
+   },
+   {
+    "date": "2026-12-08",
+    "requests": 1,
+    "answered": 1
+   },
+   {
+    "date": "2026-12-09",
+    "requests": 1,
+    "answered": 0
+   },
+   {
+    "date": "2026-12-15",
+    "requests": 1,
+    "answered": 0
+   },
+   {
+    "date": "2026-12-17",
+    "requests": 1,
+    "answered": 1
+   }
+  ]
+ }
 }

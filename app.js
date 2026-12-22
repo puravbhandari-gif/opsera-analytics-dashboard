@@ -776,6 +776,29 @@ const demoSource = (dc) => (dc ? `HubSpot, people added to the DG-Demo Requests 
   : "HubSpot's DG-Demo Requests campaign, not pulled yet");
 const DEMO_SENDS = "Demo form sends (Google Analytics)";
 
+// "How did you hear about us?" (Purav, 22 Dec 2026): answers to the second form after the demo form, from HubSpot
+// (demo_campaign.json heard_about, scripts/fetch_demo_campaign.py). AI Assistant always shows, even at 0. Answers count by
+// the day they were given; answered and not answered count demo requests by the day they were made. Counts only.
+function renderHeardAbout(dc) {
+  const h = dc && dc.heard_about;
+  if (!h) { $("leads-heard-panel").hidden = true; return; }
+  const short = (o) => o.replace(/ \(e\.g\.?,? [^)]*\)/, "");
+  const last = lastFullDayPacific(dc.end_date, dc.pulled_at);
+  const ans = (o) => (a, b) => h.answers.filter((x) => x.answer === o && x.date >= a && x.date <= b).length;
+  const asked = rangeSum(h.requests, "requests"), yes = rangeSum(h.requests, "answered");
+  const outside = h.answers.filter((x) => !x.demo_request).length;
+  compare({ id: "leads-heard", start: h.from, last,
+    source: (a, b) => `Source: HubSpot, the "How did you learn about us?" field set by the second form, ${range(a, b)} (Pacific time). ` +
+      `Answered and not answered count demo requests (people added to the DG-Demo Requests campaign) by the day they asked.`,
+    metrics: [
+      ...h.options.map((o) => ({ label: short(o), value: ans(o), fmt: num, noDelta: true, sub: o === h.options[0] ? "Shown even at 0" : "" })),
+      { label: "Demo requests that answered", value: yes, fmt: num, noDelta: true },
+      { label: "Demo requests that didn't answer", value: (a, b) => asked(a, b) - yes(a, b), fmt: num, noDelta: true },
+    ] });
+  $("leads-heard-note").textContent = `${outside ? `${num(outside)} answer${outside === 1 ? " came" : "s came"} from someone not in the DG-Demo Requests campaign: counted in the answers, not in answered or not answered. ` : ""}` +
+    `The 5 demo requests added on 24 Nov include people who asked before the form went live, so they count as not answered unless they filled it in later.`;
+}
+
 function renderLeads(d, dc) {
   // In More detail, the demo line counts people who sent the demo form, each once a day (14 Dec 2026); the other lines are form fills
   const src = "Sources: Google Analytics and HubSpot form fills; demo form sends count people, each once a day";
@@ -3878,7 +3901,7 @@ function renderExecReviews(d) {
     $("pulled").textContent = `Google numbers updated ${dayYear(gsc.pulled_at.slice(0, 10))} at ${gsc.pulled_at.slice(11, 16)} IST.`;
     renderSearch(gsc);
     renderVisits(ga);
-    load("demo_campaign.json").catch(() => null).then((dc) => renderLeads(leads, dc));
+    load("demo_campaign.json").catch(() => null).then((dc) => { renderLeads(leads, dc); renderHeardAbout(dc); });
     load("demo_requests.json").then((sf) => renderDemoOutcomes(sf, leads)).catch(() => { $("leads-demo-panel").hidden = true; });
     renderLinkedIn(li);
     renderKumarPosts(kp);

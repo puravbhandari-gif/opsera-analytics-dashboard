@@ -379,6 +379,15 @@ def main():
     write("deals_one_line_each", ["month", "first_came_from", "first_page", "first_form", "product", "open_won_or_lost", "amount_usd"],
           [[d["month"], d["came_from"], d["first_page"], d["first_form"], d["product"], d["status"], d["amount"]] for d in hub.get("deal_lines", [])],
           "How each marketing deal came in: 1 line per deal, open, won or lost, with no company or person. Source: HubSpot. The product comes from words in the deal name")
+    dcf = json.loads((DATA / "demo_campaign.json").read_text()) if (DATA / "demo_campaign.json").exists() else {}
+    ha = dcf.get("heard_about")
+    if ha:   # Leads tab, "How did you hear about us?" (22 Dec 2026): counts only, no names
+        write("leads_heard_about_answers", ["date", "answer", "from_a_demo_request"],
+              [[x["date"], x["answer"], "yes" if x["demo_request"] else "no"] for x in ha["answers"]],
+              "Leads tab: each answer to \"How did you hear about us?\" on the second form after the demo form (live since 24 Nov 2026), by the day it was given. "
+              "Internal and test contacts left out. Counts only. Source: HubSpot")
+        write("leads_heard_about_requests", ["date", "demo_requests", "answered"], [[x["date"], x["requests"], x["answered"]] for x in ha["requests"]],
+              "Leads tab: demo requests since 24 Nov 2026 by the day they were made, and how many answered the second form. Source: HubSpot")
     nl = json.loads((DATA / "newsletters.json").read_text()) if (DATA / "newsletters.json").exists() else None
     if nl:   # Newsletters tab (22 Dec 2026): blanks stay blank, never 0
         b = lambda v: "" if v is None else v
