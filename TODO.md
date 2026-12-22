@@ -34,6 +34,8 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] 22 Dec 2026, Purav: Customer journey "Filled the demo form" counts only the demo form, not the follow-up questions form (live since 24 Nov). 14 to 20 Dec: 4, was 7. After this, nothing new on the dashboard until Purav asks.
+
 - [x] 22 Dec 2026, Purav: 11 fixes after the look-only check of the day's work.
   - Steps to a demo and the People column leave out visits from email links (14 to 20 Dec: homepage 663, was 1,773; /demo 95, was 582; comparison pages 202, was 3,045). The biggest drop-off is now product page to /demo.
   - Downloads table: a meeting counts only when it was booked and held after the send, from HubSpot's meeting records. Now 0 for downloads and 0 for offer claims (was 1 and 1).

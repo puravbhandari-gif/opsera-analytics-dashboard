@@ -39,6 +39,7 @@ GA_SPLIT_MAX_SHARE = 1.01
 # Leads: one HubSpot form submission per real fill, sorted by the page it happened on.
 # Agreed with Purav on 21 Oct 2026.
 FORM_EVENT = "hs_form_submission"
+DEMO_FORM_ID = "afa2b092-9b31-4fc0-b120-40a7e8037197"   # the demo form on /demo; the follow-up questions form there has its own ID (24 Nov 2026)
 # Visits and page views count on opsera.ai only (agreed 6 Nov 2026). The property also records www.opsera.io, HubSpot landing
 # pages, HubSpot email links and test copies of the site. Form fills keep every site, and Google Ads cost can't be split by site.
 SITE_HOSTS = ["opsera.ai", "www.opsera.ai"]
@@ -435,7 +436,9 @@ def journey(s, end):
         add(r, "demo_page", r["engagedSessions"] - r["sessions"])
     for r in ga_report(s, end, dims, ["engagedSessions"], flt={"andGroup": {"expressions": [demo, EMAIL_ROBOT_ENGAGED]}}):
         add(r, "demo_page", -r["engagedSessions"])
-    for r in ga_report(s, end, dims, ["eventCount"], event_names=[FORM_EVENT], flt=demo, start=LEADS_START):
+    # only the demo form itself, not the follow-up questions form on the same page (Purav, 22 Dec 2026)
+    demo_form = {"filter": {"fieldName": "customEvent:hs_form_id", "stringFilter": {"matchType": "EXACT", "value": DEMO_FORM_ID}}}
+    for r in ga_report(s, end, dims, ["eventCount"], event_names=[FORM_EVENT], flt={"andGroup": {"expressions": [demo, demo_form]}}, start=LEADS_START):
         add(r, "demo_form", r["eventCount"])
     # the AI tools channel leaves out visits landing on careers pages, the same as the AEO tab (25 Nov 2026)
     careers = {"filter": {"fieldName": "landingPage", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": CAREERS, "caseSensitive": False}}}
