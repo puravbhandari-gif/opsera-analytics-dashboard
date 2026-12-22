@@ -379,6 +379,18 @@ def main():
     write("deals_one_line_each", ["month", "first_came_from", "first_page", "first_form", "product", "open_won_or_lost", "amount_usd"],
           [[d["month"], d["came_from"], d["first_page"], d["first_form"], d["product"], d["status"], d["amount"]] for d in hub.get("deal_lines", [])],
           "How each marketing deal came in: 1 line per deal, open, won or lost, with no company or person. Source: HubSpot. The product comes from words in the deal name")
+    nl = json.loads((DATA / "newsletters.json").read_text()) if (DATA / "newsletters.json").exists() else None
+    if nl:   # Newsletters tab (22 Dec 2026): blanks stay blank, never 0
+        b = lambda v: "" if v is None else v
+        write("newsletter_linkedin_issues", ["date", "issue", "times_seen", "reactions", "comments", "reposts", "link_clicks", "emailed_to",
+                                             "visits_to_opsera_ai", "demo_requests", "read_on", "days_counted", "still_counting"],
+              [[r["date"], r["title"], b(r["seen"]), b(r["reactions"]), b(r["comments"]), b(r["reposts"]), b(r["link_clicks"]), b(r["email_sends"]),
+                b(r["visits"]), b(r["demo_requests"]), r["read_on"], r["days_counted"], "yes" if r["still_counting"] else "no"] for r in nl["linkedin"]["issues"]],
+              f"Newsletters tab: Kumar's LinkedIn newsletter by issue. Source: {nl['linkedin']['source']}. {nl['linkedin']['subscribers_note']} {nl['linkedin']['visits_note']}")
+        write("newsletter_email_sends", ["sent_on", "subject", "delivered", "open_rate_pct", "click_rate_pct", "unsubscribes", "real_people_to_site", "demo_requests", "resend_of"],
+              [[r["date"], r["subject"], r["delivered"], r["open_rate_pct"], r["click_rate_pct"], r["unsubscribes"], b(r["people"]), b(r["demo_people"]), b(r["resend_of"])]
+               for r in nl["email"]["sends"]],
+              f"Newsletters tab: the Opsera email newsletter by send. Source: {nl['email']['source']}. Robots and email link checkers left out of people")
     es = json.loads((DATA / "email_sends.json").read_text()) if (DATA / "email_sends.json").exists() else None
     em = hub.get("emails") or {}
     hub_emails = with_email_numbers(em.get("rows", []), es)

@@ -3475,6 +3475,7 @@ function showTab(name) {
   if (name === "search") openRankings();
   if (name === "campaigns") openCampaigns();
   if (name === "email") openEmail();
+  if (name === "newsletters") openNewsletters();
   if (name === "awareness") openAwareness();
   // the exec view and the footer views aren't in the list, so start them at the top of the page
   if (!listed) window.scrollTo(0, 0);
@@ -3849,6 +3850,75 @@ function renderExecReviews(d) {
     console.error(err);
   }
 })();
+
+// Newsletters tab (Purav, 22 Dec 2026): Kumar's LinkedIn newsletter by issue and the email newsletter by send, from
+// data/newsletters.json (scripts/build_newsletters.py). At the top, the latest issue against the average of the ones before it.
+let newslettersLoad = null;
+function openNewsletters() {
+  if (!newslettersLoad) newslettersLoad = load("newsletters.json").then(renderNewsletters)
+    .catch((err) => { $("nl-status").textContent = `Couldn't load the newsletters: ${err.message}`; });
+}
+function renderNewsletters(d) {
+  $("nl-status").textContent = "";
+  const blank = (why) => `<span class="muted">${why}</span>`;
+  const n = (v, why = "Not given") => (v == null ? blank(why) : num(v));
+  const p1 = (v) => (v == null ? blank("-") : `${v.toFixed(1)}%`);
+  // latest against the average of the issues before it; the arrow follows that comparison
+  const vsAverage = (rows, label, key, fmt, { lowerIsBetter = false, latestNote = "" } = {}) => {
+    const last = rows[rows.length - 1], before = rows.slice(0, -1).filter((r) => r[key] != null);
+    if (!last || last[key] == null) return card(label, "-", "Not given for the latest issue");
+    if (!before.length) return card(label, fmt(last[key]), `${day(last.date)}${latestNote}. No earlier issue to compare with`);
+    const avg = before.reduce((s, r) => s + r[key], 0) / before.length;
+    return card(label, fmt(last[key]), `${day(last.date)}${latestNote}. Average of the ${before.length} issue${before.length === 1 ? "" : "s"} before it: ${fmt(avg)}`, cmpDelta(last[key], avg, lowerIsBetter));
+  };
+  const goal = (g) => `Goal: ${g == null ? "To be set" : esc(String(g))}`;
+
+  const li = d.linkedin, issues = li.issues;
+  const lastLi = issues[issues.length - 1];
+  const counting = lastLi?.still_counting ? ", still counting" : "";
+  $("nl-li-goal").textContent = goal(li.goal);
+  $("nl-li-cards").innerHTML = vsAverage(issues, "Times seen", "seen", num, { latestNote: counting }) +
+    vsAverage(issues, "Reactions", "reactions", num, { latestNote: counting }) +
+    vsAverage(issues, "Reposts", "reposts", num, { latestNote: counting }) +
+    vsAverage(issues, "Emailed to", "email_sends", num, { latestNote: counting });
+  const state = (r) => (r.still_counting ? `Still counting (read ${day(r.read_on)}, ${r.days_counted} days in)`
+    : r.read_early ? `Read ${day(r.read_on)}, ${r.days_counted} days in: no later export lists it` : `Read ${day(r.read_on)}, ${r.days_counted} days in`);
+  table($("nl-li-table"), { rows: issues.map((r) => ({ ...r, state: state(r) })), sortKey: "date", columns: [
+    { key: "date", label: "Date", fmt: (v) => dayYear(v) },
+    { key: "title", label: "Issue", fmt: (v, r) => `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(v)}</a>` },
+    { key: "seen", label: "Times seen", num: true, fmt: (v) => n(v) },
+    { key: "reactions", label: "Reactions", num: true, fmt: (v) => n(v) },
+    { key: "comments", label: "Comments", num: true, fmt: (v) => n(v) },
+    { key: "reposts", label: "Reposts", num: true, fmt: (v) => n(v) },
+    { key: "link_clicks", label: "Link clicks", num: true, fmt: (v) => n(v, "Not given") },
+    { key: "email_sends", label: "Emailed to", num: true, fmt: (v) => n(v, "Not emailed") },
+    { key: "visits", label: "Visits to opsera.ai", num: true, fmt: (v) => n(v, "No tag") },
+    { key: "demo_requests", label: "Demo requests", num: true, fmt: (v) => n(v, "No tag") },
+    { key: "state", label: "Counted" },
+  ] });
+  $("nl-li-notes").textContent = `${li.subscribers_note} ${li.visits_note} An issue under ${li.still_counting_days} days old is still counting.`;
+  $("nl-li-source").textContent = `Source: ${li.source}, ${issues.length} issues from ${dayYear(issues[0].date)} to ${dayYear(lastLi.date)}, newest export to ${dayYear(issues.reduce((m, r) => (r.read_on > m ? r.read_on : m), ""))}.`;
+
+  const em = d.email, sends = em.sends, issuesEm = sends.filter((r) => !r.resend_of);
+  $("nl-em-goal").textContent = goal(em.goal);
+  $("nl-em-cards").innerHTML = vsAverage(issuesEm, "Open rate", "open_rate_pct", (v) => `${v.toFixed(1)}%`) +
+    vsAverage(issuesEm, "Click rate", "click_rate_pct", (v) => `${v.toFixed(2)}%`) +
+    vsAverage(issuesEm, "Real people to the site", "people", (v) => num(Math.round(v * 10) / 10)) +
+    vsAverage(issuesEm, "Demo requests", "demo_people", (v) => num(Math.round(v * 10) / 10)) +
+    vsAverage(issuesEm, "Unsubscribes", "unsubscribes", (v) => num(Math.round(v * 10) / 10), { lowerIsBetter: true });
+  table($("nl-em-table"), { rows: sends, sortKey: "date", columns: [
+    { key: "date", label: "Sent", fmt: (v, r) => `${dayYear(v)}${r.resend_of ? ` <span class="muted">(resend of ${day(r.resend_of)})</span>` : ""}` },
+    { key: "subject", label: "Subject", fmt: (v) => esc(v) },
+    { key: "delivered", label: "Delivered", num: true, fmt: (v) => n(v) },
+    { key: "open_rate_pct", label: "Opens", num: true, fmt: p1 },
+    { key: "click_rate_pct", label: "Clicks", num: true, fmt: (v) => (v == null ? blank("-") : `${v.toFixed(2)}%`) },
+    { key: "unsubscribes", label: "Unsubscribes", num: true, fmt: (v) => n(v) },
+    { key: "people", label: "Real people to the site", num: true, fmt: (v) => n(v, "Not tagged") },
+    { key: "demo_people", label: "Demo requests", num: true, fmt: (v) => n(v, "Not tagged") },
+  ] });
+  $("nl-em-source").textContent = `Source: ${em.source}. HubSpot pulled ${dayYear(em.hubspot_pulled)}; Google Analytics from each send day to ${dayYear(em.ga_to)}.`;
+  countUp($("nl-li-cards")); countUp($("nl-em-cards"));
+}
 
 // Email tab: one row per marketing email send since 1 Oct (Purav, 11 Dec 2026). HubSpot and Google Analytics side by side,
 // never added together. Refreshed by hand each Monday with scripts/build_email_sends.py.
