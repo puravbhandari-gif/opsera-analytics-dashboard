@@ -1,6 +1,6 @@
 {
  "source": "HubSpot email events (clicks, opens, deliveries), contacts and send totals",
- "pulled_at": "2026-12-23T07:28:19+00:00",
+ "pulled_at": "2026-12-23T07:45:11+00:00",
  "rules": {
   "burst_minutes": 5,
   "people_in_a_minute": 2,
@@ -8,7 +8,9 @@
   "drip": [
    10,
    10
-  ]
+  ],
+  "heavy_scanner_clicks": 200,
+  "stray_hours": 4
  },
  "goals": {
   "period": "Q1 2027",
@@ -45,10 +47,10 @@
    "date": "2026-11-19",
    "subject": "Opsera Newsletter: Outages are having a month",
    "delivered": 29975,
-   "engaged_companies": 16,
-   "real_readers": 17,
-   "real_reader_click_rate_pct": 0.057,
-   "director_plus": 7,
+   "engaged_companies": 13,
+   "real_readers": 15,
+   "real_reader_click_rate_pct": 0.05,
+   "director_plus": 5,
    "cta_demo": 1,
    "cta_gated": 0,
    "cta_any": 1,
@@ -62,12 +64,12 @@
      3
     ],
     [
-     "/forge",
+     "x.com/OpseraIO",
      3
     ],
     [
-     "x.com/OpseraIO",
-     3
+     "/forge",
+     2
     ],
     [
      "/php2shell",
@@ -80,10 +82,6 @@
     [
      "linkedin.com/posts/opsera_opsera-github-universe-activity-7523428976573493251-J0z3",
      2
-    ],
-    [
-     "/blog/software-factory-benefits",
-     1
     ],
     [
      "/demo",
@@ -100,7 +98,8 @@
    "left_out": {
     "burst after delivery": 27,
     "many in one minute": 14,
-    "personal, no company": 1
+    "personal, no company": 1,
+    "stray click next to a scanner": 2
    },
    "clicked_hubspot": 59,
    "hand_count": [
@@ -166,10 +165,10 @@
    "date": "2026-12-16",
    "subject": "Opsera's 2026: built with our customers",
    "delivered": 34984,
-   "engaged_companies": 15,
-   "real_readers": 15,
-   "real_reader_click_rate_pct": 0.043,
-   "director_plus": 7,
+   "engaged_companies": 13,
+   "real_readers": 13,
+   "real_reader_click_rate_pct": 0.037,
+   "director_plus": 6,
    "cta_demo": 1,
    "cta_gated": 1,
    "cta_any": 2,
@@ -177,10 +176,6 @@
     [
      "/blog/cars-got-faster-2026-redesign-roads-2027",
      5
-    ],
-    [
-     "/blog/software-factory-vs-dark-factory",
-     4
     ],
     [
      "/",
@@ -192,6 +187,10 @@
     ],
     [
      "/blog/build-vs-buy-software-factory",
+     2
+    ],
+    [
+     "/blog/software-factory-vs-dark-factory",
      2
     ],
     [
@@ -223,6 +222,7 @@
     "many in one minute": 33,
     "opsera": 1,
     "personal, no company": 3,
+    "stray click next to a scanner": 2,
     "student": 1
    },
    "clicked_hubspot": 93,
@@ -236,7 +236,7 @@
  "repeat_by_quarter": {
   "Q4 2026": {
    "sends": 3,
-   "repeat_companies": 2
+   "repeat_companies": 3
   }
  }
 }

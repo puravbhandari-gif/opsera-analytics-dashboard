@@ -5,7 +5,8 @@ data/newsletter_readers.json: counts only, no name, email or company. Runs with 
   addresses with no company (see employer()).
 - Scanner clicks: clicks HubSpot flags as bots, clicks in the burst right after delivery (within BURST_MINUTES of that
   person's own delivery) and many clicks from the same company within the same minute (MANY_PEOPLE, MANY_ONE), or one person
-  clicking through every link for minutes on end (DRIP). HubSpot's flagged clicks count towards "many".
+  clicking through every link for minutes on end (DRIP). HubSpot's flagged clicks count towards "many". Where a company or
+  address has hundreds of scanner clicks (HEAVY), its stray clicks within STRAY_HOURS of them don't count either.
 - Engaged companies: unique companies with at least 1 real reader. The north star.
 - Director+: Director, Head of, VP, C-level or Founder in the reader's HubSpot job title.
 - CTA clicks: real readers who clicked the demo link, and who clicked a gated offer, kept apart.
@@ -52,6 +53,9 @@ DEMO = re.compile(r"^/demo/?$", re.I)
 GATED = re.compile(r"^/(resources/(report|white-papers|whitepapers|ebooks|guides)/|gartner-symposium/free-modernization)|early-access", re.I)
 NAMES = customer_pattern()
 # Q1 2027 targets from Yusra's "Newsletter Master" page (Purav, 23 Dec 2026). "min": at least, "max": under.
+HEAVY = 200       # scanner clicks on one send from one company (or one personal address): "hundreds"
+STRAY_HOURS = 4   # a click this close to one of those scanner clicks is a stray, not a reader (Purav, 23 Dec 2026). On the 3
+                  # baseline sends the strays sat within 2.4 hours; the one kept click was 6.5 hours clear
 GOALS = {"period": "Q1 2027", "engaged_companies": {"min": 20}, "real_readers": {"min": 20}, "real_reader_click_rate_pct": {"min": 0.10},
          "director_plus": {"min": 8}, "repeat_companies": {"min": 10}, "cta_any": {"min": 3}, "open_rate_pct": {"min": 5},
          "unsubscribe_rate_pct": {"max": 0.20}, "hard_bounce_rate_pct": {"max": 0.5}}
@@ -129,6 +133,29 @@ def employer(c):
     return "" if guess or not (c.get("jobtitle") or "").strip() else name
 
 
+def company_keys(a, c):
+    """What ties a reader to a company: the work email's domain and the company name on the contact. HubSpot's own company link
+    isn't used: it puts some people at the wrong company and splits one company with 2 domains in two."""
+    name = employer(c) if personal(a, c) else (c.get("company") or "")
+    name = "" if NO_COMPANY.fullmatch(name.strip()) else re.sub(r"[^a-z0-9]", "", re.sub(r"\b(inc|llc|ltd|limited|plc|corp|corporation|co|company|ag|gmbh|group)\b", "", name.lower()))
+    return {k for k in ("" if personal(a, c) else "@" + a.rsplit("@", 1)[-1], name) if k}
+
+
+def same_companies(people_keys):
+    """A label per reader: 2 readers share one when their keys meet, directly or through another reader."""
+    parent = {}
+
+    def root(k):
+        while parent.setdefault(k, k) != k:
+            k = parent[k]
+        return k
+    for keys in people_keys:
+        first, *rest = sorted(keys)
+        for k in rest:
+            parent[root(k)] = root(first)
+    return [root(sorted(keys)[0]) for keys in people_keys]
+
+
 def link(url):
     """A link without its tags: the path on opsera.ai, else the host. Customer names become "a customer"."""
     u = urlsplit(url or "")
@@ -181,6 +208,22 @@ def count_send(s, x):
         return (any(len({x[1] for x in w}) >= MANY_PEOPLE for w in windows(by_group[group(low(e))], t0, 60000))
                 or any(len(w) >= MANY_ONE for w in windows(mine, t0, 60000))
                 or t0 in drips[low(e)])
+    # where a mail scanner made hundreds of clicks, the odd one that slips past the rules above is a stray too. A click well
+    # clear of the scanner (STRAY_HOURS) still counts: that's the person coming back to the email.
+    bot_times = collections.defaultdict(list)
+    for e in clicks:
+        if e.get("filteredEvent"):
+            bot_times[group(low(e))].append(e["created"])
+
+    def scanner_gap(e):
+        """Hours to the nearest scanner click at this company, or None when it has fewer than HEAVY of them."""
+        times = bot_times[group(low(e))]
+        return min(abs(x - e["created"]) for x in times) / 3600000 if len(times) >= HEAVY else None
+
+    def stray(e):
+        gap = scanner_gap(e)
+        return gap is not None and gap < STRAY_HOURS
+
     human = [e for e in clicks if not e.get("filteredEvent")]
     who = people(s, {low(e) for e in human})
     delivered = {}
@@ -192,9 +235,12 @@ def count_send(s, x):
     for a in sorted({low(e) for e in human}):
         mine, c = sorted((e for e in human if low(e) == a), key=lambda e: e["created"]), who.get(a, {})
         since = lambda e: (e["created"] - delivered.get(a, int(x["sent"].timestamp() * 1000))) / 60000
-        real = [e for e in mine if since(e) >= BURST_MINUTES and not scanner(e)]
+        passed = [e for e in mine if since(e) >= BURST_MINUTES and not scanner(e)]
+        real = [e for e in passed if not stray(e)]
         if p.internal(a, c):
             reason = "opsera"
+        elif passed and not real:
+            reason = "stray click next to a scanner"
         elif not real:
             reason = "burst after delivery" if any(since(e) < BURST_MINUTES for e in mine) else "many in one minute"
         elif STUDENT.search(c.get("jobtitle") or ""):
@@ -203,14 +249,12 @@ def count_send(s, x):
             reason = "personal, no company"
         else:
             reason = "real"
-            # one company = its HubSpot company record, else its email domain, else (personal address) the company typed in
-            co = c.get("associatedcompanyid") or (domain(a) if not personal(a, c) else employer(c).lower())
-            readers[a] = {"company": co, "director": bool(DIRECTOR.search(c.get("jobtitle") or "")), "links": {link(e["url"]) for e in real}}
+            readers[a] = {"company": company_keys(a, c), "director": bool(DIRECTOR.search(c.get("jobtitle") or "")), "links": {link(e["url"]) for e in real}}
         why[reason] += 1
-        first, et = (real or mine)[0], lambda e: dt.datetime.fromtimestamp(e["created"] / 1000, EASTERN).strftime("%d%b %H:%M")
+        first, et = (real or passed or mine)[0], lambda e: dt.datetime.fromtimestamp(e["created"] / 1000, EASTERN).strftime("%d%b %H:%M")
         g = by_group[group(a)]
         rows.append((reason, round(since(first), 1), "/".join(dict.fromkeys(et(e) for e in (real or mine))), f"co{sorted(by_group).index(group(a))}",
-                     f"clicks {len(g)} by {len({x[1] for x in g})}", "D+" if DIRECTOR.search(c.get("jobtitle") or "") else "", "personal" if personal(a, c) else "", "" if (c.get("company") or c.get("associatedcompanyid")) else "NO COMPANY",
+                     f"clicks {len(g)} by {len({x[1] for x in g})}, bots {len(bot_times[group(a)])}, gaps {[round(scanner_gap(e), 1) for e in passed if scanner_gap(e) is not None]}", "D+" if DIRECTOR.search(c.get("jobtitle") or "") else "", "personal" if personal(a, c) else "", "" if (c.get("company") or c.get("associatedcompanyid")) else "NO COMPANY",
                      "no contact" if not c else "", sorted({link(e["url"]) for e in (real or mine)})[:3]))
     opened = {low(e) for e in opens if not e.get("filteredEvent")}
     opened = {a for a in opened if domain(a) not in p.INTERNAL_DOMAINS}
@@ -219,7 +263,7 @@ def count_send(s, x):
     links = collections.Counter(k for r in readers.values() for k in r["links"])
     rate = lambda n: round(n / d * 100, 3)
     send = {"date": x["sent"].astimezone(p.PACIFIC).date().isoformat(), "subject": x["subject"], "delivered": d,
-            "engaged_companies": len({r["company"] for r in readers.values()}), "real_readers": len(readers), "real_reader_click_rate_pct": rate(len(readers)),
+            "engaged_companies": None, "real_readers": len(readers), "real_reader_click_rate_pct": rate(len(readers)),
             "director_plus": sum(r["director"] for r in readers.values()),
             "cta_demo": sum(any(DEMO.search(k) for k in r["links"]) for r in readers.values()),
             "cta_gated": sum(any(GATED.search(k) for k in r["links"]) for r in readers.values()),
@@ -227,7 +271,7 @@ def count_send(s, x):
             "top_content": [[k, n] for k, n in sorted(links.items(), key=lambda kv: (-kv[1], kv[0]))],
             "open_rate_pct": rate(len(opened)), "unsubscribe_rate_pct": rate(c.get("unsubscribed", 0)), "hard_bounce_rate_pct": rate(c.get("hardbounced", 0)),
             "left_out": {k: v for k, v in sorted(why.items()) if k != "real"}, "clicked_hubspot": len(who.keys() | {low(e) for e in human})}
-    return send, {r["company"] for r in readers.values()}, rows
+    return send, [r["company"] for r in readers.values()], rows
 
 
 def quarter(d):
@@ -241,13 +285,17 @@ def main():
         p.stop("no newsletter sends found in HubSpot.")
     with ThreadPoolExecutor(3) as ex:
         done = list(ex.map(lambda x: count_send(s, x), sends))
+    labels = iter(same_companies([keys for _, readers, _ in done for keys in readers]))   # across every send, so repeats match
+    done = [(d, {next(labels) for _ in readers}, rows) for d, readers, rows in done]
+    for d, cos, _ in done:
+        d["engaged_companies"] = len(cos)
     repeat = {}
     for q in sorted({quarter(d["date"]) for d, _, _ in done}):
         n = collections.Counter(co for d, cos, _ in done if quarter(d["date"]) == q for co in cos)
         repeat[q] = {"sends": sum(quarter(d["date"]) == q for d, _, _ in done), "repeat_companies": sum(v >= 2 for v in n.values())}
     OUT.write_text(json.dumps({
         "source": "HubSpot email events (clicks, opens, deliveries), contacts and send totals", "pulled_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "rules": {"burst_minutes": BURST_MINUTES, "people_in_a_minute": MANY_PEOPLE, "one_person_in_a_minute": MANY_ONE, "drip": DRIP}, "goals": GOALS, "sends": [{**d, "hand_count": HAND_COUNT.get(d["date"])} for d, _, _ in done], "repeat_by_quarter": repeat}, indent=1) + "\n")
+        "rules": {"burst_minutes": BURST_MINUTES, "people_in_a_minute": MANY_PEOPLE, "one_person_in_a_minute": MANY_ONE, "drip": DRIP, "heavy_scanner_clicks": HEAVY, "stray_hours": STRAY_HOURS}, "goals": GOALS, "sends": [{**d, "hand_count": HAND_COUNT.get(d["date"])} for d, _, _ in done], "repeat_by_quarter": repeat}, indent=1) + "\n")
     for d, _, rows in done:
         print({k: v for k, v in d.items() if k not in ("subject", "top_content")})
         if os.environ.get("CHECK_ROWS"):   # anonymous: why, minutes after delivery, time (ET), clicks that minute, links
