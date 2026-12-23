@@ -118,6 +118,15 @@ jobs:
           CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
         run: python scripts/fetch_visitor_paths.py
 
+      # Email newsletter readers per send (Purav, 23 Dec 2026), from HubSpot's click events. Counts only. If this fails, last week's stay.
+      - name: Count the email newsletter's real readers from HubSpot (optional)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          CUSTOMER_NAMES: ${{ secrets.CUSTOMER_NAMES }}
+        run: python scripts/fetch_newsletter_readers.py
+
       # Optional: if NOTION_TOKEN is missing or Notion fails, last week's calendar markers stay.
       # The GTM calendar from Notion is frozen at 28 Oct 2026 (Purav, 23 Nov 2026), so the Monday run no longer pulls it.
 

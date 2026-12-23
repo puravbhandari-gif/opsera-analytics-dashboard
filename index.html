@@ -358,7 +358,7 @@
   </section>
   <section id="tab-newsletters" class="tab" role="tabpanel" hidden>
     <h2>Newsletters</h2>
-    <p class="lead">Kumar's LinkedIn newsletter by issue and the Opsera email newsletter by send. At the top, each newsletter's latest issue against the average of the issues before it.</p>
+    <p class="lead">Kumar's LinkedIn newsletter by issue and the Opsera email newsletter by send. The LinkedIn issue is compared with the average of the issues before it, and the email send with its Q1 2027 targets.</p>
     <p class="muted" id="nl-status">Loading...</p>
     <div class="panel">
       <h3>Kumar's LinkedIn newsletter</h3>
@@ -372,8 +372,20 @@
       <h3>Opsera email newsletter</h3>
       <p class="sub" id="nl-em-goal"></p>
       <div class="cards" id="nl-em-cards"></div>
+      <h4>Guardrails</h4>
+      <div class="cards" id="nl-em-guard"></div>
+      <h4>Every send</h4>
       <div id="nl-em-table"></div>
-      <p class="note">Delivered, opens, clicks and unsubscribes come from HubSpot. Real people and demo requests come from Google Analytics, with robots and email link checkers left out, the same as the Email tab. The 2 sources count different things, so they're never added together. A resend of an earlier issue shows in the table but stays out of the comparison above.</p>
+      <p class="note">Green is on target and orange is off target. A real reader clicked a link in the email and isn't a mail scanner, Opsera staff, a student or a personal address with no company. A click counts as a scanner's when HubSpot flags it as a bot or it comes within 5 minutes of delivery. So does a click in the same 60 seconds as a coworker's, one of 5 or more by one person in 60 seconds, or part of a run of 10 or more. Director+ is a Director, Head of, VP, C-level or Founder job title. CTA clicks are real readers who clicked the demo link or a gated offer. All rates are out of delivered. The open rate leaves out bots and Opsera staff, so it can be a little lower than on the Email tab.</p>
+      <h4>What real readers clicked</h4>
+      <div id="nl-em-content"></div>
+      <h4>Baseline: this count next to the hand count</h4>
+      <div id="nl-em-hand"></div>
+      <p class="note">The hand count used the latest click and website visit HubSpot shows for each contact. This count uses every click event, so it finds readers the hand count couldn't see and drops some whose clicks came from a scanner.</p>
+      <p class="source" id="nl-em-source2"></p>
+      <h4>Reached opsera.ai</h4>
+      <p class="sub">A separate count from Google Analytics: people from the email who stayed on the site, robots out. It isn't real readers and it's never added to them.</p>
+      <div id="nl-em-site"></div>
       <p class="source" id="nl-em-source"></p>
     </div>
   </section>
@@ -1471,6 +1483,6 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app.js?v=209"></script>
+<script src="app.js?v=210"></script>
 </body>
 </html>

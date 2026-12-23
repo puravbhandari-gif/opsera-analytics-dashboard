@@ -34,6 +34,9 @@ The dashboard's To do link shows this list. Tick an item with [x] when it's done
 
 ## Dashboard
 
+- [x] 23 Dec 2026, Purav: Newsletters tab, email newsletter per send from HubSpot's click events (scripts/fetch_newsletter_readers.py, data/newsletter_readers.json, in the Monday update). Engaged companies first, then real readers, real-reader click rate, Director+, CTA clicks (demo link and gated offer apart), repeat companies, top content, and open, unsubscribe and hard bounce rates, each coloured against the Q1 2027 target. Google Analytics people are a separate table, "Reached opsera.ai". Counts only.
+  - Baseline, real readers (hand count): 19 Nov 18 (15), 3 Dec 19 (13), 16 Dec 18 (17). Engaged companies 17, 18, 18. Repeat companies in Q4 2026: 2.
+
 - [x] 22 Dec 2026, Purav: Customer journey "Filled the demo form" counts only the demo form, not the follow-up questions form (live since 24 Nov). 14 to 20 Dec: 4, was 7. After this, nothing new on the dashboard until Purav asks.
 
 - [x] 22 Dec 2026, Purav: 11 fixes after the look-only check of the day's work.

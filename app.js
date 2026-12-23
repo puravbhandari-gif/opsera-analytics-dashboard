@@ -3911,14 +3911,13 @@ function renderExecReviews(d) {
 // data/newsletters.json (scripts/build_newsletters.py). At the top, the latest issue against the average of the ones before it.
 let newslettersLoad = null;
 function openNewsletters() {
-  if (!newslettersLoad) newslettersLoad = load("newsletters.json").then(renderNewsletters)
+  if (!newslettersLoad) newslettersLoad = Promise.all([load("newsletters.json"), load("newsletter_readers.json").catch(() => null)]).then(renderNewsletters)
     .catch((err) => { $("nl-status").textContent = `Couldn't load the newsletters: ${err.message}`; });
 }
-function renderNewsletters(d) {
+function renderNewsletters([d, rd]) {
   $("nl-status").textContent = "";
   const blank = (why) => `<span class="muted">${why}</span>`;
   const n = (v, why = "Not given") => (v == null ? blank(why) : num(v));
-  const p1 = (v) => (v == null ? blank("-") : `${v.toFixed(1)}%`);
   // latest against the average of the issues before it; the arrow follows that comparison
   const vsAverage = (rows, label, key, fmt, { lowerIsBetter = false, latestNote = "" } = {}) => {
     const last = rows[rows.length - 1], before = rows.slice(0, -1).filter((r) => r[key] != null);
@@ -3958,24 +3957,46 @@ function renderNewsletters(d) {
     `An issue under ${li.still_counting_days} days old is still counting.`;
   $("nl-li-source").textContent = `Source: ${li.source}, ${issues.length} issues from ${dayYear(issues[0].date)} to ${dayYear(lastLi.date)}, newest export to ${dayYear(issues.reduce((m, r) => (r.read_on > m ? r.read_on : m), ""))}.`;
 
-  const em = d.email, sends = em.sends, issuesEm = sends.filter((r) => !r.resend_of);
-  $("nl-em-goal").textContent = goal(em.goal);
-  $("nl-em-cards").innerHTML = vsAverage(issuesEm, "Open rate", "open_rate_pct", (v) => `${v.toFixed(1)}%`) +
-    vsAverage(issuesEm, "Click rate", "click_rate_pct", (v) => `${v.toFixed(2)}%`) +
-    vsAverage(issuesEm, "Real people to the site", "people", (v) => num(Math.round(v * 10) / 10)) +
-    vsAverage(issuesEm, "Demo requests", "demo_people", (v) => num(Math.round(v * 10) / 10)) +
-    vsAverage(issuesEm, "Unsubscribes", "unsubscribes", (v) => num(Math.round(v * 10) / 10), { lowerIsBetter: true });
-  table($("nl-em-table"), { rows: sends, sortKey: "date", columns: [
+  // Email newsletter: real readers per send from HubSpot's click events, each against its Q1 2027 target (Purav, 23 Dec 2026)
+  const em = d.email, sends = em.sends;
+  if (!rd) { $("nl-em-goal").textContent = "Couldn't load the reader counts."; return; }
+  const G = rd.goals, last = rd.sends[rd.sends.length - 1], before = rd.sends.slice(0, -1);
+  const f0 = num, f2 = (v) => `${v.toFixed(2)}%`, f1 = (v) => `${v.toFixed(1)}%`, f3 = (v) => `${v.toFixed(3)}%`;
+  const met = (k, v) => (G[k].min != null ? v >= G[k].min : v < G[k].max);
+  const aim = (k, f) => (G[k].min != null ? `${f(G[k].min)}${k === "open_rate_pct" ? " or more" : ""}` : `under ${f(G[k].max)}`);
+  const verdict = (k, v) => `<div class="delta ${met(k, v) ? "good" : "bad"}">${met(k, v) ? "On target" : "Off target"}</div>`;
+  const goalCard = (label, k, f, extra = "") => {
+    const avg = before.length ? before.reduce((s, r) => s + r[k], 0) / before.length : null;
+    return card(label, f(last[k]), `Target ${aim(k, f)}. ${extra}${avg == null ? "" : `Average of the ${before.length} sends before it: ${f === f0 ? avg.toFixed(avg % 1 ? 1 : 0) : f(avg)}`}`, verdict(k, last[k]));
+  };
+  const qn = `Q${Math.floor((Number(last.date.slice(5, 7)) - 1) / 3) + 1} ${last.date.slice(0, 4)}`, rq = rd.repeat_by_quarter[qn];
+  $("nl-em-goal").textContent = `Latest send, ${dayYear(last.date)}, against the ${G.period} targets. The first card, engaged companies, is the main goal.`;
+  $("nl-em-cards").innerHTML = goalCard("Engaged companies", "engaged_companies", f0) + goalCard("Real readers", "real_readers", f0) +
+    goalCard("Real-reader click rate", "real_reader_click_rate_pct", f3) + goalCard("Director+ readers", "director_plus", f0) +
+    goalCard("CTA clicks", "cta_any", f0, `Demo link ${num(last.cta_demo)}, gated offer ${num(last.cta_gated)}. `) +
+    card(`Repeat companies, ${qn}`, num(rq.repeat_companies), `Target ${aim("repeat_companies", f0)} a quarter. Companies with a real reader in 2 or more of the quarter's ${num(rq.sends)} sends`, verdict("repeat_companies", rq.repeat_companies));
+  $("nl-em-guard").innerHTML = goalCard("Open rate", "open_rate_pct", f1) + goalCard("Unsubscribe rate", "unsubscribe_rate_pct", f3) + goalCard("Hard bounce rate", "hard_bounce_rate_pct", f2);
+  const cell = (k, f) => (v) => `<span class="delta ${met(k, v) ? "good" : "bad"}">${f(v)}</span>`;
+  const goalCol = (key, label, f) => ({ key, label, num: true, fmt: cell(key, f), csv: (r) => r[key] });
+  table($("nl-em-table"), { rows: rd.sends, sortKey: "date", columns: [
+    { key: "date", label: "Sent", fmt: (v) => dayYear(v) }, { key: "subject", label: "Subject", fmt: (v) => esc(v) }, { key: "delivered", label: "Delivered", num: true, fmt: num },
+    goalCol("engaged_companies", "Engaged companies", f0), goalCol("real_readers", "Real readers", f0), goalCol("real_reader_click_rate_pct", "Real-reader click rate", f3),
+    goalCol("director_plus", "Director+", f0), { key: "cta_demo", label: "Demo link clicks", num: true, fmt: num }, { key: "cta_gated", label: "Gated offer clicks", num: true, fmt: num },
+    goalCol("open_rate_pct", "Open rate", f1), goalCol("unsubscribe_rate_pct", "Unsubscribe rate", f3), goalCol("hard_bounce_rate_pct", "Hard bounce rate", f2) ] });
+  const linkName = (k) => (k === "/" ? "opsera.ai homepage" : k.startsWith("/") ? opseraLink(k) : esc(k.replace("youtube.com/watch", "YouTube video")));
+  table($("nl-em-content"), { rows: rd.sends.flatMap((r) => r.top_content.map(([k, n]) => ({ date: r.date, link: k, readers: n }))).sort((a, b) => b.date.localeCompare(a.date) || b.readers - a.readers), pageSize: 10, columns: [
+    { key: "date", label: "Send", fmt: (v) => dayYear(v) }, { key: "link", label: "Link", fmt: linkName }, { key: "readers", label: "Real readers", num: true, fmt: num } ] });
+  const hc = rd.sends.filter((r) => r.hand_count);
+  $("nl-em-hand").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Send</th><th class="num" scope="col">Real readers</th><th class="num" scope="col">Hand count</th><th class="num" scope="col">Engaged companies</th><th class="num" scope="col">Hand count</th><th class="num" scope="col">Director+</th><th class="num" scope="col">Hand count</th></tr></thead><tbody>${
+    hc.map((r) => `<tr><td>${dayYear(r.date)}</td><td class="num">${num(r.real_readers)}</td><td class="num">${num(r.hand_count[0])}</td><td class="num">${num(r.engaged_companies)}</td><td class="num">${num(r.hand_count[1])}</td><td class="num">${num(r.director_plus)}</td><td class="num">${num(r.hand_count[2])}</td></tr>`).join("")}</tbody></table></div>`;
+  $("nl-em-source2").textContent = `Source: ${rd.source}, ${num(rd.sends.length)} sends from ${dayYear(rd.sends[0].date)}. Pulled ${dayYear(rd.pulled_at.slice(0, 10))}. Clicks keep coming in after a send, so recent counts can grow.`;
+  // Google Analytics, a separate count: people who reached the site from the email
+  table($("nl-em-site"), { rows: sends, sortKey: "date", columns: [
     { key: "date", label: "Sent", fmt: (v, r) => `${dayYear(v)}${r.resend_of ? ` <span class="muted">(resend of ${day(r.resend_of)})</span>` : ""}` },
-    { key: "subject", label: "Subject", fmt: (v) => esc(v) },
-    { key: "delivered", label: "Delivered", num: true, fmt: (v) => n(v) },
-    { key: "open_rate_pct", label: "Opens", num: true, fmt: p1 },
-    { key: "click_rate_pct", label: "Clicks", num: true, fmt: (v) => (v == null ? blank("-") : `${v.toFixed(2)}%`) },
-    { key: "unsubscribes", label: "Unsubscribes", num: true, fmt: (v) => n(v) },
-    { key: "people", label: "Real people to the site", num: true, fmt: (v) => n(v, "Not tagged") },
-    { key: "demo_people", label: "Demo requests", num: true, fmt: (v) => n(v, "Not tagged") },
-  ] });
-  $("nl-em-source").textContent = `Source: ${em.source}. HubSpot pulled ${dayYear(em.hubspot_pulled)}; Google Analytics from each send day to ${dayYear(em.ga_to)}.`;
+    { key: "people", label: "Reached opsera.ai", num: true, fmt: (v) => n(v, "Not tagged") },
+    { key: "demo_people", label: "Of those, reached /demo", num: true, fmt: (v) => n(v, "Not tagged") } ] });
+  $("nl-em-source").textContent = `Source: Google Analytics, from each send day to ${dayYear(em.ga_to)}, the same numbers as the Email tab.`;
+  countUp($("nl-em-guard"));
   countUp($("nl-li-cards")); countUp($("nl-em-cards"));
 }
 
