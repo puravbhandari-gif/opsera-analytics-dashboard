@@ -1,6 +1,6 @@
 {
  "source": "HubSpot email events (clicks, opens, deliveries), contacts and send totals",
- "pulled_at": "2026-12-23T07:10:28+00:00",
+ "pulled_at": "2026-12-23T07:28:19+00:00",
  "rules": {
   "burst_minutes": 5,
   "people_in_a_minute": 2,
@@ -45,9 +45,9 @@
    "date": "2026-11-19",
    "subject": "Opsera Newsletter: Outages are having a month",
    "delivered": 29975,
-   "engaged_companies": 17,
-   "real_readers": 18,
-   "real_reader_click_rate_pct": 0.06,
+   "engaged_companies": 16,
+   "real_readers": 17,
+   "real_reader_click_rate_pct": 0.057,
    "director_plus": 7,
    "cta_demo": 1,
    "cta_gated": 0,
@@ -55,7 +55,7 @@
    "top_content": [
     [
      "/",
-     6
+     5
     ],
     [
      "/blog/closing-the-security-gap-in-ai-modernization",
@@ -99,7 +99,8 @@
    "hard_bounce_rate_pct": 1.435,
    "left_out": {
     "burst after delivery": 27,
-    "many in one minute": 14
+    "many in one minute": 14,
+    "personal, no company": 1
    },
    "clicked_hubspot": 59,
    "hand_count": [

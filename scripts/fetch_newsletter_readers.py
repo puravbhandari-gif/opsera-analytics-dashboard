@@ -105,20 +105,27 @@ def people(s, emails):
     return out
 
 
+NO_COMPANY = re.compile(r"\s*(n/?a|none|unknown|self|myself|self[- ]employed|freelance(r)?|independent|personal|-*)\s*", re.I)
+
+
 def personal(a, c):
-    """A personal address: a mail or internet provider's, or a domain named after the person with no company in HubSpot."""
+    """A personal address: a mail or internet provider's, or a domain with the person's own name in it and no company in
+    HubSpot ("Self" and the like count as no company)."""
     host = a.rsplit("@", 1)[-1]
     if PERSONAL.match(host):
         return True
+    company = (c.get("company") or "").strip()
+    if not NO_COMPANY.fullmatch(company) or (not company and c.get("associatedcompanyid")):
+        return False
     names = {(c.get(k) or "").strip().lower().replace(" ", "") for k in ("firstname", "lastname")}
-    return host.split(".")[0].lower() in {n for n in names if len(n) > 2} and not (c.get("company") or "").strip() and not c.get("associatedcompanyid")
+    return any(len(n) > 2 and n in host.split(".")[0].lower() for n in names)
 
 
 def employer(c):
     """The company behind a personal address (Yusra's rule in full, Purav, 23 Dec 2026). HubSpot fills in a guess for many of
     these, so a company counts only with a job title next to it, and never when it's just a web address or the mail provider."""
     name = (c.get("company") or "").strip()
-    guess = re.fullmatch(r"(n/?a|none|self|personal|-+|[\w-]+(\.[\w-]+)*\.[a-z]{2,})", name, re.I) or PERSONAL.match(f"{name}.com")
+    guess = NO_COMPANY.fullmatch(name) or re.fullmatch(r"[\w-]+(\.[\w-]+)*\.[a-z]{2,}", name, re.I) or PERSONAL.match(f"{name}.com")
     return "" if guess or not (c.get("jobtitle") or "").strip() else name
 
 
