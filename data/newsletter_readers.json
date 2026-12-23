@@ -1,6 +1,6 @@
 {
  "source": "HubSpot email events (clicks, opens, deliveries), contacts and send totals",
- "pulled_at": "2026-12-23T06:55:59+00:00",
+ "pulled_at": "2026-12-23T07:10:28+00:00",
  "rules": {
   "burst_minutes": 5,
   "people_in_a_minute": 2,
@@ -112,9 +112,9 @@
    "date": "2026-12-03",
    "subject": "When the fix becomes the failure",
    "delivered": 30789,
-   "engaged_companies": 18,
-   "real_readers": 19,
-   "real_reader_click_rate_pct": 0.062,
+   "engaged_companies": 15,
+   "real_readers": 16,
+   "real_reader_click_rate_pct": 0.052,
    "director_plus": 5,
    "cta_demo": 2,
    "cta_gated": 0,
@@ -126,23 +126,23 @@
     ],
     [
      "/",
-     6
+     5
     ],
     [
      "youtube.com/watch",
      4
     ],
     [
+     "/demo",
+     2
+    ],
+    [
      "linkedin.com/newsletters/the-secure-software-factory-7529063504964927488",
-     3
+     2
     ],
     [
      "/blog/beyond-php2shell-invisible-threats-systemic-gaps",
-     2
-    ],
-    [
-     "/demo",
-     2
+     1
     ]
    ],
    "open_rate_pct": 2.969,
@@ -152,7 +152,7 @@
     "burst after delivery": 19,
     "many in one minute": 21,
     "opsera": 2,
-    "personal, no company": 3
+    "personal, no company": 6
    },
    "clicked_hubspot": 64,
    "hand_count": [
@@ -165,25 +165,25 @@
    "date": "2026-12-16",
    "subject": "Opsera's 2026: built with our customers",
    "delivered": 34984,
-   "engaged_companies": 18,
-   "real_readers": 18,
-   "real_reader_click_rate_pct": 0.051,
-   "director_plus": 8,
+   "engaged_companies": 15,
+   "real_readers": 15,
+   "real_reader_click_rate_pct": 0.043,
+   "director_plus": 7,
    "cta_demo": 1,
    "cta_gated": 1,
    "cta_any": 2,
    "top_content": [
     [
      "/blog/cars-got-faster-2026-redesign-roads-2027",
-     6
-    ],
-    [
-     "/",
-     4
+     5
     ],
     [
      "/blog/software-factory-vs-dark-factory",
      4
+    ],
+    [
+     "/",
+     3
     ],
     [
      "/events/flutter-2026-recap",
@@ -191,10 +191,6 @@
     ],
     [
      "/blog/build-vs-buy-software-factory",
-     2
-    ],
-    [
-     "gartner.com/doc/reprints",
      2
     ],
     [
@@ -212,6 +208,10 @@
     [
      "/resources/ebooks/software-factory-guide-early-access",
      1
+    ],
+    [
+     "gartner.com/doc/reprints",
+     1
     ]
    ],
    "open_rate_pct": 3.116,
@@ -221,6 +221,7 @@
     "burst after delivery": 40,
     "many in one minute": 33,
     "opsera": 1,
+    "personal, no company": 3,
     "student": 1
    },
    "clicked_hubspot": 93,

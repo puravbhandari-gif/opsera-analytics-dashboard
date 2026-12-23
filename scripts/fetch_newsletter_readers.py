@@ -2,7 +2,7 @@
 data/newsletter_readers.json: counts only, no name, email or company. Runs with the Monday update.
 
 - Real readers: unique people who clicked a link in the email, minus scanner clicks, Opsera staff, students and personal
-  addresses with no company.
+  addresses with no company (see employer()).
 - Scanner clicks: clicks HubSpot flags as bots, clicks in the burst right after delivery (within BURST_MINUTES of that
   person's own delivery) and many clicks from the same company within the same minute (MANY_PEOPLE, MANY_ONE), or one person
   clicking through every link for minutes on end (DRIP). HubSpot's flagged clicks count towards "many".
@@ -39,9 +39,12 @@ MANY_PEOPLE = 2   # people at one company clicking within the same 60 seconds: c
 MANY_ONE = 5      # clicks within 60 seconds by one person: fewer can be someone opening a few links
 DRIP = (10, 10)   # 10 or more clicks by one person with under 10 minutes between each: a scanner working through every link slowly
 EASTERN = ZoneInfo("America/New_York")
-PERSONAL = re.compile(r"^(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|gmx|mail|zoho|"
+PERSONAL = re.compile(r"^([a-z0-9]*mail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|gmx|mail|zoho|"
                       r"earthlink|comcast|verizon|att|sbcglobal|bellsouth|cox|charter|rediffmail|qq|163|126|naver|hanmail|yandex|web|t-online|"
-                      r"libero|orange|free|wanadoo|btinternet|sky|optonline|fastmail|hey|duck)\.[a-z.]+$", re.I)
+                      r"libero|orange|free|wanadoo|btinternet|sky|optonline|fastmail|hey|duck|optusnet|bigpond|iinet|tpg|xtra|shaw|rogers|sympatico|telus|"
+                      r"videotron|frontier|frontiernet|windstream|centurylink|juno|netzero|virginmedia|ntlworld|talktalk|blueyonder|tiscali|"
+                      r"virgilio|alice|laposte|sfr|terra|uol|bol|sina|sohu|foxmail|daum|nate|seznam|wp|o2|freenet|arcor|bluewin|ziggo|kpnmail|"
+                      r"telenet|skynet|tutanota|hushmail|inbox|email|usa|mailinator)\.[a-z.]+$", re.I)
 STUDENT = re.compile(r"\b(student|undergraduate|graduate assistant|intern)\b", re.I)
 DIRECTOR = re.compile(r"\b(director|head of|vp|svp|evp|avp|vice president|chief|c[a-z]{1,2}o|ciso|founder|co-?founder|president)\b", re.I)
 NOT_READING = re.compile(r"unsubscribe|preferences|/hs/manage|hs-email|subscription", re.I)
@@ -97,15 +100,26 @@ def people(s, emails):
     out, emails = {}, sorted(emails)
     for i in range(0, len(emails), 100):
         for c in p.search(s, "contacts", [{"propertyName": "email", "operator": "IN", "values": emails[i:i + 100]}],
-                          ["email", "jobtitle", "company", "associatedcompanyid", "hs_lead_status"]):
+                          ["email", "firstname", "lastname", "jobtitle", "company", "associatedcompanyid", "hs_lead_status"]):
             out[(c.get("email") or "").lower()] = c
     return out
 
 
+def personal(a, c):
+    """A personal address: a mail or internet provider's, or a domain named after the person with no company in HubSpot."""
+    host = a.rsplit("@", 1)[-1]
+    if PERSONAL.match(host):
+        return True
+    names = {(c.get(k) or "").strip().lower().replace(" ", "") for k in ("firstname", "lastname")}
+    return host.split(".")[0].lower() in {n for n in names if len(n) > 2} and not (c.get("company") or "").strip() and not c.get("associatedcompanyid")
+
+
 def employer(c):
-    """The company on a contact with a personal address, unless it's only the mail provider's own name."""
+    """The company behind a personal address (Yusra's rule in full, Purav, 23 Dec 2026). HubSpot fills in a guess for many of
+    these, so a company counts only with a job title next to it, and never when it's just a web address or the mail provider."""
     name = (c.get("company") or "").strip()
-    return "" if re.fullmatch(r"(n/?a|none|self|personal|-+)", name, re.I) or PERSONAL.match(name) or PERSONAL.match(f"{name}.com") else name
+    guess = re.fullmatch(r"(n/?a|none|self|personal|-+|[\w-]+(\.[\w-]+)*\.[a-z]{2,})", name, re.I) or PERSONAL.match(f"{name}.com")
+    return "" if guess or not (c.get("jobtitle") or "").strip() else name
 
 
 def link(url):
@@ -178,18 +192,18 @@ def count_send(s, x):
             reason = "burst after delivery" if any(since(e) < BURST_MINUTES for e in mine) else "many in one minute"
         elif STUDENT.search(c.get("jobtitle") or ""):
             reason = "student"
-        elif PERSONAL.match(domain(a)) and not employer(c):
+        elif personal(a, c) and not employer(c):
             reason = "personal, no company"
         else:
             reason = "real"
             # one company = its HubSpot company record, else its email domain, else (personal address) the company typed in
-            co = c.get("associatedcompanyid") or (domain(a) if not PERSONAL.match(domain(a)) else employer(c).lower())
+            co = c.get("associatedcompanyid") or (domain(a) if not personal(a, c) else employer(c).lower())
             readers[a] = {"company": co, "director": bool(DIRECTOR.search(c.get("jobtitle") or "")), "links": {link(e["url"]) for e in real}}
         why[reason] += 1
         first, et = (real or mine)[0], lambda e: dt.datetime.fromtimestamp(e["created"] / 1000, EASTERN).strftime("%d%b %H:%M")
         g = by_group[group(a)]
         rows.append((reason, round(since(first), 1), "/".join(dict.fromkeys(et(e) for e in (real or mine))), f"co{sorted(by_group).index(group(a))}",
-                     f"clicks {len(g)} by {len({x[1] for x in g})}", "D+" if DIRECTOR.search(c.get("jobtitle") or "") else "", "personal" if PERSONAL.match(domain(a)) else "",
+                     f"clicks {len(g)} by {len({x[1] for x in g})}", "D+" if DIRECTOR.search(c.get("jobtitle") or "") else "", "personal" if personal(a, c) else "", "" if (c.get("company") or c.get("associatedcompanyid")) else "NO COMPANY",
                      "no contact" if not c else "", sorted({link(e["url"]) for e in (real or mine)})[:3]))
     opened = {low(e) for e in opens if not e.get("filteredEvent")}
     opened = {a for a in opened if domain(a) not in p.INTERNAL_DOMAINS}
