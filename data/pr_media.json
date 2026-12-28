@@ -1,8 +1,20 @@
 {
  "source": "Google News and Google search read with Apify, our newsroom, and PR agency lists",
  "start_date": "2026-07-01",
- "checked": "2026-12-22",
+ "checked": "2026-12-28",
  "items": [
+  {
+   "date": "2026-12-22",
+   "outlet": "claude.com",
+   "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+   "link": "https://claude.com/marketplace/plugins?utm_=&fcdaa149_sort_date=desc&page=70",
+   "type": "Mention",
+   "topic": "Other",
+   "quoted": "",
+   "placed_by": "",
+   "found_by": "Apify, Google News and Google search",
+   "status": "To review"
+  },
   {
    "date": "2026-12-17",
    "outlet": "AI & ML Events",
@@ -164,6 +176,18 @@
    "link": "https://rollbar.com/blog/factory-alternative-rollbar-lines/",
    "type": "Mention",
    "topic": "AI-SDLC",
+   "quoted": "",
+   "placed_by": "",
+   "found_by": "Apify, Google News and Google search",
+   "status": "To review"
+  },
+  {
+   "date": "2026-12-07",
+   "outlet": "softwarefactoryindex.com",
+   "title": "Opsera: Profile, Features and Deployment",
+   "link": "https://softwarefactoryindex.com/vendors/opsera/",
+   "type": "Mention",
+   "topic": "Other",
    "quoted": "",
    "placed_by": "",
    "found_by": "Apify, Google News and Google search",

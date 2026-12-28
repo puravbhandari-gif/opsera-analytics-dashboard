@@ -1,7 +1,7 @@
 {
  "source": "Apify, harvestapi/linkedin-company-posts and harvestapi/linkedin-profile-posts",
  "start_date": "2026-09-01",
- "pulled_at": "2026-12-22T08:29+00:00",
+ "pulled_at": "2026-12-28T10:04+00:00",
  "posts": [
   {
    "account": "company",
@@ -839,6 +839,45 @@
    "post": "https://www.linkedin.com/posts/opsera_we-sat-down-with-kumar-c-ceo-founder-activity-7539106909182930944-_hWh",
    "posted_utc": "2026-12-16T23:19:16.982Z",
    "date_pacific": "2026-12-16",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_ai-helped-engineering-teams-write-code-faster-activity-7541185838475264001-qJ-5",
+   "posted_utc": "2026-12-22T17:00:12.350Z",
+   "date_pacific": "2026-12-22",
+   "opsera_pages": [
+    {
+     "link": "https://lnkd.in/de4hkMSq",
+     "lands_on": "/resources/report/state-of-the-ai-sdlc-early-access",
+     "utm": {
+      "utm_source": "linkedin",
+      "utm_medium": "social",
+      "utm_campaign": "brand-page",
+      "utm_content": "state-of-ai-sdlc-teaser"
+     }
+    }
+   ]
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_how-to-fix-the-ai-delivery-bottleneck-in-activity-7541533174108110852-SkdW",
+   "posted_utc": "2026-12-23T16:00:23.618Z",
+   "date_pacific": "2026-12-23",
+   "opsera_pages": []
+  },
+  {
+   "account": "company",
+   "post": "https://www.linkedin.com/posts/opsera_happy-holidays-to-our-customers-partners-activity-7541910609588658176-U9FR",
+   "posted_utc": "2026-12-24T17:00:11.249Z",
+   "date_pacific": "2026-12-24",
+   "opsera_pages": []
+  },
+  {
+   "account": "kumar",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_securesoftwarefactory-aisdlc-opsera-activity-7542256555140964352-RvtT",
+   "posted_utc": "2026-12-25T15:54:51.096Z",
+   "date_pacific": "2026-12-25",
    "opsera_pages": []
   }
  ]

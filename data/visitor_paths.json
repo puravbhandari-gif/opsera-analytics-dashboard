@@ -1,8 +1,8 @@
 {
  "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
- "pulled_at": "2026-12-22T13:35:19+00:00",
+ "pulled_at": "2026-12-28T10:00:08+00:00",
  "start_date": "2026-10-01",
- "end_date": "2026-12-21",
+ "end_date": "2026-12-27",
  "requests": [
   {
    "date": "2026-10-01",
@@ -769,6 +769,36 @@
    "Partners - Opsera: Partners Form",
    1,
    null
+  ],
+  [
+   "2026-12-23",
+   "Tokenomics: The Currency of Enterprise AI - Opsera: DG-FY27-Q4-Tokenomics-Whitepaper",
+   1,
+   "Tokenomics: The Currency of Enterprise AI"
+  ],
+  [
+   "2026-12-24",
+   "The State of the AI SDLC: early access | Opsera: DG-FY27-Q4-State-of-AISDLC-Report-EARLY-ACCESS",
+   1,
+   "The State of the AI SDLC: early access | Opsera: DG-FY27-Q4-State-of-AISDLC-Report-EARLY-ACCESS"
+  ],
+  [
+   "2026-12-25",
+   "Opsera a Leader in 2026 Gartner Magic Quadrant - Opsera: DG-FY27-Gartner-MQ",
+   1,
+   "Gartner Magic Quadrant report"
+  ],
+  [
+   "2026-12-26",
+   "AI Coding Impact 2026 Benchmark Report - Opsera: DG-FY26-Q4-AI-BM-Report",
+   1,
+   "AI Coding Impact 2026 Benchmark Report"
+  ],
+  [
+   "2026-12-26",
+   "Opsera a Leader in 2026 Gartner Magic Quadrant - Opsera: DG-FY27-Gartner-MQ",
+   1,
+   "Gartner Magic Quadrant report"
   ]
  ],
  "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request (DG-Demo Requests, any time), a meeting booked and held since (HubSpot's meeting records, not cancelled), a deal for the company (open or closed), and a logged sales contact after it. No names are kept.",
@@ -1010,7 +1040,7 @@
    "demo": false,
    "contacted": false,
    "meeting": false,
-   "deal": false,
+   "deal": true,
    "open_deal": false
   },
   {
@@ -1050,7 +1080,7 @@
    "demo": false,
    "contacted": false,
    "meeting": false,
-   "deal": true,
+   "deal": false,
    "open_deal": false
   },
   {
@@ -1447,7 +1477,7 @@
    "date": "2026-12-01",
    "kind": "asset",
    "title": "Gartner Magic Quadrant report",
-   "demo": false,
+   "demo": true,
    "contacted": false,
    "meeting": false,
    "deal": false,
@@ -1457,7 +1487,7 @@
    "date": "2026-12-01",
    "kind": "asset",
    "title": "Gartner Magic Quadrant report",
-   "demo": true,
+   "demo": false,
    "contacted": false,
    "meeting": false,
    "deal": false,
@@ -1500,7 +1530,7 @@
    "demo": false,
    "contacted": false,
    "meeting": false,
-   "deal": false,
+   "deal": true,
    "open_deal": false
   },
   {
@@ -1510,7 +1540,7 @@
    "demo": false,
    "contacted": false,
    "meeting": false,
-   "deal": true,
+   "deal": false,
    "open_deal": false
   },
   {
@@ -1667,6 +1697,56 @@
    "date": "2026-12-20",
    "kind": "asset",
    "title": "Tokenomics: The Currency of Enterprise AI",
+   "demo": false,
+   "contacted": false,
+   "meeting": false,
+   "deal": false,
+   "open_deal": false
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "asset",
+   "title": "Tokenomics: The Currency of Enterprise AI",
+   "demo": false,
+   "contacted": false,
+   "meeting": false,
+   "deal": false,
+   "open_deal": false
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "asset",
+   "title": "The State of the AI SDLC: early access | Opsera: DG-FY27-Q4-State-of-AISDLC-Report-EARLY-ACCESS",
+   "demo": false,
+   "contacted": false,
+   "meeting": false,
+   "deal": false,
+   "open_deal": false
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "asset",
+   "title": "Gartner Magic Quadrant report",
+   "demo": false,
+   "contacted": false,
+   "meeting": false,
+   "deal": false,
+   "open_deal": false
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "asset",
+   "title": "AI Coding Impact 2026 Benchmark Report",
+   "demo": false,
+   "contacted": false,
+   "meeting": false,
+   "deal": false,
+   "open_deal": false
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "asset",
+   "title": "Gartner Magic Quadrant report",
    "demo": false,
    "contacted": false,
    "meeting": false,

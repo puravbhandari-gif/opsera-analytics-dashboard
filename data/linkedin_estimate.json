@@ -1,7 +1,7 @@
 {
  "source": "Google Analytics, opsera.ai 2026, matched to LinkedIn posts found through Apify",
  "window_days": 3,
- "posts_pulled_at": "2026-12-22T08:29+00:00",
+ "posts_pulled_at": "2026-12-28T10:04+00:00",
  "daily": [
   {
    "date": "2026-09-01",
@@ -800,6 +800,42 @@
    "group": "cant_tell",
    "visits": 2,
    "engaged": 1
+  },
+  {
+   "date": "2026-12-21",
+   "group": "cant_tell",
+   "visits": 1,
+   "engaged": 0
+  },
+  {
+   "date": "2026-12-22",
+   "group": "cant_tell",
+   "visits": 3,
+   "engaged": 2
+  },
+  {
+   "date": "2026-12-23",
+   "group": "cant_tell",
+   "visits": 1,
+   "engaged": 1
+  },
+  {
+   "date": "2026-12-24",
+   "group": "cant_tell",
+   "visits": 2,
+   "engaged": 1
+  },
+  {
+   "date": "2026-12-26",
+   "group": "cant_tell",
+   "visits": 2,
+   "engaged": 2
+  },
+  {
+   "date": "2026-12-27",
+   "group": "cant_tell",
+   "visits": 1,
+   "engaged": 1
   }
  ],
  "matches": [
@@ -1258,10 +1294,16 @@
    "date": "2026-12-15",
    "page": "/events/flutter-2026-recap",
    "post": "https://www.linkedin.com/posts/opsera_opsera-flutter-2026-the-ai-sdlc-summit-recap-activity-7538649132303851521-MERe"
+  },
+  {
+   "account": "company",
+   "date": "2026-12-22",
+   "page": "/resources/report/state-of-the-ai-sdlc-early-access",
+   "post": "https://www.linkedin.com/posts/opsera_ai-helped-engineering-teams-write-code-faster-activity-7541185838475264001-qJ-5"
   }
  ],
- "untagged_total": 823,
+ "untagged_total": 833,
  "start_date": "2026-09-01",
- "end_date": "2026-12-21",
- "pulled_at": "2026-12-22T13:54+05:30"
+ "end_date": "2026-12-27",
+ "pulled_at": "2026-12-28T15:25+05:30"
 }

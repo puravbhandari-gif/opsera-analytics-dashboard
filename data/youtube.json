@@ -1,13 +1,13 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-12-21",
- "last_day_with_data": "2026-12-19",
- "pulled_at": "2026-12-22T13:56+05:30",
+ "end_date": "2026-12-27",
+ "last_day_with_data": "2026-12-25",
+ "pulled_at": "2026-12-28T15:28+05:30",
  "channel": {
-  "views": 4356,
-  "minutes": 5841,
-  "subs_gained": 43,
+  "views": 4545,
+  "minutes": 6193,
+  "subs_gained": 44,
   "subs_lost": 27,
   "subs_daily": [
    {
@@ -1324,6 +1324,36 @@
     "date": "2026-12-19",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-12-20",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-12-21",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-12-22",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-12-23",
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "date": "2026-12-24",
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "date": "2026-12-25",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1347,11 +1377,11 @@
     "views": 5
    },
    {
-    "term": "ai product management",
-    "views": 2
+    "term": "flutter",
+    "views": 4
    },
    {
-    "term": "flutter",
+    "term": "ai product management",
     "views": 2
    },
    {
@@ -1367,11 +1397,19 @@
     "views": 1
    },
    {
+    "term": "ai for devops",
+    "views": 1
+   },
+   {
     "term": "ai native software development",
     "views": 1
    },
    {
     "term": "ai release",
+    "views": 1
+   },
+   {
+    "term": "ai sdlc",
     "views": 1
    },
    {
@@ -1417,14 +1455,10 @@
    {
     "term": "how to use ai in project management real monday.com demo",
     "views": 1
-   },
-   {
-    "term": "idc",
-    "views": 1
    }
   ],
-  "search_terms_left_out": 2,
-  "search_views": 1793,
+  "search_terms_left_out": 1,
+  "search_views": 1887,
   "other_sites": [
    {
     "site": "iframely.net",
@@ -1447,11 +1481,11 @@
     "views": 12
    },
    {
-    "site": "iframe.ly",
-    "views": 9
+    "site": "microsoft.com",
+    "views": 10
    },
    {
-    "site": "microsoft.com",
+    "site": "iframe.ly",
     "views": 9
    },
    {
@@ -1722,15 +1756,15 @@
     "date": "2026-12-21",
     "id": "N96TQG1QEqg",
     "title": "AI Predictions 2027: The Year of the Software Factory | Kumar Chivukula, Opsera",
-    "type": "unknown"
+    "type": "long"
    }
   ]
  },
  "types": {
   "long": {
-   "views": 4339,
-   "minutes": 5840,
-   "avg_seconds": 104,
+   "views": 4528,
+   "minutes": 6192,
+   "avg_seconds": 107,
    "daily": [
     {
      "date": "2026-04-01",
@@ -3309,6 +3343,42 @@
      "type": "long",
      "views": 13,
      "minutes": 5
+    },
+    {
+     "date": "2026-12-20",
+     "type": "long",
+     "views": 21,
+     "minutes": 22
+    },
+    {
+     "date": "2026-12-21",
+     "type": "long",
+     "views": 39,
+     "minutes": 34
+    },
+    {
+     "date": "2026-12-22",
+     "type": "long",
+     "views": 41,
+     "minutes": 57
+    },
+    {
+     "date": "2026-12-23",
+     "type": "long",
+     "views": 42,
+     "minutes": 41
+    },
+    {
+     "date": "2026-12-24",
+     "type": "long",
+     "views": 29,
+     "minutes": 189
+    },
+    {
+     "date": "2026-12-25",
+     "type": "long",
+     "views": 17,
+     "minutes": 6
     }
    ],
    "videos": [
@@ -3322,56 +3392,56 @@
     {
      "id": "7zRCLnVf53I",
      "title": "Databricks Asset Bundles: Generate Workflow YAML and Deploy from Dev to Test",
-     "views": 133,
-     "minutes": 136,
+     "views": 135,
+     "minutes": 137,
      "avg_seconds": 73
     },
     {
      "id": "dym5WnSTKEc",
      "title": "SOC 2, HIPAA and PCI DSS Compliance Audit in Claude Code | Opsera",
-     "views": 124,
-     "minutes": 94,
+     "views": 128,
+     "minutes": 97,
      "avg_seconds": 49
     },
     {
      "id": "4-YefGRDsQ0",
      "title": "No Code CI/CD for Kubernetes: Docker Build, ECR Push and Argo CD Deploy to EKS in Opsera",
-     "views": 122,
-     "minutes": 254,
-     "avg_seconds": 172
+     "views": 126,
+     "minutes": 262,
+     "avg_seconds": 176
     },
     {
      "id": "MHJH12_8jtQ",
      "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
-     "views": 118,
-     "minutes": 140,
-     "avg_seconds": 169
-    },
-    {
-     "id": "M-qSGpJnakw",
-     "title": "Salesforce DevOps Landing Page Tour | Unified Hub for AI-Powered Workflow Management",
-     "views": 112,
-     "minutes": 139,
-     "avg_seconds": 91
+     "views": 123,
+     "minutes": 160,
+     "avg_seconds": 186
     },
     {
      "id": "vsjqE8QblCI",
      "title": "Shift-Left Security Made Simple with Wiz & Opsera | Early Risk Detection in CI/CD Pipelines",
-     "views": 110,
-     "minutes": 50,
-     "avg_seconds": 38
+     "views": 117,
+     "minutes": 55,
+     "avg_seconds": 40
+    },
+    {
+     "id": "M-qSGpJnakw",
+     "title": "Salesforce DevOps Landing Page Tour | Unified Hub for AI-Powered Workflow Management",
+     "views": 113,
+     "minutes": 140,
+     "avg_seconds": 91
     },
     {
      "id": "-_fAqWiecSY",
      "title": "What is Opsera? DevOps Platform Overview and GitHub Copilot Metrics",
-     "views": 95,
-     "minutes": 134,
-     "avg_seconds": 85
+     "views": 97,
+     "minutes": 141,
+     "avg_seconds": 87
     },
     {
      "id": "ObbYj_NBAtk",
      "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
-     "views": 87,
+     "views": 89,
      "minutes": 116,
      "avg_seconds": 88
     },
@@ -3385,9 +3455,16 @@
     {
      "id": "AyzfYJfCwTY",
      "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
+     "views": 85,
+     "minutes": 34,
+     "avg_seconds": 35
+    },
+    {
+     "id": "OO8Nj_Z0g4A",
+     "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
      "views": 82,
-     "minutes": 32,
-     "avg_seconds": 34
+     "minutes": 106,
+     "avg_seconds": 224
     },
     {
      "id": "ttX6uTEg2Oo",
@@ -3399,28 +3476,21 @@
     {
      "id": "vgr4ggGmMxA",
      "title": "Opsera Pipeline Workflow Actions: Run, Lock and Audit CI/CD Pipelines",
-     "views": 76,
+     "views": 78,
      "minutes": 91,
      "avg_seconds": 91
     },
     {
-     "id": "OO8Nj_Z0g4A",
-     "title": "The Rise of the Full-Stack Builder | Aakash Gupta, Product Growth | Flutter 2026",
-     "views": 69,
-     "minutes": 46,
-     "avg_seconds": 140
-    },
-    {
      "id": "k1gbs62f0F0",
      "title": "Kumar Chivukula on the AI SDLC at GitHub Universe 2026",
-     "views": 68,
-     "minutes": 39,
-     "avg_seconds": 67
+     "views": 71,
+     "minutes": 40,
+     "avg_seconds": 65
     },
     {
      "id": "MCKVWEAn_os",
      "title": "Claude Code Usage and Cost Dashboard: Adoption, Tool Usage and AI Spend | Opsera",
-     "views": 67,
+     "views": 68,
      "minutes": 30,
      "avg_seconds": 28
     },
@@ -3434,9 +3504,37 @@
     {
      "id": "2hODmiViPio",
      "title": "Monolith to Modern: Unlocking Legacy Treasure with the Software Factory | Flutter 2026",
-     "views": 57,
-     "minutes": 159,
-     "avg_seconds": 452
+     "views": 62,
+     "minutes": 168,
+     "avg_seconds": 399
+    },
+    {
+     "id": "QR_Qjja2AO4",
+     "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery | Jim Mercer, IDC | Flutter 2026",
+     "views": 59,
+     "minutes": 169,
+     "avg_seconds": 286
+    },
+    {
+     "id": "5kyNO9zliNg",
+     "title": "Opsera Forge: The Software Factory for the AI-SDLC | Kumar Chivukula, Opsera | Flutter 2026",
+     "views": 55,
+     "minutes": 43,
+     "avg_seconds": 128
+    },
+    {
+     "id": "4cSX0l4pHUM",
+     "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
+     "views": 54,
+     "minutes": 46,
+     "avg_seconds": 84
+    },
+    {
+     "id": "BRgdfN-CVRA",
+     "title": "Cursor Dashboard | Track AI Adoption, Productivity & Code Contribution with Opsera",
+     "views": 54,
+     "minutes": 23,
+     "avg_seconds": 33
     },
     {
      "id": "ca4GQ7AFtjQ",
@@ -3444,27 +3542,6 @@
      "views": 54,
      "minutes": 39,
      "avg_seconds": 52
-    },
-    {
-     "id": "4cSX0l4pHUM",
-     "title": "After PHP2Shell, Find Every PHP Runtime and Scope the Modernization",
-     "views": 51,
-     "minutes": 32,
-     "avg_seconds": 61
-    },
-    {
-     "id": "BRgdfN-CVRA",
-     "title": "Cursor Dashboard | Track AI Adoption, Productivity & Code Contribution with Opsera",
-     "views": 51,
-     "minutes": 23,
-     "avg_seconds": 33
-    },
-    {
-     "id": "QR_Qjja2AO4",
-     "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery | Jim Mercer, IDC | Flutter 2026",
-     "views": 51,
-     "minutes": 165,
-     "avg_seconds": 309
     },
     {
      "id": "pC9mLxz8aOs",
@@ -3481,6 +3558,13 @@
      "avg_seconds": 48
     },
     {
+     "id": "VuIhE0jl-l8",
+     "title": "AI Tokenomics: Managing Enterprise AI Token Costs | Shaila Shankar & Kumar Chivukula",
+     "views": 50,
+     "minutes": 105,
+     "avg_seconds": 329
+    },
+    {
      "id": "XN1BKlrM4fE",
      "title": "Measuring the Impact of AI Code Assistants on Developer Productivity",
      "views": 48,
@@ -3488,46 +3572,46 @@
      "avg_seconds": 43
     },
     {
-     "id": "VuIhE0jl-l8",
-     "title": "AI Tokenomics: Managing Enterprise AI Token Costs | Shaila Shankar & Kumar Chivukula",
-     "views": 47,
-     "minutes": 102,
-     "avg_seconds": 356
-    },
-    {
      "id": "_7K0TxJZHHs",
      "title": "Claude Code Security Audit with Markdown and HTML Reports | Opsera",
-     "views": 47,
+     "views": 48,
      "minutes": 23,
-     "avg_seconds": 35
+     "avg_seconds": 34
+    },
+    {
+     "id": "gciH6a745rw",
+     "title": "AI Deployments at Scale: Real-World Lessons, Challenges and Triumphs | Pauline Brunet, SpaceXAI",
+     "views": 47,
+     "minutes": 172,
+     "avg_seconds": 381
     },
     {
      "id": "iBa8cXPLJk8",
      "title": "SQL Injection Scanner for Claude Code | Opsera AI Agent",
-     "views": 44,
-     "minutes": 17,
-     "avg_seconds": 33
-    },
-    {
-     "id": "5kyNO9zliNg",
-     "title": "Opsera Forge: The Software Factory for the AI-SDLC | Kumar Chivukula, Opsera | Flutter 2026",
-     "views": 42,
-     "minutes": 17,
-     "avg_seconds": 82
+     "views": 46,
+     "minutes": 19,
+     "avg_seconds": 34
     },
     {
      "id": "oUUdobK5AkI",
      "title": "AI SDLC at Belcorp: Venkat Gopalan on the Software Factory and Forge",
-     "views": 42,
+     "views": 44,
      "minutes": 19,
-     "avg_seconds": 44
+     "avg_seconds": 42
     },
     {
      "id": "FH280o85rHY",
      "title": "DORA Metrics and GitHub Copilot: Measuring the Effect on Code Quality",
-     "views": 41,
+     "views": 42,
      "minutes": 22,
      "avg_seconds": 35
+    },
+    {
+     "id": "0LSpsaSBtPk",
+     "title": "The Autonomous Enterprise Playbook: Software Factories and Enterprise AI | Flutter 2026",
+     "views": 41,
+     "minutes": 84,
+     "avg_seconds": 225
     },
     {
      "id": "4bSKSpQdiIQ",
@@ -3551,25 +3635,25 @@
      "avg_seconds": 40
     },
     {
-     "id": "0LSpsaSBtPk",
-     "title": "The Autonomous Enterprise Playbook: Software Factories and Enterprise AI | Flutter 2026",
-     "views": 37,
-     "minutes": 82,
-     "avg_seconds": 246
-    },
-    {
      "id": "W4hF7W_vHn8",
      "title": "AI Coding Assistant Benchmark 2026: Data from 250K Developers on Copilot, Cursor and Claude Code",
-     "views": 36,
+     "views": 37,
      "minutes": 116,
-     "avg_seconds": 193
+     "avg_seconds": 188
+    },
+    {
+     "id": "fA3HAn7QqcM",
+     "title": "Connect Databricks to Git: Complete DevOps Setup Guide for Data Teams",
+     "views": 37,
+     "minutes": 6,
+     "avg_seconds": 19
     },
     {
      "id": "xLlVX_WJSmA",
      "title": "Modernize Legacy Applications with Opsera Forge: From Assessment to Delivery",
-     "views": 36,
-     "minutes": 24,
-     "avg_seconds": 45
+     "views": 37,
+     "minutes": 25,
+     "avg_seconds": 44
     },
     {
      "id": "AdtG3pDyQpE",
@@ -3579,18 +3663,25 @@
      "avg_seconds": 282
     },
     {
-     "id": "gciH6a745rw",
-     "title": "AI Deployments at Scale: Real-World Lessons, Challenges and Triumphs | Pauline Brunet, SpaceXAI",
-     "views": 34,
-     "minutes": 134,
-     "avg_seconds": 501
-    },
-    {
      "id": "C2UMhD-n9to",
      "title": "Software Security in the Age of AI with Opsera and Lineaje",
      "views": 33,
      "minutes": 84,
      "avg_seconds": 181
+    },
+    {
+     "id": "CSw1h9y1OcQ",
+     "title": "Self-Service Actions in Opsera IDP",
+     "views": 33,
+     "minutes": 12,
+     "avg_seconds": 37
+    },
+    {
+     "id": "N96TQG1QEqg",
+     "title": "AI Predictions 2027: The Year of the Software Factory | Kumar Chivukula, Opsera",
+     "views": 33,
+     "minutes": 16,
+     "avg_seconds": 80
     },
     {
      "id": "R_UnAXG0a3s",
@@ -3600,18 +3691,11 @@
      "avg_seconds": 14
     },
     {
-     "id": "CSw1h9y1OcQ",
-     "title": "Self-Service Actions in Opsera IDP",
-     "views": 32,
-     "minutes": 11,
-     "avg_seconds": 34
-    },
-    {
      "id": "TTAKoLTxqIQ",
      "title": "Opsera's New Brand Identity: The Hummingbird and Origami | Susmitha Vakkalanka, Opsera",
-     "views": 32,
+     "views": 33,
      "minutes": 22,
-     "avg_seconds": 62
+     "avg_seconds": 59
     },
     {
      "id": "dvFgH_jIHSQ",
@@ -3623,16 +3707,9 @@
     {
      "id": "USRtZV60n9E",
      "title": "Part 1: GitHub Actions Dashboard and Parallel Pipelines | Opsera",
-     "views": 30,
+     "views": 31,
      "minutes": 16,
-     "avg_seconds": 38
-    },
-    {
-     "id": "fA3HAn7QqcM",
-     "title": "Connect Databricks to Git: Complete DevOps Setup Guide for Data Teams",
-     "views": 30,
-     "minutes": 5,
-     "avg_seconds": 20
+     "avg_seconds": 37
     },
     {
      "id": "j3JMqo1vvHs",
@@ -3642,11 +3719,32 @@
      "avg_seconds": 48
     },
     {
+     "id": "Uk42gxqR-Wk",
+     "title": "Honeywell\u2019s Software Modernization and GitHub Transformation to Enhance DevEx and Productivity",
+     "views": 28,
+     "minutes": 158,
+     "avg_seconds": 340
+    },
+    {
      "id": "Ho9tMYIA7WQ",
      "title": "GitOps with Argo CD: Automate Kubernetes Deployments in Opsera",
      "views": 27,
      "minutes": 28,
      "avg_seconds": 92
+    },
+    {
+     "id": "WwgAawsutYs",
+     "title": "Deployment Frequency and Lead Time: DORA Metrics Dashboard Demo in Opsera",
+     "views": 27,
+     "minutes": 30,
+     "avg_seconds": 96
+    },
+    {
+     "id": "iEvNFFze6fA",
+     "title": "Webhook CI/CD Pipeline in Opsera: Trigger Builds on Every Commit",
+     "views": 27,
+     "minutes": 24,
+     "avg_seconds": 78
     },
     {
      "id": "wY4iUwj8Osg",
@@ -3656,6 +3754,13 @@
      "avg_seconds": 40
     },
     {
+     "id": "zcIowgLUiYE",
+     "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
+     "views": 27,
+     "minutes": 5,
+     "avg_seconds": 21
+    },
+    {
      "id": "5a1XoPgowys",
      "title": "Docker Container Deployment with Opsera: End-to-End CI/CD Pipeline with Security Scans",
      "views": 26,
@@ -3663,18 +3768,11 @@
      "avg_seconds": 120
     },
     {
-     "id": "WwgAawsutYs",
-     "title": "Deployment Frequency and Lead Time: DORA Metrics Dashboard Demo in Opsera",
+     "id": "QgCaPaxP_yI",
+     "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
      "views": 26,
-     "minutes": 30,
-     "avg_seconds": 101
-    },
-    {
-     "id": "iEvNFFze6fA",
-     "title": "Webhook CI/CD Pipeline in Opsera: Trigger Builds on Every Commit",
-     "views": 26,
-     "minutes": 24,
-     "avg_seconds": 78
+     "minutes": 76,
+     "avg_seconds": 413
     },
     {
      "id": "ujuwkQf1ibo",
@@ -3684,13 +3782,6 @@
      "avg_seconds": 42
     },
     {
-     "id": "zcIowgLUiYE",
-     "title": "Get Started with Metric Studio: Custom Engineering KPIs, Your Way",
-     "views": 26,
-     "minutes": 5,
-     "avg_seconds": 21
-    },
-    {
      "id": "DOaW-TDDgDk",
      "title": "DevOps Huddle EP16: How to Migrate Bitbucket to GitHub: Source Code Migration | Opsera",
      "views": 25,
@@ -3698,11 +3789,11 @@
      "avg_seconds": 96
     },
     {
-     "id": "Uk42gxqR-Wk",
-     "title": "Honeywell\u2019s Software Modernization and GitHub Transformation to Enhance DevEx and Productivity",
+     "id": "t3ttjoUDhus",
+     "title": "Snyk Vulnerability Scanner in Opsera CI/CD Pipelines: Setup and Security Gates",
      "views": 25,
-     "minutes": 111,
-     "avg_seconds": 267
+     "minutes": 9,
+     "avg_seconds": 39
     },
     {
      "id": "w4YUB63VXaQ",
@@ -3714,9 +3805,9 @@
     {
      "id": "1TY7EJtT9pw",
      "title": "Opsera Tool Registry: Connect, Monitor and Govern Your DevOps Tools",
-     "views": 23,
+     "views": 24,
      "minutes": 26,
-     "avg_seconds": 82
+     "avg_seconds": 79
     },
     {
      "id": "rBdcfhsnXUM",
@@ -3724,13 +3815,6 @@
      "views": 23,
      "minutes": 18,
      "avg_seconds": 50
-    },
-    {
-     "id": "t3ttjoUDhus",
-     "title": "Snyk Vulnerability Scanner in Opsera CI/CD Pipelines: Setup and Security Gates",
-     "views": 23,
-     "minutes": 8,
-     "avg_seconds": 35
     },
     {
      "id": "exzXdufinTY",
@@ -3761,6 +3845,13 @@
      "avg_seconds": 92
     },
     {
+     "id": "CJoohCawbus",
+     "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
+     "views": 20,
+     "minutes": 53,
+     "avg_seconds": 290
+    },
+    {
      "id": "K547uw_gswg",
      "title": "AI DevOps Tools: Opsera's Hummingbird AI for Pipelines and DORA Metrics",
      "views": 19,
@@ -3768,11 +3859,11 @@
      "avg_seconds": 95
     },
     {
-     "id": "QgCaPaxP_yI",
-     "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
+     "id": "V9N8jfwciO8",
+     "title": "Architecture Risk Analysis in Claude Code | Opsera AI Agent",
      "views": 19,
-     "minutes": 7,
-     "avg_seconds": 58
+     "minutes": 16,
+     "avg_seconds": 60
     },
     {
      "id": "KHPIcKFUAEo",
@@ -3789,18 +3880,18 @@
      "avg_seconds": 183
     },
     {
-     "id": "V9N8jfwciO8",
-     "title": "Architecture Risk Analysis in Claude Code | Opsera AI Agent",
-     "views": 18,
-     "minutes": 16,
-     "avg_seconds": 60
-    },
-    {
      "id": "fgroxzfnpos",
      "title": "Opsera Pipeline Notifications \u2014 Smart Alerts for DevOps Teams",
      "views": 18,
      "minutes": 14,
      "avg_seconds": 49
+    },
+    {
+     "id": "foQTNsS47LA",
+     "title": "Opsera Flutter 2026 Customer Awards for AI SDLC and Software Delivery",
+     "views": 18,
+     "minutes": 7,
+     "avg_seconds": 43
     },
     {
      "id": "uHqNqW42Nbc",
@@ -3866,20 +3957,6 @@
      "avg_seconds": 131
     },
     {
-     "id": "foQTNsS47LA",
-     "title": "Opsera Flutter 2026 Customer Awards for AI SDLC and Software Delivery",
-     "views": 15,
-     "minutes": 5,
-     "avg_seconds": 42
-    },
-    {
-     "id": "CJoohCawbus",
-     "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
-     "views": 14,
-     "minutes": 53,
-     "avg_seconds": 354
-    },
-    {
      "id": "IiWxdKAgFq8",
      "title": "SonarQube, Jenkins and Argo CD Setup with Opsera Toolchains",
      "views": 14,
@@ -3887,11 +3964,25 @@
      "avg_seconds": 76
     },
     {
+     "id": "PFzOOL72T2g",
+     "title": "VS Code AI Assistant for DevOps: Opsera Walkthrough of Pipeline and Security Features",
+     "views": 14,
+     "minutes": 10,
+     "avg_seconds": 52
+    },
+    {
      "id": "T8vRLLXC2MA",
      "title": "Sprint Velocity Dashboard in Opsera: Track Capacity, Goals and Quality",
      "views": 14,
      "minutes": 15,
      "avg_seconds": 103
+    },
+    {
+     "id": "_eASMbspKqs",
+     "title": "Security Audit in Cursor IDE: Secrets, IaC and SQL Injection Checks | Opsera",
+     "views": 14,
+     "minutes": 13,
+     "avg_seconds": 75
     },
     {
      "id": "qXEfUpwFb1w",
@@ -3908,6 +3999,13 @@
      "avg_seconds": 33
     },
     {
+     "id": "7HAKuKhJ5e4",
+     "title": "Webinar | DevSecOps at Workday: Shift Left Security Across Hundreds of Pipelines",
+     "views": 13,
+     "minutes": 7,
+     "avg_seconds": 66
+    },
+    {
      "id": "MHuU8V0RYKU",
      "title": "AI Assisted DevOps: Opsera AI Assist for Pipeline Failures and Releases",
      "views": 13,
@@ -3915,25 +4013,11 @@
      "avg_seconds": 54
     },
     {
-     "id": "_eASMbspKqs",
-     "title": "Security Audit in Cursor IDE: Secrets, IaC and SQL Injection Checks | Opsera",
-     "views": 13,
-     "minutes": 11,
-     "avg_seconds": 70
-    },
-    {
      "id": "mex5VPttcBA",
      "title": "Webinar | DevOps Transformation Using No-Code Orchestration | Opsera",
      "views": 13,
      "minutes": 62,
      "avg_seconds": 375
-    },
-    {
-     "id": "PFzOOL72T2g",
-     "title": "VS Code AI Assistant for DevOps: Opsera Walkthrough of Pipeline and Security Features",
-     "views": 12,
-     "minutes": 10,
-     "avg_seconds": 56
     },
     {
      "id": "eZKKIYsZYz8",
@@ -3976,13 +4060,6 @@
      "views": 11,
      "minutes": 93,
      "avg_seconds": 559
-    },
-    {
-     "id": "7HAKuKhJ5e4",
-     "title": "Webinar | DevSecOps at Workday: Shift Left Security Across Hundreds of Pipelines",
-     "views": 11,
-     "minutes": 5,
-     "avg_seconds": 52
     },
     {
      "id": "FNb6LtkBVes",
@@ -4034,6 +4111,13 @@
      "avg_seconds": 28
     },
     {
+     "id": "MwYBtqrqMEc",
+     "title": "SOC 2 Compliance Audit in Cursor IDE with an AI Agent | Opsera",
+     "views": 10,
+     "minutes": 11,
+     "avg_seconds": 78
+    },
+    {
      "id": "hPn63stkN0w",
      "title": "From Chaos to Clarity: Proving the Value of Copilot & GHAS with Opsera",
      "views": 10,
@@ -4041,18 +4125,18 @@
      "avg_seconds": 21
     },
     {
+     "id": "i4_xVVWsXIY",
+     "title": "AI-SDLC Summit 2026 Recap: Flutter by Opsera",
+     "views": 10,
+     "minutes": 7,
+     "avg_seconds": 58
+    },
+    {
      "id": "GDEaYbDoD7Q",
      "title": "Developer Investment Dashboard in Opsera: Cost, Utilization and Capitalization",
      "views": 9,
      "minutes": 4,
      "avg_seconds": 28
-    },
-    {
-     "id": "MwYBtqrqMEc",
-     "title": "SOC 2 Compliance Audit in Cursor IDE with an AI Agent | Opsera",
-     "views": 9,
-     "minutes": 11,
-     "avg_seconds": 78
     },
     {
      "id": "NwkFP7iGmkI",
@@ -4174,18 +4258,18 @@
      "avg_seconds": 81
     },
     {
-     "id": "i4_xVVWsXIY",
-     "title": "AI-SDLC Summit 2026 Recap: Flutter by Opsera",
-     "views": 7,
-     "minutes": 3,
-     "avg_seconds": 45
-    },
-    {
      "id": "obUHO7w_5c4",
      "title": "Security Scan and Autofix in Your IDE: Secrets, SAST and IaC | Opsera",
      "views": 7,
      "minutes": 7,
      "avg_seconds": 62
+    },
+    {
+     "id": "uZ_ez_03X58",
+     "title": "CI/CD Pipeline Demo: Run Independent Steps at the Same Time in Opsera",
+     "views": 7,
+     "minutes": 7,
+     "avg_seconds": 90
     },
     {
      "id": "0g61Q3-Srzw",
@@ -4256,13 +4340,6 @@
      "views": 6,
      "minutes": 8,
      "avg_seconds": 102
-    },
-    {
-     "id": "uZ_ez_03X58",
-     "title": "CI/CD Pipeline Demo: Run Independent Steps at the Same Time in Opsera",
-     "views": 6,
-     "minutes": 7,
-     "avg_seconds": 90
     },
     {
      "id": "-bf7qzEeRfU",
@@ -4489,6 +4566,13 @@
      "avg_seconds": 242
     },
     {
+     "id": "D0yfcBelXBw",
+     "title": "How Cisco Rolled Out GitHub Copilot Globally Using Workday Org Data",
+     "views": 3,
+     "minutes": 0,
+     "avg_seconds": 42
+    },
+    {
      "id": "Gb8lp8L-RDg",
      "title": "GitHub Copilot Fine Tuning: How a Legacy-Language Team Raised Productivity",
      "views": 3,
@@ -4662,62 +4746,48 @@
      "views": 2,
      "minutes": 0,
      "avg_seconds": 11
-    },
-    {
-     "id": "CULRrpzHv6E",
-     "title": "The Future of DevSecOps: Unified Platforms & No-Code Pipelines",
-     "views": 2,
-     "minutes": 1,
-     "avg_seconds": 79
-    },
-    {
-     "id": "D0yfcBelXBw",
-     "title": "How Cisco Rolled Out GitHub Copilot Globally Using Workday Org Data",
-     "views": 2,
-     "minutes": 0,
-     "avg_seconds": 42
     }
    ],
    "videos_listed": {
-    "views": 4263,
-    "minutes": 5647
+    "views": 4450,
+    "minutes": 5998
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1780
+     "views": 1874
     },
     {
      "source": "Direct or unknown",
-     "views": 486
+     "views": 499
     },
     {
      "source": "Google",
-     "views": 462
+     "views": 470
     },
     {
      "source": "Subscribers' home feeds",
-     "views": 432
+     "views": 447
     },
     {
      "source": "Our channel page",
-     "views": 317
+     "views": 338
     },
     {
      "source": "Other websites",
-     "views": 291
+     "views": 298
     },
     {
      "source": "Suggested videos",
-     "views": 245
+     "views": 257
     },
     {
      "source": "Playlists",
-     "views": 229
+     "views": 241
     },
     {
      "source": "Other YouTube pages",
-     "views": 91
+     "views": 98
     },
     {
      "source": "Notifications",

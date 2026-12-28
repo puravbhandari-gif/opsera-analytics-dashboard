@@ -1,6 +1,6 @@
 {
  "source": "HubSpot email events (clicks, opens, deliveries), contacts and send totals",
- "pulled_at": "2026-12-23T07:45:11+00:00",
+ "pulled_at": "2026-12-28T10:01:16+00:00",
  "rules": {
   "burst_minutes": 5,
   "people_in_a_minute": 2,
@@ -92,8 +92,8 @@
      1
     ]
    ],
-   "open_rate_pct": 2.829,
-   "unsubscribe_rate_pct": 0.143,
+   "open_rate_pct": 2.836,
+   "unsubscribe_rate_pct": 0.147,
    "hard_bounce_rate_pct": 1.435,
    "left_out": {
     "burst after delivery": 27,
@@ -145,7 +145,7 @@
      1
     ]
    ],
-   "open_rate_pct": 2.969,
+   "open_rate_pct": 2.975,
    "unsubscribe_rate_pct": 0.198,
    "hard_bounce_rate_pct": 0.939,
    "left_out": {
@@ -214,18 +214,18 @@
      1
     ]
    ],
-   "open_rate_pct": 3.116,
+   "open_rate_pct": 3.144,
    "unsubscribe_rate_pct": 0.157,
    "hard_bounce_rate_pct": 1.718,
    "left_out": {
     "burst after delivery": 40,
     "many in one minute": 33,
-    "opsera": 1,
+    "opsera": 2,
     "personal, no company": 3,
     "stray click next to a scanner": 2,
     "student": 1
    },
-   "clicked_hubspot": 93,
+   "clicked_hubspot": 94,
    "hand_count": [
     17,
     17,

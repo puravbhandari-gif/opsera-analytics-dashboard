@@ -1,8 +1,8 @@
 {
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
- "start_date": "2026-08-23",
- "end_date": "2026-12-21",
- "pulled_at": "2026-12-22T08:29Z",
+ "start_date": "2026-08-29",
+ "end_date": "2026-12-27",
+ "pulled_at": "2026-12-28T10:04Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -21,158 +21,6 @@
   "kumar": "2026-12-21"
  },
  "landed": [
-  [
-   "2026-08-23",
-   "unknown",
-   "",
-   "/",
-   2,
-   0
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/",
-   1,
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1,
-   0
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/blog/the-java-modernization-reckoning-whats-driving-enterprises-to-act-now",
-   1,
-   0
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
-   1,
-   0
-  ],
-  [
-   "2026-08-25",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   1,
-   1
-  ],
-  [
-   "2026-08-25",
-   "unknown",
-   "",
-   "/agents",
-   1,
-   1
-  ],
-  [
-   "2026-08-25",
-   "unknown",
-   "",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   2,
-   0
-  ],
-  [
-   "2026-08-26",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "(not set)",
-   1,
-   0
-  ],
-  [
-   "2026-08-26",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/",
-   1,
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/",
-   5,
-   5
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   6,
-   6
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/for/okta",
-   1,
-   0
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "(not set)",
-   2,
-   0
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/",
-   1,
-   0
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   2,
-   1
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/brickforge",
-   1,
-   0
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/flutter-2026-ai-sdlc-summit",
-   1,
-   0
-  ],
-  [
-   "2026-08-28",
-   "unknown",
-   "",
-   "/",
-   1,
-   1
-  ],
   [
    "2026-08-29",
    "unknown",
@@ -5241,7 +5089,7 @@
    "2026-12-21",
    "brand",
    "brand-page / flutter-2026-recap",
-   "/",
+   "(not set)",
    1,
    0
   ],
@@ -5276,247 +5124,161 @@
    "/forge",
    2,
    0
+  ],
+  [
+   "2026-12-21",
+   "unknown",
+   "",
+   "/blog/harness-engineering",
+   1,
+   0
+  ],
+  [
+   "2026-12-22",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-22",
+   "kumar",
+   "kumar / cars-got-faster-2027",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-22",
+   "kumar",
+   "kumar / cars-got-faster-2027",
+   "/blog/cars-got-faster-2026-redesign-roads-2027",
+   1,
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/blog/opsera-raises-20m-in-series-b-funding",
+   1,
+   0
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/php2shell",
+   1,
+   1
+  ],
+  [
+   "2026-12-23",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-23",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources/report/state-of-the-ai-sdlc-early-access",
+   2,
+   0
+  ],
+  [
+   "2026-12-23",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   2,
+   0
+  ],
+  [
+   "2026-12-23",
+   "unknown",
+   "",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/",
+   1,
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/partners",
+   1,
+   0
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources/report/state-of-the-ai-sdlc-early-access",
+   1,
+   1
+  ],
+  [
+   "2026-12-24",
+   "unknown",
+   "",
+   "/",
+   2,
+   1
+  ],
+  [
+   "2026-12-26",
+   "unknown",
+   "",
+   "/blog/when-the-fix-becomes-the-failure",
+   1,
+   1
+  ],
+  [
+   "2026-12-26",
+   "unknown",
+   "",
+   "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
+   1,
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources",
+   1,
+   1
+  ],
+  [
+   "2026-12-27",
+   "unknown",
+   "",
+   "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
+   1,
+   1
   ]
  ],
  "opened": [
-  [
-   "2026-08-23",
-   "unknown",
-   "",
-   "/",
-   2
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/",
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/about",
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/blog/the-java-modernization-reckoning-whats-driving-enterprises-to-act-now",
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/developers",
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
-   1
-  ],
-  [
-   "2026-08-24",
-   "unknown",
-   "",
-   "/solutions",
-   1
-  ],
-  [
-   "2026-08-25",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/",
-   1
-  ],
-  [
-   "2026-08-25",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   1
-  ],
-  [
-   "2026-08-25",
-   "unknown",
-   "",
-   "/agents",
-   1
-  ],
-  [
-   "2026-08-25",
-   "unknown",
-   "",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   2
-  ],
-  [
-   "2026-08-26",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/",
-   1
-  ],
-  [
-   "2026-08-26",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/about",
-   1
-  ],
-  [
-   "2026-08-26",
-   "kumar",
-   "50406442-DG-FY27-Q3-Tokenomics-Webinar / (not set)",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/",
-   5
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/about",
-   2
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/careers",
-   2
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/careers/devops-sales-engineer",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/careers/pre-sales-solution-engineer",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   6
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/for/okta",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/newsroom",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/platform",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/resource-hub",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/solutions",
-   1
-  ],
-  [
-   "2026-08-26",
-   "unknown",
-   "",
-   "/ty-event-registration",
-   4
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/",
-   1
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/blog/forge-cursor-ai-speed-meets-enterprise-control",
-   2
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/brickforge",
-   2
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/cursor-plugin",
-   1
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   "/flutter-2026-ai-sdlc-summit",
-   2
-  ],
-  [
-   "2026-08-28",
-   "unknown",
-   "",
-   "/",
-   1
-  ],
-  [
-   "2026-08-28",
-   "unknown",
-   "",
-   "/careers",
-   1
-  ],
   [
    "2026-08-29",
    "unknown",
@@ -14350,25 +14112,254 @@
    "kumar / profile-button",
    "/forge",
    3
+  ],
+  [
+   "2026-12-21",
+   "unknown",
+   "",
+   "/blog/harness-engineering",
+   1
+  ],
+  [
+   "2026-12-22",
+   "brand",
+   "brand-page / profile-button",
+   "/",
+   1
+  ],
+  [
+   "2026-12-22",
+   "brand",
+   "brand-page / profile-button",
+   "/brickforge",
+   1
+  ],
+  [
+   "2026-12-22",
+   "brand",
+   "brand-page / profile-button",
+   "/software-factory",
+   1
+  ],
+  [
+   "2026-12-22",
+   "kumar",
+   "kumar / cars-got-faster-2027",
+   "/",
+   1
+  ],
+  [
+   "2026-12-22",
+   "kumar",
+   "kumar / cars-got-faster-2027",
+   "/blog/cars-got-faster-2026-redesign-roads-2027",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/about",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/blog/opsera-raises-20m-in-series-b-funding",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/blog/when-the-fix-becomes-the-failure",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/forge",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/php2shell",
+   1
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
+   1
+  ],
+  [
+   "2026-12-23",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/",
+   1
+  ],
+  [
+   "2026-12-23",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
+   1
+  ],
+  [
+   "2026-12-23",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources/report/state-of-the-ai-sdlc-early-access",
+   2
+  ],
+  [
+   "2026-12-23",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   2
+  ],
+  [
+   "2026-12-23",
+   "unknown",
+   "",
+   "/",
+   1
+  ],
+  [
+   "2026-12-23",
+   "unknown",
+   "",
+   "/about",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/blog",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/blog/future-of-the-ai-sdlc-flutter-2026-keynote",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/partners",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources/report/opsera-named-a-leader-in-the-2026-gartner-magic-quadrant-for-developer-productivity-insight-platforms",
+   1
+  ],
+  [
+   "2026-12-24",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources/report/state-of-the-ai-sdlc-early-access",
+   1
+  ],
+  [
+   "2026-12-24",
+   "unknown",
+   "",
+   "/",
+   2
+  ],
+  [
+   "2026-12-26",
+   "unknown",
+   "",
+   "/blog/when-the-fix-becomes-the-failure",
+   1
+  ],
+  [
+   "2026-12-26",
+   "unknown",
+   "",
+   "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/events",
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/events/flutter-2026-recap",
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/newsroom",
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/resources",
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   "/salesforce-devops",
+   1
+  ],
+  [
+   "2026-12-27",
+   "unknown",
+   "",
+   "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
+   1
   ]
  ],
  "steps": [
-  [
-   "2026-08-25",
-   "unknown",
-   "",
-   1,
-   0,
-   0
-  ],
-  [
-   "2026-08-27",
-   "unknown",
-   "",
-   2,
-   0,
-   0
-  ],
   [
    "2026-08-30",
    "unknown",
@@ -15160,9 +15151,55 @@
    3,
    0,
    0
+  ],
+  [
+   "2026-12-22",
+   "brand",
+   "brand-page / profile-button",
+   1,
+   0,
+   0
+  ],
+  [
+   "2026-12-22",
+   "unknown",
+   "",
+   1,
+   0,
+   0
+  ],
+  [
+   "2026-12-27",
+   "brand",
+   "brand-page / state-of-ai-sdlc-teaser",
+   1,
+   0,
+   0
   ]
  ],
  "posts": [
+  {
+   "date": "2026-12-25",
+   "account": "kumar",
+   "title": "Securesoftwarefactory aisdlc o",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_securesoftwarefactory-aisdlc-opsera-activity-7542256555140964352-RvtT",
+   "seen": null,
+   "clicks": null,
+   "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
+   "links": [],
+   "scraped": true
+  },
+  {
+   "date": "2026-12-23",
+   "account": "kumar",
+   "title": "How to fix the ai delivery bot",
+   "post": "https://www.linkedin.com/posts/kumar-chivukula_how-to-fix-the-ai-delivery-bottleneck-in-activity-7541533174108110852-SkdW",
+   "seen": null,
+   "clicks": null,
+   "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
+   "links": [],
+   "scraped": true
+  },
   {
    "date": "2026-12-16",
    "account": "kumar",
@@ -16275,65 +16312,6 @@
    "post": "https://www.linkedin.com/feed/update/urn:li:activity:7500313000461979648",
    "seen": 1483,
    "clicks": 79,
-   "clicks_note": "LinkedIn counts every click on the post",
-   "paid": false,
-   "links": [],
-   "scraped": false
-  },
-  {
-   "date": "2026-08-27",
-   "account": "brand",
-   "title": "Announcement: Aakash Gupta is joining us at Flutter 2026! Aakash is the author of Product Growth, re...",
-   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7498840725271531520",
-   "seen": 3237,
-   "clicks": 80,
-   "clicks_note": "LinkedIn counts every click on the post",
-   "paid": false,
-   "links": [],
-   "scraped": false
-  },
-  {
-   "date": "2026-08-26",
-   "account": "kumar",
-   "title": "Airoi tokenmaxxing enterprisea",
-   "post": "",
-   "seen": 8,
-   "clicks": null,
-   "clicks_note": "Visits to links, only in LinkedIn's list of his 3 latest posts",
-   "links": [],
-   "scraped": false
-  },
-  {
-   "date": "2026-08-26",
-   "account": "brand",
-   "title": "The future of software delivery is being rewritten. On October 1, we're bringing together CIOs, CTOs...",
-   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7498455044460167168",
-   "seen": 2186,
-   "clicks": 64,
-   "clicks_note": "LinkedIn counts every click on the post",
-   "paid": false,
-   "links": [],
-   "scraped": false
-  },
-  {
-   "date": "2026-08-25",
-   "account": "brand",
-   "title": "Enterprises are quadrupling the number of engineers using frontier AI tools this year. Their cost pe...",
-   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7498026969012473856",
-   "seen": 2678,
-   "clicks": 156,
-   "clicks_note": "LinkedIn counts every click on the post",
-   "paid": false,
-   "links": [],
-   "scraped": false
-  },
-  {
-   "date": "2026-08-24",
-   "account": "brand",
-   "title": "One team at our San Francisco Hackathon at the AWS Startup Loft San Francisco looked at enterprise G...",
-   "post": "https://www.linkedin.com/feed/update/urn:li:activity:7497772727064408064",
-   "seen": 853,
-   "clicks": 22,
    "clicks_note": "LinkedIn counts every click on the post",
    "paid": false,
    "links": [],
