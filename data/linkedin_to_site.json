@@ -1,8 +1,8 @@
 {
  "source": "Google Analytics for visits and pages, LinkedIn exports for times seen and clicks, LinkedIn posts read with Apify for links",
- "start_date": "2026-08-29",
- "end_date": "2026-12-27",
- "pulled_at": "2026-12-28T10:04Z",
+ "start_date": "2026-08-30",
+ "end_date": "2026-12-28",
+ "pulled_at": "2026-12-29T13:45Z",
  "tags_from": {
   "brand": "2026-10-27",
   "kumar": "2026-11-17"
@@ -21,14 +21,6 @@
   "kumar": "2026-12-21"
  },
  "landed": [
-  [
-   "2026-08-29",
-   "unknown",
-   "",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   1,
-   1
-  ],
   [
    "2026-08-30",
    "unknown",
@@ -5264,6 +5256,14 @@
   [
    "2026-12-27",
    "brand",
+   "brand-page / forge-2026-carousel",
+   "/blog/cars-got-faster-2026-redesign-roads-2027",
+   1,
+   0
+  ],
+  [
+   "2026-12-27",
+   "brand",
    "brand-page / state-of-ai-sdlc-teaser",
    "/resources",
    1,
@@ -5276,23 +5276,33 @@
    "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
    1,
    1
+  ],
+  [
+   "2026-12-28",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   3,
+   1
+  ],
+  [
+   "2026-12-28",
+   "unknown",
+   "",
+   "/",
+   2,
+   1
+  ],
+  [
+   "2026-12-28",
+   "unknown",
+   "",
+   "/blog/software-factory-pattern",
+   1,
+   0
   ]
  ],
  "opened": [
-  [
-   "2026-08-29",
-   "unknown",
-   "",
-   "/events/tokenomics-the-currency-of-enterprise-ai",
-   1
-  ],
-  [
-   "2026-08-29",
-   "unknown",
-   "",
-   "/ty-event-registration",
-   1
-  ],
   [
    "2026-08-30",
    "unknown",
@@ -14319,6 +14329,13 @@
   [
    "2026-12-27",
    "brand",
+   "brand-page / forge-2026-carousel",
+   "/blog/cars-got-faster-2026-redesign-roads-2027",
+   1
+  ],
+  [
+   "2026-12-27",
+   "brand",
    "brand-page / state-of-ai-sdlc-teaser",
    "/events",
    1
@@ -14356,6 +14373,41 @@
    "unknown",
    "",
    "/events/from-ai-adoption-to-ai-driven-business-outcomes-what-to-measure-and-how-to-drive-success",
+   1
+  ],
+  [
+   "2026-12-28",
+   "kumar",
+   "kumar / profile-button",
+   "/",
+   3
+  ],
+  [
+   "2026-12-28",
+   "unknown",
+   "",
+   "/",
+   2
+  ],
+  [
+   "2026-12-28",
+   "unknown",
+   "",
+   "/about",
+   1
+  ],
+  [
+   "2026-12-28",
+   "unknown",
+   "",
+   "/blog/software-factory-pattern",
+   1
+  ],
+  [
+   "2026-12-28",
+   "unknown",
+   "",
+   "/customer-stories",
    1
   ]
  ],
@@ -15181,7 +15233,7 @@
   {
    "date": "2026-12-25",
    "account": "kumar",
-   "title": "Securesoftwarefactory aisdlc o",
+   "title": "As the year winds down, on behalf of Opsera, we want to say thank you. To the entire Opsera team, cu...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_securesoftwarefactory-aisdlc-opsera-activity-7542256555140964352-RvtT",
    "seen": null,
    "clicks": null,
@@ -15192,7 +15244,7 @@
   {
    "date": "2026-12-23",
    "account": "kumar",
-   "title": "How to fix the ai delivery bot",
+   "title": "By the end of 2027, coding speed will no longer be the most prized skill in engineering. Everybody c...",
    "post": "https://www.linkedin.com/posts/kumar-chivukula_how-to-fix-the-ai-delivery-bottleneck-in-activity-7541533174108110852-SkdW",
    "seen": null,
    "clicks": null,

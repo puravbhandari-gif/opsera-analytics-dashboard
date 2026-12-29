@@ -2,8 +2,8 @@
  "source": "Contentful for blogs (published and live on opsera.ai), the opsera.ai sitemap with each page's own publish date for other pages, and YouTube Analytics for public videos",
  "blogs_not_live": 0,
  "start_date": "2026-07-01",
- "checked": "2026-12-28",
- "youtube_pulled_at": "2026-12-28T15:28+05:30",
+ "checked": "2026-12-29",
+ "youtube_pulled_at": "2026-12-29T19:09+05:30",
  "pages_checked": 86,
  "pages_without_date": 5,
  "items": [
@@ -12,6 +12,18 @@
    "type": "Blog",
    "title": "Continuous Modernization in the Age of AI",
    "link": "https://opsera.ai/blog/continuous-modernization-in-the-age-of-ai"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "Blog",
+   "title": "What Technical Debt Looks Like in a Real Codebase",
+   "link": "https://opsera.ai/blog/technical-debt"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "Blog",
+   "title": "How to Build a Requirements Traceability Matrix That Stays Accurate",
+   "link": "https://opsera.ai/blog/requirements-traceability-matrix"
   },
   {
    "date": "2026-12-23",

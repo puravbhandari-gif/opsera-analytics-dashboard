@@ -1,12 +1,12 @@
 {
  "source": "YouTube Analytics API, Opsera channel",
  "start_date": "2026-04-01",
- "end_date": "2026-12-27",
- "last_day_with_data": "2026-12-25",
- "pulled_at": "2026-12-28T15:28+05:30",
+ "end_date": "2026-12-28",
+ "last_day_with_data": "2026-12-26",
+ "pulled_at": "2026-12-29T19:09+05:30",
  "channel": {
-  "views": 4545,
-  "minutes": 6193,
+  "views": 4568,
+  "minutes": 6286,
   "subs_gained": 44,
   "subs_lost": 27,
   "subs_daily": [
@@ -1354,6 +1354,11 @@
     "date": "2026-12-25",
     "gained": 0,
     "lost": 0
+   },
+   {
+    "date": "2026-12-26",
+    "gained": 0,
+    "lost": 0
    }
   ],
   "card_clicks": 0,
@@ -1458,7 +1463,7 @@
    }
   ],
   "search_terms_left_out": 1,
-  "search_views": 1887,
+  "search_views": 1900,
   "other_sites": [
    {
     "site": "iframely.net",
@@ -1762,9 +1767,9 @@
  },
  "types": {
   "long": {
-   "views": 4528,
-   "minutes": 6192,
-   "avg_seconds": 107,
+   "views": 4551,
+   "minutes": 6284,
+   "avg_seconds": 108,
    "daily": [
     {
      "date": "2026-04-01",
@@ -3379,6 +3384,12 @@
      "type": "long",
      "views": 17,
      "minutes": 6
+    },
+    {
+     "date": "2026-12-26",
+     "type": "long",
+     "views": 23,
+     "minutes": 92
     }
    ],
    "videos": [
@@ -3399,9 +3410,16 @@
     {
      "id": "dym5WnSTKEc",
      "title": "SOC 2, HIPAA and PCI DSS Compliance Audit in Claude Code | Opsera",
-     "views": 128,
+     "views": 131,
      "minutes": 97,
      "avg_seconds": 49
+    },
+    {
+     "id": "MHJH12_8jtQ",
+     "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
+     "views": 128,
+     "minutes": 195,
+     "avg_seconds": 210
     },
     {
      "id": "4-YefGRDsQ0",
@@ -3409,13 +3427,6 @@
      "views": 126,
      "minutes": 262,
      "avg_seconds": 176
-    },
-    {
-     "id": "MHJH12_8jtQ",
-     "title": "Legacy Code Modernization Using AI: Kumar Chivukula on Forge",
-     "views": 123,
-     "minutes": 160,
-     "avg_seconds": 186
     },
     {
      "id": "vsjqE8QblCI",
@@ -3439,6 +3450,13 @@
      "avg_seconds": 87
     },
     {
+     "id": "AyzfYJfCwTY",
+     "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
+     "views": 89,
+     "minutes": 34,
+     "avg_seconds": 35
+    },
+    {
      "id": "ObbYj_NBAtk",
      "title": "Why Outages Keep Rising: AI Slop, Legacy Code and Security",
      "views": 89,
@@ -3451,13 +3469,6 @@
      "views": 85,
      "minutes": 593,
      "avg_seconds": 439
-    },
-    {
-     "id": "AyzfYJfCwTY",
-     "title": "Terraform AI: Getting Started with Cloud Forge Infrastructure Provisioning",
-     "views": 85,
-     "minutes": 34,
-     "avg_seconds": 35
     },
     {
      "id": "OO8Nj_Z0g4A",
@@ -3504,23 +3515,23 @@
     {
      "id": "2hODmiViPio",
      "title": "Monolith to Modern: Unlocking Legacy Treasure with the Software Factory | Flutter 2026",
-     "views": 62,
+     "views": 63,
      "minutes": 168,
-     "avg_seconds": 399
+     "avg_seconds": 385
     },
     {
      "id": "QR_Qjja2AO4",
      "title": "How AI-Native Software Factories Are Rewriting Enterprise Delivery | Jim Mercer, IDC | Flutter 2026",
-     "views": 59,
+     "views": 60,
      "minutes": 169,
-     "avg_seconds": 286
+     "avg_seconds": 276
     },
     {
      "id": "5kyNO9zliNg",
      "title": "Opsera Forge: The Software Factory for the AI-SDLC | Kumar Chivukula, Opsera | Flutter 2026",
-     "views": 55,
+     "views": 57,
      "minutes": 43,
-     "avg_seconds": 128
+     "avg_seconds": 122
     },
     {
      "id": "4cSX0l4pHUM",
@@ -3581,9 +3592,9 @@
     {
      "id": "gciH6a745rw",
      "title": "AI Deployments at Scale: Real-World Lessons, Challenges and Triumphs | Pauline Brunet, SpaceXAI",
-     "views": 47,
-     "minutes": 172,
-     "avg_seconds": 381
+     "views": 48,
+     "minutes": 202,
+     "avg_seconds": 432
     },
     {
      "id": "iBa8cXPLJk8",
@@ -3600,18 +3611,18 @@
      "avg_seconds": 42
     },
     {
+     "id": "0LSpsaSBtPk",
+     "title": "The Autonomous Enterprise Playbook: Software Factories and Enterprise AI | Flutter 2026",
+     "views": 42,
+     "minutes": 84,
+     "avg_seconds": 216
+    },
+    {
      "id": "FH280o85rHY",
      "title": "DORA Metrics and GitHub Copilot: Measuring the Effect on Code Quality",
      "views": 42,
      "minutes": 22,
      "avg_seconds": 35
-    },
-    {
-     "id": "0LSpsaSBtPk",
-     "title": "The Autonomous Enterprise Playbook: Software Factories and Enterprise AI | Flutter 2026",
-     "views": 41,
-     "minutes": 84,
-     "avg_seconds": 225
     },
     {
      "id": "4bSKSpQdiIQ",
@@ -3663,6 +3674,13 @@
      "avg_seconds": 282
     },
     {
+     "id": "N96TQG1QEqg",
+     "title": "AI Predictions 2027: The Year of the Software Factory | Kumar Chivukula, Opsera",
+     "views": 34,
+     "minutes": 40,
+     "avg_seconds": 183
+    },
+    {
      "id": "C2UMhD-n9to",
      "title": "Software Security in the Age of AI with Opsera and Lineaje",
      "views": 33,
@@ -3675,13 +3693,6 @@
      "views": 33,
      "minutes": 12,
      "avg_seconds": 37
-    },
-    {
-     "id": "N96TQG1QEqg",
-     "title": "AI Predictions 2027: The Year of the Software Factory | Kumar Chivukula, Opsera",
-     "views": 33,
-     "minutes": 16,
-     "avg_seconds": 80
     },
     {
      "id": "R_UnAXG0a3s",
@@ -3717,6 +3728,13 @@
      "views": 29,
      "minutes": 21,
      "avg_seconds": 48
+    },
+    {
+     "id": "QgCaPaxP_yI",
+     "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
+     "views": 28,
+     "minutes": 76,
+     "avg_seconds": 413
     },
     {
      "id": "Uk42gxqR-Wk",
@@ -3768,13 +3786,6 @@
      "avg_seconds": 120
     },
     {
-     "id": "QgCaPaxP_yI",
-     "title": "Legacy Modernization: Continuous Modernization in the Age of AI",
-     "views": 26,
-     "minutes": 76,
-     "avg_seconds": 413
-    },
-    {
      "id": "ujuwkQf1ibo",
      "title": "GitHub Copilot Business Analytics: Track Developer Adoption and ROI",
      "views": 26,
@@ -3810,6 +3821,13 @@
      "avg_seconds": 79
     },
     {
+     "id": "exzXdufinTY",
+     "title": "Claude Code Security Scan: Secrets, Dependencies and IaC | Opsera",
+     "views": 23,
+     "minutes": 15,
+     "avg_seconds": 43
+    },
+    {
      "id": "rBdcfhsnXUM",
      "title": "Pipeline Failure Analysis: AI Debugging with Opsera's Redesigned Pipeline Logs",
      "views": 23,
@@ -3817,18 +3835,18 @@
      "avg_seconds": 50
     },
     {
-     "id": "exzXdufinTY",
-     "title": "Claude Code Security Scan: Secrets, Dependencies and IaC | Opsera",
-     "views": 22,
-     "minutes": 15,
-     "avg_seconds": 43
-    },
-    {
      "id": "2HiW2yE1ZpM",
      "title": "Introducing Opsera's Leadership Dashboard for Unified DevOps Insights",
      "views": 21,
      "minutes": 5,
      "avg_seconds": 18
+    },
+    {
+     "id": "CJoohCawbus",
+     "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
+     "views": 21,
+     "minutes": 55,
+     "avg_seconds": 275
     },
     {
      "id": "Te1z9deMAEM",
@@ -3843,13 +3861,6 @@
      "views": 20,
      "minutes": 27,
      "avg_seconds": 92
-    },
-    {
-     "id": "CJoohCawbus",
-     "title": "Leading Enterprise Transformation | Sheila Jordan and Sesh Tirumala | Flutter 2026",
-     "views": 20,
-     "minutes": 53,
-     "avg_seconds": 290
     },
     {
      "id": "K547uw_gswg",
@@ -4749,21 +4760,21 @@
     }
    ],
    "videos_listed": {
-    "views": 4450,
-    "minutes": 5998
+    "views": 4473,
+    "minutes": 6089
    },
    "sources": [
     {
      "source": "YouTube search",
-     "views": 1874
+     "views": 1887
     },
     {
      "source": "Direct or unknown",
-     "views": 499
+     "views": 503
     },
     {
      "source": "Google",
-     "views": 470
+     "views": 472
     },
     {
      "source": "Subscribers' home feeds",
@@ -4775,11 +4786,11 @@
     },
     {
      "source": "Other websites",
-     "views": 298
+     "views": 299
     },
     {
      "source": "Suggested videos",
-     "views": 257
+     "views": 260
     },
     {
      "source": "Playlists",

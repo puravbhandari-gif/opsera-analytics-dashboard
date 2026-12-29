@@ -1,7 +1,7 @@
 {
  "start_date": "2026-04-01",
- "end_date": "2026-12-27",
- "pulled_at": "2026-12-28T15:25+05:30",
+ "end_date": "2026-12-28",
+ "pulled_at": "2026-12-29T19:05+05:30",
  "source": "Google Analytics 4, opsera.ai 2026 (property 256856286), form event hs_form_submission",
  "time_zone": "America/Los_Angeles",
  "event": "hs_form_submission",
@@ -94,7 +94,7 @@
   },
   "other": {
    "label": "Other forms",
-   "count": 369,
+   "count": 370,
    "pages": [
     {
      "page": "/resources/report/ai-coding-impact-2026-benchmark-report",
@@ -121,15 +121,15 @@
      "count": 8
     },
     {
+     "page": "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
+     "count": 8
+    },
+    {
      "page": "/platform/hummingbird-ai",
      "count": 7
     },
     {
      "page": "/headless-devops-for-salesforce-orgs",
-     "count": 7
-    },
-    {
-     "page": "/resources/webinars/tokenomics-the-currency-of-enterprise-ai-webinar",
      "count": 7
     },
     {
@@ -2197,6 +2197,15 @@
    "gartner_offer": 0,
    "events": 0,
    "other": 2,
+   "demo_fills": 0
+  },
+  {
+   "date": "2026-12-28",
+   "demo": 0,
+   "contact": 0,
+   "gartner_offer": 0,
+   "events": 0,
+   "other": 1,
    "demo_fills": 0
   }
  ],

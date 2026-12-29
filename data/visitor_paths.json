@@ -1,8 +1,8 @@
 {
  "source": "HubSpot: people added to the DG-Demo Requests campaign (internal tests left out), each with their contact's original source, visits, first visit, meetings and earlier form sends; Walnut and Storylane fields for interactive demos",
- "pulled_at": "2026-12-28T10:00:08+00:00",
+ "pulled_at": "2026-12-29T13:40:49+00:00",
  "start_date": "2026-10-01",
- "end_date": "2026-12-27",
+ "end_date": "2026-12-28",
  "requests": [
   {
    "date": "2026-10-01",
@@ -799,6 +799,12 @@
    "Opsera a Leader in 2026 Gartner Magic Quadrant - Opsera: DG-FY27-Gartner-MQ",
    1,
    "Gartner Magic Quadrant report"
+  ],
+  [
+   "2026-12-28",
+   "Tokenomics: Currency of Enterprise AI (On-Demand) - Opsera: DG-FY27-Q3-Tokenomics-Webinar-Recording",
+   1,
+   "Tokenomics: Currency of Enterprise AI (On-Demand)"
   ]
  ],
  "matches_rule": "Each asset download and offer claim, matched by the person and their company in HubSpot: a demo request (DG-Demo Requests, any time), a meeting booked and held since (HubSpot's meeting records, not cancelled), a deal for the company (open or closed), and a logged sales contact after it. No names are kept.",
@@ -1747,6 +1753,16 @@
    "date": "2026-12-26",
    "kind": "asset",
    "title": "Gartner Magic Quadrant report",
+   "demo": false,
+   "contacted": false,
+   "meeting": false,
+   "deal": false,
+   "open_deal": false
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "asset",
+   "title": "Tokenomics: Currency of Enterprise AI (On-Demand)",
    "demo": false,
    "contacted": false,
    "meeting": false,

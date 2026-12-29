@@ -1,12 +1,12 @@
 {
  "source": "Google News search feed, US English, headlines naming each company",
  "start_date": "2026-07-01",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "quarters": [
   {
    "quarter": "FY27 Q2",
    "counts": {
-    "Harness": 5,
+    "Harness": 6,
     "Opsera": 0,
     "CloudBees": 0,
     "Copado": 0,
@@ -19,8 +19,8 @@
    "counts": {
     "Opsera": 1,
     "Harness": 16,
-    "CloudBees": 3,
-    "Copado": 6,
+    "CloudBees": 2,
+    "Copado": 5,
     "Gearset": 1,
     "LinearB": 0
    }
@@ -31,7 +31,7 @@
     "Opsera": 2,
     "Harness": 9,
     "CloudBees": 2,
-    "Copado": 7,
+    "Copado": 6,
     "LinearB": 3,
     "Gearset": 0
    }
@@ -58,6 +58,12 @@
   },
   {
    "date": "2026-07-22",
+   "counts": {
+    "Harness": 1
+   }
+  },
+  {
+   "date": "2026-07-25",
    "counts": {
     "Harness": 1
    }
@@ -131,8 +137,7 @@
   {
    "date": "2026-10-08",
    "counts": {
-    "Harness": 5,
-    "CloudBees": 1
+    "Harness": 6
    }
   },
   {
@@ -142,15 +147,9 @@
    }
   },
   {
-   "date": "2026-10-13",
-   "counts": {
-    "Harness": 1
-   }
-  },
-  {
    "date": "2026-10-20",
    "counts": {
-    "Copado": 3
+    "Copado": 2
    }
   },
   {
@@ -254,8 +253,7 @@
   {
    "date": "2026-12-24",
    "counts": {
-    "Harness": 1,
-    "Copado": 1
+    "Harness": 1
    }
   }
  ]

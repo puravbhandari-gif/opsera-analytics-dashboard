@@ -1,7 +1,7 @@
 {
  "source": "Google Analytics, opsera.ai 2026, matched to LinkedIn posts found through Apify",
  "window_days": 3,
- "posts_pulled_at": "2026-12-28T10:04+00:00",
+ "posts_pulled_at": "2026-12-29T13:44+00:00",
  "daily": [
   {
    "date": "2026-09-01",
@@ -836,6 +836,12 @@
    "group": "cant_tell",
    "visits": 1,
    "engaged": 1
+  },
+  {
+   "date": "2026-12-28",
+   "group": "cant_tell",
+   "visits": 3,
+   "engaged": 1
   }
  ],
  "matches": [
@@ -1302,8 +1308,8 @@
    "post": "https://www.linkedin.com/posts/opsera_ai-helped-engineering-teams-write-code-faster-activity-7541185838475264001-qJ-5"
   }
  ],
- "untagged_total": 833,
+ "untagged_total": 836,
  "start_date": "2026-09-01",
- "end_date": "2026-12-27",
- "pulled_at": "2026-12-28T15:25+05:30"
+ "end_date": "2026-12-28",
+ "pulled_at": "2026-12-29T19:05+05:30"
 }
